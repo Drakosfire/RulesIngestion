@@ -158,6 +158,11 @@ uv run python scripts/run_mark3_full_pdf.py \
 
 ### Ingestion: run Stage A' later on existing substrate
 
+See [model and spending requirements](AGENTS.md#keep-ingestion-aligned-with-buddy)
+before a paid run. The command below documents the existing OpenAI-backed
+Stage A′ compatibility runner. It does not implement the DeepSeek rules-graph
+route and must not be used as a fallback for that experiment.
+
 ```bash
 export OPENAI_API_KEY=<YOUR_KEY>
 uv run python scripts/run_stage_a_prime.py \
