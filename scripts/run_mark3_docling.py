@@ -23,6 +23,7 @@ from extraction.creature_carryover import bind_continuation, continuation_scopes
 from extraction.gates_b import run_stage_b_gates
 from extraction.pdf_outline_scope import fill_missing_scope, outline_scope
 from extraction.pipeline import run_a_b
+from extraction.run_in_scope import bind_run_in_scope, document_heading_context
 from extraction.schemas import EvidenceUnit
 
 
@@ -84,7 +85,9 @@ def main() -> int:
             ordered = raw.export_to_dict()
             moves = repair(ordered, pdf)
             context = previous_texts if previous_end + 1 == first else []
-            scopes = continuation_scopes({"texts": context + ordered["texts"]})
+            texts = context + ordered["texts"]
+            scopes = continuation_scopes({"texts": texts})
+            heading_context = document_heading_context(texts)
             previous_texts = [
                 item for item in ordered["texts"]
                 if any(span["page_no"] == last for span in item["prov"])
@@ -100,10 +103,11 @@ def main() -> int:
                 if combined["stage_a"]["table_count"] != expected or sum(u["unit_type"] == "table" for u in units) != expected:
                     raise ValueError(f"PDF page {n}: source tables were lost in Mark III")
                 stage_b_passed = combined["stage_b"]["gates_passed"]
-                if args.outline_scope or n in scopes:
+                if args.outline_scope or n in scopes or not stage_b_passed:
                     scoped = bind_continuation(
                         [EvidenceUnit.from_dict(u) for u in units], n, scopes.get(n)
                     )
+                    scoped = bind_run_in_scope(scoped, n, pdf, heading_context)
                     if args.outline_scope:
                         scoped = fill_missing_scope(scoped, n, destinations)
                     ast = json.loads((page_out / "stageA.surface.ast.json").read_text())

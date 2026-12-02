@@ -107,6 +107,12 @@ Stage B exists to bind the authored surface into admissible evidence:
 - complete tables and lists;
 - auditable joins only.
 
+For native-text Docling input, a headingless page can inherit its previous
+section when the adjacent export pages and PDF typography confirm a continuing
+ordered run-in list. Mark III records the supporting heading, physical page, and
+original unit ID separately from the unit's own text citation. When either
+neighbor or the list evidence is unavailable, the scope stays unresolved.
+
 ### Substrate shaping
 
 Substrate shaping is allowed when it improves structural quality without violating admissibility:
