@@ -1,0 +1,86 @@
+{
+  "candidate": {
+    "completed_attempts": 12,
+    "failed_attempts": 0,
+    "observed_p50_s": 32.81112987152301,
+    "observed_p95_s": 58.05106369697023,
+    "cost_usd_so_far": "0.04064900840",
+    "by_pass": {
+      "mechanics": {
+        "receipts": 12,
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "cost_usd": "0.01383011280",
+        "cost_unknown": 0,
+        "uncached_input_tokens": 25158,
+        "cached_input_tokens": 8320,
+        "output_tokens": 38572
+      },
+      "object": {
+        "receipts": 12,
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "cost_usd": "0.014293986",
+        "cost_unknown": 0,
+        "uncached_input_tokens": 22821,
+        "cached_input_tokens": 0,
+        "output_tokens": 41012
+      },
+      "edge": {
+        "receipts": 12,
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "cost_usd": "0.0125249096",
+        "cost_unknown": 0,
+        "uncached_input_tokens": 68692,
+        "cached_input_tokens": 7040,
+        "output_tokens": 19634
+      }
+    }
+  },
+  "control": {
+    "completed_attempts": 12,
+    "failed_attempts": 1,
+    "observed_p50_s": 45.85538689844543,
+    "observed_p95_s": 75.78034519101493,
+    "cost_usd_so_far": "0.04398907576",
+    "by_pass": {
+      "mechanics": {
+        "receipts": 11,
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "cost_usd": "0.01279534256",
+        "cost_unknown": 0,
+        "uncached_input_tokens": 21817,
+        "cached_input_tokens": 7424,
+        "output_tokens": 36175
+      },
+      "object": {
+        "receipts": 12,
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "cost_usd": "0.016962722",
+        "cost_unknown": 0,
+        "uncached_input_tokens": 28693,
+        "cached_input_tokens": 0,
+        "output_tokens": 48132
+      },
+      "edge": {
+        "receipts": 12,
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "cost_usd": "0.0142310112",
+        "cost_unknown": 0,
+        "uncached_input_tokens": 79968,
+        "cached_input_tokens": 7680,
+        "output_tokens": 21672
+      }
+    }
+  }
+}

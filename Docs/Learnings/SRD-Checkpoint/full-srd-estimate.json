@@ -1,0 +1,14 @@
+{
+  "rules_evidence_pages": 363,
+  "physical_pdf_pages": 364,
+  "sample_pages": 12,
+  "failed_candidate_attempts": 0,
+  "known_cost_usd_checkpoint": "0.04064900840",
+  "known_cost_usd_extrapolated": "1.2296",
+  "receipts_without_cost": 0,
+  "measured_workers": 1,
+  "measured_wall_seconds": 404.6610593540827,
+  "observed_pages_per_hour": 106.75600975531363,
+  "serial_extrapolated_hours": 3.4002769570725,
+  "caveat": "Stress pages are overrepresented. Estimate excludes source review and unknown charges."
+}

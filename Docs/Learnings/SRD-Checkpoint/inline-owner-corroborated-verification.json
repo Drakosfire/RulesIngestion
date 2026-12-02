@@ -1,0 +1,47 @@
+{
+  "source_pages": 364,
+  "joined_units": 7483,
+  "scope_changes": 752,
+  "unchanged_joined_units": 6731,
+  "gates": [
+    {
+      "gate_name": "cross_page_join_rate",
+      "passed": true,
+      "detail": {
+        "total_units": 7483,
+        "cross_page_join_count": 3,
+        "cross_page_join_rate": 0.0004,
+        "fail_threshold": 0.3
+      }
+    },
+    {
+      "gate_name": "join_unit_id_conservation",
+      "passed": true,
+      "detail": {
+        "stage_b_unit_count": 7486,
+        "represented_unit_count": 7486,
+        "missing_unit_count": 0,
+        "missing_unit_ids": []
+      }
+    },
+    {
+      "gate_name": "join_page_fingerprint_conservation",
+      "passed": true,
+      "detail": {
+        "stage_b_fingerprint_count": 363,
+        "joined_fingerprint_count": 363,
+        "missing_fingerprint_count": 0,
+        "missing_fingerprints": []
+      }
+    },
+    {
+      "gate_name": "join_table_unit_conservation",
+      "passed": true,
+      "detail": {
+        "stage_b_table_unit_count": 249,
+        "missing_table_unit_count": 0,
+        "missing_table_unit_ids": []
+      }
+    }
+  ]
+}
