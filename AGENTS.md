@@ -30,9 +30,14 @@ Keep generated run artifacts in the task-owned output location.
   printed and physical PDF pages, headings, table headers and notes, and owner
   boundaries. OCR, embeddings, retrieval and Writer have separate model
   selection. Keep Writer out of ingestion and retrieval benchmarks.
-- Establish the planned calls, provider prices, and cumulative dollar cap before
-  paid work. Enforce the cap before each request, including concurrent work and
-  retries. Reuse cached outputs when the source and extraction inputs match.
+- Standing authority covers paid model calls for assigned work and goals,
+  including experiments, controls and retries, without per-call approval. The
+  configured DeepSeek V4.1 Flash route may receive the request and the user's
+  source material selected for the task. Honor explicit source or provider
+  restrictions. Follow [Buddy's model prompt context boundary](https://github.com/Drakosfire/DungeonMindBuddy/blob/main/AGENTS.md#model-prompt-context-boundary).
+- Establish planned calls and provider prices before paid work. Enforce any
+  spending cap explicitly set for the work across concurrent calls and retries.
+  Reuse cached outputs when the source and extraction inputs match.
   Record calls by model, arm and pass, with uncached input, cached input and
   output tokens, estimated cost and actual billing when available. Track retries,
   incomplete runs and unexplained billing differences. Keep accounting and
