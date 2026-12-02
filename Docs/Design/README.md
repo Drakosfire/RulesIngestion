@@ -16,6 +16,10 @@ Anything under `archive/` is historical reference and not normative by default.
 
 Current policy note (2026-03): NextPlaid/GTE is retained as a profile-gated first-hop rescue lever. It is not the default multihop path.
 
+## Planning ingestion for another ruleset
+
+Start with the [SRD and PHB findings and first-batch procedure](../Learnings/LEARNINGS-Starting-a-new-ruleset.md).
+
 ## Design taxonomy
 
 | Location | Status | Purpose |
