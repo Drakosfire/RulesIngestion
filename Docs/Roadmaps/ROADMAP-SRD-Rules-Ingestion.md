@@ -4,6 +4,10 @@
 
 The [checkpoint decision and evidence](../Learnings/SRD-Checkpoint/README.md) record the source audit, replay checks, validator, checkpoint receipts and full-book estimate.
 
+## Source renderer adopted
+
+Native Docling is the [default source-preparation workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md). Mark III is retired to historical reproduction. The source replacement is based on the matched 12-page comparison. Whole-book graph approval remains a separate milestone after source review and graph validation.
+
 ## Starting point
 
 The verified Mark III replay is the source baseline. The existing SRD gold and 41 behavioral cases are evaluation inputs. On twelve SRD development pages the candidate recovered 470/491 clauses and preserved all 41 behavioral outputs. The blind PHB candidate recovered 49/54 versus 35/54 for control, but trailed 32–35 outside one dense table. The evidence supports reviewed batches and a staged whole-book diagnostic. See the [qualification findings](../Learnings/LEARNINGS-Starting-a-new-ruleset.md).

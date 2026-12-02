@@ -18,24 +18,14 @@ references.
 
 ## What You Can Do From This Repo
 
-- Run ingestion on one page for debugging (`scripts/run_mark3_sample.py`).
-- Run full-book ingestion (`scripts/run_mark3_full_pdf.py`) as:
-  - `ab` (Stage A+B only), or
-  - `ab+aprime` (Stage A+B then Stage A').
-- Run Stage A' later on an existing Stage B substrate (`scripts/run_stage_a_prime.py`).
+- Prepare cited page packets from a saved Docling export with `scripts/prepare_docling_rules.py`.
 - Run retrieval benchmarking with embed-only and eval-only protocol (`retrieval_lab.run_experiment`).
 
 ## Current Best Practices (Canonical)
 
 ### Ingestion
 
-1. **Default for retrieval tuning: run Stage A+B only first.**
-   - Use `--stage ab` during full-book ingestion.
-   - Rationale: Stage A' is time/cost intensive and usually not required to tune hybrid retrieval behavior.
-2. **Run Stage A' separately when needed.**
-   - Apply Stage A' as a second pass on existing Stage B outputs when testing enrichment effects or preparing enrichment-backed indexing experiments.
-3. **Keep A+B substrate fixed while tuning retrieval knobs.**
-   - Change retrieval configuration first (dense/hybrid, enrichment profile, co-retrieval expansion) before paying Stage A' runtime.
+Use the [Docling source preparation workflow](Docs/Workflows/WORKFLOW-Ingestion-Best-Practices.md). Mark III is archived for historical reproduction.
 
 ### Retrieval benchmarking
 
@@ -147,27 +137,13 @@ uv sync
 uv run pytest tests/ -v
 ```
 
-### Ingestion: full book (recommended default)
+### Ingestion: prepare source packets
 
 ```bash
-uv run python scripts/run_mark3_full_pdf.py \
-  --pdf <PDF_PATH> \
-  --out-dir <OUT_DIR> \
-  --stage ab
-```
-
-### Ingestion: run Stage A' later on existing substrate
-
-See [model and spending requirements](AGENTS.md#keep-ingestion-aligned-with-buddy)
-before a paid run. The command below documents the existing OpenAI-backed
-Stage A′ compatibility runner. It does not implement the DeepSeek rules-graph
-route and must not be used as a fallback for that experiment.
-
-```bash
-export OPENAI_API_KEY=<YOUR_KEY>
-uv run python scripts/run_stage_a_prime.py \
-  --substrate-dir <SUBSTRATE_DIR> \
-  --book-id <BOOK_ID>
+uv run --with docling-core==2.109.0 python scripts/prepare_docling_rules.py \
+  --pdf /path/to/book.pdf \
+  --docling-json /path/to/saved-docling.json \
+  --out-dir /path/to/output
 ```
 
 ### Retrieval Lab: embed-only then eval-only
