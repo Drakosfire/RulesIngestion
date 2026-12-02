@@ -31,9 +31,14 @@ def detect_split_paragraphs(
     units_page_n1: list[EvidenceUnit],
 ) -> list[JoinCandidate]:
     """Join only a visibly unfinished paragraph at the actual page boundary."""
-    if not units_page_n or not units_page_n1:
+    # Renderer placeholders are not paragraph fragments. Leave them in the
+    # output and skip them only when choosing the boundary units.
+    left = next((unit for unit in reversed(units_page_n)
+                 if unit.text.strip() != "<!-- image -->"), None)
+    right = next((unit for unit in units_page_n1
+                  if unit.text.strip() != "<!-- image -->"), None)
+    if left is None or right is None:
         return []
-    left, right = units_page_n[-1], units_page_n1[0]
     prose_types = {"prose", "paragraph"}
     if left.unit_type not in prose_types or right.unit_type not in prose_types:
         return []
