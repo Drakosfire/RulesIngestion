@@ -1,0 +1,12 @@
+{
+  "workspace_artifact_directory": ".tmp/srd-full-preflight",
+  "local_artifacts": {
+    "source-fidelity-ledger.md": "67f4e23c02fab8a200fb1ebb5c79b95faea377dda47b6d3f1fa89e7f8bf16109",
+    "validate-source-bundle.py": "df0a7781480c93562d0b2e8bbb2b62de47a4519c74787450073cf7102a8a262b",
+    "source-validator-report.json": "9843b1c11ec709e2770f369339f83001706cd49eefc13887c5bdcd15ea661db9",
+    "checkpoint-review-queue.json": "5e5e70685ababded7aaf2be8f1d23c85edaaa474804751e5d93df6ce807ff0b5",
+    "inventory-seal.json": "ee5b54a81c2e10bc951b8f3fcb07d43391e4e7fcf4e89db81466164aba797323",
+    "manifest.json": "8504f6138a8ef3cbe9d3703072bc7c54b50d9b6244f581ffe8ea7c011450e193",
+    "live-results/attempts.jsonl": "72f73e1f710b86168edc7b0c97210c1e3b7bb57e7e9f29422bc7400f560dc9f6"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "cases": 41,
+  "changed": {},
+  "replacement_pages": [
+    17,
+    45,
+    74,
+    91,
+    161,
+    162,
+    220,
+    303,
+    342,
+    345,
+    354,
+    359
+  ],
+  "new_rules": 306,
+  "compilation_gaps_on_replacement": 306,
+  "scope": "Checkpoint pages replace retained development pages. Remaining rules use the retained development graph."
+}

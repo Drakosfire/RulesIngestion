@@ -1,0 +1,20 @@
+{
+  "docling-1-364.json": {
+    "AC 18": true,
+    "HP 481": true,
+    "AC 13": true,
+    "HP 97": true
+  },
+  "ordered-1-364.json": {
+    "AC 18": true,
+    "HP 481": true,
+    "AC 13": true,
+    "HP 97": true
+  },
+  "stageA": {
+    "AC 18": false,
+    "HP 481": false,
+    "AC 13": false,
+    "HP 97": false
+  }
+}

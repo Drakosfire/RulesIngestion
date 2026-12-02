@@ -1,0 +1,16 @@
+{
+  "physical_pdf_page": 45,
+  "native_witness_sha256": "949d6eece3f5a49817adcd7abb11675cc14475e4ba1fc84a5316b043198dc879",
+  "verified_rows": 61,
+  "frozen_structured_rows": 43,
+  "recoverable_additional_rows": 18,
+  "level_counts": {
+    "4": 18,
+    "5": 15,
+    "6": 10,
+    "7": 6,
+    "8": 8,
+    "9": 4
+  },
+  "status": "offline_pdf_geometry_comparison_only"
+}

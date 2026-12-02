@@ -1,0 +1,281 @@
+{
+  "pages": {
+    "17": {
+      "expected": 17,
+      "sample_group": "random_no_source_alert_pages",
+      "arms": {
+        "candidate": {
+          "covered": 16,
+          "missing": 1
+        },
+        "control": {
+          "covered": 16,
+          "missing": 1
+        }
+      }
+    },
+    "45": {
+      "expected": 61,
+      "sample_group": "known_stress_pages",
+      "arms": {
+        "control": {
+          "covered": 56,
+          "partial": 5
+        },
+        "candidate": {
+          "covered": 61
+        }
+      }
+    },
+    "74": {
+      "expected": 21,
+      "sample_group": "random_no_source_alert_pages",
+      "arms": {
+        "candidate": {
+          "covered": 21
+        },
+        "control": {
+          "covered": 20,
+          "partial": 1
+        }
+      }
+    },
+    "91": {
+      "expected": 38,
+      "sample_group": "random_no_source_alert_pages",
+      "arms": {
+        "candidate": {
+          "covered": 38
+        },
+        "control": {
+          "missing": 38
+        }
+      }
+    },
+    "161": {
+      "expected": 21,
+      "sample_group": "known_stress_pages",
+      "arms": {
+        "candidate": {
+          "partial": 2,
+          "covered": 19
+        },
+        "control": {
+          "partial": 2,
+          "covered": 19
+        }
+      }
+    },
+    "162": {
+      "expected": 21,
+      "sample_group": "known_stress_pages",
+      "arms": {
+        "control": {
+          "covered": 20,
+          "ruling_changing_error": 1
+        },
+        "candidate": {
+          "covered": 21
+        }
+      }
+    },
+    "220": {
+      "expected": 18,
+      "sample_group": "random_no_source_alert_pages",
+      "arms": {
+        "candidate": {
+          "covered": 18
+        },
+        "control": {
+          "covered": 18
+        }
+      }
+    },
+    "303": {
+      "expected": 25,
+      "sample_group": "random_flagged_pages",
+      "arms": {
+        "candidate": {
+          "covered": 19,
+          "missing": 6
+        },
+        "control": {
+          "covered": 17,
+          "missing": 8
+        }
+      }
+    },
+    "342": {
+      "expected": 24,
+      "sample_group": "random_flagged_pages",
+      "arms": {
+        "control": {
+          "covered": 13,
+          "missing": 11
+        },
+        "candidate": {
+          "partial": 7,
+          "covered": 6,
+          "missing": 11
+        }
+      }
+    },
+    "345": {
+      "expected": 31,
+      "sample_group": "known_stress_pages",
+      "arms": {
+        "control": {
+          "covered": 9,
+          "partial": 2,
+          "missing": 20
+        },
+        "candidate": {
+          "covered": 9,
+          "partial": 2,
+          "missing": 20
+        }
+      }
+    },
+    "354": {
+      "expected": 29,
+      "sample_group": "random_flagged_pages",
+      "arms": {
+        "control": {
+          "partial": 4,
+          "covered": 9,
+          "missing": 16
+        },
+        "candidate": {
+          "partial": 6,
+          "covered": 11,
+          "missing": 12
+        }
+      }
+    },
+    "359": {
+      "expected": 30,
+      "sample_group": "known_stress_pages",
+      "arms": {
+        "candidate": {
+          "covered": 17,
+          "missing": 13
+        },
+        "control": {
+          "covered": 17,
+          "missing": 13
+        }
+      }
+    }
+  },
+  "total_clauses": 336,
+  "arms": {
+    "candidate": {
+      "judgments": 336,
+      "counts": {
+        "covered": 256,
+        "missing": 63,
+        "partial": 17
+      }
+    },
+    "control": {
+      "judgments": 336,
+      "counts": {
+        "covered": 214,
+        "missing": 107,
+        "partial": 14,
+        "ruling_changing_error": 1
+      }
+    }
+  },
+  "paired_subtotals": {
+    "known_stress_pages": {
+      "pages": [
+        45,
+        161,
+        162,
+        345,
+        359
+      ],
+      "counts": {
+        "candidate": {
+          "covered": 127,
+          "partial": 4,
+          "missing": 33
+        },
+        "control": {
+          "covered": 121,
+          "partial": 9,
+          "ruling_changing_error": 1,
+          "missing": 33
+        }
+      }
+    },
+    "random_flagged_pages": {
+      "pages": [
+        303,
+        342,
+        354
+      ],
+      "counts": {
+        "candidate": {
+          "covered": 36,
+          "missing": 29,
+          "partial": 13
+        },
+        "control": {
+          "covered": 39,
+          "missing": 35,
+          "partial": 4
+        }
+      }
+    },
+    "random_no_source_alert_pages": {
+      "pages": [
+        17,
+        74,
+        91,
+        220
+      ],
+      "counts": {
+        "candidate": {
+          "covered": 93,
+          "missing": 1
+        },
+        "control": {
+          "covered": 54,
+          "missing": 39,
+          "partial": 1
+        }
+      }
+    },
+    "excluding_failed_page_pairs": {
+      "pages": [
+        17,
+        45,
+        74,
+        161,
+        162,
+        220,
+        303,
+        342,
+        345,
+        354,
+        359
+      ],
+      "counts": {
+        "candidate": {
+          "covered": 218,
+          "missing": 63,
+          "partial": 17
+        },
+        "control": {
+          "covered": 214,
+          "missing": 69,
+          "partial": 14,
+          "ruling_changing_error": 1
+        }
+      }
+    }
+  },
+  "fully_adjudicated": true
+}
