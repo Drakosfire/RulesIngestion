@@ -25,7 +25,7 @@ Keep generated run artifacts in the task-owned output location.
   [inference ownership handoff](https://github.com/Drakosfire/RulesIngestion/pull/10)
   tracks the GenerationEngine migration. The compatibility `MODEL_POLICY.json`
   does not select the model for new rules-graph experiments.
-- Stage A/B owns source evidence. Reuse the verified saved export or substrate
+- The [Docling source workflow](Docs/Workflows/WORKFLOW-Ingestion-Best-Practices.md) owns source evidence. Reuse the verified saved export
   before invoking OCR or rerunning a book. Preserve book and source version,
   printed and physical PDF pages, headings, table headers and notes, and owner
   boundaries. OCR, embeddings, retrieval and Writer have separate model
