@@ -72,9 +72,40 @@ def main() -> int:
             device=AcceleratorDevice.CPU, num_threads=args.threads))
         converter = DocumentConverter(format_options={
             InputFormat.PDF: PdfFormatOption(pipeline_options=options)})
+
+        def ingest_page(doc, n, moves, scopes, heading_context):
+            markdown, expected = export_page(doc, n)
+            page_out = out / f"pdf-{n:03}"
+            combined = run_a_b(source, n - 1, page_out, skip_ocr=True, raw_markdown_override=markdown)
+            units = json.loads((page_out / "stageB.evidence_units.json").read_text())["units"]
+            if combined["stage_a"]["table_count"] != expected or sum(u["unit_type"] == "table" for u in units) != expected:
+                raise ValueError(f"PDF page {n}: source tables were lost in Mark III")
+            stage_b_passed = combined["stage_b"]["gates_passed"]
+            if args.outline_scope or n in scopes or not stage_b_passed:
+                scoped = bind_continuation(
+                    [EvidenceUnit.from_dict(u) for u in units], n, scopes.get(n)
+                )
+                scoped = bind_run_in_scope(scoped, n, pdf, heading_context)
+                if args.outline_scope:
+                    scoped = fill_missing_scope(scoped, n, destinations)
+                ast = json.loads((page_out / "stageA.surface.ast.json").read_text())
+                diagnostics = run_stage_b_gates(scoped, ast_dict=ast, is_standalone=(n == 1))
+                stage_b_passed = all(g.passed for g in diagnostics)
+                (page_out / "stageB.outline_scoped.json").write_text(json.dumps({
+                    "units": [u.to_dict() for u in scoped],
+                    "gates_passed": stage_b_passed,
+                    "gate_details": [g.to_dict() for g in diagnostics],
+                }, ensure_ascii=False, indent=2))
+            if not combined["stage_a"]["gates_passed"] or not stage_b_passed:
+                raise ValueError(f"PDF page {n}: Mark III gates failed; see {page_out}")
+            manifest["pages"][n] = {"pdf_index": n - 1, "pdf_label": pdf[n - 1].get_label(),
+                                      "tables": expected, "moves": [m for m in moves if m["page"] == n]}
+            (out / "source.json").write_text(json.dumps(manifest, indent=2))
+
         previous_texts = []
         previous_end = 0
-        for first, last in ranges:
+        pending = None
+        for index, (first, last) in enumerate(ranges):
             result = converter.convert(source, page_range=(first, last))
             if result.status.value != "success":
                 raise RuntimeError(f"Docling conversion {first}-{last}: {result.status}: {result.errors}")
@@ -95,34 +126,18 @@ def main() -> int:
             previous_end = last
             doc = DoclingDocument.model_validate(ordered)
             doc.save_as_json(out / f"ordered-{first}-{last}.json")
+            if pending is not None:
+                pending_doc, page, pending_moves, pending_scopes, pending_headings = pending
+                ingest_page(pending_doc, page, pending_moves, pending_scopes,
+                            {**pending_headings, first: heading_context.get(first, [])})
+                pending = None
+            next_is_adjacent = index + 1 < len(ranges) and ranges[index + 1][0] == last + 1
             for n in range(first, last + 1):
-                markdown, expected = export_page(doc, n)
-                page_out = out / f"pdf-{n:03}"
-                combined = run_a_b(source, n - 1, page_out, skip_ocr=True, raw_markdown_override=markdown)
-                units = json.loads((page_out / "stageB.evidence_units.json").read_text())["units"]
-                if combined["stage_a"]["table_count"] != expected or sum(u["unit_type"] == "table" for u in units) != expected:
-                    raise ValueError(f"PDF page {n}: source tables were lost in Mark III")
-                stage_b_passed = combined["stage_b"]["gates_passed"]
-                if args.outline_scope or n in scopes or not stage_b_passed:
-                    scoped = bind_continuation(
-                        [EvidenceUnit.from_dict(u) for u in units], n, scopes.get(n)
-                    )
-                    scoped = bind_run_in_scope(scoped, n, pdf, heading_context)
-                    if args.outline_scope:
-                        scoped = fill_missing_scope(scoped, n, destinations)
-                    ast = json.loads((page_out / "stageA.surface.ast.json").read_text())
-                    diagnostics = run_stage_b_gates(scoped, ast_dict=ast, is_standalone=(n == 1))
-                    stage_b_passed = all(g.passed for g in diagnostics)
-                    (page_out / "stageB.outline_scoped.json").write_text(json.dumps({
-                        "units": [u.to_dict() for u in scoped],
-                        "gates_passed": stage_b_passed,
-                        "gate_details": [g.to_dict() for g in diagnostics],
-                    }, ensure_ascii=False, indent=2))
-                if not combined["stage_a"]["gates_passed"] or not stage_b_passed:
-                    raise ValueError(f"PDF page {n}: Mark III gates failed; see {page_out}")
-                manifest["pages"][n] = {"pdf_index": n - 1, "pdf_label": pdf[n - 1].get_label(),
-                                          "tables": expected, "moves": [m for m in moves if m["page"] == n]}
-                (out / "source.json").write_text(json.dumps(manifest, indent=2))
+                # Reuse the next range's export as lookahead without converting any page twice.
+                if n == last and next_is_adjacent:
+                    pending = (doc, n, moves, scopes, heading_context)
+                else:
+                    ingest_page(doc, n, moves, scopes, heading_context)
     return 0
 
 

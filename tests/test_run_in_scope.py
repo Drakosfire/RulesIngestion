@@ -11,9 +11,9 @@ class Page:
         return {"blocks": [{"lines": self.lines}]}
 
 
-def line(text, y, styled=True):
+def line(text, y, styled=True, x=0):
     return {
-        "bbox": (0, y, 50, y + 1),
+        "bbox": (x, y, x + 50, y + 1),
         "spans": [
             {"text": text, "font": "italic" if styled else "roman", "flags": 2 if styled else 0},
             *([{"text": " body", "font": "roman", "flags": 0}] if styled else []),
@@ -51,5 +51,14 @@ def test_unordered_or_unprinted_labels_abstain():
     units = [unit(title, index) for index, title in enumerate(("Gamma", "Sigma", "Zeta"), 1)]
     context = {1: [("Prior section", "#/texts/1")], 2: [], 3: [("Next section", "#/texts/2")]}
     assert bind_run_in_scope(units, 2, [prior, current], context) is units
+
     current = Page([line("Gamma.", 1), line("Sigma.", 3), line("Wrong.", 5)])
+    assert bind_run_in_scope(units, 2, [prior, current], context) is units
+
+
+def test_previous_heading_in_different_column_abstains():
+    prior = Page([line("Other column", 1, False, x=320), line("Alpha.", 3), line("Beta.", 5)])
+    current = Page([line("Gamma.", 1), line("Sigma.", 3), line("Zeta.", 5)])
+    units = [unit(title, index) for index, title in enumerate(("Gamma", "Sigma", "Zeta"), 1)]
+    context = {1: [("Other column", "#/texts/1")], 2: [], 3: [("Next section", "#/texts/2")]}
     assert bind_run_in_scope(units, 2, [prior, current], context) is units

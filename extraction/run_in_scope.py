@@ -62,7 +62,11 @@ def bind_run_in_scope(units: list[EvidenceUnit], page: int, pdf, context) -> lis
     headings = [line for line in previous_lines if _key(_line_text(line)) == _key(heading)]
     if len(headings) != 1:
         return units
-    previous = _labels(line for line in previous_lines if line["bbox"][1] > headings[0]["bbox"][3])
+    heading_x, _, _, heading_bottom = headings[0]["bbox"]
+    previous = _labels(
+        line for line in previous_lines
+        if line["bbox"][1] > heading_bottom and abs(line["bbox"][0] - heading_x) <= 32
+    )
     current_lines = _lines(pdf[page - 1])
     current = _labels(current_lines)
     titles = [_key(unit.text.partition(".")[0]) for unit in units]
