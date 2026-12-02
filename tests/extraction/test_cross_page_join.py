@@ -64,3 +64,28 @@ def test_reviewed_srd_cross_page_boundaries() -> None:
             assert joined[0].structural_path == ["Shield"]
         else:
             assert [unit.unit_id for unit in joined] == [left.unit_id, right.unit_id], case["pages"]
+
+
+def test_join_pass_uses_substantive_boundary_and_keeps_image_placeholders() -> None:
+    left = _unit("left", text="The target can move", page_fp="fp1", ordering_key=0)
+    tail_image = _unit("tail-image", text="<!-- image -->", page_fp="fp1", ordering_key=1)
+    head_image = _unit("head-image", text="<!-- image -->", page_fp="fp2", ordering_key=0)
+    right = _unit("right", text="up to its Speed.", page_fp="fp2", ordering_key=1)
+
+    merged, *images = run_join_pass([[left, tail_image], [head_image, right]])
+
+    assert merged.text == "The target can move\n\nup to its Speed."
+    assert merged.source_unit_ids == ["left", "right"]
+    assert merged.page_fingerprints == ["fp1", "fp2"]
+    assert [unit.unit_id for unit in images] == ["tail-image", "head-image"]
+
+
+def test_join_pass_does_not_cross_image_only_page_or_extend_complete_prose() -> None:
+    left = _unit("left", text="The target can move.", page_fp="fp1", ordering_key=0)
+    image = _unit("image", text="<!-- image -->", page_fp="fp1", ordering_key=1)
+    right = _unit("right", text="up to its Speed.", page_fp="fp2", ordering_key=0)
+
+    assert [u.unit_id for u in run_join_pass([[left, image], [right]])] == [
+        "left", "image", "right",
+    ]
+    assert [u.unit_id for u in run_join_pass([[image], [right]])] == ["image", "right"]
