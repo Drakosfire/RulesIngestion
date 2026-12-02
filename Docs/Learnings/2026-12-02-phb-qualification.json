@@ -1,0 +1,277 @@
+{
+  "state": "pass",
+  "gates": {
+    "complete": true,
+    "strict_coverage_at_least_control": true,
+    "zero_wrong_owner": true,
+    "zero_ruling_changing_errors": true,
+    "cost_under_limit": true,
+    "p50_under_limit": true,
+    "p95_under_limit": true
+  },
+  "semantic": {
+    "complete": true,
+    "pages_scored": 12,
+    "pages_total": 12,
+    "clauses_scored": 54,
+    "clauses_total": 54,
+    "arms": {
+      "candidate": {
+        "covered": 49,
+        "partial": 5
+      },
+      "control": {
+        "covered": 35,
+        "missing": 17,
+        "incorrect": 1,
+        "partial": 1
+      }
+    },
+    "first_failure_stages": {
+      "candidate": {
+        "owner_binding": 4,
+        "source_packet": 1
+      },
+      "control": {
+        "object_decode": 17,
+        "mechanics": 1,
+        "source_packet": 1
+      }
+    },
+    "page_details": [
+      {
+        "page": 61,
+        "clause_count": 1,
+        "arms": {
+          "candidate": {
+            "covered": 1
+          },
+          "control": {
+            "covered": 1
+          }
+        }
+      },
+      {
+        "page": 82,
+        "clause_count": 1,
+        "arms": {
+          "control": {
+            "covered": 1
+          },
+          "candidate": {
+            "covered": 1
+          }
+        }
+      },
+      {
+        "page": 133,
+        "clause_count": 4,
+        "arms": {
+          "candidate": {
+            "covered": 4
+          },
+          "control": {
+            "covered": 4
+          }
+        }
+      },
+      {
+        "page": 142,
+        "clause_count": 2,
+        "arms": {
+          "candidate": {
+            "covered": 2
+          },
+          "control": {
+            "covered": 2
+          }
+        }
+      },
+      {
+        "page": 150,
+        "clause_count": 17,
+        "arms": {
+          "control": {
+            "missing": 17
+          },
+          "candidate": {
+            "covered": 17
+          }
+        }
+      },
+      {
+        "page": 159,
+        "clause_count": 1,
+        "arms": {
+          "control": {
+            "incorrect": 1
+          },
+          "candidate": {
+            "covered": 1
+          }
+        }
+      },
+      {
+        "page": 162,
+        "clause_count": 4,
+        "arms": {
+          "control": {
+            "covered": 4
+          },
+          "candidate": {
+            "partial": 4
+          }
+        }
+      },
+      {
+        "page": 168,
+        "clause_count": 1,
+        "arms": {
+          "control": {
+            "covered": 1
+          },
+          "candidate": {
+            "covered": 1
+          }
+        }
+      },
+      {
+        "page": 201,
+        "clause_count": 3,
+        "arms": {
+          "control": {
+            "covered": 3
+          },
+          "candidate": {
+            "covered": 3
+          }
+        }
+      },
+      {
+        "page": 203,
+        "clause_count": 6,
+        "arms": {
+          "control": {
+            "covered": 6
+          },
+          "candidate": {
+            "covered": 6
+          }
+        }
+      },
+      {
+        "page": 204,
+        "clause_count": 4,
+        "arms": {
+          "control": {
+            "covered": 4
+          },
+          "candidate": {
+            "covered": 4
+          }
+        }
+      },
+      {
+        "page": 323,
+        "clause_count": 10,
+        "arms": {
+          "control": {
+            "covered": 9,
+            "partial": 1
+          },
+          "candidate": {
+            "covered": 9,
+            "partial": 1
+          }
+        }
+      }
+    ]
+  },
+  "resources": {
+    "candidate": {
+      "completed_attempts": 12,
+      "failed_attempts": 0,
+      "observed_p50_s": 40.91499337652931,
+      "observed_p95_s": 62.61484762001783,
+      "cost_usd_so_far": "0.04686724168",
+      "by_pass": {
+        "mechanics": {
+          "receipts": 12,
+          "returned_models": [
+            "deepseek/deepseek-v4.1-flash-1017"
+          ],
+          "cost_usd": "0.01678424048",
+          "cost_unknown": 0,
+          "uncached_input_tokens": 33202,
+          "cached_input_tokens": 8192,
+          "output_tokens": 45940
+        },
+        "object": {
+          "receipts": 12,
+          "returned_models": [
+            "deepseek/deepseek-v4.1-flash-1017"
+          ],
+          "cost_usd": "0.015288980",
+          "cost_unknown": 0,
+          "uncached_input_tokens": 34033,
+          "cached_input_tokens": 0,
+          "output_tokens": 40659
+        },
+        "edge": {
+          "receipts": 12,
+          "returned_models": [
+            "deepseek/deepseek-v4.1-flash-1017"
+          ],
+          "cost_usd": "0.0147940212",
+          "cost_unknown": 0,
+          "uncached_input_tokens": 78072,
+          "cached_input_tokens": 7680,
+          "output_tokens": 24219
+        }
+      }
+    },
+    "control": {
+      "completed_attempts": 12,
+      "failed_attempts": 1,
+      "observed_p50_s": 47.32604212505976,
+      "observed_p95_s": 70.39862728700973,
+      "cost_usd_so_far": "0.04379649400",
+      "by_pass": {
+        "mechanics": {
+          "receipts": 11,
+          "returned_models": [
+            "deepseek/deepseek-v4.1-flash-1017"
+          ],
+          "cost_usd": "0.01263464608",
+          "cost_unknown": 0,
+          "uncached_input_tokens": 19856,
+          "cached_input_tokens": 15232,
+          "output_tokens": 36204
+        },
+        "object": {
+          "receipts": 13,
+          "returned_models": [
+            "deepseek/deepseek-v4.1-flash-1017"
+          ],
+          "cost_usd": "0.01719254768",
+          "cost_unknown": 0,
+          "uncached_input_tokens": 39181,
+          "cached_input_tokens": 6272,
+          "output_tokens": 45355
+        },
+        "edge": {
+          "receipts": 11,
+          "returned_models": [
+            "deepseek/deepseek-v4.1-flash-1017"
+          ],
+          "cost_usd": "0.01396930024",
+          "cost_unknown": 0,
+          "uncached_input_tokens": 67811,
+          "cached_input_tokens": 10496,
+          "output_tokens": 24806
+        }
+      }
+    }
+  },
+  "sealed_inventory_sha256": "ac54707d2764e3dc9e8be78ae2993e76d3ba9d5ecef303fea689f449c19684e9"
+}
