@@ -6,6 +6,8 @@ The [checkpoint decision and evidence](../Learnings/SRD-Checkpoint/README.md) re
 
 The [three-Flash comparison](../Learnings/SRD-Three-Flash/README.md) follows the adopted source renderer and records model, schedule, cache and correctness evidence for the next go/no-go.
 
+The [GLM cache-layout decision](../Learnings/SRD-Cache-and-Tables/cache.md) retains the existing request layout. The [dedicated table pass qualification](../Learnings/SRD-Cache-and-Tables/tables.md) records the separate source-table and downstream graph evidence.
+
 ## Source renderer adopted
 
 Native Docling is the [default source-preparation workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md). Mark III is retired to historical reproduction. The source replacement is based on the matched 12-page comparison. Whole-book graph approval remains a separate milestone after source review and graph validation.
