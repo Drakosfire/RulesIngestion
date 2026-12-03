@@ -1,0 +1,31 @@
+{
+  "candidate": {
+    "complete_pages": 12,
+    "p50_s": 53.65618630248355,
+    "p95_s": 81.24751984793693,
+    "uncached_input_tokens": 121450,
+    "cached_input_tokens": 3520,
+    "output_tokens": 67025,
+    "billed_usd": "0.0098917575",
+    "wall_s": 635.484510225011
+  },
+  "comparator": {
+    "complete_pages": 12,
+    "p50_s": 203.43552746245405,
+    "p95_s": 265.8230107208947,
+    "uncached_input_tokens": 140031,
+    "cached_input_tokens": 12288,
+    "output_tokens": 381858,
+    "billed_usd": "0.12602541672",
+    "wall_s": 2407.56428738276
+  },
+  "focused_stat": {
+    "calls": 4,
+    "accepted": 3,
+    "billed_usd": "0.0010964050",
+    "latency_ms": 53049,
+    "uncached_input_tokens": 11215,
+    "cached_input_tokens": 0,
+    "output_tokens": 8554
+  }
+}
