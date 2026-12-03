@@ -1,8 +1,10 @@
 # SRD rules ingestion roadmap
 
-**Updated 2026-12-02.** The 12-page checkpoint returned a **no-go**. Next milestone is an offline source replay. The objective is a whole-SRD graph with auditable citations and validated rules behavior. Use this roadmap for sequencing. Record experiment results in the owning learning notes and link them here when a milestone changes.
+**Updated 2026-12-02.** The 12-page checkpoint returned a **no-go**. The adopted source renderer and three-model comparison preserve the no-go. The next gate is verified proposal correctness and executable coverage. The objective is a whole-SRD graph with auditable citations and validated rules behavior. Use this roadmap for sequencing. Record experiment results in the owning learning notes and link them here when a milestone changes.
 
 The [checkpoint decision and evidence](../Learnings/SRD-Checkpoint/README.md) record the source audit, replay checks, validator, checkpoint receipts and full-book estimate.
+
+The [three-Flash comparison](../Learnings/SRD-Three-Flash/README.md) follows the adopted source renderer and records model, schedule, cache and correctness evidence for the next go/no-go.
 
 ## Source renderer adopted
 
