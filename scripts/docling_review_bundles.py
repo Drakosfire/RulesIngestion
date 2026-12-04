@@ -8,6 +8,7 @@ import re
 from xml.etree import ElementTree as ET
 
 
+MARKDOWN_HEADING = re.compile(r"^ {0,3}#{1,6} +")
 SECTIONS = {"Traits", "Actions", "Bonus Actions", "Reactions", "Legendary Actions"}
 CREATURE = re.compile(
     r"^(?:Tiny|Small|Medium|Large|Huge|Gargantuan)(?: or (?:Smaller|Larger|Tiny|Small|Medium|Large|Huge|Gargantuan))? "
@@ -242,7 +243,7 @@ def same_class_region(pages, clause, name, end_page, end_line):
             return False
         for line, text in pages[page].visible():
             if ((first, clause["line"]) < (page, line) < (end_page, end_line)
-                    and text.startswith("## ") and text not in allowed
+                    and MARKDOWN_HEADING.match(text) and text not in allowed
                     and not LEVEL_HEADING.fullmatch(text)):
                 return False
     return True

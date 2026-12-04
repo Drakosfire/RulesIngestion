@@ -113,11 +113,12 @@ def test_table_feature_column_refuses_shifted_header_or_body_spans():
 def test_class_bundle_does_not_cross_an_unrecognized_class_boundary():
     clause = "As a Mage, you gain the following class features when you reach the specified Mage levels. These features are listed in the Mage Features table."
     row = "<table><tr><th>Level</th><th>Class Features</th></tr><tr><td>4</td><td>Sight</td></tr></table>"
-    data = {1: [(["Mage Class Features"], "## Mage Class Features"), (["Mage Class Features"], clause),
-                (["Mage Features"], "## Mage Features"), (["Mage Features"], row)],
-            2: [(["Fighter"], "## Fighter"), (["Level 4: Sight"], "## Level 4: Sight")]}
-    manifest = build_review_manifest([packet(p, lines) for p, lines in data.items()], ref_map(data), {"texts": []})
-    assert not manifest["pages"]["2"]["review_bundles"]
+    for heading in ("# Fighter", "## Fighter", "### Fighter"):
+        data = {1: [(["Mage Class Features"], "## Mage Class Features"), (["Mage Class Features"], clause),
+                    (["Mage Features"], "## Mage Features"), (["Mage Features"], row)],
+                2: [(["Fighter"], heading), (["Level 4: Sight"], "## Level 4: Sight")]}
+        manifest = build_review_manifest([packet(p, lines) for p, lines in data.items()], ref_map(data), {"texts": []})
+        assert not manifest["pages"]["2"]["review_bundles"]
 
 
 def test_prepare_cli_accepts_valid_docling_items_with_omitted_provenance(tmp_path):
