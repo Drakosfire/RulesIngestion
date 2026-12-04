@@ -9,6 +9,8 @@ from docling_core.types.doc import DoclingDocument
 from docling_core.transforms.serializer.html import HTMLTableSerializer
 from docling_core.transforms.serializer.markdown import MarkdownDocSerializer, MarkdownParams
 
+from docling_review_bundles import build_review_manifest
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--docling-json", type=Path, required=True)
@@ -99,7 +101,9 @@ def main():
                                          source_unit_ids=[identity], structural_path=scope)
         citations[str(page)] = refs
 
-    for name, value in [("packets.json", packets), ("citations.json", citations)]:
+    manifest = build_review_manifest(packets, citations, doc.export_to_dict())
+    for name, value in [("packets.json", packets), ("citations.json", citations),
+                        ("physical-citations.json", manifest)]:
         (out / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
 
 
