@@ -76,18 +76,19 @@ def native_text(doc):
     positions_by_page = Counter()
     for obj in doc["texts"]:
         label, spans, text = obj["label"], obj["prov"], obj["text"]
+        parent = (obj.get("parent") or {}).get("$ref")
         if label in {"page_header", "page_footer"}:
             continue
         for span in spans:
             page, (left, right) = span["page_no"], span["charspan"]
             positions_by_page[page] += 1
-            if label == "text":
+            if label == "text" and parent:
                 positions[page, text[left:right]].append(
-                    NativeText(positions_by_page[page], obj["parent"]["$ref"], span["bbox"])
+                    NativeText(positions_by_page[page], parent, span["bbox"])
                 )
             if label == "section_header" and left == 0 and right == len(text):
                 headings.add((page, text))
-        if label == "text" and len(spans) == 2:
+        if label == "text" and parent and len(spans) == 2:
             a, b = spans
             first, last = a["charspan"], b["charspan"]
             if (b["page_no"] == a["page_no"] + 1 and first[0] == 0
@@ -159,6 +160,41 @@ def continuation_bundles(pages, positions, seams):
                          [*owners, prefix, suffix])
 
 
+def feature_table_layout(cells):
+    """Allow normal and two-line headers, refusing layouts that shift feature cells."""
+    headers = [(i, values.index("Class Features")) for i, row in enumerate(cells[:2])
+               if (values := [value for value, _, _ in row]) and values[0] == "Level"
+               and values.count("Class Features") == 1]
+    if len(headers) != 1:
+        return None
+    header, column = headers[0]
+    if any(attrs.get("colspan", "1") != "1" for _, _, attrs in cells[header][:column+1]):
+        return None
+    first_data = next((i for i, row in enumerate(cells)
+                       if row and row[0][1] == "td" and row[0][0].isdecimal()), None)
+    if first_data is None or first_data <= header:
+        return None
+    for i, row in enumerate(cells[:first_data]):
+        for _, _, attrs in row:
+            rowspan = attrs.get("rowspan", "1")
+            if not rowspan.isdecimal() or not 1 <= int(rowspan) <= first_data-i:
+                return None
+            if i < header and rowspan != "1":
+                return None
+    width = len(cells[first_data])
+    levels = set()
+    for row in cells[first_data:]:
+        if (len(row) != width or len(row) <= column or not row[0][0].isdecimal()
+                or any(tag != "td" or attrs.get("colspan", "1") != "1" or attrs.get("rowspan", "1") != "1"
+                       for _, tag, attrs in row)):
+            return None
+        level = int(row[0][0])
+        if level in levels:
+            return None
+        levels.add(level)
+    return header, column, first_data
+
+
 def exact_grants(pages):
     """Index named class feature columns and rows, leaving unsupported tables alone."""
     available = defaultdict(list)
@@ -178,20 +214,15 @@ def exact_grants(pages):
                           for cell in ET.fromstring(row[0])] for row in parts]
             except ET.ParseError:
                 continue
-            headers = [(i, values.index("Class Features")) for i, body in enumerate(cells[:2])
-                       if (values := [value for value, _, _ in body]).count("Class Features") == 1
-                       and values[0] == "Level"]
-            if len(headers) != 1 or not cells:
+            layout = feature_table_layout(cells)
+            if layout is None:
                 continue
-            header, column = headers[0]
+            header, column, first_data = layout
             owner_proof = page.heading(n, owner)
             if owner_proof is None:
                 continue
-            for position, row in enumerate(cells):
-                if (position <= header or len(row) <= column or not row[0][0].isdecimal()
-                        or any(tag != "td" or attrs.get("colspan", "1") != "1" or attrs.get("rowspan", "1") != "1"
-                               for _, tag, attrs in row[:column+1])):
-                    continue
+            for position in range(first_data, len(cells)):
+                row = cells[position]
                 level = int(row[0][0])
                 for feature in row[column][0].split(", "):
                     if feature:
@@ -200,6 +231,21 @@ def exact_grants(pages):
                                       page.span(n, "printed_feature_level_row", parts[position].span())])
                         )
     return available, anchors
+
+
+def same_class_region(pages, clause, name, end_page, end_line):
+    # A new heading unrelated to the verified table closes this class region.
+    allowed = {f"## {name} Features", f"## {name} Class Features"}
+    first = clause["pdf_page"]
+    for page in range(first, end_page+1):
+        if page not in pages:
+            return False
+        for line, text in pages[page].visible():
+            if ((first, clause["line"]) < (page, line) < (end_page, end_line)
+                    and text.startswith("## ") and text not in allowed
+                    and not LEVEL_HEADING.fullmatch(text)):
+                return False
+    return True
 
 
 def local_bundles(page, positions, native_headings, tails, class_rows, class_clauses, page_numbers):
@@ -249,7 +295,7 @@ def local_bundles(page, positions, native_headings, tails, class_rows, class_cla
             if not prior:
                 continue
             class_page, _, name, clause = max(prior)
-            if page.number - class_page > 7 or any(p not in page_numbers for p in range(class_page, page.number+1)):
+            if page.number - class_page > 7 or not same_class_region(page_numbers, clause, name, page.number, n):
                 continue
             candidates = [(p, proofs) for p, proofs in class_rows[name, level, feature]
                           if class_page-1 <= p <= page.number]

@@ -92,3 +92,57 @@ def test_level_heading_requires_printed_class_table_and_all_intervening_pages():
     assert heading["primary"]["line"] == 1
     assert {span["pdf_page"] for span in heading["context"]} == {1, 2}
     assert not build_review_manifest([packets[0], packets[2]], ref_map(data), {"texts": []})["pages"]["3"]["review_bundles"]
+
+
+def test_table_feature_column_refuses_shifted_header_or_body_spans():
+    from scripts.docling_review_bundles import feature_table_layout
+
+    header = [("Level", "th", {}), ("Class Features", "th", {})]
+    correct = [("1", "td", {}), ("Sight", "td", {})]
+    assert feature_table_layout([header, correct]) == (0, 1, 1)
+
+    merged_header = [("Level", "th", {"colspan": "2"}), ("Class Features", "th", {})]
+    shifted = [("2", "td", {}), ("Wrong", "td", {}), ("Right", "td", {})]
+    assert feature_table_layout([merged_header, shifted]) is None
+    spanning_data = [("1", "td", {}), ("Sight", "td", {"rowspan": "2"})]
+    assert feature_table_layout([header, spanning_data, shifted[:2]]) is None
+    carried_header = [("Level", "th", {"rowspan": "2"}), ("Class Features", "th", {})]
+    assert feature_table_layout([carried_header, correct]) is None
+
+
+def test_class_bundle_does_not_cross_an_unrecognized_class_boundary():
+    clause = "As a Mage, you gain the following class features when you reach the specified Mage levels. These features are listed in the Mage Features table."
+    row = "<table><tr><th>Level</th><th>Class Features</th></tr><tr><td>4</td><td>Sight</td></tr></table>"
+    data = {1: [(["Mage Class Features"], "## Mage Class Features"), (["Mage Class Features"], clause),
+                (["Mage Features"], "## Mage Features"), (["Mage Features"], row)],
+            2: [(["Fighter"], "## Fighter"), (["Level 4: Sight"], "## Level 4: Sight")]}
+    manifest = build_review_manifest([packet(p, lines) for p, lines in data.items()], ref_map(data), {"texts": []})
+    assert not manifest["pages"]["2"]["review_bundles"]
+
+
+def test_prepare_cli_accepts_valid_docling_items_with_omitted_provenance(tmp_path):
+    import json
+    from pathlib import Path
+    from subprocess import run
+    import sys
+
+    import pytest
+
+    pytest.importorskip("docling_core")
+    from docling_core.types.doc import DocItemLabel, DoclingDocument, Size
+
+    document = DoclingDocument(name="fixture")
+    document.add_page(1, Size(width=100, height=100))
+    document.add_text(DocItemLabel.TEXT, "Text without provenance")
+    saved = document.export_to_dict()
+    saved["texts"][0].pop("prov", None)
+    source = tmp_path / "docling.json"
+    source.write_text(json.dumps(saved))
+    pdf = tmp_path / "source.pdf"
+    pdf.write_bytes(b"Input used only as an artifact identity in this fixture")
+    adapter = Path(__file__).resolve().parents[1] / "scripts" / "prepare_docling_rules.py"
+    run([sys.executable, str(adapter), "--docling-json", str(source), "--pdf", str(pdf),
+         "--out-dir", str(tmp_path / "output")], check=True)
+    assert {p.name for p in (tmp_path / "output").iterdir()} == {
+        "packets.json", "citations.json", "physical-citations.json",
+    }
