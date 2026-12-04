@@ -9,6 +9,8 @@ from docling_core.types.doc import DoclingDocument
 from docling_core.transforms.serializer.html import HTMLTableSerializer
 from docling_core.transforms.serializer.markdown import MarkdownDocSerializer, MarkdownParams
 
+from docling_review_bundles import build_review_manifest
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--docling-json", type=Path, required=True)
@@ -16,7 +18,8 @@ def main():
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--pages", nargs="+", type=int)
     args = parser.parse_args()
-    doc = DoclingDocument.load_from_json(args.docling_json)
+    saved = json.loads(args.docling_json.read_text())
+    doc = DoclingDocument.model_validate(saved)
     pdf_sha256 = hashlib.sha256(args.pdf.read_bytes()).hexdigest()
     pages = sorted(set(args.pages or doc.pages))
     if not pages or any(page not in doc.pages for page in pages):
@@ -99,7 +102,9 @@ def main():
                                          source_unit_ids=[identity], structural_path=scope)
         citations[str(page)] = refs
 
-    for name, value in [("packets.json", packets), ("citations.json", citations)]:
+    manifest = build_review_manifest(packets, citations, saved)
+    for name, value in [("packets.json", packets), ("citations.json", citations),
+                        ("physical-citations.json", manifest)]:
         (out / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
 
 

@@ -4,8 +4,10 @@ Use native Docling serialization for new rules-graph packets. Store the book, Do
 
 1. Reuse verified Docling JSON for the same PDF and edition. For a new PDF, save Docling's structured JSON using its JSON export.
 2. Run the [packet preparation command](../../README.md#ingestion-prepare-source-packets). Add `--pages 45 91 161 162` for a targeted replay. Page numbers are one-based physical PDF pages.
-3. Review `packets.json` and `citations.json`. Verify source fields, owner boundaries, table headers and continuations before sending packets to extraction. Pass `packets.json` to the current Buddy rules pilot and retain the citation map on the host. Keep gold outside model inputs.
+3. Review `packets.json` and `citations.json`. Verify source fields, owner boundaries, table headers and continuations before sending packets to extraction. Pass `packets.json` to the Buddy mechanics pilot with `--physical-citations physical-citations.json`. Retain the manifests on the host. Keep gold outside model inputs.
 4. Validate graph outputs separately for contradictory claims, missing operands and invalid citations.
+
+`physical-citations.json` binds the serialized packet bytes and contains any review bundles with proven source context. These can cite a printed heading or table, both halves of a physical continuation, or the antecedent to a local rule clause. They surface source evidence for review and do not approve execution. The adapter still writes `packets.json` and `citations.json` for existing consumers. When selecting a subset, include physical origin pages for copied headings and the source pages needed by the rule backgrounds you want to inspect. A missing neighboring page cannot produce a cross-page bundle.
 
 The adapter uses picture traversal to preserve text nested under Docling images and native HTML to retain table spans. It assigns cross-page fragments to their physical pages and carries supported source headings. Some continuations still need both page packets to reconstruct a complete rule. Some tables arrive as flattened prose and need source review. Record these findings at the affected page rather than encoding ruleset-specific repairs.
 
