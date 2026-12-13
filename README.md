@@ -27,6 +27,8 @@ references.
 
 Use the [Docling source preparation workflow](Docs/Workflows/WORKFLOW-Ingestion-Best-Practices.md). Mark III is archived for historical reproduction.
 
+See the [SRD source roadmap](Docs/Roadmaps/ROADMAP-SRD-Rules-Ingestion.md) for qualification status and proposed work.
+
 ### Retrieval benchmarking
 
 1. **Canonical protocol: embed-only, then eval-only with the same run-id.**
