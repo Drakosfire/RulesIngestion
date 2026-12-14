@@ -1,6 +1,6 @@
 # SRD source verification roadmap
 
-**2026-12-13 · Goal 4G proposed. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/12a264b5e9d5e3448b785e49710ce6247819a0a0/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
+**2026-12-13 · Goal 4G complete. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/d00e451ab2f92c6d2f048c794e75f0ec3dd6e786/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
 
 ## Settled decisions
 
@@ -50,9 +50,9 @@ On 80 new blind anchors the immediate-parent proxy found 41 subjects, ancestry 6
 
 ## Structural acceptance and Goal 4G
 
-Use the [current structural gate and sequential Goal 4G](https://github.com/Drakosfire/DungeonOverMind/blob/12a264b5e9d5e3448b785e49710ce6247819a0a0/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#goal-4-acceptance--deterministic-document-structure). Score printed boundaries, paragraph continuity, ancestry and recoverable context independently. Preserve supported alternatives with evidence and flag ambiguity. A correct path with a disputed subject goes to Goal 6. A missing printed title or an unsupported scope crossing stays here. The 13 subject disagreements need classification before any repair.
+Use the [current structural gate and sequential Goal 4G](https://github.com/Drakosfire/DungeonOverMind/blob/d00e451ab2f92c6d2f048c794e75f0ec3dd6e786/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#goal-4-acceptance--deterministic-document-structure). Score printed boundaries, paragraph continuity, ancestry and recoverable context independently. Preserve supported alternatives with evidence and flag ambiguity. A correct path with a disputed subject goes to Goal 6. A missing printed title or an unsupported scope crossing stays here. Three of the 13 disagreements traced to missing starts.
 
-**4G proposed, unstarted.** Freeze the continuous 4F index as control. Test generic embedded record boundaries against Blood Hawk on pp. 345–346 and genuine continuations. Preserve reversible offsets, block unsafe inheritance and compare against an independent PDF inventory including regions without alerts. Record false splits, missed starts, carryover, review burden and performance. Keep the packet path unchanged. Then address remaining interruptions and returns, table and note candidates and combined qualification. Only the combined gate can open Goal 5.
+[Goal 4G evidence](https://github.com/Drakosfire/RulesIngestion/blob/8ee2f94e7418d33dc299b9fde548e2f572b778ff/Docs/Research/Docling-SRD/GOAL-4G.md) recovered 8/8 embedded starts. Across 25 independently inventoried, previously exposed pages the paired control recovered 127/139 titles and the trial 139/139. Nine captions reduced precision to 93.92%. Giant Fly on p. 222 incorrectly continued into 12 fragments, breaking three protected anchors. Keep the 4F control. Goal 4H should test closing the nested record and resuming its enclosing entry. Preserve genuine cross-page continuations. Goal 4I owns caption discrimination. Goal 5 remains held.
 
 ## Deferred source work
 
