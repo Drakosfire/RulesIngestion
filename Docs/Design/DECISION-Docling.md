@@ -1,10 +1,14 @@
 # Why RulesIngestion starts with Docling
 
-**Decision · 2026-12-13 · Retain the verified Docling export as the SRD control.** **Goal 4B holds Goal 5.** No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
+**Decision · 2026-12-13 · Retain the verified Docling export as the SRD control.** **Goal 4C holds Goal 5.** No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
 
 The job is to give Buddy the right passage with its governing context and a verifiable citation. A beautifully rendered paragraph attributed to the wrong creature fails. A correct cell with its unit or exception missing fails too.
 
 [Capability survey and 364-page experiment](../Research/Docling-SRD/README.md) · [Source workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md) · [Cross-project roadmap](https://github.com/Drakosfire/DungeonOverMind/blob/0cba0bcc8502d5c0de5b787a049d92702e560758/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md)
+
+## Goal 4C decision · Keep nested scopes experimental
+
+[The frozen comparison](../Research/Docling-SRD/GOAL-4C.md) recovered all six Animated Object checks and improved fresh full paths from 38 to 63 of 72. Nine incorrect paths went unflagged. A single native item can combine unrelated passages. Test existing provenance spans and interrupted continuations before trusting item-level ancestry.
 
 ## Goal 4B decision · Reject automatic ancestry
 
