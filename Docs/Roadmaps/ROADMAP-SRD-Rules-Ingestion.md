@@ -1,6 +1,6 @@
 # SRD source verification roadmap
 
-**2026-12-13 · Goal 4F complete. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/e5f241da04024c89599c716e1f71698783007f16/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
+**2026-12-13 · Goal 4G proposed. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/12a264b5e9d5e3448b785e49710ce6247819a0a0/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
 
 ## Settled decisions
 
@@ -30,7 +30,7 @@ Any future projection work must preserve source evidence. Goal 6 owns field clas
 
 Reject the four structural corrections as defaults. Replace the binary difference helper with an inspection of observed, inferred, conflicting and unresolved edges. Preserve both alternatives, local suffix, original heading IDs, order, physical spans, printed labels and boundary flags. Inspect the [interface](https://github.com/Drakosfire/RulesIngestion/blob/582e7cbc1c8a63ac36a6edcb310fd11365c5ab4c/Docs/Workflows/WORKFLOW-Docling-Sections.md) without populating authoritative scope. The trial took 0.209 s with evidence preloaded.
 
-Before reopening Goal 5, establish how to close an inset and resume an earlier section, bind a detached grid to its governing passage, and distinguish a title from a repeated caption. Test shared errors on new independent evidence. The frozen control, old receipts and the active citation witnesses remain necessary.
+The structural gate below supersedes the original 4B reopening condition. Retain the frozen control, prior receipts and active citation witnesses.
 
 ## Goals 4C–4E · Structure and discovery
 
@@ -46,14 +46,20 @@ Before reopening Goal 5, establish how to close an inset and resume an earlier s
 
 On 80 new blind anchors the immediate-parent proxy found 41 subjects, ancestry 65 and the hybrid 67. Thirteen subject mismatches escaped detection. Strict paragraph recall was 14/15 after an independent definition check. Discovery reached 187/203. Goal 5 remains held.
 
-Next test whether a new record starts inside a mixed-format item before inheriting the previous owner. Use the Blood Hawk transition on pp. 345–346, true continuations as negative controls and a separate blind panel. Measure both mistaken carryover and unjustified abstentions. [Ownership ledger](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/anchors-4f.csv) · [Continuity and support](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/relations-4f.csv) · [Performance](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/performance-4f.csv)
+[Ownership ledger](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/anchors-4f.csv) · [Continuity and support](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/relations-4f.csv) · [Performance](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/performance-4f.csv)
+
+## Structural acceptance and Goal 4G
+
+Use the [current structural gate and sequential Goal 4G](https://github.com/Drakosfire/DungeonOverMind/blob/12a264b5e9d5e3448b785e49710ce6247819a0a0/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#goal-4-acceptance--deterministic-document-structure). Score printed boundaries, paragraph continuity, ancestry and recoverable context independently. Preserve supported alternatives with evidence and flag ambiguity. A correct path with a disputed subject goes to Goal 6. A missing printed title or an unsupported scope crossing stays here. The 13 subject disagreements need classification before any repair.
+
+**4G proposed, unstarted.** Freeze the continuous 4F index as control. Test generic embedded record boundaries against Blood Hawk on pp. 345–346 and genuine continuations. Preserve reversible offsets, block unsafe inheritance and compare against an independent PDF inventory including regions without alerts. Record false splits, missed starts, carryover, review burden and performance. Keep the packet path unchanged. Then address remaining interruptions and returns, table and note candidates and combined qualification. Only the combined gate can open Goal 5.
 
 ## Deferred source work
 
 | Goal | Remaining question | Demolition opportunity |
 |---|---|---|
 | 5 · Projection (held) | Can native traversal, cached context or on-demand rendering deliver equivalent packets faster? Compare to Goal 1. | Eliminate redundant rendering, copies and Markdown reparsing. |
-| 6 · Ownership | Which governing subjects, continuations and table notes survive? Reuse reviewed controls and combine fresh blind hierarchy and ownership review. | Retire superseded carryover heuristics without losing protected bindings. |
+| 6 · Ownership | Which governing subjects, continuations and table notes survive? Reuse structural witnesses and qualify logical assignments independently. | Retire superseded carryover heuristics without losing protected bindings. |
 | 7 · Completeness | Can we detect missing profiles, wrong joins, detached notes and dropped continuations? Reuse existing audits and inspect uncovered risks. | Remove duplicate checks while retaining independent omission detection. |
 
 Check live callers before removing obsolete code, flags, dependencies and instructions. Use existing evidence for settled removals. Preserve source, gold, receipts and invariant tests. Mark III remains retired. Check historical Stage B consumers before removing executables.
