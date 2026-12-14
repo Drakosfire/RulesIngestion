@@ -1,10 +1,14 @@
 # Why RulesIngestion starts with Docling
 
-**Decision · 2026-12-13 · Retain the verified Docling export as the SRD control.** **Goal 4G holds Goal 5.** No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
+**Decision · 2026-12-13 · Retain the verified Docling export as the SRD control.** **Structural sufficiency tested. Goal 5 remains held.** No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
 
 The job is to give Buddy the right passage with its governing context and a verifiable citation. A beautifully rendered paragraph attributed to the wrong creature fails. A correct cell with its unit or exception missing fails too.
 
 [Capability survey and 364-page experiment](../Research/Docling-SRD/README.md) · [Source workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md) · [Cross-project roadmap](https://github.com/Drakosfire/DungeonOverMind/blob/0cba0bcc8502d5c0de5b787a049d92702e560758/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md)
+
+## Structural sufficiency decision · Keep the control
+
+[Paired audit](../Research/Docling-SRD/SUFFICIENCY.md) found the same 34/253 links under current and independently reviewed structure on four additional pages. Revise 4H to bind citable continuations and owner headings. Revise 4I to test profile grids and governing notes selectively. Integrate 4J into graph qualification. Defer universal hierarchy resolution before bounded semantic experiments. Preserve adoption safeguards. Neither representation qualifies.
 
 ## Goal 4G decision · Reject automatic carryover
 
