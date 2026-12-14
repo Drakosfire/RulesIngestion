@@ -37,8 +37,8 @@ Search used a local SQLite FTS5 index over the same proposal text, uncertainty a
 | View | Target excerpt | Evidence sufficient | Evidence tokens p50 / p95 | Cold ms p50 / p95 | Warm ms p50 / p95 |
 |---|---:|---:|---:|---:|---:|
 | Flat | 61/72 | 63/72 | 437.5 / 674 | 14.73 / 15.56 | 0.059 / 0.108 |
-| Shared location | 65/72 | Same quote count as final | 449 / 674 | 14.71 / 15.35 | 0.060 / 0.108 |
-| Typed subjects | 65/72 | No separate review | 449 / 674 | 14.78 / 16.46 | 0.061 / 0.109 |
+| Shared location | 65/72 | 67/72 (same packets) | 449 / 674 | 14.71 / 15.35 | 0.060 / 0.108 |
+| Typed subjects | 65/72 | 67/72 (same packets) | 449 / 674 | 14.78 / 16.46 | 0.061 / 0.109 |
 | Heading references | 65/72 | 67/72 | 449 / 674 | 14.65 / 15.68 | 0.061 / 0.109 |
 
 Cold measures file loading, shared graph setup, indexing and first search in 24 fresh processes per arm after imports. All arms load the same harness. Warm measures 720 searches per arm. Token counts use o200k_base over returned text including quotes. This is local research latency on 333 proposals. It excludes Writer, network and runtime evaluation.
@@ -47,7 +47,7 @@ The shared-location view already achieved the final exact-quote gain. Typed and 
 
 Three independent reviewers judged 126 distinct question/packet combinations without arm labels using only the four supplied records per combination. Each reviewer covered one family. Sufficiency measures whether a reader could answer from the excerpts, not verified rule selection. No packet included a target certified by the strict verbatim gate.
 
-- **Seven gains** covered the ally trigger's source context, choice of spell targets, spell classes, range, center, school and the condition remaining after unconsciousness.
+- **Six gains** covered the ally trigger's source context, choice of spell targets, spell classes, range, center and the condition remaining after unconsciousness.
 - **Two regressions** displaced material components and the cost of voluntarily ending concentration. Related passages can crowd out the necessary evidence.
 - **Three shared misses** concerned starting recommendations, initial spellbook count and the deadline for holding a readied spell.
 
