@@ -1,8 +1,8 @@
 # SRD source verification roadmap
 
-**2026-12-14 · [No 2K extraction contract qualified](../Research/Docling-SRD/EXTRACTION-CONTRACTS.md). Keep rule admission held. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/b636fb3d2485ad45e94fdc9ddd1797b835c3eb4c/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
+**2026-12-14 · [2L recovered 114 additional units offline](../Research/Docling-SRD/OFFLINE-RECOVERY.md). No contract qualified. Keep rule admission held. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/f54f0eaab9a74d06ebf7f0d7429470b4917d3e42/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
 
-Start each proposal with the [capability audit](https://github.com/Drakosfire/DungeonOverMind/blob/b636fb3d2485ad45e94fdc9ddd1797b835c3eb4c/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#capability-audit-before-further-experiments). Record which existing check runs, where the first loss occurs and which changed input or failure warrants more work.
+Start each proposal with the [capability audit](https://github.com/Drakosfire/DungeonOverMind/blob/f54f0eaab9a74d06ebf7f0d7429470b4917d3e42/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#capability-audit-before-further-experiments). Record which existing check runs, where the first loss occurs and which changed input or failure warrants more work.
 
 ## Settled decisions
 
