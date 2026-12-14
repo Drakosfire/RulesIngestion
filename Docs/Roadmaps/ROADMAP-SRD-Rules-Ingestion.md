@@ -1,19 +1,24 @@
 # SRD source verification roadmap
 
-**2026-12-13 · Paused before Goal 3.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/12c42831e3792640be411d9c940d13ccadadd42d/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
+**2026-12-13 · Goal 3 complete. Goal 4 is next.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/80cd96a5b9caeb55ae290a92bf7bcc3c04f05c1b/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
 
 ## Settled decisions
 
-Keep the verified 364-page export and unchanged adapter. Goal 1 established the native inventory and performance baseline. The Goal 2 overlay scored 82/99 against 83/99. Retire the overlay as a development base and retain its regression cases. The [Docling survey](https://github.com/Drakosfire/RulesIngestion/blob/e2d0cede38670ae1e5132fa9318402e83ae23476/Docs/Research/Docling-SRD/README.md) already compared versions and hierarchy signals. Use the [decision record](https://github.com/Drakosfire/RulesIngestion/blob/e2d0cede38670ae1e5132fa9318402e83ae23476/Docs/Design/DECISION-Docling.md) for any proposed replacement.
+Keep the verified 364-page export and unchanged adapter. Goal 1 established the native inventory and performance baseline. The Goal 2 overlay scored 82/99 against 83/99. Retire the overlay as a development base and retain its regression cases. The [Docling survey](https://github.com/Drakosfire/RulesIngestion/blob/ebea4ac84318c3ba28a7498936e59f225db5b3cf/Docs/Research/Docling-SRD/README.md) already compared versions and hierarchy signals. Use the [decision record](https://github.com/Drakosfire/RulesIngestion/blob/ebea4ac84318c3ba28a7498936e59f225db5b3cf/Docs/Design/DECISION-Docling.md) for any proposed replacement.
 
 Reuse saved measurements, inventories and packets whenever applicable. Skip repeated benchmarks, conversion and model calls. Test only a decision still open, a changed boundary or an outstanding blind qualification.
+
+## Goal 3 · Configuration selected
+
+Keep flat JSON for packets with core 2.108.0 as the reproduction control. Use docling-slim 2.158.0 with core 2.109.0 and parse 7.28.0 for separate hierarchy analysis. Enable bookmarks and style, disable numbering and key results by export hash and item reference. Keep outline destinations, line geometry and typography available with the original PDF, native spans, boxes and page bindings.
+
+The [11-page adapter check](https://github.com/Drakosfire/RulesIngestion/blob/ebea4ac84318c3ba28a7498936e59f225db5b3cf/Docs/Research/Docling-SRD/README.md#goal-3--adapter-boundary) preserved local text but lost all 37 review bundles and four available previous-page origins under deeper headings. Keep continuation logic until native witnesses cover those cases. [PR #35](https://github.com/Drakosfire/RulesIngestion/pull/35) removes redundant dictionary serialization. All 364 pages retained identical manifest bytes. Median manifest construction alone dropped from 0.5168 to 0.2044 s. The design index retires Mark III TOC guidance.
 
 ## Next source work
 
 | Goal | Remaining question | Demolition opportunity |
 |---|---|---|
-| 3 · Docling configuration | Where do bookmarks plus style change the correct subject, and do deeper headings bypass literal `## ` checks in the adapter? Trace changed examples to citations. | Drop redundant configuration trials and superseded guidance. |
-| 4 · Hierarchy | Which titles, fields, parent paths and boundaries can native evidence establish? Preserve uncertainty and source witnesses. | Remove duplicate inference where upstream functionality covers it. |
+| 4 · Hierarchy | Can native evidence separate fields from titles, link item tables and identify conflicts between order and parent paths without relying on Markdown? Preserve uncertainty and source witnesses. | Remove duplicate inference where upstream functionality covers it. |
 | 5 · Projection | Can native traversal, cached context or on-demand rendering deliver equivalent packets faster? Compare to Goal 1. | Eliminate redundant rendering, copies and Markdown reparsing. |
 | 6 · Ownership | Which governing subjects, continuations and table notes survive? Reuse reviewed controls and combine fresh blind hierarchy and ownership review. | Retire superseded carryover heuristics without losing protected bindings. |
 | 7 · Completeness | Can we detect missing profiles, wrong joins, detached notes and dropped continuations? Reuse existing audits and inspect uncovered risks. | Remove duplicate checks while retaining independent omission detection. |
