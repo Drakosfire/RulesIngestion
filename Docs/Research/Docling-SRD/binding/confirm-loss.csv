@@ -1,0 +1,254 @@
+page,id,first,selective,candidate
+24,0,endpoint,endpoint,False
+24,1,endpoint,endpoint,False
+24,2,admission,admission,True
+24,3,baseline,baseline,False
+24,4,endpoint,endpoint,False
+24,5,endpoint,endpoint,False
+24,6,predicate,predicate,True
+24,7,endpoint,endpoint,False
+24,8,endpoint,endpoint,False
+24,9,baseline,baseline,False
+24,10,endpoint,endpoint,False
+24,11,baseline,baseline,False
+24,12,endpoint,endpoint,False
+24,13,baseline,baseline,False
+24,14,endpoint,endpoint,False
+24,15,baseline,baseline,False
+159,0,endpoint,endpoint,False
+159,1,endpoint,endpoint,False
+159,2,endpoint,endpoint,False
+159,3,endpoint,endpoint,False
+159,4,predicate,predicate,True
+159,5,endpoint,endpoint,False
+159,6,endpoint,endpoint,False
+159,7,endpoint,endpoint,False
+159,8,predicate,predicate,True
+159,9,endpoint,endpoint,False
+159,10,endpoint,endpoint,False
+159,11,baseline,baseline,False
+159,12,no connecting edge,no connecting edge,False
+159,13,endpoint,endpoint,False
+159,14,endpoint,endpoint,False
+159,15,endpoint,endpoint,False
+159,16,endpoint,endpoint,False
+159,17,endpoint,endpoint,False
+159,18,endpoint,endpoint,False
+159,19,endpoint,endpoint,False
+159,20,endpoint,endpoint,False
+159,21,endpoint,endpoint,False
+159,22,endpoint,endpoint,False
+159,23,endpoint,endpoint,False
+159,24,endpoint,endpoint,False
+159,25,baseline,baseline,False
+159,26,endpoint,endpoint,False
+159,27,predicate,predicate,True
+159,28,endpoint,endpoint,False
+159,29,endpoint,endpoint,False
+159,30,endpoint,endpoint,False
+159,31,endpoint,endpoint,False
+159,32,baseline,baseline,False
+159,33,no connecting edge,no connecting edge,False
+159,34,predicate,predicate,True
+159,35,endpoint,endpoint,False
+159,36,endpoint,endpoint,False
+159,37,endpoint,endpoint,False
+159,38,endpoint,endpoint,False
+159,39,baseline,baseline,False
+159,40,endpoint,endpoint,False
+159,41,endpoint,endpoint,False
+159,42,endpoint,endpoint,False
+159,43,endpoint,endpoint,False
+159,44,endpoint,endpoint,False
+159,45,endpoint,endpoint,False
+159,46,baseline,baseline,False
+159,47,endpoint,endpoint,False
+159,48,endpoint,endpoint,False
+159,49,predicate,predicate,True
+159,50,endpoint,endpoint,False
+159,51,endpoint,endpoint,False
+159,52,endpoint,endpoint,False
+159,53,endpoint,endpoint,False
+159,54,baseline,baseline,False
+159,55,endpoint,endpoint,False
+159,56,predicate,predicate,True
+159,57,endpoint,endpoint,False
+159,58,predicate,predicate,True
+159,59,predicate,predicate,True
+159,60,endpoint,endpoint,False
+159,61,predicate,predicate,True
+159,62,endpoint,endpoint,False
+159,63,predicate,predicate,True
+159,64,predicate,predicate,True
+159,65,endpoint,endpoint,False
+159,66,baseline,baseline,False
+159,67,predicate,predicate,True
+159,68,predicate,predicate,True
+159,69,no connecting edge,no connecting edge,False
+159,70,endpoint,endpoint,False
+159,71,baseline,baseline,False
+159,72,predicate,predicate,True
+159,73,endpoint,endpoint,False
+159,74,endpoint,endpoint,False
+159,75,baseline,baseline,False
+159,76,no connecting edge,no connecting edge,False
+159,77,baseline,baseline,False
+159,78,predicate,predicate,True
+159,79,predicate,predicate,True
+159,80,predicate,predicate,True
+159,81,predicate,predicate,True
+159,82,baseline,baseline,False
+159,83,predicate,predicate,True
+159,84,predicate,predicate,True
+159,85,baseline,baseline,False
+159,86,admission,matched,True
+159,87,endpoint,endpoint,False
+222,0,subject absent,subject absent,False
+222,1,subject absent,subject absent,False
+222,2,subject absent,subject absent,False
+222,3,subject absent,subject absent,False
+222,4,subject absent,subject absent,False
+222,5,subject absent,subject absent,False
+222,6,subject absent,subject absent,False
+222,7,subject absent,subject absent,False
+222,8,subject absent,subject absent,False
+222,9,subject absent,subject absent,False
+222,10,subject absent,subject absent,False
+222,11,subject absent,subject absent,False
+222,12,subject absent,subject absent,False
+222,13,subject absent,subject absent,False
+222,14,subject absent,subject absent,False
+222,15,subject absent,subject absent,False
+222,16,subject absent,subject absent,False
+222,17,subject absent,subject absent,False
+222,18,subject absent,subject absent,False
+222,19,subject absent,subject absent,False
+222,20,subject absent,subject absent,False
+222,21,subject absent,subject absent,False
+222,22,unmatched local endpoint,unmatched local endpoint,False
+222,23,unmatched local endpoint,unmatched local endpoint,False
+222,24,unmatched local endpoint,unmatched local endpoint,False
+222,25,endpoint,endpoint,False
+222,26,unmatched local endpoint,unmatched local endpoint,False
+222,27,unmatched local endpoint,unmatched local endpoint,False
+222,28,unmatched local endpoint,unmatched local endpoint,False
+222,29,baseline,baseline,False
+222,30,baseline,baseline,False
+222,31,endpoint,endpoint,False
+222,32,unmatched local endpoint,unmatched local endpoint,False
+222,33,unmatched local endpoint,unmatched local endpoint,False
+222,34,unmatched local endpoint,unmatched local endpoint,False
+222,35,endpoint,endpoint,False
+222,36,unmatched local endpoint,unmatched local endpoint,False
+222,37,unmatched local endpoint,unmatched local endpoint,False
+222,38,unmatched local endpoint,unmatched local endpoint,False
+222,39,baseline,baseline,False
+222,40,baseline,baseline,False
+222,41,baseline,baseline,False
+222,42,baseline,baseline,False
+222,43,predicate,predicate,True
+222,44,predicate,predicate,True
+222,45,predicate,predicate,True
+222,46,correspondence unknown,correspondence unknown,False
+222,47,predicate,predicate,True
+222,48,unmatched local endpoint,unmatched local endpoint,False
+222,49,unmatched local endpoint,unmatched local endpoint,False
+222,50,baseline,baseline,False
+222,51,admission,matched,True
+222,52,baseline,baseline,False
+222,53,predicate,predicate,True
+222,54,unmatched local endpoint,unmatched local endpoint,False
+222,55,unmatched local endpoint,unmatched local endpoint,False
+222,56,admission,matched,True
+222,57,baseline,baseline,False
+222,58,unmatched local endpoint,unmatched local endpoint,False
+222,59,unmatched local endpoint,unmatched local endpoint,False
+222,60,admission,matched,True
+222,61,unmatched local endpoint,unmatched local endpoint,False
+222,62,unmatched local endpoint,unmatched local endpoint,False
+222,63,unmatched local endpoint,unmatched local endpoint,False
+222,64,predicate,predicate,True
+222,65,unmatched local endpoint,unmatched local endpoint,False
+222,66,unmatched local endpoint,unmatched local endpoint,False
+222,67,unmatched local endpoint,unmatched local endpoint,False
+222,68,baseline,baseline,False
+222,69,endpoint,endpoint,False
+222,70,baseline,baseline,False
+222,71,unmatched local endpoint,unmatched local endpoint,False
+222,72,unmatched local endpoint,unmatched local endpoint,False
+222,73,unmatched local endpoint,unmatched local endpoint,False
+222,74,predicate,predicate,True
+222,75,predicate,predicate,True
+222,76,unmatched local endpoint,unmatched local endpoint,False
+222,77,unmatched local endpoint,unmatched local endpoint,False
+222,78,unmatched local endpoint,unmatched local endpoint,False
+222,79,endpoint,endpoint,False
+222,80,unmatched local endpoint,unmatched local endpoint,False
+222,81,admission,matched,True
+222,82,unmatched local endpoint,unmatched local endpoint,False
+222,83,unmatched local endpoint,unmatched local endpoint,False
+222,84,endpoint,endpoint,False
+222,85,admission,matched,True
+222,86,baseline,baseline,False
+222,87,predicate,predicate,True
+222,88,predicate,predicate,True
+222,89,predicate,predicate,True
+222,90,predicate,predicate,True
+222,91,correspondence unknown,correspondence unknown,False
+317,0,subject absent,subject absent,False
+317,1,subject absent,subject absent,False
+317,2,subject absent,subject absent,False
+317,3,subject absent,subject absent,False
+317,4,subject absent,subject absent,False
+317,5,subject absent,subject absent,False
+317,6,subject absent,subject absent,False
+317,7,subject absent,subject absent,False
+317,8,unmatched local endpoint,unmatched local endpoint,False
+317,9,unmatched local endpoint,unmatched local endpoint,False
+317,10,unmatched local endpoint,unmatched local endpoint,False
+317,11,predicate,predicate,True
+317,12,baseline,baseline,False
+317,13,baseline,baseline,False
+317,14,unmatched local endpoint,unmatched local endpoint,False
+317,15,endpoint,endpoint,False
+317,16,predicate,predicate,True
+317,17,predicate,predicate,True
+317,18,unmatched local endpoint,unmatched local endpoint,False
+317,19,endpoint,endpoint,False
+317,20,unmatched local endpoint,unmatched local endpoint,False
+317,21,baseline,baseline,False
+317,22,predicate,predicate,True
+317,23,predicate,predicate,True
+317,24,predicate,predicate,True
+317,25,predicate,predicate,True
+317,26,predicate,predicate,True
+317,27,correspondence unknown,correspondence unknown,False
+317,28,predicate,predicate,True
+317,29,endpoint,endpoint,False
+317,30,endpoint,endpoint,False
+317,31,no connecting edge,no connecting edge,False
+317,32,no connecting edge,no connecting edge,False
+317,33,no connecting edge,no connecting edge,False
+317,34,no connecting edge,no connecting edge,False
+317,35,baseline,baseline,False
+317,36,no connecting edge,no connecting edge,False
+317,37,predicate,predicate,True
+317,38,predicate,predicate,True
+317,39,no connecting edge,no connecting edge,False
+317,40,endpoint,endpoint,False
+317,41,predicate,predicate,True
+317,42,no connecting edge,no connecting edge,False
+317,43,predicate,predicate,True
+317,44,no connecting edge,no connecting edge,False
+317,45,predicate,predicate,True
+317,46,predicate,predicate,True
+317,47,baseline,baseline,False
+317,48,endpoint,endpoint,False
+317,49,endpoint,endpoint,False
+317,50,endpoint,endpoint,False
+317,51,endpoint,endpoint,False
+317,52,endpoint,endpoint,False
+317,53,endpoint,endpoint,False
+317,54,endpoint,endpoint,False
+317,55,endpoint,endpoint,False
+317,56,predicate,predicate,True

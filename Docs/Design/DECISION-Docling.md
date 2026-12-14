@@ -1,10 +1,14 @@
 # Why RulesIngestion starts with Docling
 
-**Decision · 2026-12-13 · Retain the verified Docling export as the SRD control.** **Structural sufficiency tested. Goal 5 remains held.** No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
+**Decision · 2026-12-14 · Retain the verified Docling export as the SRD control.** **Structural sufficiency tested. Goal 5 remains held.** No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
 
 The job is to give Buddy the right passage with its governing context and a verifiable citation. A beautifully rendered paragraph attributed to the wrong creature fails. A correct cell with its unit or exception missing fails too.
 
 [Capability survey and 364-page experiment](../Research/Docling-SRD/README.md) · [Source workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md) · [Cross-project roadmap](https://github.com/Drakosfire/DungeonOverMind/blob/0cba0bcc8502d5c0de5b787a049d92702e560758/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md)
+
+## Binding and dependency decision · Keep the pilot bounded
+
+[Cross-page study](../Research/Docling-SRD/BINDING.md) found 15/15 sampled assertions supported, five connected paths and only one complete outgoing set among 36 in independent graph review. Retain physical witnesses. Reject automatic section inheritance and deployment. The next bounded test should resolve typed clause targets before edge admission and selectively re-extract incomplete claims.
 
 ## Structural sufficiency decision · Keep the control
 
