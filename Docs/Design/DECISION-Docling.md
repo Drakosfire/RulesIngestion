@@ -6,6 +6,14 @@ The job is to give Buddy the right passage with its governing context and a veri
 
 [Capability survey and 364-page experiment](../Research/Docling-SRD/README.md) · [Source workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md) · [Cross-project roadmap](https://github.com/Drakosfire/DungeonOverMind/blob/0cba0bcc8502d5c0de5b787a049d92702e560758/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md)
 
+## Knowledge representation · Source adapter boundary
+
+[Representation decision and aggregate results](../Research/Docling-SRD/REPRESENTATIONS.md) · 2026-12-14
+
+Keep the Docling adapter independent of graph storage. Return a source revision, physical page, local span or cell address, printed text and available governing context. Keep ambiguous ownership and incomplete joins visible. A heading can suggest a subject. Only a supported assertion can establish the relationship.
+
+For the next offline comparison, supply the same saved proposals to the existing graph reader and a view keyed by entity and assertion IDs. Keep source occurrences distinct even if labels coincide. Preserve the original packets and qualify individual claims, complete paths and consumer citations separately. Leave publication and whole-book expansion on hold.
+
 ## Binding and dependency decision · Keep the pilot bounded
 
 [Cross-page study](../Research/Docling-SRD/BINDING.md) found 15/15 sampled assertions supported, five connected paths and only one complete outgoing set among 36 in independent graph review. Retain physical witnesses. Reject automatic section inheritance and deployment. The next bounded test should resolve typed clause targets before edge admission and selectively re-extract incomplete claims.
