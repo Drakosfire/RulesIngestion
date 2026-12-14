@@ -1,0 +1,294 @@
+page,fragment,mode,local_start,local_end,title,witness,full_title_in_inventory
+5,#/texts/17@0,control,0,16,Playing the Game,heading,True
+5,#/texts/18@0,control,0,14,Rhythm of Play,heading,True
+5,#/texts/24@0,control,0,34,Exceptions Supersede General Rules,heading,True
+5,#/texts/28@0,control,0,17,The Six Abilities,heading,True
+5,#/texts/30@0,control,0,20,Ability Descriptions,heading,False
+5,#/texts/31@0,control,0,14,Ability Scores,heading,True
+5,#/texts/33@0,control,0,14,Ability Scores,heading,False
+5,#/texts/34@0,control,0,17,Ability Modifiers,heading,True
+8,#/texts/95@0,control,0,13,Roll Two D20s,heading,True
+8,#/texts/97@0,control,0,16,They Don't Stack,heading,True
+8,#/texts/100@0,control,0,25,Interactions with Rerolls,heading,True
+8,#/texts/103@0,control,0,11,Proficiency,heading,True
+8,#/texts/106@0,control,0,17,Proficiency Bonus,heading,False
+8,#/texts/107@0,control,0,23,The Bonus Doesn't Stack,heading,True
+8,#/texts/110@0,control,0,19,Skill Proficiencies,heading,True
+12,#/texts/178@0,control,0,18,What Is an Object?,heading,True
+12,#/texts/180@0,control,0,32,Time-Limited Object Interactions,heading,True
+12,#/texts/182@0,control,0,22,Finding Hidden Objects,heading,True
+12,#/texts/185@0,control,0,16,Carrying Objects,heading,True
+12,#/texts/187@0,control,0,16,Breaking Objects,heading,True
+12,#/texts/189@0,control,0,14,Marching Order,heading,True
+12,#/texts/191@0,control,0,7,Hazards,heading,True
+12,#/texts/193@0,control,0,6,Travel,heading,True
+12,#/texts/196@0,control,0,11,Travel Pace,heading,True
+12,#/texts/198@0,control,0,11,Travel Pace,heading,False
+12,#/texts/203@0,control,0,8,Vehicles,heading,True
+13,#/texts/206@0,control,0,6,Combat,heading,True
+13,#/texts/208@0,control,0,19,The Order of Combat,heading,True
+13,#/texts/210@0,control,0,19,Combat Step by Step,heading,True
+13,#/texts/215@0,control,0,10,Initiative,heading,True
+13,#/texts/220@0,control,0,9,Your Turn,heading,True
+13,#/texts/227@0,control,0,17,Playing on a Grid,heading,True
+22,#/texts/467@0,control,0,34,Step 5: Character Creation Details,heading,True
+22,#/texts/469@0,control,0,21,Record Class Features,heading,True
+22,#/texts/472@0,control,0,15,Fill In Numbers,heading,True
+22,#/texts/480@0,control,0,27,Level 1 Hit Points by Class,heading,False
+85,#/texts/2053@0,control,0,14,Elven Lineages,heading,False
+85,#/texts/2058@0,control,0,5,Gnome,heading,True
+85,#/texts/2068@0,control,0,7,Goliath,heading,True
+86,#/texts/2081@0,control,0,8,Halfling,heading,True
+86,#/texts/2089@0,control,0,5,Human,heading,True
+86,#/texts/2096@0,control,0,17,Fiendish Legacies,heading,False
+86,#/texts/2103@0,control,0,8,Tiefling,heading,True
+87,#/texts/2114@0,control,0,5,Feats,heading,True
+87,#/texts/2115@0,control,0,17,Feat Descriptions,heading,True
+87,#/texts/2117@0,control,0,15,Parts of a Feat,heading,True
+87,#/texts/2123@0,control,0,12,Origin Feats,heading,True
+87,#/texts/2124@0,control,0,5,Alert,heading,True
+87,#/texts/2129@0,control,0,14,Magic Initiate,heading,True
+87,#/texts/2136@0,control,0,15,Savage Attacker,heading,True
+87,#/texts/2139@0,control,0,7,Skilled,heading,True
+87,#/texts/2143@0,control,0,13,General Feats,heading,True
+87,#/texts/2144@0,control,0,25,Ability Score Improvement,heading,True
+87,#/texts/2148@0,control,0,8,Grappler,heading,True
+87,#/texts/2155@0,control,0,20,Fighting Style Feats,heading,True
+87,#/texts/2156@0,control,0,7,Archery,heading,True
+136,#/texts/3717@0,control,0,12,Giant Insect,heading,True
+136,#/texts/3736@0,control,0,8,Glibness,heading,True
+136,#/texts/3740@0,control,0,24,Globe of Invulnerability,heading,True
+136,#/texts/3747@0,control,0,16,Glyph of Warding,heading,True
+137,#/texts/3762@0,control,0,9,Goodberry,heading,True
+137,#/texts/3766@0,control,0,6,Grease,heading,True
+137,#/texts/3771@0,control,0,20,Greater Invisibility,heading,True
+137,#/texts/3774@0,control,0,19,Greater Restoration,heading,True
+137,#/texts/3784@0,control,0,17,Guardian of Faith,heading,True
+137,#/texts/3789@0,control,0,16,Guards and Wards,heading,True
+195,#/texts/5649@0,control,0,32,Environmental Effects Deep Water,heading,False
+195,#/texts/5651@0,control,0,12,Extreme Cold,heading,True
+195,#/texts/5653@0,control,0,12,Extreme Heat,heading,True
+195,#/texts/5655@0,control,0,12,Frigid Water,heading,True
+195,#/texts/5657@0,control,0,19,Heavy Precipitation,heading,True
+195,#/texts/5659@0,control,0,13,High Altitude,heading,True
+195,#/texts/5662@0,control,0,12,Slippery Ice,heading,True
+195,#/texts/5664@0,control,0,11,Strong Wind,heading,True
+195,#/texts/5667@0,control,0,8,Thin Ice,heading,True
+196,#/texts/5670@0,control,0,22,Fear and Mental Stress,heading,True
+196,#/texts/5673@0,control,0,12,Fear Effects,heading,True
+196,#/texts/5675@0,control,0,15,Sample Fear DCs,heading,False
+196,#/texts/5681@0,control,0,21,Mental Stress Effects,heading,True
+196,#/texts/5684@0,control,0,28,Sample Mental Stress Effects,heading,False
+196,#/texts/5685@0,control,0,17,Prolonged Effects,heading,True
+197,#/texts/5691@0,control,0,6,Poison,heading,True
+197,#/texts/5699@0,control,0,17,Purchasing Poison,heading,True
+197,#/texts/5701@0,control,0,17,Harvesting Poison,heading,True
+197,#/texts/5703@0,control,0,14,Sample Poisons,heading,True
+197,#/texts/5705@0,control,0,25,Assassin's Blood (150 GP),heading,True
+197,#/texts/5708@0,control,0,26,Burnt Othur Fumes (500 GP),heading,True
+197,#/texts/5711@0,control,0,22,Crawler Mucus (200 GP),heading,True
+197,#/texts/5714@0,control,0,25,Essence of Ether (300 GP),heading,True
+197,#/texts/5717@0,control,0,15,Malice (250 GP),heading,True
+197,#/texts/5720@0,control,0,25,"Midnight Tears (1,500 GP)",heading,True
+213,#/texts/6126@0,control,0,19,Bead of Nourishment,heading,True
+213,#/texts/6129@0,control,0,19,Belt of Dwarvenkind,heading,True
+213,#/texts/6139@0,control,0,22,Belt of Giant Strength,heading,True
+213,#/texts/6142@0,control,0,13,Berserker Axe,heading,True
+213,#/texts/6148@0,control,0,18,Boots of Elvenkind,heading,True
+213,#/texts/6151@0,control,0,19,Boots of Levitation,heading,True
+214,#/texts/6155@0,control,0,14,Boots of Speed,heading,True
+214,#/texts/6159@0,control,0,31,Boots of Striding and Springing,heading,True
+214,#/texts/6163@0,control,0,24,Boots of the Winterlands,heading,True
+214,#/texts/6168@0,control,0,35,Bowl of Commanding Water Elementals,heading,True
+214,#/texts/6172@0,control,0,18,Bracers of Archery,heading,True
+214,#/texts/6175@0,control,0,18,Bracers of Defense,heading,True
+214,#/texts/6178@0,control,0,37,Brazier of Commanding Fire Elementals,heading,True
+214,#/texts/6181@0,control,0,19,Brooch of Shielding,heading,True
+214,#/texts/6184@0,control,0,15,Broom of Flying,heading,True
+214,#/texts/6188@0,control,0,20,Candle of Invocation,heading,True
+232,#/texts/6697@0,control,0,22,Necklace of Adaptation,heading,True
+263,#/texts/7793@0,control,0,5,Behir,heading,True
+263,#/texts/7794@0,control,0,5,Behir,heading,True
+263,#/texts/7814@0,control,0,9,Berserker,heading,True
+263,#/texts/7815@0,control,0,9,Berserker,heading,True
+263,#/texts/7834@0,control,0,35,Black Dragons Black Dragon Wyrmling,heading,False
+264,#/texts/7854@0,control,0,18,Young Black Dragon,heading,True
+264,#/texts/7877@0,control,0,18,Adult Black Dragon,heading,True
+317,#/texts/10968@0,control,0,13,Quasit Quasit,heading,False
+317,#/texts/10985@0,control,0,8,Rakshasa,heading,True
+317,#/texts/10986@0,control,0,8,Rakshasa,heading,True
+318,#/texts/11007@0,control,0,11,Red Dragons,heading,True
+318,#/texts/11008@0,control,0,19,Red Dragon Wyrmling,heading,True
+318,#/texts/11029@0,control,0,16,Young Red Dragon,heading,True
+318,#/texts/11050@0,control,0,16,Adult Red Dragon,heading,True
+329,#/texts/11673@0,control,0,7,Spy Spy,heading,
+337,#/texts/12060@0,control,0,15,Warrior Veteran,heading,True
+337,#/texts/12078@0,control,0,15,Water Elemental,heading,True
+337,#/texts/12079@0,control,0,15,Water Elemental,heading,True
+337,#/texts/12099@0,control,0,8,Werebear,heading,True
+337,#/texts/12100@0,control,0,8,Werebear,heading,True
+338,#/texts/12112@0,control,0,8,Wereboar,heading,True
+338,#/texts/12113@0,control,0,8,Wereboar,heading,True
+338,#/texts/12136@0,control,0,7,Wererat,heading,True
+338,#/texts/12137@0,control,0,7,Wererat,heading,True
+351,#/texts/13018@0,control,0,9,Giant Elk,heading,True
+351,#/texts/13034@0,control,0,17,Giant Fire Beetle,heading,True
+351,#/texts/13053@0,control,0,10,Giant Frog,heading,True
+351,#/texts/13072@0,control,0,10,Giant Goat,heading,True
+352,#/texts/13088@0,control,0,11,Giant Hyena,heading,True
+352,#/texts/13104@0,control,0,12,Giant Lizard,heading,True
+352,#/texts/13120@0,control,0,13,Giant Octopus,heading,True
+352,#/texts/13134@0,control,0,9,Giant Owl,heading,True
+5,#/texts/17@0,trial,0,16,Playing the Game,heading,True
+5,#/texts/18@0,trial,0,14,Rhythm of Play,heading,True
+5,#/texts/24@0,trial,0,34,Exceptions Supersede General Rules,heading,True
+5,#/texts/28@0,trial,0,17,The Six Abilities,heading,True
+5,#/texts/30@0,trial,0,20,Ability Descriptions,heading,False
+5,#/texts/31@0,trial,0,14,Ability Scores,heading,True
+5,#/texts/33@0,trial,0,14,Ability Scores,heading,False
+5,#/texts/34@0,trial,0,17,Ability Modifiers,heading,True
+5,#/texts/36@0,trial,0,10,Round Down,panel,True
+8,#/texts/87@1,trial,0,18,Heroic Inspiration,panel,True
+8,#/texts/95@0,trial,0,13,Roll Two D20s,heading,True
+8,#/texts/97@0,trial,0,16,They Don't Stack,heading,True
+8,#/texts/100@0,trial,0,25,Interactions with Rerolls,heading,True
+8,#/texts/103@0,trial,0,11,Proficiency,heading,True
+8,#/texts/106@0,trial,0,17,Proficiency Bonus,heading,False
+8,#/texts/107@0,trial,0,23,The Bonus Doesn't Stack,heading,True
+8,#/texts/110@0,trial,0,19,Skill Proficiencies,heading,True
+12,#/texts/178@0,trial,0,18,What Is an Object?,heading,True
+12,#/texts/180@0,trial,0,32,Time-Limited Object Interactions,heading,True
+12,#/texts/182@0,trial,0,22,Finding Hidden Objects,heading,True
+12,#/texts/185@0,trial,0,16,Carrying Objects,heading,True
+12,#/texts/187@0,trial,0,16,Breaking Objects,heading,True
+12,#/texts/189@0,trial,0,14,Marching Order,heading,True
+12,#/texts/191@0,trial,0,7,Hazards,heading,True
+12,#/texts/193@0,trial,0,6,Travel,heading,True
+12,#/texts/196@0,trial,0,11,Travel Pace,heading,True
+12,#/texts/198@0,trial,0,11,Travel Pace,heading,False
+12,#/texts/203@0,trial,0,8,Vehicles,heading,True
+13,#/texts/206@0,trial,0,6,Combat,heading,True
+13,#/texts/208@0,trial,0,19,The Order of Combat,heading,True
+13,#/texts/210@0,trial,0,19,Combat Step by Step,heading,True
+13,#/texts/215@0,trial,0,10,Initiative,heading,True
+13,#/texts/220@0,trial,0,9,Your Turn,heading,True
+13,#/texts/227@0,trial,0,17,Playing on a Grid,heading,True
+17,#/texts/343@0,trial,0,23,Knocking Out a Creature,panel,
+22,#/texts/461@0,trial,0,19,Unaligned Creatures,panel,True
+22,#/texts/467@0,trial,0,34,Step 5: Character Creation Details,heading,True
+22,#/texts/469@0,trial,0,21,Record Class Features,heading,True
+22,#/texts/472@0,trial,0,15,Fill In Numbers,heading,True
+22,#/texts/480@0,trial,0,27,Level 1 Hit Points by Class,heading,False
+85,#/texts/2053@0,trial,0,14,Elven Lineages,heading,False
+85,#/texts/2058@0,trial,0,5,Gnome,heading,True
+85,#/texts/2068@0,trial,0,7,Goliath,heading,True
+86,#/texts/2081@0,trial,0,8,Halfling,heading,True
+86,#/texts/2089@0,trial,0,5,Human,heading,True
+86,#/texts/2096@0,trial,0,17,Fiendish Legacies,heading,False
+86,#/texts/2097@0,trial,0,3,Orc,runs,True
+86,#/texts/2103@0,trial,0,8,Tiefling,heading,True
+87,#/texts/2114@0,trial,0,5,Feats,heading,True
+87,#/texts/2115@0,trial,0,17,Feat Descriptions,heading,True
+87,#/texts/2117@0,trial,0,15,Parts of a Feat,heading,True
+87,#/texts/2123@0,trial,0,12,Origin Feats,heading,True
+87,#/texts/2124@0,trial,0,5,Alert,heading,True
+87,#/texts/2129@0,trial,0,14,Magic Initiate,heading,True
+87,#/texts/2136@0,trial,0,15,Savage Attacker,heading,True
+87,#/texts/2139@0,trial,0,7,Skilled,heading,True
+87,#/texts/2143@0,trial,0,13,General Feats,heading,True
+87,#/texts/2144@0,trial,0,25,Ability Score Improvement,heading,True
+87,#/texts/2148@0,trial,0,8,Grappler,heading,True
+87,#/texts/2155@0,trial,0,20,Fighting Style Feats,heading,True
+87,#/texts/2156@0,trial,0,7,Archery,heading,True
+136,#/texts/3717@0,trial,0,12,Giant Insect,heading,True
+136,#/texts/3736@0,trial,0,8,Glibness,heading,True
+136,#/texts/3740@0,trial,0,24,Globe of Invulnerability,heading,True
+136,#/texts/3747@0,trial,0,16,Glyph of Warding,heading,True
+137,#/texts/3762@0,trial,0,9,Goodberry,heading,True
+137,#/texts/3766@0,trial,0,6,Grease,heading,True
+137,#/texts/3771@0,trial,0,20,Greater Invisibility,heading,True
+137,#/texts/3774@0,trial,0,19,Greater Restoration,heading,True
+137,#/texts/3784@0,trial,0,17,Guardian of Faith,heading,True
+137,#/texts/3789@0,trial,0,16,Guards and Wards,heading,True
+195,#/texts/5649@0,trial,0,21,Environmental Effects,runs,True
+195,#/texts/5649@0,trial,22,32,Deep Water,runs,True
+195,#/texts/5651@0,trial,0,12,Extreme Cold,heading,True
+195,#/texts/5653@0,trial,0,12,Extreme Heat,heading,True
+195,#/texts/5655@0,trial,0,12,Frigid Water,heading,True
+195,#/texts/5657@0,trial,0,19,Heavy Precipitation,heading,True
+195,#/texts/5659@0,trial,0,13,High Altitude,heading,True
+195,#/texts/5662@0,trial,0,12,Slippery Ice,heading,True
+195,#/texts/5664@0,trial,0,11,Strong Wind,heading,True
+195,#/texts/5667@0,trial,0,8,Thin Ice,heading,True
+196,#/texts/5670@0,trial,0,22,Fear and Mental Stress,heading,True
+196,#/texts/5673@0,trial,0,12,Fear Effects,heading,True
+196,#/texts/5675@0,trial,0,15,Sample Fear DCs,heading,False
+196,#/texts/5681@0,trial,0,21,Mental Stress Effects,heading,True
+196,#/texts/5684@0,trial,0,28,Sample Mental Stress Effects,heading,False
+196,#/texts/5685@0,trial,0,17,Prolonged Effects,heading,True
+197,#/texts/5691@0,trial,0,6,Poison,heading,True
+197,#/texts/5699@0,trial,0,17,Purchasing Poison,heading,True
+197,#/texts/5701@0,trial,0,17,Harvesting Poison,heading,True
+197,#/texts/5703@0,trial,0,14,Sample Poisons,heading,True
+197,#/texts/5705@0,trial,0,25,Assassin's Blood (150 GP),heading,True
+197,#/texts/5708@0,trial,0,26,Burnt Othur Fumes (500 GP),heading,True
+197,#/texts/5711@0,trial,0,22,Crawler Mucus (200 GP),heading,True
+197,#/texts/5714@0,trial,0,25,Essence of Ether (300 GP),heading,True
+197,#/texts/5717@0,trial,0,15,Malice (250 GP),heading,True
+197,#/texts/5720@0,trial,0,25,"Midnight Tears (1,500 GP)",heading,True
+213,#/texts/6126@0,trial,0,19,Bead of Nourishment,heading,True
+213,#/texts/6129@0,trial,0,19,Belt of Dwarvenkind,heading,True
+213,#/texts/6139@0,trial,0,22,Belt of Giant Strength,heading,True
+213,#/texts/6142@0,trial,0,13,Berserker Axe,heading,True
+213,#/texts/6148@0,trial,0,18,Boots of Elvenkind,heading,True
+213,#/texts/6151@0,trial,0,19,Boots of Levitation,heading,True
+214,#/texts/6155@0,trial,0,14,Boots of Speed,heading,True
+214,#/texts/6159@0,trial,0,31,Boots of Striding and Springing,heading,True
+214,#/texts/6163@0,trial,0,24,Boots of the Winterlands,heading,True
+214,#/texts/6168@0,trial,0,35,Bowl of Commanding Water Elementals,heading,True
+214,#/texts/6172@0,trial,0,18,Bracers of Archery,heading,True
+214,#/texts/6175@0,trial,0,18,Bracers of Defense,heading,True
+214,#/texts/6178@0,trial,0,37,Brazier of Commanding Fire Elementals,heading,True
+214,#/texts/6181@0,trial,0,19,Brooch of Shielding,heading,True
+214,#/texts/6184@0,trial,0,15,Broom of Flying,heading,True
+214,#/texts/6188@0,trial,0,20,Candle of Invocation,heading,True
+222,#/texts/6397@0,trial,0,9,Giant Fly,runs,True
+232,#/tables/210@0,trial,0,15,Avatar of Death,cell0,True
+232,#/texts/6697@0,trial,0,22,Necklace of Adaptation,heading,True
+263,#/texts/7793@0,trial,0,5,Behir,heading,True
+263,#/texts/7794@0,trial,0,5,Behir,heading,True
+263,#/texts/7814@0,trial,0,9,Berserker,heading,True
+263,#/texts/7815@0,trial,0,9,Berserker,heading,True
+263,#/texts/7834@0,trial,0,13,Black Dragons,runs,True
+263,#/texts/7834@0,trial,14,35,Black Dragon Wyrmling,runs,True
+264,#/texts/7854@0,trial,0,18,Young Black Dragon,heading,True
+264,#/texts/7877@0,trial,0,18,Adult Black Dragon,heading,True
+317,#/texts/10968@0,trial,0,6,Quasit,runs,True
+317,#/texts/10968@0,trial,7,13,Quasit,runs,True
+317,#/texts/10985@0,trial,0,8,Rakshasa,heading,True
+317,#/texts/10986@0,trial,0,8,Rakshasa,heading,True
+318,#/texts/11007@0,trial,0,11,Red Dragons,heading,True
+318,#/texts/11008@0,trial,0,19,Red Dragon Wyrmling,heading,True
+318,#/texts/11029@0,trial,0,16,Young Red Dragon,heading,True
+318,#/texts/11050@0,trial,0,16,Adult Red Dragon,heading,True
+329,#/texts/11673@0,trial,0,3,Spy,runs,
+329,#/texts/11673@0,trial,4,7,Spy,runs,
+337,#/texts/12060@0,trial,0,15,Warrior Veteran,heading,True
+337,#/texts/12078@0,trial,0,15,Water Elemental,heading,True
+337,#/texts/12079@0,trial,0,15,Water Elemental,heading,True
+337,#/texts/12099@0,trial,0,8,Werebear,heading,True
+337,#/texts/12100@0,trial,0,8,Werebear,heading,True
+338,#/texts/12112@0,trial,0,8,Wereboar,heading,True
+338,#/texts/12113@0,trial,0,8,Wereboar,heading,True
+338,#/texts/12136@0,trial,0,7,Wererat,heading,True
+338,#/texts/12137@0,trial,0,7,Wererat,heading,True
+345,#/texts/12583@0,trial,0,3,Bat,runs,
+345,#/texts/12605@0,trial,0,10,Blood Hawk,runs,
+351,#/texts/13018@0,trial,0,9,Giant Elk,heading,True
+351,#/texts/13034@0,trial,0,17,Giant Fire Beetle,heading,True
+351,#/texts/13053@0,trial,0,10,Giant Frog,heading,True
+351,#/texts/13072@0,trial,0,10,Giant Goat,heading,True
+352,#/texts/13088@0,trial,0,11,Giant Hyena,heading,True
+352,#/texts/13104@0,trial,0,12,Giant Lizard,heading,True
+352,#/texts/13120@0,trial,0,13,Giant Octopus,heading,True
+352,#/texts/13134@0,trial,0,9,Giant Owl,heading,True
