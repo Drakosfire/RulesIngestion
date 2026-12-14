@@ -91,6 +91,44 @@ On the Ryzen 9 9950X, one worker, Goal 1 interleaved four runs per arm. Subseque
 
 In the separate hierarchy probe, materializing PDF lines took about six seconds and assigning levels about one second per all-signal run. These single observations exclude setup and serialization. Rebenchmark the whole path under the same limits before drawing a speed conclusion.
 
-**Test next** — compare flat control, all signals and bookmarks plus style through one level-aware consumer. Preserve packet and quote identity. Score source role, exact owner, continuation, table scope, unresolved cases and citation fidelity independently. Freeze before fresh blind review. Optimize repeated serialization separately. Keep Terra and new ownership heuristics out of this comparison.
+## Goal 3 · Adapter boundary
+
+**Decision.** Keep native packet levels unchanged. Use the saved bookmarks-plus-style result only for independent hierarchy analysis. No new OCR, layout, table inference, paid extraction or full-book conversion ran.
+
+### What the signals can distinguish
+
+The following joins use the saved item references from the 2.158.0 replay. A 1 in the outline-only arm may be an unchanged default.
+
+| Page and item | Outline only | Style only | Combined without numbering | Interpretation against earlier PDF review |
+|---|---:|---:|---:|---|
+| 35 · 821 College of Lore | 3 | 5 | 3 | Bookmark depth places the title above item 826, Cutting Words at 6. The enclosing subject still has to survive projection. |
+| 97 · 2424 and 2426 | 1, 1 | 6, 6 | 6, 6 | Depth alone cannot attach the table to its parent item. |
+| 109 · 2792 AC 15 | 1 | 6 | 6 | A printed field remains classified as a section. |
+| 326 · 11487, 11498, 11500 | 1, 1, 1 | 4, 6, 6 | 4, 6, 6 | The creature sits above Actions, but a vulnerability field has equal rank to Actions. |
+| 347 · 12716 and 12717 | 1, 2 | 6, 4 | 6, 2 | Traits still precedes Crocodile. Changing rank cannot repair the order. |
+
+### Check the actual packet boundary
+
+Use the original adapter at `ad7a35c` with core 2.108.0. On a copy, join the saved no-numbering levels to native headings by reference and assert page and text equality. Change only the level, then run packet preparation on physical pages 35, 97, 108–109, 136–137, 249, 325–326 and 346–347. Restrict the saved control packets to those same pages and rebuild the control manifest with that context. This excludes proofs from outside the comparison window.
+
+| Evidence on these 11 targeted pages | Flat | Deeper headings |
+|---|---:|---:|
+| Local nonblank lines | 514 | 514 |
+| Local lines with nonempty structural paths | 508 | 0 |
+| Copied headings from earlier physical pages | 6 | 0 |
+| Copied headings with origin available in this subset | 4 | 0 |
+| Review bundles | 37 | 0 |
+
+All local lines matched in order after stripping heading markers and excluding copied headings. The adapter searches for literal level-two Markdown markers when carrying creature and spell titles and setting structural paths. The review builder also relies on that spelling for physical heading witnesses and feature proofs. On p. 326 the opening Actions lost the Skeleton origin on p. 325. On p. 137 Glyph of Warding lost its p. 136 witness. These are targeted failures, not a book-wide accuracy estimate.
+
+### Removal check
+
+[PR #35](https://github.com/Drakosfire/RulesIngestion/pull/35) passes native text items, parents, spans and boxes directly to citation review. Compare with the original full dictionary using the same 364 saved packets and citation maps. Serialize with the original indentation, UTF-8 and final newline. Both manifests matched the saved 5,114,249 bytes, SHA-256 `c9910055ce19976877fab181f04814bf829765a3a444fd5cb97c17783236a0d3`. Seven focused tests passed on each of core 2.108.0 and 2.109.0.
+
+Three local observations per arm on core 2.108.0, native first, measured only manifest construction including input preparation. Native took 0.2042, 0.2070 and 0.2044 s. Dictionary took 0.5124, 0.5168 and 0.5302 s. The median saving was 0.3124 s. End-to-end speed remains unmeasured for this change. Retain rendering optimization for Goal 5.
+
+Local records under Projects at `.codex/rules-cite-edge-admission/scratch/goal3/` include probe.py, probe.log, verify.py, verify.log, tests.log, core109.log and SHA256SUMS. The sibling hierarchy-survey directory holds the source level assignments. No new ownership score is claimed.
+
+**Goal 4 questions.** Can native references connect a subsection to its enclosing title without using Markdown depth as the owner? What evidence distinguishes a field from a section and an item from its table? Which order conflicts require an explicit hold? Preserve physical origins and test repeated titles. Leave ownership acceptance to Goal 6.
 
 [Docling evaluation](https://github.com/docling-project/docling-eval/blob/main/docs/OmniDocBench_benchmarks.md) and [OmniDocBench](https://github.com/opendatalab/OmniDocBench/blob/main/README.md) help shortlist alternatives for text, layout and tables. They cannot establish SRD ownership or citation fidelity. A PDF span reader is a plausible supplement for lost typography. A converter such as [Marker](https://github.com/datalab-to/marker/blob/master/README.md) would have to compete from the original PDF under the [replacement test](../../Design/DECISION-Docling.md). Neither has been qualified as a replacement.

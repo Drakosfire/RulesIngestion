@@ -4,6 +4,10 @@ Before changing converter versions or enabling heading analysis, follow the [Doc
 
 Use native Docling serialization for new rules-graph packets. Store the book, Docling JSON and run artifacts under the project’s corpus directory. Keep the structured export for page provenance and geometry.
 
+For the SRD, use the flat verified JSON for packet preparation. Check native section levels before supplying a different export. When levels differ from the flat control, hold the changed projection for verification. The adapter and review builder match literal `## ` headings. Keep inferred levels in a separate file keyed by export digest and item reference. Never overwrite the saved export or flatten an unfamiliar book to force it through this adapter.
+
+For Goal 4, reuse the [bookmarks and style configuration](../Design/DECISION-Docling.md#goal-3-decision--keep-packet-and-hierarchy-inputs-separate). Keep PDF outline destinations, line geometry and font evidence available alongside native provenance. Verify local scope, previous-page origins, governing tables and review bundles before adopting any projection change. Source-text presence alone missed the Goal 3 failure.
+
 1. Reuse verified Docling JSON for the same PDF and edition. For a new PDF, save Docling's structured JSON using its JSON export.
 2. Run the [packet preparation command](../../README.md#ingestion-prepare-source-packets). Add `--pages 45 91 161 162` for a targeted replay. Page numbers are one-based physical PDF pages.
 3. Review `packets.json` and `citations.json`. Verify source fields, owner boundaries, table headers and continuations before sending packets to extraction. Pass `packets.json` to the Buddy mechanics pilot with `--physical-citations physical-citations.json`. Retain the manifests on the host. Keep gold outside model inputs.

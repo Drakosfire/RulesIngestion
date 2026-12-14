@@ -1,10 +1,20 @@
 # Why RulesIngestion starts with Docling
 
-**Decision · 2026-12-13 · Retain the verified Docling export as the SRD control.** Qualify hierarchy settings separately. No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
+**Decision · 2026-12-13 · Retain the verified Docling export as the SRD control.** Goal 3 selected separate hierarchy evidence for Goal 4. No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
 
 The job is to give Buddy the right passage with its governing context and a verifiable citation. A beautifully rendered paragraph attributed to the wrong creature fails. A correct cell with its unit or exception missing fails too.
 
 [Capability survey and 364-page experiment](../Research/Docling-SRD/README.md) · [Source workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md) · [Cross-project roadmap](https://github.com/Drakosfire/DungeonOverMind/blob/0cba0bcc8502d5c0de5b787a049d92702e560758/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md)
+
+## Goal 3 decision · Keep packet and hierarchy inputs separate
+
+**Packet control.** Reuse the verified flat SRD JSON and the Goal 1 serializer with docling-core 2.108.0, picture traversal and HTML tables for exact reproduction. Keep the workflow’s current CLI version distinct from the historical control. The adapter relies on level-one Markdown headings for scope and copied origins. Feeding the deeper hierarchy directly to it erased all 37 review bundles on the targeted pages. Keep the source unchanged.
+
+**Hierarchy candidate.** For Goal 4 use the saved bookmarks-plus-style levels from docling-slim 2.158.0, docling-core 2.109.0 and docling-parse 7.28.0. Enable hierarchy, bookmarks and style. Disable numbering for this comparison. This avoids the observed subclass inversion. It does not resolve the paired table titles or field labels. Retain the flat control for packet creation and treat candidate levels as observations keyed to the same native items. Never derive a quote location from a candidate parent.
+
+**Retain** the original PDF, native JSON, edition, both hashes, package versions, settings, physical and printed page mapping, ordered item references, text spans, boxes, grids, picture children and the original outline with destinations. Preserve parsed text-line geometry and font metadata or retain the ability to regenerate them from the PDF. Store level results by export digest, item reference, physical page and signal configuration. No full conversion is needed to regenerate these signals on this source.
+
+**Demolition.** [PR #35](https://github.com/Drakosfire/RulesIngestion/pull/35) removes the redundant whole-document dictionary used by the review builder. The design index retires the Mark III TOC path from current guidance. Keep the old reproduction records and the current continuation checks until their replacements preserve citation evidence. The [targeted replay](../Research/Docling-SRD/README.md#goal-3--adapter-boundary) records the evidence and open questions.
 
 ## Why this choice
 

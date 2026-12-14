@@ -11,7 +11,6 @@ Anything under `archive/` is historical reference and not normative by default.
 - **Retrieval Lab current architecture:** [RETRIEVAL_LAB.md](RETRIEVAL_LAB.md)
 - **Benchmark projection lifecycle:** [gold_resolution_design.md](gold_resolution_design.md)
 - **Reranking architecture:** [ARCHITECTURE-RERANKING-TOOLING.md](ARCHITECTURE-RERANKING-TOOLING.md)
-- **TOC structural enrichment:** [ARCHITECTURE-TOC-Structural-Enrichment.md](ARCHITECTURE-TOC-Structural-Enrichment.md)
 - **Controller operator contract:** [SPEC-Controller-V0-Operators.md](SPEC-Controller-V0-Operators.md)
 
 Current policy note (2026-03): NextPlaid/GTE is retained as a profile-gated first-hop rescue lever. It is not the default multihop path.
@@ -35,7 +34,7 @@ Start with the [SRD and PHB findings and first-batch procedure](../Learnings/LEA
 | **ARCHITECTURE-RulesIngestion-High-Level.md** | Canonical adjunct | High-level target architecture tying Stage A/B, Retrieval Lab, and Stage C. |
 | **ARCHITECTURE-Retrieval-Runtime-Plane.md** | Canonical adjunct | Five-stage retrieval runtime path, validated defaults, retired flags, minimal config surface. |
 | **gold_resolution_design.md** | Canonical adjunct | Benchmark definition/projection lifecycle and contract validation model. |
-| **ARCHITECTURE-TOC-Structural-Enrichment.md** | Canonical adjunct | TOC enrichment architecture used by Mark III substrate shaping. |
+| **ARCHITECTURE-TOC-Structural-Enrichment.md** | Historical in place | Mark III TOC enrichment for reproducing archived runs. |
 | **SPEC-Controller-V0-Operators.md** | Canonical adjunct | Controller v0 contract and operator policy, with implementation notes. |
 | **occupancy_vertical_slice_v1.md** | Active correction | Source-grounded 2024 occupancy rule and first runtime slice. |
 | **occupancy_vertical_slice_v0.md** | Superseded | Historical draft with unsupported ally-prone allowance. |
