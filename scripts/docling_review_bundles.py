@@ -5,7 +5,11 @@ from dataclasses import dataclass
 from hashlib import sha256
 import json
 import re
+from typing import TYPE_CHECKING
 from xml.etree import ElementTree as ET
+
+if TYPE_CHECKING:
+    from docling_core.types.doc import BoundingBox
 
 
 MARKDOWN_HEADING = re.compile(r"^ {0,3}#{1,6} +")
@@ -67,43 +71,43 @@ class Page:
 class NativeText:
     sequence: int
     parent: str
-    box: dict
+    box: "BoundingBox"
 
 
-def native_text(doc):
+def native_text(texts):
     positions = defaultdict(list)
     headings = set()
     seams = []
     positions_by_page = Counter()
-    for obj in doc["texts"]:
-        label, spans, text = obj["label"], obj["prov"], obj["text"]
-        parent = (obj.get("parent") or {}).get("$ref")
+    for obj in texts:
+        label, spans, text = obj.label, obj.prov, obj.text
+        parent = obj.parent.cref if obj.parent else None
         if label in {"page_header", "page_footer"}:
             continue
         for span in spans:
-            page, (left, right) = span["page_no"], span["charspan"]
+            page, (left, right) = span.page_no, span.charspan
             positions_by_page[page] += 1
             if label == "text" and parent:
                 positions[page, text[left:right]].append(
-                    NativeText(positions_by_page[page], parent, span["bbox"])
+                    NativeText(positions_by_page[page], parent, span.bbox)
                 )
             if label == "section_header" and left == 0 and right == len(text):
                 headings.add((page, text))
         if label == "text" and parent and len(spans) == 2:
             a, b = spans
-            first, last = a["charspan"], b["charspan"]
-            if (b["page_no"] == a["page_no"] + 1 and first[0] == 0
+            first, last = a.charspan, b.charspan
+            if (b.page_no == a.page_no + 1 and first[0] == 0
                     and 0 < first[1] <= last[0] < last[1] == len(text)
                     and not text[first[1]:last[0]].strip()):
-                seams.append((a["page_no"], text[:first[1]], text[last[0]:]))
+                seams.append((a.page_no, text[:first[1]], text[last[0]:]))
     return positions, headings, seams
 
 
 def adjacent(before, after):
     a, b = before.box, after.box
     return (after.sequence == before.sequence + 1 and after.parent == before.parent
-            and a["coord_origin"] == b["coord_origin"] == "BOTTOMLEFT"
-            and abs(a["l"] - b["l"]) <= 12 and 0 <= a["b"] - b["t"] <= 24)
+            and a.coord_origin == b.coord_origin == "BOTTOMLEFT"
+            and abs(a.l - b.l) <= 12 and 0 <= a.b - b.t <= 24)
 
 
 def bundle(kind, owner, primary, context):
@@ -305,9 +309,9 @@ def local_bundles(page, positions, native_headings, tails, class_rows, class_cla
                              [clause, *candidates[0][1]])
 
 
-def build_review_manifest(packets, citations, doc):
+def build_review_manifest(packets, citations, texts):
     pages = {packet["pdf_page"]: Page(packet, citations[str(packet["pdf_page"])]) for packet in packets}
-    positions, headings, seams = native_text(doc)
+    positions, headings, seams = native_text(texts)
     carried = list(continuation_bundles(pages, positions, seams))
     tails = {(p["pdf_page"], p["line"]): entry["primary"] for entry in carried if entry["kind"] == "paragraph_seam"
              for p in entry["context"] if p["role"] == "native_paragraph_prefix"}
