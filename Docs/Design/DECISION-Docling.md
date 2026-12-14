@@ -1,0 +1,43 @@
+# Why RulesIngestion starts with Docling
+
+**Decision · 2026-12-13 · Retain the verified Docling export as the SRD control.** Qualify hierarchy settings separately. No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
+
+The job is to give Buddy the right passage with its governing context and a verifiable citation. A beautifully rendered paragraph attributed to the wrong creature fails. A correct cell with its unit or exception missing fails too.
+
+[Capability survey and 364-page experiment](../Research/Docling-SRD/README.md) · [Source workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md) · [Cross-project roadmap](https://github.com/Drakosfire/DungeonOverMind/blob/0cba0bcc8502d5c0de5b787a049d92702e560758/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md)
+
+## Why this choice
+
+| Need | Evidence supporting Docling | Remaining risk |
+|---|---|---|
+| Revisit a claim without paying to extract a book again | One structured snapshot supports traversal, page views, HTML grids and offline experiments. We tested heading assignment against all 364 pages without rerunning layout. | Some signals live only in the PDF or transient parser state. Keep the original. |
+| Audit where a fact came from | Item references, bounding boxes and multiple page locations let us distinguish a continuation from its earlier owner. | References are local to an export. Printed numbers and physical pages can disagree. |
+| Preserve rule structure | The adapter carried 244 ordinary grids through HTML. Traversing pictures exposed 3,235 nested text items. | Six one-cell grids needed separate handling. A preserved grid can still disagree with print. |
+| Minimize custom parsing | Layout, reading order, table recognition, OCR and optional heading analysis already exist upstream. Local processing permits replay without a hosted extraction service. | The source can contain role errors, ambiguous headings and incorrect order. Native features need qualification. |
+| Keep iteration fast | Reading and traversing the saved book took 1.802 s on the test host. We can test projections against immutable evidence. | Producing the existing packets took 224.465 s. Measure our own serialization before blaming conversion. |
+
+The earlier 12-page comparison recovered 286/336 claims with the thin adapter versus 256/336 through Mark III. Both used Docling. This supports the simpler projection and says nothing about which PDF converter would win. No competing converter has won or lost a matched trial here.
+
+## Division of responsibility
+
+1. **Docling** reads the PDF, recognizes regions, orders items and supplies text, grids, relationships and locations. Prefer an existing setting, serializer or parser API when it fits.
+2. **RulesIngestion** retains the source and versioned native export, binds citations, exposes explicit uncertainty and verifies that consumer packets preserve the evidence. Keep inferred scope separate from observed text. Never move a quote to its owner's page.
+3. **Buddy** retrieves and presents evidence. Evaluate citation correctness and complete support at that boundary. Evaluate deterministic execution separately.
+
+Preserve the PDF hash, edition, native JSON hash, package and model revisions, options, run environment and page mapping. Archive compact outline and style evidence where needed. Keep derived levels in a sidecar keyed by export hash and item reference while testing. Markdown and HTML are views. Regenerate them from the saved evidence.
+
+**Escalation order** — inspect the native object, check the projection, try an upstream option, then test a narrowly scoped supplement. Only compare full replacements for a measured gap that survives those steps. Keep new parsers, custom layout models and book-specific fixes out of the critical path.
+
+## What would displace it
+
+Apply the same burden of proof to a new version, a different PDF backend or a replacement converter, scoped to the stages changed.
+
+1. **Freeze the comparison.** Use the identical source bytes, page ranges and page numbering. Pin dependencies, models, options, hardware, concurrency and scoring. For a converter comparison run both from PDF. For a serializer comparison give both the same saved export. Label cold conversion, warm replay and downstream retrieval separately.
+2. **Prove evidence can be audited.** Require a reusable structured artifact with traceable text, page and region locators, order, nested content, headings, table cells and spans, captions and notes. Equivalent representations qualify. Map every scored quote back to print. Flag missing or uncertain evidence. Reject silent loss, invented text, wrong-page attribution or new wrong owners on protected cases.
+3. **Prove usefulness.** Compare both the native output and the exact packets Buddy receives. Preserve known-good citations, joins, creature boundaries, rows and governing clauses. Report correct, wrong, missing and unresolved owners separately. Run frozen retrieval questions with ranking and downstream settings fixed. Count supported groups and fully supported questions. Keep Writer out.
+4. **Challenge the apparent win.** Freeze both arms before independent reviewers inventory fresh PDF material without seeing outputs. Include dense columns, repeated titles, fields mistaken for headings, page breaks, tables with notes, pictures and ordinary prose. Report paired gains and losses by layout, including silent omissions and review minutes. Prior SRD cases are regression evidence. If untouched material is unavailable, leave blind qualification open.
+5. **Price the result.** Repeat on the same host. Report wall time, throughput, page p50/p95, peak memory, storage, retries, human repair time and any service cost. Include adapter maintenance, model availability, licensing, data custody and migration effort. A faster conversion that needs more corrections may cost more overall.
+
+**Switch** when the challenger passes the evidence and blind checks and reliably improves correct support, or ties quality and materially reduces end-to-end time or operating cost. Define material improvement and acceptable resource tradeoffs before running the trial. Correctness comes first, performance second. Keep the incumbent on a tie or inconclusive evidence. If only one layout benefits, qualify a bounded supplement with a measurable routing signal and compare its combined cost.
+
+Record the decision here with the frozen inputs, per-case deltas, receipts and remaining limitations. Reopen on a reproducible source failure, upstream change affecting evidence, or a measured operational bottleneck. Prove the SRD use case before expanding scope. A second book is a later portability test.

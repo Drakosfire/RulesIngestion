@@ -18,6 +18,8 @@ Current policy note (2026-03): NextPlaid/GTE is retained as a profile-gated firs
 
 ## SRD rules ingestion
 
+Start with [why we use Docling and what would replace it](DECISION-Docling.md) and the [364-page capability survey](../Research/Docling-SRD/README.md).
+
 The [SRD rules ingestion roadmap](../Roadmaps/ROADMAP-SRD-Rules-Ingestion.md) tracks source validation, the whole-book diagnostic and graph acceptance.
 
 ## Planning ingestion for another ruleset

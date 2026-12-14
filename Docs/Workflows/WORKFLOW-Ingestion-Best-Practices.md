@@ -1,5 +1,7 @@
 # Docling source preparation
 
+Before changing converter versions or enabling heading analysis, follow the [Docling decision and replacement test](../Design/DECISION-Docling.md). The [SRD replay](../Research/Docling-SRD/README.md) shows how heading depth affects the packet adapter.
+
 Use native Docling serialization for new rules-graph packets. Store the book, Docling JSON and run artifacts under the project’s corpus directory. Keep the structured export for page provenance and geometry.
 
 1. Reuse verified Docling JSON for the same PDF and edition. For a new PDF, save Docling's structured JSON using its JSON export.
