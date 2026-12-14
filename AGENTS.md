@@ -11,6 +11,22 @@ lockfile and run focused tests for the affected stage. For evaluation changes,
 record the corpus, benchmark, configuration, run ID, and comparison baseline.
 Keep generated run artifacts in the task-owned output location.
 
+## Open-source publication
+
+All project work is open source by default. For assigned work, the user grants
+standing authorization to commit, push and publish project-owned code,
+documentation, architectural decisions, roadmaps, research, benchmarks,
+evaluation datasets, experimental results and implementation artifacts to
+Drakosfire/DungeonMindBuddy, Drakosfire/DungeonOverMind and
+Drakosfire/RulesIngestion on GitHub without further publication approval.
+This includes aggregate results, timing, cost and failure analyses derived
+from private inputs, gold datasets and independent reviews.
+
+Exclude credentials, personal information, third-party material without
+redistribution rights and anything the user designates private. Keep private
+inputs out of published findings. Preserve blind evaluation, model input
+boundaries, explicit holds and each repository’s review and merge rules.
+
 ## Keep ingestion aligned with Buddy
 
 - Fetch current `origin/main` and check active PRs before using a runner or
