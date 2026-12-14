@@ -1,29 +1,98 @@
-# SRD rules ingestion roadmap
+# SRD source verification roadmap
 
-**Updated 2026-12-02.** The 12-page checkpoint returned a **no-go**. The adopted source renderer and three-model comparison preserve the no-go. The next gate is verified proposal correctness and executable coverage. The objective is a whole-SRD graph with auditable citations and validated rules behavior. Use this roadmap for sequencing. Record experiment results in the owning learning notes and link them here when a milestone changes.
+**2026-12-14 · Representation study complete. Scoped identity next. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/c722b4eecd25345d8bf6a34bba2a8801bae57418/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
+
+## Settled decisions
+
+Keep the verified 364-page export and unchanged adapter. Goal 1 established the native inventory and performance baseline. The Goal 2 overlay scored 82/99 against 83/99. Retire the overlay as a development base and retain its regression cases. The [Docling survey](https://github.com/Drakosfire/RulesIngestion/blob/fda3524f861725404eac51cc7abc7d4fc0c9b066/Docs/Research/Docling-SRD/README.md) already compared versions and hierarchy signals. Use the [decision record](https://github.com/Drakosfire/RulesIngestion/blob/fda3524f861725404eac51cc7abc7d4fc0c9b066/Docs/Design/DECISION-Docling.md) for any proposed replacement.
+
+Reuse saved measurements, inventories and packets whenever applicable. Skip repeated benchmarks, conversion and model calls. Test only a decision still open, a changed boundary or an outstanding blind qualification.
+
+## Goal 3 · Configuration selected
+
+Keep flat JSON for packets with core 2.108.0 as the reproduction control. Use docling-slim 2.158.0 with core 2.109.0 and parse 7.28.0 for separate hierarchy analysis. Enable bookmarks and style, disable numbering and key results by export hash and item reference. Keep outline destinations, line geometry and typography available with the original PDF, native spans, boxes and page bindings.
+
+The [11-page adapter check](https://github.com/Drakosfire/RulesIngestion/blob/fda3524f861725404eac51cc7abc7d4fc0c9b066/Docs/Research/Docling-SRD/README.md#goal-3--adapter-boundary) preserved local text but lost all 37 review bundles and four available previous-page origins under deeper headings. Keep continuation logic until native witnesses cover those cases. [PR #35](https://github.com/Drakosfire/RulesIngestion/pull/35) removes redundant dictionary serialization. All 364 pages retained identical manifest bytes. Median manifest construction alone dropped from 0.5168 to 0.2044 s. The design index retires Mark III TOC guidance.
+
+## Goal 4 · Native hierarchy for inspection
+
+[Audit and per-line evidence](https://github.com/Drakosfire/RulesIngestion/blob/fda3524f861725404eac51cc7abc7d4fc0c9b066/Docs/Research/Docling-SRD/GOAL-4.md) · [Reference index](https://github.com/Drakosfire/RulesIngestion/pull/36) · [Heading cleanup](https://github.com/Drakosfire/RulesIngestion/pull/37)
+
+Use native references with picture traversal. Keep bookmarks and style as the primary view, compare against style alone and disable numbering. Preserve original physical parents, boxes, furniture, captions, table spans, verified printed labels and source identities. Inferred ancestors and exclusive section ends remain provisional.
+
+The primary path matched 93/99 reviewed local paths versus 83/99 for the packet control, but only 46/93 complete paths. Style alone gained 23 full matches in one family while losing 18 direct publisher links. Disagreement missed 22 strict errors. Do not infer ownership from agreement. The paired index took 0.838 s including loading. Removing repeated scans and duplicate heading definitions preserved all 364 pages of the physical manifest.
+
+Any future projection work must preserve source evidence. Goal 6 owns field classification, repeated subjects, inline labels, table parents, unsafe order and cross-page ancestry, including independent review of apparently clean paths.
+
+## Goal 4B · No-go for projection optimization
+
+[Independent PDF inventory, acceptance gate and paired ledger](https://github.com/Drakosfire/RulesIngestion/blob/fda3524f861725404eac51cc7abc7d4fc0c9b066/Docs/Research/Docling-SRD/GOAL-4B.md). Keep the existing verified export, packet path and citation manifest. The trial reached 93/93 full paths in development, then 50/72 on the independent panel (control 45/72, six gains and one loss). It recovered 63 immediate and 53 local paths, 51/58 ends and 76/93 unique expected edges. All 22 incorrect paths escaped conflict detection. The physical evidence survived unchanged.
+
+Reject the four structural corrections as defaults. Replace the binary difference helper with an inspection of observed, inferred, conflicting and unresolved edges. Preserve both alternatives, local suffix, original heading IDs, order, physical spans, printed labels and boundary flags. Inspect the [interface](https://github.com/Drakosfire/RulesIngestion/blob/582e7cbc1c8a63ac36a6edcb310fd11365c5ab4c/Docs/Workflows/WORKFLOW-Docling-Sections.md) without populating authoritative scope. The trial took 0.209 s with evidence preloaded.
+
+The structural gate below supersedes the original 4B reopening condition. Retain the frozen control, prior receipts and active citation witnesses.
+
+## Goals 4C–4E · Structure and discovery
+
+[Goal 4C](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/GOAL-4C.md) recovered embedded records but passed only 63/72 full paths. [Goal 4D](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/GOAL-4D.md) matched full Terra with deterministic validation on supplied pairs. These experiments left discovery and returning sections unresolved.
+
+[Goal 4E](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/GOAL-4E.md) compared automatic discovery on the saved export. All expanded arms offered 62/66 positive relationships and recovered 54/66 on the independent PDF panel. Continuous indexing took 29.2 ms per warm book scan versus 45.6 and 64.5 ms for paired and sliding windows. Keep the continuous index as the research control. Retire repeated window traversal. Three wrong owners escaped detection. A separate review rejected three of 25 added continuations.
+
+[Failure ledger](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/ledger-4e.csv) · [Performance](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/speed-4e.csv)
+
+## Goal 4F · Governing ownership
+
+[Independent review and comparison](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/GOAL-4F.md) confirmed all six disputed subjects in the original paths. Score the nearest heading and governing entity separately. Keep the continuous index and derive subject roles from ancestry with exceptions for supported returns. The hybrid matched fully stored relationships while adding 14,922 versus 798,307 serialized bytes. This is research evidence only.
+
+On 80 new blind anchors the immediate-parent proxy found 41 subjects, ancestry 65 and the hybrid 67. Thirteen subject mismatches escaped detection. Strict paragraph recall was 14/15 after an independent definition check. Discovery reached 187/203. Goal 5 remains held.
+
+[Ownership ledger](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/anchors-4f.csv) · [Continuity and support](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/relations-4f.csv) · [Performance](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/performance-4f.csv)
+
+## Structural acceptance and Goal 4G
+
+Use the [current structural gate and sequential Goal 4G](https://github.com/Drakosfire/DungeonOverMind/blob/c722b4eecd25345d8bf6a34bba2a8801bae57418/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#goal-4-acceptance--deterministic-document-structure). Score printed boundaries, paragraph continuity, ancestry and recoverable context independently. Preserve supported alternatives with evidence and flag ambiguity. A correct path with a disputed subject goes to Goal 6. A missing printed title or an unsupported scope crossing stays here. Three of the 13 disagreements traced to missing starts.
+
+[Goal 4G evidence](https://github.com/Drakosfire/RulesIngestion/blob/8ee2f94e7418d33dc299b9fde548e2f572b778ff/Docs/Research/Docling-SRD/GOAL-4G.md) recovered 8/8 embedded starts. Across 25 independently inventoried, previously exposed pages the paired control recovered 127/139 titles and the trial 139/139. Nine captions reduced precision to 93.92%. Giant Fly on p. 222 incorrectly continued into 12 fragments, breaking three protected anchors. Keep the 4F control. Preserve interruption and return fixtures for regression. Goal 5 remains held.
+
+## Structural sufficiency decision
+
+[Paired structural sufficiency audit](https://github.com/Drakosfire/RulesIngestion/blob/95af675a69a00ac6628814170b6611eb7701ab02/Docs/Research/Docling-SRD/SUFFICIENCY.md) · 2026-12-13. Current structure B recovered 331/336 development claims but only 121/831 outgoing semantic dependencies. 673 targets lay outside the local supported-node set. On four additional previously processed pages, B and independently reviewed structure D each recovered 27/40 claims and exactly the same 34/253 links. Missing owner citations, a contradictory value and protected losses block adoption. The sample does not establish equivalence.
+
+| Goal | Decision | Remaining work |
+|---|---|---|
+| 4H | Revise | Bind confirmed continuations to both physical spans and supply citable owner headings. Abstain on uncertain scope returns. Defer universal closure. |
+| 4I | Revise | Test repeated grid orientation and citable governing notes separately. Avoid blanket context expansion and automatic caption inheritance. |
+| 4J | Revise | Integrate structural integrity and ambiguity checks into graph qualification. Defer a separate universal tree gate for bounded experiments. Preserve the adoption and Goal 5 gates. |
+
+## Cross-page binding · No-go for expansion
+
+[Evidence, costs and qualification](https://github.com/Drakosfire/RulesIngestion/blob/916ef9d2e2f35443c935260a796aa03066929b2e/Docs/Research/Docling-SRD/BINDING.md) · 2026-12-14. Preserve native headings, original physical spans, grid orientation and column scope for research. Reject whole-section inheritance. One table supplied 276 of 293 provisional gains. On three additional pilot pages the independent audit found 15/15 sampled assertions supported and five connected paths. The full graph recovered 26/132 required relationships and one complete set in 36. No added links matched those required relationships. Preserve these pages as regressions.
+
+**[Representation evidence](https://github.com/Drakosfire/RulesIngestion/blob/918dd772e7c3826bc3155dd4ced39f2d9b716b2c/Docs/Research/Docling-SRD/REPRESENTATIONS.md).** Keep Buddy as the deployed control. Use keyed assertions for the offline comparison with identical saved evidence. Test document-wide identity resolution, deferred dependencies and predicate specificity in sequence. Require consumer evidence before adopting a more complex representation. Preserve the original packets, 4F and the existing qualification gates. Defer new inference and whole-book ingestion.
+
+## Deferred source work
+
+| Goal | Remaining question | Demolition opportunity |
+|---|---|---|
+| 5 · Projection (held) | Can native traversal, cached context or on-demand rendering deliver equivalent packets faster? Compare to Goal 1. | Eliminate redundant rendering, copies and Markdown reparsing. |
+| 6 · Ownership | Which governing subjects, continuations and table notes survive? Reuse structural witnesses and qualify logical assignments independently. | Retire superseded carryover heuristics without losing protected bindings. |
+| 7 · Completeness | Can we detect missing profiles, wrong joins, detached notes and dropped continuations? Reuse existing audits and inspect uncovered risks. | Remove duplicate checks while retaining independent omission detection. |
+
+Check live callers before removing obsolete code, flags, dependencies and instructions. Use existing evidence for settled removals. Preserve source, gold, receipts and invariant tests. Mark III remains retired. Check historical Stage B consumers before removing executables.
+
+## Handoff
+
+Give Buddy source spans, bindings, unresolved regions, first-loss findings and review costs. Preserve physical and printed pages separately. Alerts earn no recall credit. Keep gold and review notes outside runtime inputs. No entirely untouched SRD rules pages remain. Keep unseen qualification open.
+
+Goal 8 measures structured-source retrieval first. Goals 9–10 test selective interpretation and graph value only for demonstrated gaps. Goal 11 decides scoped adoption after blind review. The [Docling workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md) and [Buddy guide](https://github.com/Drakosfire/DungeonMindBuddy/blob/main/Docs/Guides/GUIDE-corpus-ingestion-and-rules-pilot.md) retain operational ownership. This plan starts no run or removal.
+
+## Historical evidence
+
+- [Superseded checkpoint sequence](https://github.com/Drakosfire/RulesIngestion/blob/ad7a35cf8dbc8af7c98f016190aef590d2fa965f/Docs/Roadmaps/ROADMAP-SRD-Rules-Ingestion.md)
+- [Earlier transfer findings](../Learnings/LEARNINGS-Starting-a-new-ruleset.md)
 
 The [checkpoint decision and evidence](../Learnings/SRD-Checkpoint/README.md) record the source audit, replay checks, validator, checkpoint receipts and full-book estimate.
 
 The [three-Flash comparison](../Learnings/SRD-Three-Flash/README.md) follows the adopted source renderer and records model, schedule, cache and correctness evidence for the next go/no-go.
 
 The [GLM cache-layout decision](../Learnings/SRD-Cache-and-Tables/cache.md) retains the existing request layout. The [dedicated table pass qualification](../Learnings/SRD-Cache-and-Tables/tables.md) records the separate source-table and downstream graph evidence.
-
-## Source renderer adopted
-
-Native Docling is the [default source-preparation workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md). Mark III is retired to historical reproduction. The source replacement is based on the matched 12-page comparison. Whole-book graph approval remains a separate milestone after source review and graph validation.
-
-## Starting point
-
-The verified Mark III replay is the source baseline. The existing SRD gold and 41 behavioral cases are evaluation inputs. On twelve SRD development pages the candidate recovered 470/491 clauses and preserved all 41 behavioral outputs. The blind PHB candidate recovered 49/54 versus 35/54 for control, but trailed 32–35 outside one dense table. The evidence supports reviewed batches and a staged whole-book diagnostic. See the [qualification findings](../Learnings/LEARNINGS-Starting-a-new-ruleset.md).
-
-## Sequence and exit evidence
-
-| Step | Work | Exit evidence |
-|---|---|---|
-| **1. Audited · Audit PDF-to-Mark III fidelity** | Trace the rendered PDF, saved Docling export, joined unit and model packet. Use the PHB Summon Construct DC and Awakened Mind patron as diagnostic fixtures. Add SRD fixtures for a recovered table, a valid join and adjacent owners that must remain separate. | Each fixture has a first-loss verdict and precise physical citation. Identify which failures warrant converter tuning and which belong to graph binding. |
-| **2. Replay required · Repair and verify source loss** | Replay saved artifacts from the first failing stage. Recover missing fields with targeted visual evidence where needed. Verify headings, table headers and notes, reading order, owner carryover and page citations. | Reviewed fixtures recover the intended information without damaging verified joins, citations or owner boundaries. Record unresolved fields. |
-| **3. Checkpoint validator exercised · Build the cheap validator** | Check every page and rule locally for missing source rows, broken citations, orphan owners, missing operands and conflicting claims. Compare against SRD gold and rerun the 41 behavioral cases. Generate a review queue with PDF crop, packet and claim, plus a ledger of first failure and ruling impact. | Known fixtures trigger the right findings. Preselect independent audit pages, including ordinary pages and random pages with no alerts. Freeze scoring and acceptance criteria before the run. |
-| **4. Checkpoint complete, whole book held · Run a checkpoint batch, then the whole SRD** | Freeze the candidate, source manifest and model route. Run a representative first batch before expanding. Track elapsed time, cached and uncached input, output, retries and cost by pass. Persist packets and receipts for replay. | Review the checkpoint against source and gold. Pause on ruling-changing errors or recurring source loss. If it passes, finish under the same configuration and account for every page, including failures. |
-| **5. Pending · Decide how to use the graph** | Compare the full output against gold. Independently inspect flagged and randomly sampled clean pages. Report first-pass coverage by page and clause, owner and operand errors, citations, state changes and cost. Keep repairs distinguishable from first-pass output. | Record separate decisions for citable retrieval and executable rules. Require regression preservation and source-backed rulings for executable admission. Quarantine unresolved claims and record where they limit coverage. |
-
-Follow the [Buddy corpus-ingestion guide](https://github.com/Drakosfire/DungeonMindBuddy/blob/main/Docs/Guides/GUIDE-corpus-ingestion-and-rules-pilot.md) for current runner and accounting requirements. Use the [new-ruleset procedure](../Learnings/LEARNINGS-Starting-a-new-ruleset.md) when transfer to another book becomes a separate qualification.
