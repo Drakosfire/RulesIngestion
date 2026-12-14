@@ -1,18 +1,30 @@
 # SRD source verification roadmap
 
-**2026-12-13 · Paused.** See the [cross-repository roadmap proposal](https://github.com/Drakosfire/DungeonOverMind/blob/c581dd86889a77324ff332e30324a9833625fe25/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md) for sequencing and acceptance criteria. This page owns source work in RulesIngestion. It replaces the December 2 checkpoint sequence. Execution is a separate qualification. The generated graph remains unqualified for authoritative retrieval.
+**2026-12-13 · Paused before Goal 3.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/12c42831e3792640be411d9c940d13ccadadd42d/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
 
-## Next proposed work
+## Settled decisions
 
-1. Reuse the verified 364-page Docling export. Pin source version, PDF and export digests and adapter revision. Distinguish physical and printed pages. Begin offline without OCR or model calls.
-2. Enumerate headings, prose, nested picture content, table headers, spans, notes, formulas and repeated fields independently of model output. Check sampled regions against the PDF, including pages without alerts. Track omissions in the export separately.
-3. Build logical regions across columns and pages. Retain each fragment on its physical page. Attach a governing witness for every inherited heading, owner or table context. Hold ambiguous links for review.
-4. Test detection before repair. Remove a profile while retaining its actions, detach a note, swap adjacent owners and drop a continuation. Require precise findings and verify intact controls. Freeze before independent confirmation.
-5. Reconcile the ledger to the export and hand Buddy the source, bindings, unresolved spans and review queue. Report coverage by layout, first loss, missed alerts, false alarms and reviewer minutes. Decide separately whether to scale an isolated diagnostic.
+Keep the verified 364-page export and unchanged adapter. Goal 1 established the native inventory and performance baseline. The Goal 2 overlay scored 82/99 against 83/99. Retire the overlay as a development base and retain its regression cases. The [Docling survey](https://github.com/Drakosfire/RulesIngestion/blob/e2d0cede38670ae1e5132fa9318402e83ae23476/Docs/Research/Docling-SRD/README.md) already compared versions and hierarchy signals. Use the [decision record](https://github.com/Drakosfire/RulesIngestion/blob/e2d0cede38670ae1e5132fa9318402e83ae23476/Docs/Design/DECISION-Docling.md) for any proposed replacement.
 
-Each ledger entry should identify region and field, original spans, representation or exclusion reason, unresolved context and first failing stage. Separate raw results from repairs. An alert earns no recall credit. Keep gold and reviewer notes outside runtime inputs. Avoid per-book and per-question recovery logic.
+Reuse saved measurements, inventories and packets whenever applicable. Skip repeated benchmarks, conversion and model calls. Test only a decision still open, a changed boundary or an outstanding blind qualification.
 
-The [Docling workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md) describes today's adapter. Physical review bundles support inspection but cannot prove completeness. Mark III remains retired. The [Buddy guide](https://github.com/Drakosfire/DungeonMindBuddy/blob/main/Docs/Guides/GUIDE-corpus-ingestion-and-rules-pilot.md) owns runner settings. Terra is the latest comparison baseline. Provider defaults and permissions remain unchanged.
+## Next source work
+
+| Goal | Remaining question | Demolition opportunity |
+|---|---|---|
+| 3 · Docling configuration | Where do bookmarks plus style change the correct subject, and do deeper headings bypass literal `## ` checks in the adapter? Trace changed examples to citations. | Drop redundant configuration trials and superseded guidance. |
+| 4 · Hierarchy | Which titles, fields, parent paths and boundaries can native evidence establish? Preserve uncertainty and source witnesses. | Remove duplicate inference where upstream functionality covers it. |
+| 5 · Projection | Can native traversal, cached context or on-demand rendering deliver equivalent packets faster? Compare to Goal 1. | Eliminate redundant rendering, copies and Markdown reparsing. |
+| 6 · Ownership | Which governing subjects, continuations and table notes survive? Reuse reviewed controls and combine fresh blind hierarchy and ownership review. | Retire superseded carryover heuristics without losing protected bindings. |
+| 7 · Completeness | Can we detect missing profiles, wrong joins, detached notes and dropped continuations? Reuse existing audits and inspect uncovered risks. | Remove duplicate checks while retaining independent omission detection. |
+
+Check live callers before removing obsolete code, flags, dependencies and instructions. Use existing evidence for settled removals. Preserve source, gold, receipts and invariant tests. Mark III remains retired. Check historical Stage B consumers before removing executables.
+
+## Handoff
+
+Give Buddy source spans, bindings, unresolved regions, first-loss findings and review costs. Preserve physical and printed pages separately. Alerts earn no recall credit. Keep gold and review notes outside runtime inputs. No entirely untouched SRD rules pages remain. Keep unseen qualification open.
+
+Goal 8 measures structured-source retrieval first. Goals 9–10 test selective interpretation and graph value only for demonstrated gaps. Goal 11 decides scoped adoption after blind review. The [Docling workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md) and [Buddy guide](https://github.com/Drakosfire/DungeonMindBuddy/blob/main/Docs/Guides/GUIDE-corpus-ingestion-and-rules-pilot.md) retain operational ownership. This plan starts no run or removal.
 
 ## Historical evidence
 
