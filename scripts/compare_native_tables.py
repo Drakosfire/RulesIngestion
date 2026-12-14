@@ -10,7 +10,7 @@ from extraction.native_evidence import construct
 
 def normalize(text):
     text = unicodedata.normalize("NFKC", text).translate(str.maketrans("—–’", "--'"))
-    return "".join(text.casefold().split())
+    return " ".join(text.casefold().split())
 
 
 def signature(title, header, values):

@@ -42,6 +42,12 @@ def fields(items, row, header, domains):
             return None
         # Reject misplaced columns instead of shifting surviving values left.
         distances = [abs(items[h]["box"]["l"] - box["l"]) for h in header]
+        axis = [items[h]["box"]["l"] for h in header]
+        if any(a >= b for a, b in zip(axis, axis[1:])):
+            return None
+        if (box["l"] < axis[0] - (axis[1]-axis[0])/2
+                or box["l"] > axis[-1] + (axis[-1]-axis[-2])/2):
+            return None
         if distances.index(min(distances)) != i or distances.count(min(distances)) > 1:
             return None
         spans.append((key, 0, len(items[key]["text"])))
@@ -133,7 +139,10 @@ def candidates(index):
                     matches = result.get(last, {})
                     if matches.get("rows") and matches["rows"][-1][-1][0] == prev_key:
                         h = last
-                if not h or (prev_key != h and h not in result):
+                if not h:
+                    continue
+                if prev_key != h and (not result.get(h, {}).get("rows")
+                                      or result[h]["rows"][-1][-1][0] != prev_key):
                     continue
                 name, _ = family(items[h]["text"])
             else:

@@ -57,3 +57,31 @@ def test_page_carryover_needs_adjacent_numbered_siblings():
     assert not data["tables"]["next"]["entries"]
     data["items"]["h2"]["text"] = "Different 2"
     assert "next" not in candidates(data)
+
+
+def test_neighboring_panel_and_intervening_prose():
+    data = fixture()
+    data["items"]["five"]["box"]["l"] = 400
+    assert candidates(data)["h2"]["held"] == [["three", "four", "five"]]
+    data["items"]["grid"] = dict(data["items"]["g"], parent="h2")
+    data["tables"]["grid"] = dict(
+        entries=[], issues=["unresolved_heading"], signature=["Item", "Group", "Key"],
+        holes=[], heading=None, cells=[dict(text=str(n), start_row_offset_idx=n//3,
+                                          start_col_offset_idx=n%3) for n in range(6)])
+    data["pages"][1].append("grid")
+    assert "grid" not in candidates(data)
+    data["items"]["five"]["box"]["l"] = 40
+    data["items"]["prose"] = dict(data["items"]["five"], text="unrelated",
+                                    box=dict(l=1, r=10, t=90, coord_origin="TOPLEFT"))
+    data["pages"][1].insert(-1, "prose")
+    assert "grid" not in candidates(data)
+
+
+def test_numeric_token_boundary():
+    data = fixture()
+    data["table_candidates"] = {}
+    data["tables"]["g"]["cells"][2]["text"] = "11/2"
+    inventory = {"1": [dict(owner="Band 1", headers=["Item", "Group", "Key"],
+                            rows=[["Ring", "Plain", "1 1/2"]])]}
+    result = compare(data, inventory)["1"]
+    assert result["missing"] == result["unmatched"] == 1
