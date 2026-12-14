@@ -6,6 +6,12 @@ The job is to give Buddy the right passage with its governing context and a veri
 
 [Capability survey and 364-page experiment](../Research/Docling-SRD/README.md) · [Source workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md) · [Cross-project roadmap](https://github.com/Drakosfire/DungeonOverMind/blob/0cba0bcc8502d5c0de5b787a049d92702e560758/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md)
 
+## Goal 4 decision · Native references for inspection
+
+Use [the read-only section index](https://github.com/Drakosfire/RulesIngestion/blob/39ae748f8359d0ab1998698bd6d9fb89ba0c7995/Docs/Workflows/WORKFLOW-Docling-Sections.md) over the verified document with picture traversal. Keep the Goal 3 bookmarks-plus-style levels as the primary suggestion and style alone as a conflict check. Keep numbering off. Retain both sets by snapshot digest. The document supplies physical parents, captions, cells and every provenance span. The index supplies candidate heading IDs and exclusive ends. Preserve explicit printed page labels separately and leave missing labels unknown.
+
+[The development audit](../Research/Docling-SRD/GOAL-4.md) recovered 93/99 local paths but only 46/93 full paths. Style alone reached 69/93 through one cluster and lost 18 direct publisher links. Neither qualifies as an owner. Keep current packets. The measured paired reference pass took 0.838 s including input loading. [PR #37](https://github.com/Drakosfire/RulesIngestion/pull/37) removes repeated physical heading searches and duplicate terminology while preserving the control manifest. Goal 5 owns rendering costs. Goal 6 owns unsafe ancestry and independent review.
+
 ## Goal 3 decision · Keep packet and hierarchy inputs separate
 
 **Packet control.** Reuse the verified flat SRD JSON and the Goal 1 serializer with docling-core 2.108.0, picture traversal and HTML tables for exact reproduction. Keep the workflow’s current CLI version distinct from the historical control. The adapter relies on level-one Markdown headings for scope and copied origins. Feeding the deeper hierarchy directly to it erased all 37 review bundles on the targeted pages. Keep the source unchanged.
