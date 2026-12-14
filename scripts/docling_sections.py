@@ -6,8 +6,21 @@ levels for that snapshot. Keep the document unchanged while its index is in use.
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from typing import Literal
 
 from docling_core.types.doc import ContentLayer, DoclingDocument, RefItem, SectionHeaderItem, TitleItem
+
+
+@dataclass(frozen=True)
+class PathReview:
+    """A path diagnostic, never an authorization to inherit a rule."""
+
+    state: Literal["observed", "inferred", "conflicting", "unresolved"]
+    local: tuple[str, ...]
+    candidate: tuple[str, ...]
+    alternate: tuple[str, ...]
+    observations: tuple[tuple[str, str], ...]
+    boundary_conflict: bool
 
 
 @dataclass(frozen=True)
@@ -34,13 +47,50 @@ class SectionIndex:
             tuple((span, labels.get(span.page_no)) for span in getattr(item, "prov", ())),
         )
 
-    def disagreements(self, other: "SectionIndex") -> set[str]:
-        """Return uncertain paths or boundaries. Agreement does not certify ownership."""
-        if self.document is not other.document:
+    def review(
+        self, ref: str, other: "SectionIndex", *, publisher: Mapping[str, str] | None = None
+    ) -> PathReview:
+        """Report the direct edge and retain the suffix below a disputed ancestor.
+
+        Publisher maps child ID to explicitly verified parent ID. An observed
+        direct edge cannot certify inferred ancestors or the closing boundary.
+        """
+        if other.document is not self.document:
             raise ValueError("Compare levels on the same native document")
-        return {key for key, path in self.ancestors.items() if other.ancestors[key] != path} | {
-            key for key, end in self.stop_before.items() if other.stop_before[key] != end
-        }
+        path, alternate = self.ancestors[ref], other.ancestors[ref]
+        common = 0
+        for left, right in zip(reversed(path), reversed(alternate)):
+            if left != right:
+                break
+            common += 1
+
+        observed = []
+        publisher = publisher or {}
+        conflict = path != alternate
+        for i, child in enumerate((*path, ref)):
+            if child not in publisher:
+                continue
+            parent = publisher[child]
+            if parent not in self.stop_before or parent == child:
+                raise ValueError("Expected a distinct publisher heading from the same document")
+            observed.append((parent, child))
+            if i == 0 or path[i - 1] != parent:
+                conflict = True
+                common = min(common, len(path) - i)
+
+        local = path[len(path) - common:]
+        if conflict:
+            state = "conflicting"
+        elif not path:
+            state = "unresolved"
+        elif ref in publisher:
+            state = "observed"
+        else:
+            state = "inferred"
+        return PathReview(
+            state, local, path, alternate, tuple(observed),
+            self.stop_before.get(ref) != other.stop_before.get(ref),
+        )
 
 
 def section_index(doc: DoclingDocument, levels: Mapping[str, int] | None = None) -> SectionIndex:

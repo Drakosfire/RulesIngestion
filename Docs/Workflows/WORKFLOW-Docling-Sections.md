@@ -9,7 +9,7 @@ from scripts.docling_sections import section_index
 doc = DoclingDocument.load_from_json(source_path)
 primary = section_index(doc, bookmark_style_levels)
 secondary = section_index(doc, style_levels)
-review = primary.disagreements(secondary)
+review = primary.review(native_ref, secondary, publisher=verified_parent_ids)
 item, headings, locations = primary.locate(native_ref, printed=verified_page_labels)
 container = item.parent.resolve(doc) if item.parent else None
 end = primary.stop_before[headings[-1].self_ref] if headings else None
@@ -21,6 +21,8 @@ Each optional levels input maps every body section header's self_ref to its posi
 - stop_before is keyed by heading ID. Its value is the exclusive closing heading in native traversal order, or None for end of document. Group and picture relationships stay on native items.
 - locations retains every native provenance span with its own box and character range. The second value is a supplied verified printed label, otherwise None. Look up furniture by physical page to inspect potential labels. Never infer a printed number from the PDF offset.
 - Inspect native table data, captions and footnotes on the returned object. A missing link stays missing. A paragraph with two locations proves physical continuity within that item. A heading path across a page break only suggests continued scope.
+- verified_parent_ids is optional and maps a child reference to a directly verified publisher heading ID in the same snapshot. Omit ambiguous matches. The review exposes both paths and explicit observations. The direct edge is observed only with a matching witness, inferred from compatible evidence, conflicting on a disputed path, or unresolved without an enclosing heading. A boundary conflict is reported separately.
+- Use review.local to inspect the common suffix below a disputed edge. An empty suffix supports no local context. For a list of disputed IDs, inspect each key in primary.ancestors for a conflicting state or boundary_conflict. Do not populate packet scope from any review state. The Goal 4B panel showed identical wrong paths across both settings.
 - A disagreement flags changed paths or section ends. Both views can propagate a misclassified field, repeated heading or order error. Treat every path as a candidate, including those absent from the review set. Keep these outside authoritative packet generation.
 
 The interface indexes references and boundaries because the hierarchical chunker supplies heading strings and omits some native objects. No chunk text, PDF layout reconstruction, copied table cells or second document tree is needed.

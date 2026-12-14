@@ -24,7 +24,9 @@ def test_identical_labels_keep_distinct_ids_and_exclusive_boundaries():
     assert nested.ancestors[word.self_ref] == (first.self_ref, inner.self_ref)
     assert nested.stop_before[first.self_ref] == nested.stop_before[inner.self_ref] == last.self_ref
     assert nested.stop_before[last.self_ref] is None
-    assert nested.disagreements(flat) == {first.self_ref, inner.self_ref, word.self_ref}
+    assert nested.review(first.self_ref, flat).boundary_conflict
+    assert nested.review(inner.self_ref, flat).state == "conflicting"
+    assert nested.review(word.self_ref, flat).local == (inner.self_ref,)
     assert doc.model_dump() == original
 
 
@@ -58,6 +60,30 @@ def test_reject_incomplete_or_foreign_level_sets_and_cross_document_comparison()
         with pytest.raises(ValueError):
             section_index(doc, levels)
     with pytest.raises(ValueError, match="same native document"):
-        section_index(doc).disagreements(section_index(doc.model_copy(deep=True)))
+        section_index(doc).review(ref, section_index(doc.model_copy(deep=True)))
     with pytest.raises(KeyError):
         section_index(doc).locate("#/texts/7")
+
+
+def test_review_separates_publisher_edges_from_inferred_context():
+    doc = DoclingDocument(name="test")
+    lead = doc.add_text(label="text", text="Opening").self_ref
+    first = doc.add_heading("First").self_ref
+    part = doc.add_heading("Part", level=2).self_ref
+    leaf = doc.add_heading("Leaf", level=3).self_ref
+    body = doc.add_text(label="text", text="Body").self_ref
+    ix = section_index(doc)
+    alt = section_index(doc, {first: 1, part: 1, leaf: 3})
+    assert ix.review(lead, alt).state == "unresolved"
+    assert ix.review(leaf, ix, publisher={leaf: part}).state == "observed"
+    assert ix.review(body, ix).state == "inferred"
+    result = ix.review(body, alt, publisher={leaf: part})
+    assert result.state == "conflicting"
+    assert result.local == (part, leaf)
+    assert result.observations == ((part, leaf),)
+    assert result.candidate == (first, part, leaf)
+    assert result.alternate == (part, leaf)
+    assert ix.review(body, ix, publisher={leaf: first}).local == (leaf,)
+    assert ix.review(body, ix, publisher={body: first}).local == ()
+    with pytest.raises(ValueError):
+        ix.review(body, ix, publisher={body: body})
