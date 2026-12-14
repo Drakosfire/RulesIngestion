@@ -107,3 +107,30 @@ def test_hold_transformed_split_even_when_first_piece_fits():
     item = dict(label="text", text="abc", orig="abbc",
                 prov=[dict(page_no=1, charspan=[0, 2]), dict(page_no=2, charspan=[2, 4])])
     assert all(x["held"] for x in index(doc(item))["items"].values())
+
+
+@pytest.mark.parametrize("kind", ["footnote", "section_header"])
+def test_reject_expanded_split_witness(kind):
+    witness = dict(label=kind, text="fix", orig="ﬁx",
+                   prov=[dict(page_no=1, charspan=[0, 1], bbox=dict(l=0, r=1)),
+                         dict(page_no=1, charspan=[1, 2], bbox=dict(l=0, r=1))])
+    t = table()
+    if kind == "footnote":
+        t["footnotes"] = [{"$ref": "#/texts/0"}]
+        data = doc(witness, dict(label="section_header", text="Stock"), t)
+    else:
+        data = doc(witness, t)
+    src = index(data)
+    assert src["items"]["#/texts/0@0"]["held"]
+    assert not next(iter(src["tables"].values()))["entries"]
+
+
+def test_no_heading_transfer_by_partial_header_or_blank():
+    t = table()
+    t["data"]["table_cells"].extend([cell(2, 0, "X"), cell(2, 1, "Y")])
+    t["data"]["num_rows"] = 3
+    for c in t["data"]["table_cells"][:4]:
+        c["column_header"] = True
+    one, two = index(doc(dict(label="section_header", text="Stock"), table(), t))["tables"].values()
+    assert one["entries"] and not two["entries"]
+    assert not next(iter(index(doc(dict(label="section_header", text=" "), table()))["tables"].values()))["entries"]

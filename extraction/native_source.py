@@ -37,6 +37,10 @@ def overlaps(left, right):
     return bool(a and b and min(a["r"], b["r"]) > max(a["l"], b["l"]))
 
 
+def usable(row):
+    return not row["held"] and bool(row["text"].strip())
+
+
 def build(doc, book, version, export_hash, printed=None):
     if not book or not version or not export_hash:
         raise ValueError("Source identity required")
@@ -63,8 +67,8 @@ def build(doc, book, version, export_hash, printed=None):
         if text and not 0 <= a <= b:
             raise ValueError(f"Invalid character span at {key}")
         parent = item.get("parent", {}).get("$ref")
-        if len(item["prov"]) > 1 and any(
-                end["charspan"][1] > len(text) for end in item["prov"]):
+        if len(item["prov"]) > 1 and (text != item.get("orig", text) or any(
+                end["charspan"][1] > len(text) for end in item["prov"])):
             held = True
         row = dict(page=p, held=held or b > len(text), printed=printed.get(str(p)), span=[a, b], text=text[a:b],
                    box=proof.get("bbox"), container=parent, kind=label)
@@ -85,7 +89,8 @@ def build(doc, book, version, export_hash, printed=None):
         heading = None
         earlier = None
         if prior and items[prior]["container"] == parent:
-            if items[prior]["kind"] in HEADINGS and overlaps(items[prior], row):
+            if (items[prior]["kind"] in HEADINGS and usable(items[prior])
+                    and overlaps(items[prior], row)):
                 heading = prior
             elif prior in tables and tables[prior]["heading"]:
                 earlier = tables[prior]
@@ -104,7 +109,8 @@ def build(doc, book, version, export_hash, printed=None):
         for kind in ("captions", "footnotes", "references"):
             refs = [entry["$ref"] for entry in item.get(kind, [])]
             grid["attachments"][kind] = [k for ref in refs for k in by_ref[ref]]
-            if any(not by_ref[ref] for ref in refs):
+            if any(not by_ref[ref] or any(not usable(items[k]) for k in by_ref[ref])
+                   for ref in refs):
                 grid["issues"].append("missing_" + kind)
         if grid.get("continued_header") and grid["issues"] == ["unresolved_heading"]:
             earlier = tables[grid["continued_header"]]

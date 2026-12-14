@@ -50,7 +50,7 @@ def project(item, previous=None):
              for x in range(width)]
     independent = all(bounds(cells[i])[1] == 1 and bounds(cells[i])[3]-bounds(cells[i])[2] == 1
                       for i in rows[0])
-    if independent and all(s and s.strip() for s in first):
+    if depth <= 1 and independent and all(s and s.strip() for s in first):
         result["signature"] = first
     repeated = (previous and previous.get("signature") and
                 previous["signature"] == result.get("signature"))
