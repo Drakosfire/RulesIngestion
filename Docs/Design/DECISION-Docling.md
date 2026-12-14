@@ -1,10 +1,14 @@
 # Why RulesIngestion starts with Docling
 
-**Decision · 2026-12-13 · Retain the verified Docling export as the SRD control.** **Goal 4E holds Goal 5.** No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
+**Decision · 2026-12-13 · Retain the verified Docling export as the SRD control.** **Goal 4F holds Goal 5.** No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
 
 The job is to give Buddy the right passage with its governing context and a verifiable citation. A beautifully rendered paragraph attributed to the wrong creature fails. A correct cell with its unit or exception missing fails too.
 
 [Capability survey and 364-page experiment](../Research/Docling-SRD/README.md) · [Source workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md) · [Cross-project roadmap](https://github.com/Drakosfire/DungeonOverMind/blob/0cba0bcc8502d5c0de5b787a049d92702e560758/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md)
+
+## Goal 4F decision · Separate parent and subject
+
+[Independent review and typed comparison](../Research/Docling-SRD/GOAL-4F.md) confirmed all six governing subjects were already ancestors. Derive the subject where evidence permits. Keep an override only for supported exceptions. Reject unconditional inheritance, universal materialization and production adoption. The hybrid found 67/80 subjects but silently assigned a Blood Hawk trait to Black Bear. Test a missing-title boundary detector before expanding scope.
 
 ## Goal 4E decision · Keep continuous indexing for research
 
