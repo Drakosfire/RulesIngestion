@@ -1,6 +1,6 @@
 # SRD source verification roadmap
 
-**2026-12-13 · Goal 4E complete. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/59afa5f17154a23127222fb7ea8bc3fb6fda25af/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
+**2026-12-13 · Goal 4F complete. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/e5f241da04024c89599c716e1f71698783007f16/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
 
 ## Settled decisions
 
@@ -34,11 +34,19 @@ Before reopening Goal 5, establish how to close an inset and resume an earlier s
 
 ## Goals 4C–4E · Structure and discovery
 
-[Goal 4C](https://github.com/Drakosfire/RulesIngestion/blob/7ecaf405dfbe4e2cbd347539664fe4ec2f7f445b/Docs/Research/Docling-SRD/GOAL-4C.md) recovered embedded records but passed only 63/72 full paths. [Goal 4D](https://github.com/Drakosfire/RulesIngestion/blob/7ecaf405dfbe4e2cbd347539664fe4ec2f7f445b/Docs/Research/Docling-SRD/GOAL-4D.md) matched full Terra with deterministic validation on supplied pairs. These experiments left discovery and returning sections unresolved.
+[Goal 4C](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/GOAL-4C.md) recovered embedded records but passed only 63/72 full paths. [Goal 4D](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/GOAL-4D.md) matched full Terra with deterministic validation on supplied pairs. These experiments left discovery and returning sections unresolved.
 
-[Goal 4E](https://github.com/Drakosfire/RulesIngestion/blob/7ecaf405dfbe4e2cbd347539664fe4ec2f7f445b/Docs/Research/Docling-SRD/GOAL-4E.md) compared automatic discovery on the saved export. All expanded arms offered 62/66 positive relationships and recovered 54/66 on the independent PDF panel. Continuous indexing took 29.2 ms per warm book scan versus 45.6 and 64.5 ms for paired and sliding windows. Keep the continuous index as the research control. Retire repeated window traversal. Three wrong owners escaped detection. A separate review rejected three of 25 added continuations.
+[Goal 4E](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/GOAL-4E.md) compared automatic discovery on the saved export. All expanded arms offered 62/66 positive relationships and recovered 54/66 on the independent PDF panel. Continuous indexing took 29.2 ms per warm book scan versus 45.6 and 64.5 ms for paired and sliding windows. Keep the continuous index as the research control. Retire repeated window traversal. Three wrong owners escaped detection. A separate review rejected three of 25 added continuations.
 
-Keep Goal 5 held. First test competing predecessors across interrupted paragraphs and distinguish the nearest heading from the governing entity. Preserve the existing packet path. Require fresh source-first verification, including all new links on the qualification sample, before adoption. [Failure ledger](https://github.com/Drakosfire/RulesIngestion/blob/7ecaf405dfbe4e2cbd347539664fe4ec2f7f445b/Docs/Research/Docling-SRD/ledger-4e.csv) · [Performance](https://github.com/Drakosfire/RulesIngestion/blob/7ecaf405dfbe4e2cbd347539664fe4ec2f7f445b/Docs/Research/Docling-SRD/speed-4e.csv)
+[Failure ledger](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/ledger-4e.csv) · [Performance](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/speed-4e.csv)
+
+## Goal 4F · Governing ownership
+
+[Independent review and comparison](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/GOAL-4F.md) confirmed all six disputed subjects in the original paths. Score the nearest heading and governing entity separately. Keep the continuous index and derive subject roles from ancestry with exceptions for supported returns. The hybrid matched fully stored relationships while adding 14,922 versus 798,307 serialized bytes. This is research evidence only.
+
+On 80 new blind anchors the immediate-parent proxy found 41 subjects, ancestry 65 and the hybrid 67. Thirteen subject mismatches escaped detection. Strict paragraph recall was 14/15 after an independent definition check. Discovery reached 187/203. Goal 5 remains held.
+
+Next test whether a new record starts inside a mixed-format item before inheriting the previous owner. Use the Blood Hawk transition on pp. 345–346, true continuations as negative controls and a separate blind panel. Measure both mistaken carryover and unjustified abstentions. [Ownership ledger](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/anchors-4f.csv) · [Continuity and support](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/relations-4f.csv) · [Performance](https://github.com/Drakosfire/RulesIngestion/blob/93165deeee18ffbcf9e080649bfb5f3025399b3c/Docs/Research/Docling-SRD/performance-4f.csv)
 
 ## Deferred source work
 
