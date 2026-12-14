@@ -4,6 +4,8 @@
 
 ## Settled decisions
 
+**Current implementation · [2M consolidation](../Research/Docling-SRD/CONSOLIDATION.md).** Use native evidence construction and retain the source-pinned 4F index. Development parity passed. Graph admission and expansion remain held. Investigate the twelve unbound associations offline first.
+
 Keep the verified 364-page export and unchanged adapter. Goal 1 established the native inventory and performance baseline. The Goal 2 overlay scored 82/99 against 83/99. Retire the overlay as a development base and retain its regression cases. The [Docling survey](https://github.com/Drakosfire/RulesIngestion/blob/fda3524f861725404eac51cc7abc7d4fc0c9b066/Docs/Research/Docling-SRD/README.md) already compared versions and hierarchy signals. Use the [decision record](https://github.com/Drakosfire/RulesIngestion/blob/fda3524f861725404eac51cc7abc7d4fc0c9b066/Docs/Design/DECISION-Docling.md) for any proposed replacement.
 
 Reuse saved measurements, inventories and packets whenever applicable. Skip repeated benchmarks, conversion and model calls. Test only a decision still open, a changed boundary or an outstanding blind qualification.

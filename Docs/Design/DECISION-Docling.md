@@ -8,6 +8,8 @@ The job is to give Buddy the right passage with its governing context and a veri
 
 ## Knowledge representation · Source adapter boundary
 
+[2M evidence construction](DECISION-native-evidence.md) consumes the verified export before semantic extraction. Use the maintained native path for evidence. The prior packet adapter remains available for existing callers.
+
 [Representation decision and aggregate results](../Research/Docling-SRD/REPRESENTATIONS.md) · 2026-12-14
 
 Keep the Docling adapter independent of graph storage. Return a source revision, physical page, local span or cell address, printed text and available governing context. Keep ambiguous ownership and incomplete joins visible. A heading can suggest a subject. Only a supported assertion can establish the relationship.
