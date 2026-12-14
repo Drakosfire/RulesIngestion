@@ -17,6 +17,8 @@ Current policy note (2026-03): NextPlaid/GTE is retained as a profile-gated firs
 
 ## SRD rules ingestion
 
+**[Atomic claims at extraction](https://github.com/Drakosfire/DungeonOverMind/blob/24cc7626782bed9bb9ec39d4db7eb7a537abfa05/Docs/architecture/DECISION-rules-evidence-and-graph-admission.md#atomic-claims-at-extraction--2026-12-14)** is the accepted design direction. Prefer deterministic operations wherever they preserve meaning and citations. When interpretation is necessary, have Terra propose one checkable relationship per record with its conditions, exceptions and evidence in the existing pass. Retire semantic parsing of generated summaries. Keep source preparation, validation and graph construction deterministic. [Goal 2J evidence](../Research/Docling-SRD/OFFLINE-GRAPH.md).
+
 The [representation comparison](../Research/Docling-SRD/REPRESENTATIONS.md) led to the [scoped identity study](../Research/Docling-SRD/IDENTITY.md). The [addressability test](../Research/Docling-SRD/ADDRESSABILITY.md) and [role experiment](../Research/Docling-SRD/ROLES.md) both failed independent qualification. Keep dependency discovery held. The [Goal 4B hold](../Research/Docling-SRD/GOAL-4B.md) still applies to source projection.
 
 Start with [why we use Docling and what would replace it](DECISION-Docling.md), the [364-page capability survey](../Research/Docling-SRD/README.md) and the [native hierarchy findings](../Research/Docling-SRD/GOAL-4.md).
