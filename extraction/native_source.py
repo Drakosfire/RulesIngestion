@@ -2,6 +2,7 @@
 from collections import defaultdict
 import hashlib
 import json
+from time import perf_counter
 from pathlib import Path
 
 from extraction.native_grid import project
@@ -41,10 +42,12 @@ def usable(row):
     return not row["held"] and bool(row["text"].strip())
 
 
-def build(doc, book, version, export_hash, printed=None):
+def build(doc, book, version, export_hash, printed=None, timings=None):
     if not book or not version or not export_hash:
         raise ValueError("Source identity required")
     printed = printed or {}
+    started = perf_counter()
+    projection = 0.0
     items, tables, pending = {}, {}, {}
     pages = defaultdict(list)
     headings = []
@@ -95,7 +98,9 @@ def build(doc, book, version, export_hash, printed=None):
                 heading = prior
             elif prior in tables and tables[prior]["heading"]:
                 earlier = tables[prior]
+        tick = perf_counter()
         grid = project(item, earlier)
+        projection += perf_counter() - tick
         if earlier and grid.get("signature") and grid["signature"] == earlier.get("signature"):
             grid["continued_header"] = prior
         grid.update(source=key, heading=heading, attachments={})
@@ -122,6 +127,8 @@ def build(doc, book, version, export_hash, printed=None):
             # Raw cells and tentative tuples remain inspectable. No admission by count.
             grid["held_entries"] = grid["entries"]
             grid["entries"] = []
+    if timings is not None:
+        timings.update(table=projection, index=perf_counter()-started-projection)
     return dict(source=dict(book=book, version=version, export=export_hash),
                 pages=dict(pages), items=items, tables=tables)
 
