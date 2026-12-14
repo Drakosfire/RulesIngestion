@@ -1,10 +1,14 @@
 # Why RulesIngestion starts with Docling
 
-**Decision · 2026-12-13 · Retain the verified Docling export as the SRD control.** **Goal 4C holds Goal 5.** No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
+**Decision · 2026-12-13 · Retain the verified Docling export as the SRD control.** **Goal 4D holds Goal 5.** No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
 
 The job is to give Buddy the right passage with its governing context and a verifiable citation. A beautifully rendered paragraph attributed to the wrong creature fails. A correct cell with its unit or exception missing fails too.
 
 [Capability survey and 364-page experiment](../Research/Docling-SRD/README.md) · [Source workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md) · [Cross-project roadmap](https://github.com/Drakosfire/DungeonOverMind/blob/0cba0bcc8502d5c0de5b787a049d92702e560758/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md)
+
+## Goal 4D decision · Keep deterministic validation as the research baseline
+
+[Cross-page audit and direct Terra comparison](../Research/Docling-SRD/GOAL-4D.md) found 61 genuine continuations, 17 distinct fields or paragraphs under the same entry and two unrelated intrusions among 80 native joins. Deterministic validation matched both model arms on the 52 blind pairs. False resumption, omitted candidates and displaced headings still preclude adoption. Next measure candidate coverage independently from adjudication. Preserve the saved export and Goal 4C controls.
 
 ## Goal 4C decision · Keep nested scopes experimental
 
