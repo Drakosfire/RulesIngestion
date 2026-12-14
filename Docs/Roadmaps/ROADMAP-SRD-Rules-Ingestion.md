@@ -1,6 +1,6 @@
 # SRD source verification roadmap
 
-**2026-12-14 · Representation study next. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/fb0b7a24073900e0d17b1893589415cd161f9297/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
+**2026-12-14 · Representation study complete. Scoped identity next. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/c722b4eecd25345d8bf6a34bba2a8801bae57418/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
 
 ## Settled decisions
 
@@ -50,7 +50,7 @@ On 80 new blind anchors the immediate-parent proxy found 41 subjects, ancestry 6
 
 ## Structural acceptance and Goal 4G
 
-Use the [current structural gate and sequential Goal 4G](https://github.com/Drakosfire/DungeonOverMind/blob/fb0b7a24073900e0d17b1893589415cd161f9297/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#goal-4-acceptance--deterministic-document-structure). Score printed boundaries, paragraph continuity, ancestry and recoverable context independently. Preserve supported alternatives with evidence and flag ambiguity. A correct path with a disputed subject goes to Goal 6. A missing printed title or an unsupported scope crossing stays here. Three of the 13 disagreements traced to missing starts.
+Use the [current structural gate and sequential Goal 4G](https://github.com/Drakosfire/DungeonOverMind/blob/c722b4eecd25345d8bf6a34bba2a8801bae57418/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#goal-4-acceptance--deterministic-document-structure). Score printed boundaries, paragraph continuity, ancestry and recoverable context independently. Preserve supported alternatives with evidence and flag ambiguity. A correct path with a disputed subject goes to Goal 6. A missing printed title or an unsupported scope crossing stays here. Three of the 13 disagreements traced to missing starts.
 
 [Goal 4G evidence](https://github.com/Drakosfire/RulesIngestion/blob/8ee2f94e7418d33dc299b9fde548e2f572b778ff/Docs/Research/Docling-SRD/GOAL-4G.md) recovered 8/8 embedded starts. Across 25 independently inventoried, previously exposed pages the paired control recovered 127/139 titles and the trial 139/139. Nine captions reduced precision to 93.92%. Giant Fly on p. 222 incorrectly continued into 12 fragments, breaking three protected anchors. Keep the 4F control. Preserve interruption and return fixtures for regression. Goal 5 remains held.
 
@@ -68,9 +68,7 @@ Use the [current structural gate and sequential Goal 4G](https://github.com/Drak
 
 [Evidence, costs and qualification](https://github.com/Drakosfire/RulesIngestion/blob/916ef9d2e2f35443c935260a796aa03066929b2e/Docs/Research/Docling-SRD/BINDING.md) · 2026-12-14. Preserve native headings, original physical spans, grid orientation and column scope for research. Reject whole-section inheritance. One table supplied 276 of 293 provisional gains. On three additional pilot pages the independent audit found 15/15 sampled assertions supported and five connected paths. The full graph recovered 26/132 required relationships and one complete set in 36. No added links matched those required relationships. Preserve these pages as regressions.
 
-**Next decision.** Follow the [rules graph roadmap](https://github.com/Drakosfire/DungeonOverMind/blob/fb0b7a24073900e0d17b1893589415cd161f9297/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#rules-graph-roadmap). Compare Buddy’s current graph, entity properties, assertion nodes and structured assertions on the same entities. Supply identical source spans, original headings, table context, qualifiers, incomplete joins and saved Terra proposals to each arm. Score representability separately from automatic recovery. Keep manual gold evaluation-only.
-
-After that decision, test document-wide identity resolution, deferred dependencies and predicate specificity in sequence. Require consumer evidence before adopting a more complex representation. Preserve the original packets, 4F and the existing qualification gates. Defer new inference and whole-book ingestion.
+**[Representation evidence](https://github.com/Drakosfire/RulesIngestion/blob/918dd772e7c3826bc3155dd4ced39f2d9b716b2c/Docs/Research/Docling-SRD/REPRESENTATIONS.md).** Keep Buddy as the deployed control. Use keyed assertions for the offline comparison with identical saved evidence. Test document-wide identity resolution, deferred dependencies and predicate specificity in sequence. Require consumer evidence before adopting a more complex representation. Preserve the original packets, 4F and the existing qualification gates. Defer new inference and whole-book ingestion.
 
 ## Deferred source work
 
