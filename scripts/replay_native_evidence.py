@@ -130,9 +130,13 @@ def verify_record(index, record, old):
         text = (index["tables"][key]["cells"][int(suffix)]["text"] if suffix
                 else index["items"][key]["text"])
         require(text == full, address)
-    return all(h in index["items"][k]["headings"] and index["items"][h]["page"] == p
-               and index["items"][h]["text"] == text
-               for k, path in old["paths"].items() for p, _, h, text in path)
+    for k, path in old["paths"].items():
+        candidates = iter(index["items"][k]["headings"])
+        for page, _, h, text in path:
+            if (h not in candidates or index["items"][h]["page"] != page
+                    or index["items"][h]["text"] != text):
+                return False
+    return True
 
 
 def compare(folder, index, results):

@@ -66,7 +66,7 @@ def enrich(index, structure=None):
             elif sum(bool(re.search(r"\b"+re.escape(x.casefold())+r"\b", text))
                      for x in labels if len(x) > 3) >= 2:
                 related.append(other)
-        grid["note_candidates"] = named or related
+        grid["note_candidates"] = named + related
         for entry in grid["entries"]:
             entry["fields"] = [
                 dict(key=f"{key}::{i}", headers=grid["headers"][entry["column"]+j],

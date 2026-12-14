@@ -95,3 +95,31 @@ def test_bad_cell_does_not_hide_other_records():
     assert dict(kind="structural", key=base) in result["alerts"]
     index["tables"][base]["issues"] = ["overlap"]
     assert not reconcile(index, packet)["bound"]
+
+
+def test_named_mention_does_not_hide_a_column_note():
+    index = source()
+    index["items"]["#/texts/1@0"]["text"] = "See First."
+    index["items"]["#/texts/3@0"]["text"] = "Length and Width are approximate."
+    index["items"]["#/texts/3@0"]["page"] = 1
+    index["pages"][1].append("#/texts/3@0")
+    grid = dict(heading="#/texts/0@0", cells=[{"text": "Length"}, {"text": "Width"}],
+                headers=[[0], [1]], entries=[{"cells": [], "column": 0}])
+    index["tables"]["#/texts/0@0"] = grid
+    enrich(index)
+    assert grid["note_candidates"] == ["#/texts/1@0", "#/texts/3@0"]
+
+
+def test_paired_check_requires_ancestor_order():
+    from scripts.replay_native_evidence import verify_record
+
+    index = source()
+    k = "#/texts/3@0"
+    item = index["items"][k]
+    item["headings"] = ["#/texts/0@0", "#/texts/2@0"]
+    old = dict(paths={k: [(1, 1, "#/texts/0@0", "First"),
+                          (2, 1, "#/texts/2@0", "Second")]}, closure=[], local=[])
+    record = dict(closure=[], citations=[])
+    assert verify_record(index, record, old)
+    item["headings"].reverse()
+    assert not verify_record(index, record, old)
