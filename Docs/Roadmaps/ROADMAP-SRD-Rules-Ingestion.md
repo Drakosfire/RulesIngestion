@@ -1,6 +1,6 @@
 # SRD source verification roadmap
 
-**2026-12-14 · [Role resolution failed blind qualification](../Research/Docling-SRD/ROLES.md). Test role changes and missing support on matched passages next. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/9b5163a3cc06fa0dcb6c5870c9858a869eacf832/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
+**2026-12-14 · [Terra recovered local rule statements but no complete consumer chains](../Research/Docling-SRD/RELATIONSHIPS.md). Goal 2I stopped before blind qualification. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/0ddd9a8d66178b3116db8a60fd68a33663f2236f/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
 
 ## Settled decisions
 
