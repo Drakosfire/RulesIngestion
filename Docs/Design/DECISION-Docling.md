@@ -1,10 +1,14 @@
 # Why RulesIngestion starts with Docling
 
-**Decision · 2026-12-13 · Retain the verified Docling export as the SRD control.** **Goal 4D holds Goal 5.** No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
+**Decision · 2026-12-13 · Retain the verified Docling export as the SRD control.** **Goal 4E holds Goal 5.** No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
 
 The job is to give Buddy the right passage with its governing context and a verifiable citation. A beautifully rendered paragraph attributed to the wrong creature fails. A correct cell with its unit or exception missing fails too.
 
 [Capability survey and 364-page experiment](../Research/Docling-SRD/README.md) · [Source workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md) · [Cross-project roadmap](https://github.com/Drakosfire/DungeonOverMind/blob/0cba0bcc8502d5c0de5b787a049d92702e560758/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md)
+
+## Goal 4E decision · Keep continuous indexing for research
+
+[Window comparison and blind ledger](../Research/Docling-SRD/GOAL-4E.md) found identical recovery for two-page, three-page and continuous discovery. The continuous scan was fastest among those three. Retain native references and provenance ordinals. Reject window copies and automatic propagation. Test competing predecessors separately from governing scope.
 
 ## Goal 4D decision · Keep deterministic validation as the research baseline
 
