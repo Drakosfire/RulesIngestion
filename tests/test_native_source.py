@@ -134,3 +134,11 @@ def test_no_heading_transfer_by_partial_header_or_blank():
     one, two = index(doc(dict(label="section_header", text="Stock"), table(), t))["tables"].values()
     assert one["entries"] and not two["entries"]
     assert not next(iter(index(doc(dict(label="section_header", text=" "), table()))["tables"].values()))["entries"]
+
+
+def test_full_original_heading_span_expands_with_its_text():
+    h = dict(label="section_header", orig="ﬁx", text="fix",
+             prov=[dict(page_no=1, charspan=[0, 2], bbox=dict(l=0, r=10))])
+    s = index(doc(h, table()))
+    assert s["items"]["#/texts/0@0"]["text"] == "fix"
+    assert s["tables"]["#/tables/1@0"]["entries"]

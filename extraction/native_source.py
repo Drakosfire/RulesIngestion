@@ -58,18 +58,19 @@ def build(doc, book, version, export_hash, printed=None):
         a, b = proof["charspan"]
         # Docling may express a full item span against the original,
         # longer spelling. Never guess a boundary inside transformed text.
+        original = item.get("orig", text)
         held = False
-        if text and b > len(text) and b <= len(item.get("orig", "")):
-            if len(item["prov"]) == 1 and a == 0 and b == len(item["orig"]):
+        if text != original:
+            if len(item["prov"]) == 1 and a == 0 and b == len(original):
                 b = len(text)
             else:
                 held = True
         if text and not 0 <= a <= b:
             raise ValueError(f"Invalid character span at {key}")
-        parent = item.get("parent", {}).get("$ref")
-        if len(item["prov"]) > 1 and (text != item.get("orig", text) or any(
-                end["charspan"][1] > len(text) for end in item["prov"])):
+        if len(item["prov"]) > 1 and any(
+                end["charspan"][1] > len(text) for end in item["prov"]):
             held = True
+        parent = item.get("parent", {}).get("$ref")
         row = dict(page=p, held=held or b > len(text), printed=printed.get(str(p)), span=[a, b], text=text[a:b],
                    box=proof.get("bbox"), container=parent, kind=label)
         if label in HEADINGS:
