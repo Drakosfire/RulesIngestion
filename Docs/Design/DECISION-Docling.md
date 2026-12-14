@@ -4,7 +4,7 @@
 
 The job is to give Buddy the right passage with its governing context and a verifiable citation. A beautifully rendered paragraph attributed to the wrong creature fails. A correct cell with its unit or exception missing fails too.
 
-[Capability survey and 364-page experiment](../Research/Docling-SRD/README.md) · [Source workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md) · [Cross-project roadmap](https://github.com/Drakosfire/DungeonOverMind/blob/0cba0bcc8502d5c0de5b787a049d92702e560758/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md)
+[Capability survey and 364-page experiment](../Research/Docling-SRD/README.md) · [Source workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md) · [Cross-project roadmap](https://github.com/Drakosfire/DungeonOverMind/blob/c722b4eecd25345d8bf6a34bba2a8801bae57418/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md)
 
 ## Knowledge representation · Source adapter boundary
 
@@ -12,7 +12,7 @@ The job is to give Buddy the right passage with its governing context and a veri
 
 Keep the Docling adapter independent of graph storage. Return a source revision, physical page, local span or cell address, printed text and available governing context. Keep ambiguous ownership and incomplete joins visible. A heading can suggest a subject. Only a supported assertion can establish the relationship.
 
-For the next offline comparison, supply the same saved proposals to the existing graph reader and a view keyed by entity and assertion IDs. Keep source occurrences distinct even if labels coincide. Preserve the original packets and qualify individual claims, complete paths and consumer citations separately. Leave publication and whole-book expansion on hold.
+For the next offline comparison, supply the same saved proposals to the existing graph reader and a view keyed by entity and assertion IDs. Keep source occurrences distinct even if labels coincide. Preserve the original packets and qualify individual claims, complete paths and consumer citations separately. Keep graph publication and whole-book expansion on hold.
 
 ## Binding and dependency decision · Keep the pilot bounded
 

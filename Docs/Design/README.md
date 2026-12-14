@@ -17,7 +17,7 @@ Current policy note (2026-03): NextPlaid/GTE is retained as a profile-gated firs
 
 ## SRD rules ingestion
 
-[Goal 4B qualification and hold](../Research/Docling-SRD/GOAL-4B.md) governs the next decision.
+The [representation comparison](../Research/Docling-SRD/REPRESENTATIONS.md) makes scoped identity and deferred references the next research step. The [Goal 4B hold](../Research/Docling-SRD/GOAL-4B.md) still applies to source projection.
 
 Start with [why we use Docling and what would replace it](DECISION-Docling.md), the [364-page capability survey](../Research/Docling-SRD/README.md) and the [native hierarchy findings](../Research/Docling-SRD/GOAL-4.md).
 
