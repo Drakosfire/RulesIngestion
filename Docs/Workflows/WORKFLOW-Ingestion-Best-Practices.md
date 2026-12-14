@@ -22,3 +22,19 @@ The adapter uses picture traversal to preserve text nested under Docling images 
 The 12-page SRD rerun recovered 286/336 clauses versus 256/336 for Mark III. The remaining Silence contradiction first appeared in model-generated graph text. Adopting the source renderer and approving whole-book graph extraction are separate decisions. See the [checkpoint history](../Learnings/SRD-Checkpoint/README.md).
 
 The [archived Mark III workflow](archive/WORKFLOW-Mark-III.md) and its executables are for reproducing historical reports. Existing Stage B consumers retain their archived artifacts. The Docling command produces Buddy packets and a citation map.
+
+## Native evidence before semantic extraction
+
+From the repository root, use the saved export directly. The source-only command needs no model, PDF conversion, review keys or system-specific vocabulary.
+
+```sh
+python -m extraction.native_evidence export.json metadata.json evidence.json
+```
+
+Metadata is JSON with nonempty `book` and `version` and optional `printed` labels keyed by physical page number. Each address belongs to the resulting source triple including export digest. A text key is a native item reference followed by @ and its zero-based provenance index. Append :: and a zero-based native cell index for a cell. Keep the native span and cell bounds. Character and UTF-8 quote offsets are local to that occurrence.
+
+Use `--structure structure.json` to reuse the continuous index. Supply the exact source triple, `paths` from occurrence keys to ordered heading keys, `uncertain` occurrence keys, and `continuations` as earlier/later pairs. These are candidates. Neither a heading nor a neighboring fragment by itself proves semantic ownership. Keep conflicting and cross-page candidates inspectable. Native links and verified lookup tuples remain distinct from proposals.
+
+Optionally pass `--packets packets.json`, a JSON array of objects containing `source`, physical `page`, and `records` keyed by local string ID. Each record retains its original assertion alongside an `evidence` array of objects with `key`, literal `quote` and optional character `offset` to resolve duplicates. Supply local dependencies in a separate `refs` list. Provide the entire page in one packet for meaningful coverage alerts. Inspect rejected records and unresolved scope before graph admission. A verified quote does not certify its interpretation.
+
+For the research control use `python -m scripts.replay_native_evidence INPUTS result.json`. The portable private bundle contains the saved source, structural annotations, line map, proposals, original receipts and evaluator ledgers with a checksum manifest. Only the evaluator reads reviewed mappings. Add `--native-only` to measure the dependency on saved structural context. See the [source decision](../Design/DECISION-native-evidence.md).

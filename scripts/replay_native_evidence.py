@@ -1,0 +1,195 @@
+"""Offline paired witness comparison. Run as python -m scripts.replay_native_evidence."""
+import argparse
+from collections import defaultdict
+from hashlib import sha256
+import json
+import math
+from pathlib import Path
+import re
+import resource
+import statistics
+from time import perf_counter
+
+from extraction.native_source import build
+from extraction.native_evidence import enrich, reconcile
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def read(folder, name):
+    return json.loads((folder / f"{name}.json").read_bytes())
+
+
+def check_manifest(folder):
+    require(sha256((folder / "pins.json").read_bytes()).hexdigest() ==
+            "7f04fe6b711b9d291192ff2e5b3ceb0b62273efb51edf33d33232277f57eefef",
+            "Changed 2L baseline")
+    pins = read(folder, "pins")
+    for name in ("doc", "lines", "structure", "document", "aligned", "paired", "grids",
+                 "alerts", "queue", "timing", "evidence", "A", "B", "C", "D"):
+        file = folder / f"{name}.json"
+        require(sha256(file.read_bytes()).hexdigest() == pins[file.name], file.name)
+
+
+def packets(records, lines, source):
+    grouped = defaultdict(dict)
+    for key, record in records.items():
+        if record["reject"]:
+            continue
+        page = int(key.split(".")[0])
+        evidence = []
+        for item in record["evidence"]:
+            n = item["line"]
+            require(type(n) is int and 1 <= n <= len(lines[str(page)]), key)
+            address, _, text = lines[str(page)][n-1]
+            require(item["quote"] in text, key)
+            evidence.append(dict(key=address, quote=item["quote"]))
+        body = {k: v for k, v in record.items() if k not in ("evidence", "verified", "reject")}
+        refs = [f"{page:03}.{int(i)-1:02}" for i in re.findall(r"@(\d+)", str(body))]
+        grouped[page][key] = dict(assertion=body, refs=refs, evidence=evidence)
+    return [dict(records=r, page=p, source=source) for p, r in sorted(grouped.items())]
+
+
+def run(folder, annotated):
+    start = perf_counter()
+    timings = {}
+    raw = (folder / "doc.json").read_bytes()
+    doc = json.loads(raw)
+    digest = sha256(raw).hexdigest()
+    del raw
+    timings["decode"] = perf_counter()-start
+    index = build(doc, **read(folder, "document"), export_hash=digest, timings=timings)
+    del doc
+    tick = perf_counter()
+    enrich(index, read(folder, "structure") if annotated else None)
+    timings["context"] = perf_counter()-tick
+    lines = read(folder, "lines")
+    results = {}
+    alerts = {}
+    elapsed = defaultdict(float)
+    for arm in "ABCD":
+        bound = {}
+        alerts[arm] = []
+        for packet in packets(read(folder, arm), lines, index["source"]):
+            tick = perf_counter()
+            result = reconcile(index, packet)
+            elapsed[packet["page"]] += perf_counter()-tick
+            require(not result["rejected"], str(result["rejected"])[:250])
+            bound.update(result["bound"])
+            alerts[arm].extend(result["alerts"])
+        results[arm] = bound
+    timings["bind"] = sum(elapsed.values())
+    timings["integrated"] = perf_counter()-start
+    times = sorted(elapsed.values())
+    return index, results, dict(alerts=alerts, seconds=timings, pages=len(index["pages"]),
+                                pages_per_second=len(index["pages"])/timings["integrated"],
+                                bind_ms=[1000*statistics.median(times),
+                                         1000*times[math.ceil(.95*len(times))-1]],
+                                peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+
+
+def verify_grids(index, expected):
+    rows = set()
+    for key, old in expected.items():
+        grid = index["tables"][key]
+        if isinstance(old, str):
+            require(not grid["entries"] and grid["issues"], key)
+            continue
+        p, _, heading, title = old["owner"]
+        require(index["items"][key]["page"] == p and grid["heading"] == heading, key)
+        require(index["items"][heading]["text"] == title, key)
+        require(grid["headers"] == old["headers"], key)
+        for page, _, note, text in old["notes"]:
+            require(note in grid["note_candidates"] and index["items"][note]["text"] == text
+                    and index["items"][note]["page"] == page, key)
+        for row, fact in zip(grid["entries"], old["facts"], strict=True):
+            identity = f"{key}:{row['row']}:{row['column']}"
+            require(identity == fact["id"], identity)
+            require([v["key"] for v in row["fields"]] == fact["addresses"], identity)
+            for field, n, (header, text, line) in zip(row["fields"], row["cells"],
+                                                     fact["fields"], strict=True):
+                labels = [grid["cells"][h]["text"] for h in field["headers"]]
+                require(" / ".join(labels) == header and grid["cells"][n]["text"] == text,
+                        identity)
+                require([list(v) for v in field["slices"]] ==
+                        [v[:2] for v in fact["members"][str(line)]], identity)
+            rows.add(identity)
+    return rows
+
+
+def verify_record(index, record, old):
+    require(record["closure"] == old["closure"], "Changed reference closure")
+    for loc, (_, span, full) in zip(record["citations"], old["local"], strict=True):
+        address, a, b, digest = span
+        require((loc["key"], loc["utf8"], loc["sha256"]) == (address, [a,b], digest),
+                address)
+        key, _, suffix = address.partition("::")
+        text = (index["tables"][key]["cells"][int(suffix)]["text"] if suffix
+                else index["items"][key]["text"])
+        require(text == full, address)
+    return all(h in index["items"][k]["headings"] and index["items"][h]["page"] == p
+               and index["items"][h]["text"] == text
+               for k, path in old["paths"].items() for p, _, h, text in path)
+
+
+def compare(folder, index, results):
+    # Judgments first enter here, after production code has returned all records.
+    aligned, paired, witnesses = [read(folder, name) for name in ("aligned", "paired", "evidence")]
+    rows = verify_grids(index, read(folder, "grids"))
+    ledger = {}
+    for arm, records in results.items():
+        require(records.keys() == witnesses[arm].keys(), "Changed record set")
+        paths = {k: verify_record(index, v, witnesses[arm][k]) for k, v in records.items()}
+        require(aligned[arm].keys() == paired[arm].keys(), "Changed claim IDs")
+        ledger[arm] = {}
+        for uid, unit in paired[arm].items():
+            before = aligned[arm][uid]
+            require(before["atomic"] == unit["before"], uid)
+            proof = unit["evidence"]
+            if unit["before"]:
+                present = all(f"{uid[:3]}.{int(n):02}" in records
+                              for n in before["match"].split("+"))
+            elif proof and "grid" in proof:
+                present = bool(proof["rows"]) and set(proof["rows"]) <= rows
+            elif proof:
+                refs = proof.get("records", [proof["record"]])
+                present = all(k in records and (proof["stage"] != "path" or paths[k])
+                              for k in refs)
+            else:
+                present = False
+            ledger[arm][uid] = dict(supported=bool(unit["after"] and present),
+                                    lost=bool(unit["after"] and not present),
+                                    evidence_only=bool(present and not unit["after"]))
+    return ledger
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--native-only", action="store_true")
+    args = parser.parse_args()
+    check_manifest(args.folder)
+    index, results, stats = run(args.folder, not args.native_only)
+    ledger = compare(args.folder, index, results)
+    frozen = read(args.folder, "queue")
+    stats["review"] = {}
+    for a, current in stats.pop("alerts").items():
+        keys = {(v["key"], v["kind"]) for v in current}
+        prior = {(v["key"], v["kind"]) for v in frozen[a]}
+        stats["review"][a] = dict(count=len(keys), added=len(keys-prior), dropped=len(prior-keys))
+    stats["arms"] = {a: {k: sum(x[k] for x in rows.values())
+                          for k in ("supported", "lost", "evidence_only")}
+                     for a, rows in ledger.items()}
+    with args.output.open("x") as f:
+        json.dump(dict(stats=stats, ledger=ledger), f, sort_keys=True)
+    print(json.dumps(stats))
+    if not args.native_only:
+        require(not any(v["lost"] for v in stats["arms"].values()), "Lost reviewed support")
+
+
+if __name__ == "__main__":
+    main()
