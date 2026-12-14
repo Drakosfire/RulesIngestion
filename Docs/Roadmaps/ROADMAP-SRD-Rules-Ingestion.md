@@ -1,6 +1,6 @@
 # SRD source verification roadmap
 
-**2026-12-13 · Structural sufficiency assessed. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/e5785e2bceef81d543715cafd4079bf79aded35d/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
+**2026-12-14 · Cross-page binding assessed. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/923c22a5dc9019232a9963258b97bca12709311c/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
 
 ## Settled decisions
 
@@ -50,7 +50,7 @@ On 80 new blind anchors the immediate-parent proxy found 41 subjects, ancestry 6
 
 ## Structural acceptance and Goal 4G
 
-Use the [current structural gate and sequential Goal 4G](https://github.com/Drakosfire/DungeonOverMind/blob/e5785e2bceef81d543715cafd4079bf79aded35d/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#goal-4-acceptance--deterministic-document-structure). Score printed boundaries, paragraph continuity, ancestry and recoverable context independently. Preserve supported alternatives with evidence and flag ambiguity. A correct path with a disputed subject goes to Goal 6. A missing printed title or an unsupported scope crossing stays here. Three of the 13 disagreements traced to missing starts.
+Use the [current structural gate and sequential Goal 4G](https://github.com/Drakosfire/DungeonOverMind/blob/923c22a5dc9019232a9963258b97bca12709311c/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#goal-4-acceptance--deterministic-document-structure). Score printed boundaries, paragraph continuity, ancestry and recoverable context independently. Preserve supported alternatives with evidence and flag ambiguity. A correct path with a disputed subject goes to Goal 6. A missing printed title or an unsupported scope crossing stays here. Three of the 13 disagreements traced to missing starts.
 
 [Goal 4G evidence](https://github.com/Drakosfire/RulesIngestion/blob/8ee2f94e7418d33dc299b9fde548e2f572b778ff/Docs/Research/Docling-SRD/GOAL-4G.md) recovered 8/8 embedded starts. Across 25 independently inventoried, previously exposed pages the paired control recovered 127/139 titles and the trial 139/139. Nine captions reduced precision to 93.92%. Giant Fly on p. 222 incorrectly continued into 12 fragments, breaking three protected anchors. Keep the 4F control. Preserve interruption and return fixtures for regression. Goal 5 remains held.
 
@@ -64,7 +64,11 @@ Use the [current structural gate and sequential Goal 4G](https://github.com/Drak
 | 4I | Revise | Test repeated grid orientation and citable governing notes separately. Avoid blanket context expansion and automatic caption inheritance. |
 | 4J | Revise | Integrate structural integrity and ambiguity checks into graph qualification. Defer a separate universal tree gate for bounded experiments. Preserve the adoption and Goal 5 gates. |
 
-**Next, proposed only.** Follow the [evidence binding and graph admission sequence](https://github.com/Drakosfire/DungeonOverMind/blob/e5785e2bceef81d543715cafd4079bf79aded35d/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#next-goal--bind-the-evidence-and-connect-supported-rules). Preserve current packets and 4F. Verify citable owner headings and both physical spans before testing grid orientation, endpoint discovery and directed links individually. Require independent confirmation. Keep whole-book ingestion held.
+## Cross-page binding · No-go for expansion
+
+[Evidence, costs and qualification](https://github.com/Drakosfire/RulesIngestion/blob/916ef9d2e2f35443c935260a796aa03066929b2e/Docs/Research/Docling-SRD/BINDING.md) · 2026-12-14. Preserve native headings, original physical spans, grid orientation and column scope for research. Reject whole-section inheritance. One table supplied 276 of 293 provisional gains. On three additional pilot pages the independent audit found 15/15 sampled assertions supported and five connected paths. The full graph recovered 26/132 required relationships and one complete set in 36. No added links matched those required relationships. Preserve these pages as regressions.
+
+**Proposed next step.** Follow the [cross-project sequence](https://github.com/Drakosfire/DungeonOverMind/blob/923c22a5dc9019232a9963258b97bca12709311c/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#next-bounded-goal--resolve-clause-identities-before-admission). Resolve exact governing clauses and missing endpoints before normal edge admission. Repair contradicted summaries selectively. Keep the original packets, 4F and existing qualification gates. No whole-book ingestion.
 
 ## Deferred source work
 
