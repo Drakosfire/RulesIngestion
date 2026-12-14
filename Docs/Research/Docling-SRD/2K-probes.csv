@@ -1,0 +1,13 @@
+arm,probe,critical_units,meaning,atomic
+A,avatar,10,10,0
+A,mira,10,10,0
+A,sleep,8,8,0
+B,avatar,10,10,5
+B,mira,10,10,3
+B,sleep,8,8,1
+C,avatar,10,8,8
+C,mira,10,9,5
+C,sleep,8,8,4
+D,avatar,10,10,10
+D,mira,10,10,8
+D,sleep,8,7,1

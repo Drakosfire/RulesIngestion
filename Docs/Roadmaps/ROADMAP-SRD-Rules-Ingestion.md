@@ -1,6 +1,6 @@
 # SRD source verification roadmap
 
-**2026-12-14 · [The offline graph improved evidence coverage but lost two supported answers](../Research/Docling-SRD/OFFLINE-GRAPH.md). Keep rule admission held. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/72dbec0b6c563fb081c29d850e78bf8bcd116852/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
+**2026-12-14 · [No 2K extraction contract qualified](../Research/Docling-SRD/EXTRACTION-CONTRACTS.md). Keep rule admission held. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/0be4cd1361b538300a53dc9fb12ce5e4ee3cc3ce/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
 
 ## Settled decisions
 
