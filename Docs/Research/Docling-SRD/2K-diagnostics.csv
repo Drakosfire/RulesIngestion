@@ -1,0 +1,37 @@
+arm,category,page,passed
+A,ambiguity,78,False
+A,ambiguity,84,True
+A,ambiguity,163,True
+A,ambiguity,187,False
+A,ambiguity,232,True
+A,prior omission,78,False
+A,prior omission,83,False
+A,prior omission,163,False
+A,prior omission,232,False
+B,ambiguity,78,False
+B,ambiguity,84,True
+B,ambiguity,163,True
+B,ambiguity,187,True
+B,ambiguity,232,True
+B,prior omission,78,True
+B,prior omission,83,True
+B,prior omission,163,True
+B,prior omission,232,True
+C,ambiguity,78,False
+C,ambiguity,84,True
+C,ambiguity,163,False
+C,ambiguity,187,True
+C,ambiguity,232,True
+C,prior omission,78,True
+C,prior omission,83,True
+C,prior omission,163,True
+C,prior omission,232,True
+D,ambiguity,78,False
+D,ambiguity,84,True
+D,ambiguity,163,True
+D,ambiguity,187,True
+D,ambiguity,232,True
+D,prior omission,78,True
+D,prior omission,83,True
+D,prior omission,163,True
+D,prior omission,232,True

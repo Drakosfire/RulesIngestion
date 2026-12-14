@@ -1,6 +1,16 @@
 # SRD source verification roadmap
 
-**2026-12-14 · [The offline graph improved evidence coverage but lost two supported answers](../Research/Docling-SRD/OFFLINE-GRAPH.md). Keep rule admission held. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/72dbec0b6c563fb081c29d850e78bf8bcd116852/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
+**2026-12-14 · [2L recovered 114 additional units offline](../Research/Docling-SRD/OFFLINE-RECOVERY.md). No contract qualified. Keep rule admission held. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/c8cf281a9f63553f6010d815faff1cc59aa3e883/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
+
+Start each proposal with the [capability audit](https://github.com/Drakosfire/DungeonOverMind/blob/c8cf281a9f63553f6010d815faff1cc59aa3e883/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#capability-audit-before-further-experiments). Record which existing check runs, where the first loss occurs and which changed input or failure warrants more work.
+
+## Next · Deterministic construction
+
+Follow [cross-project Goal 2M](https://github.com/Drakosfire/DungeonOverMind/blob/c8cf281a9f63553f6010d815faff1cc59aa3e883/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#goal-2m--consolidate-deterministic-construction) before further extraction experiments. This is a planned consolidation of the [2L replay](../Research/Docling-SRD/OFFLINE-RECOVERY.md). Keep Docling and the thin adapter. Mark III stays retired.
+
+- **RulesIngestion** builds a reusable source index without Terra. Port the tested row projector, native header checks, physical anchors and skip ledger into maintained code. Keep printed markers literal. Preserve candidate headings and continuations with their evidence and unresolved status.
+- **Buddy** consumes the same citable records whether semantic proposals exist or not. Reconcile saved proposals against those addresses separately. A restored quote cannot supply a missing condition in an assertion.
+- **Verification** compares all four arms by corrected claim ID, protects citations and abstentions, and measures latency, memory and review burden. Remove duplicate processing after parity. Then investigate the 12 unbound class associations offline. Keep semantic extraction, graph admission and execution on their existing gates.
 
 ## Settled decisions
 
