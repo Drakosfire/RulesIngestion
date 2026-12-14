@@ -1,0 +1,73 @@
+id,page,native_ref,heading_path_refs,state,control_full,candidate_full,immediate,local,end_correct,cause
+1,19,#/texts/380,#/texts/378 #/texts/379,inferred,1,1,1,1,1,
+2,19,#/texts/384,#/texts/378 #/texts/381,inferred,1,1,1,1,0,
+3,19,#/texts/389,#/texts/378 #/texts/381 #/texts/388,inferred,1,1,1,1,1,
+4,19,#/tables/17,#/texts/378 #/texts/381 #/texts/388 #/texts/390,inferred,1,1,1,1,1,
+5,19,#/texts/392,#/texts/378 #/texts/381 #/texts/388 #/texts/391,inferred,1,1,1,1,1,
+6,19,#/texts/401,#/texts/378 #/texts/381 #/texts/397 #/texts/400,inferred,1,1,1,1,0,
+7,36,#/tables/45,#/texts/636 #/texts/834 #/texts/835,inferred,1,1,1,1,1,
+8,36,#/texts/838,#/texts/636 #/texts/834 #/texts/836 #/texts/837,inferred,1,1,1,1,1,
+9,36,#/texts/842,#/texts/636 #/texts/834 #/texts/836 #/texts/841,inferred,1,1,1,1,1,
+10,36,#/texts/845,#/texts/636 #/texts/834 #/texts/844,inferred,1,1,1,1,1,
+11,36,#/texts/847,#/texts/636 #/texts/834 #/texts/844 #/texts/846,inferred,1,1,1,1,1,
+12,36,#/tables/46,#/texts/636 #/texts/834 #/texts/836 #/texts/837 #/texts/840,inferred,0,0,1,0,0,table-order
+13,39,#/tables/50,#/texts/636 #/texts/834 #/texts/891 #/texts/895,inferred,1,1,1,1,1,
+14,39,#/tables/51,#/texts/636 #/texts/834 #/texts/891 #/texts/897,inferred,1,1,1,1,1,
+15,39,#/tables/52,#/texts/636 #/texts/834 #/texts/891 #/texts/898,inferred,1,1,1,1,1,
+16,39,#/tables/53,#/texts/636 #/texts/834 #/texts/891 #/texts/899,inferred,1,1,1,1,1,
+17,39,#/tables/54,#/texts/636 #/texts/834 #/texts/891 #/texts/900,inferred,1,1,1,1,1,
+18,39,#/tables/55,#/texts/636 #/texts/834 #/texts/891 #/texts/901,inferred,1,1,1,1,1,
+19,46,#/texts/1040,#/texts/636 #/texts/921 #/texts/1038,inferred,0,1,1,1,1,
+20,46,#/texts/1042,#/texts/636 #/texts/921 #/texts/1038 #/texts/1041,inferred,1,1,1,1,1,
+21,46,#/texts/1046,#/texts/636 #/texts/921 #/texts/1038 #/texts/1041 #/texts/1043,inferred,0,1,1,1,0,
+22,46,#/texts/1065,#/texts/636 #/texts/921 #/texts/1038 #/texts/1041 #/texts/1062,inferred,0,1,1,1,1,
+23,46,#/texts/1077,#/texts/636 #/texts/921 #/texts/1038 #/texts/1075,inferred,1,1,1,1,1,
+24,46,#/tables/70,#/texts/636 #/texts/921 #/texts/1038 #/texts/1078 #/texts/1080,inferred,0,0,0,0,0,repeated-caption
+25,95,#/tables/137,#/texts/2221 #/texts/2357 #/texts/2363,inferred,0,0,0,0,,interrupted-table
+26,95,#/tables/137,#/texts/2221 #/texts/2357 #/texts/2363,inferred,0,0,0,0,,interrupted-table
+27,95,#/tables/137,#/texts/2221 #/texts/2357 #/texts/2363,inferred,0,0,0,0,,interrupted-table
+28,95,#/tables/138,#/texts/2221 #/texts/2357 #/texts/2363,inferred,0,0,0,0,,interrupted-table
+29,95,#/tables/138,#/texts/2221 #/texts/2357 #/texts/2363,inferred,0,0,0,0,,interrupted-table
+30,95,#/tables/138,#/texts/2221 #/texts/2357 #/texts/2363,inferred,0,0,0,0,,interrupted-table
+31,112,#/texts/2896,#/texts/2641 #/texts/2725 #/texts/2790 #/texts/2891,inferred,0,0,1,0,1,stale-ancestor
+32,112,#/texts/2903,#/texts/2641 #/texts/2725 #/texts/2790 #/texts/2897,inferred,0,0,1,0,1,stale-ancestor
+33,112,#/texts/2912,#/texts/2641 #/texts/2725 #/texts/2790 #/texts/2905,inferred,0,0,1,0,1,stale-ancestor
+34,112,#/texts/2918,#/texts/2641 #/texts/2725 #/texts/2790 #/texts/2914,inferred,0,0,1,0,1,stale-ancestor
+35,112,#/texts/2933,#/texts/2641 #/texts/2725 #/texts/2790 #/texts/2926,inferred,0,0,1,0,1,stale-ancestor
+36,112,#/texts/2939,#/texts/2641 #/texts/2725 #/texts/2790 #/texts/2935,inferred,0,0,1,0,1,stale-ancestor
+37,178,#/tables/165,#/texts/5051 #/texts/5059 #/texts/5105 #/texts/5110,inferred,0,1,1,1,1,
+38,178,#/tables/166,#/texts/5051 #/texts/5059 #/texts/5105 #/texts/5112,inferred,0,1,1,1,1,
+39,178,#/texts/5119,#/texts/5051 #/texts/5059 #/texts/5118,inferred,1,1,1,1,1,
+40,178,#/texts/5125,#/texts/5051 #/texts/5059 #/texts/5124,inferred,1,1,1,1,1,
+41,178,#/tables/167,#/texts/5051 #/texts/5059 #/texts/5126 #/texts/5129,inferred,1,0,1,0,1,repeated-caption
+42,178,#/texts/5135,#/texts/5051 #/texts/5059 #/texts/5134,inferred,1,1,1,1,1,
+43,185,#/texts/5345,#/texts/5051 #/texts/5059 #/texts/5342,inferred,1,1,1,1,1,
+44,185,#/texts/5351,#/texts/5051 #/texts/5059 #/texts/5347,inferred,1,1,1,1,1,
+45,185,#/texts/5357,#/texts/5051 #/texts/5059 #/texts/5347,inferred,1,1,1,1,1,
+46,185,#/texts/5364,#/texts/5051 #/texts/5059 #/texts/5362,inferred,1,1,1,1,1,
+47,185,#/tables/174,#/texts/5051 #/texts/5059 #/texts/5367,inferred,0,0,0,0,0,caption-missing
+48,185,#/texts/5373,#/texts/5051 #/texts/5059 #/texts/5372,inferred,1,1,1,1,1,
+49,24,#/texts/507,#/texts/378 #/texts/494 #/texts/506,inferred,1,1,1,1,1,
+50,24,#/texts/510,#/texts/378 #/texts/494 #/texts/506 #/texts/509,inferred,1,1,1,1,1,
+51,24,#/texts/520,#/texts/378 #/texts/517 #/texts/519,inferred,1,1,1,1,1,
+52,24,#/texts/523,#/texts/378 #/texts/517 #/texts/519 #/texts/522,inferred,0,0,1,0,,sidebar
+53,24,#/tables/28,#/texts/378 #/texts/517 #/texts/519 #/texts/521,inferred,0,0,1,0,0,table-order
+54,24,#/texts/531,#/texts/378 #/texts/528 #/texts/530,inferred,1,1,1,1,1,
+55,222,#/texts/6391,#/texts/5873 #/texts/6023 #/texts/6389,inferred,1,1,1,1,1,
+56,222,#/texts/6393,#/texts/5873 #/texts/6023 #/texts/6389,inferred,1,1,1,1,1,
+57,222,#/texts/6408,#/texts/5873 #/texts/6023 #/texts/6389,inferred,0,0,0,0,,embedded-title
+58,222,#/texts/6410,#/texts/5873 #/texts/6023 #/texts/6389,inferred,1,1,1,1,1,
+59,222,#/texts/6413,#/texts/5873 #/texts/6023 #/texts/6389,inferred,1,1,1,1,1,
+60,222,#/texts/6417,#/texts/5873 #/texts/6023 #/texts/6389,inferred,1,1,1,1,1,
+61,259,#/texts/7526,#/texts/7473 #/texts/7505 #/texts/7506 #/texts/7522,inferred,0,0,1,1,1,duplicate
+62,259,#/texts/7541,#/texts/7473 #/texts/7527 #/texts/7528 #/texts/7540,inferred,1,1,1,1,1,
+63,259,#/texts/7557,#/texts/7473 #/texts/7527 #/texts/7543 #/texts/7556,inferred,1,1,1,1,1,
+64,259,#/texts/7569,#/texts/7473 #/texts/7527 #/texts/7558 #/texts/7567,inferred,1,1,1,1,1,
+65,259,#/texts/7587,#/texts/7473 #/texts/7570 #/texts/7571 #/texts/7586,inferred,0,0,1,1,1,duplicate
+66,259,#/texts/7590,#/texts/7473 #/texts/7570 #/texts/7571 #/texts/7588,inferred,0,0,1,1,1,duplicate
+67,307,#/texts/10364,#/texts/7473 #/texts/10344 #/texts/10363,inferred,0,1,1,1,1,
+68,307,#/texts/10382,#/texts/7473 #/texts/10365 #/texts/10366 #/texts/10380,inferred,1,1,1,1,1,
+69,307,#/texts/10383,#/texts/7473 #/texts/10365 #/texts/10366 #/texts/10380,inferred,1,1,1,1,1,
+70,307,#/texts/10397,#/texts/7473 #/texts/10365 #/texts/10384 #/texts/10396,inferred,1,1,1,1,1,
+71,307,#/texts/10401,#/texts/7473 #/texts/10365 #/texts/10384 #/texts/10398,inferred,1,1,1,1,1,
+72,307,#/texts/10418,#/texts/7473 #/texts/10365 #/texts/10402 #/texts/10416,inferred,1,1,1,1,1,

@@ -1,14 +1,20 @@
 # Why RulesIngestion starts with Docling
 
-**Decision · 2026-12-13 · Retain the verified Docling export as the SRD control.** Goal 3 selected separate hierarchy evidence for Goal 4. No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
+**Decision · 2026-12-13 · Retain the verified Docling export as the SRD control.** **Goal 4B holds Goal 5.** No conversion upgrade, ownership change or whole-book graph approval follows from this decision.
 
 The job is to give Buddy the right passage with its governing context and a verifiable citation. A beautifully rendered paragraph attributed to the wrong creature fails. A correct cell with its unit or exception missing fails too.
 
 [Capability survey and 364-page experiment](../Research/Docling-SRD/README.md) · [Source workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md) · [Cross-project roadmap](https://github.com/Drakosfire/DungeonOverMind/blob/0cba0bcc8502d5c0de5b787a049d92702e560758/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md)
 
+## Goal 4B decision · Reject automatic ancestry
+
+The [frozen panel](../Research/Docling-SRD/GOAL-4B.md) gave the proposed corrections 50/72 complete paths versus 45/72 for the control. Six gains and one regression fail the preservation gate. All 22 errors escaped the disagreement check. Keep native ranks, publisher witnesses, typography, physical spans and the original packet control. Only the diagnostic interface changes. Observed, inferred, conflicting and unresolved relationships are distinct. No state authorizes propagation to consumers.
+
+Do not adopt the peer, repetition, rank ceiling or inline-style changes. No change to the current serializer is justified. Reopen the decision only after testing discontinuous scope, captions, embedded records and shared errors on independent evidence. Do not advance to Goal 5.
+
 ## Goal 4 decision · Native references for inspection
 
-Use [the read-only section index](https://github.com/Drakosfire/RulesIngestion/blob/39ae748f8359d0ab1998698bd6d9fb89ba0c7995/Docs/Workflows/WORKFLOW-Docling-Sections.md) over the verified document with picture traversal. Keep the Goal 3 bookmarks-plus-style levels as the primary suggestion and style alone as a conflict check. Keep numbering off. Retain both sets by snapshot digest. The document supplies physical parents, captions, cells and every provenance span. The index supplies candidate heading IDs and exclusive ends. Preserve explicit printed page labels separately and leave missing labels unknown.
+Use [the read-only section index](https://github.com/Drakosfire/RulesIngestion/blob/582e7cbc1c8a63ac36a6edcb310fd11365c5ab4c/Docs/Workflows/WORKFLOW-Docling-Sections.md) over the verified document with picture traversal. Keep the Goal 3 bookmarks-plus-style levels as the primary suggestion and style alone as a conflict check. Keep numbering off. Retain both sets by snapshot digest. The document supplies physical parents, captions, cells and every provenance span. The index supplies candidate heading IDs and exclusive ends. Preserve explicit printed page labels separately and leave missing labels unknown.
 
 [The development audit](../Research/Docling-SRD/GOAL-4.md) recovered 93/99 local paths but only 46/93 full paths. Style alone reached 69/93 through one cluster and lost 18 direct publisher links. Neither qualifies as an owner. Keep current packets. The measured paired reference pass took 0.838 s including input loading. [PR #37](https://github.com/Drakosfire/RulesIngestion/pull/37) removes repeated physical heading searches and duplicate terminology while preserving the control manifest. Goal 5 owns rendering costs. Goal 6 owns unsafe ancestry and independent review.
 
