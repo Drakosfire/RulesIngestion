@@ -1,5 +1,6 @@
 """Connect explicit source spans for review without changing serialized page text."""
 
+from bisect import bisect_left
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from hashlib import sha256
@@ -36,8 +37,13 @@ class Page:
         self.refs = refs
         self.lines = packet["source_text"].splitlines(keepends=True)
         self.offsets = [0]
-        for text in self.lines:
+        self._headings = defaultdict(list)
+        for number, text in enumerate(self.lines, 1):
             self.offsets.append(self.offsets[-1] + len(text.encode()))
+            if text.startswith("## "):
+                path = self.scope(number)
+                if path and text.rstrip("\r\n") == f"## {path[-1]}":
+                    self._headings[tuple(path)].append(number)
 
     def visible(self):
         return [(i, line) for i, raw in enumerate(self.lines, 1)
@@ -48,9 +54,9 @@ class Page:
         return reference["structural_path"] if reference.get("pdf_pages") == [self.number] else None
 
     def heading(self, line, path):
-        matches = [n for n, text in self.visible() if n < line and self.scope(n) == path
-                   and text == f"## {path[-1]}"]
-        return self.span(matches[-1], "physical_owner_heading") if matches else None
+        matches = self._headings.get(tuple(path), ())
+        end = bisect_left(matches, line)
+        return self.span(matches[end - 1], "physical_owner_heading") if end else None
 
     def span(self, line, role, columns=None):
         if self.scope(line) is None:
