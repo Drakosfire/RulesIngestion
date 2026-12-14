@@ -1,6 +1,6 @@
 # SRD source verification roadmap
 
-**2026-12-13 · Goal 4B complete. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/3643b50ea0234967e68269bada516048f571d535/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
+**2026-12-13 · Goal 4E complete. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/59afa5f17154a23127222fb7ea8bc3fb6fda25af/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
 
 ## Settled decisions
 
@@ -31,6 +31,14 @@ Any future projection work must preserve source evidence. Goal 6 owns field clas
 Reject the four structural corrections as defaults. Replace the binary difference helper with an inspection of observed, inferred, conflicting and unresolved edges. Preserve both alternatives, local suffix, original heading IDs, order, physical spans, printed labels and boundary flags. Inspect the [interface](https://github.com/Drakosfire/RulesIngestion/blob/582e7cbc1c8a63ac36a6edcb310fd11365c5ab4c/Docs/Workflows/WORKFLOW-Docling-Sections.md) without populating authoritative scope. The trial took 0.209 s with evidence preloaded.
 
 Before reopening Goal 5, establish how to close an inset and resume an earlier section, bind a detached grid to its governing passage, and distinguish a title from a repeated caption. Test shared errors on new independent evidence. The frozen control, old receipts and the active citation witnesses remain necessary.
+
+## Goals 4C–4E · Structure and discovery
+
+[Goal 4C](https://github.com/Drakosfire/RulesIngestion/blob/7ecaf405dfbe4e2cbd347539664fe4ec2f7f445b/Docs/Research/Docling-SRD/GOAL-4C.md) recovered embedded records but passed only 63/72 full paths. [Goal 4D](https://github.com/Drakosfire/RulesIngestion/blob/7ecaf405dfbe4e2cbd347539664fe4ec2f7f445b/Docs/Research/Docling-SRD/GOAL-4D.md) matched full Terra with deterministic validation on supplied pairs. These experiments left discovery and returning sections unresolved.
+
+[Goal 4E](https://github.com/Drakosfire/RulesIngestion/blob/7ecaf405dfbe4e2cbd347539664fe4ec2f7f445b/Docs/Research/Docling-SRD/GOAL-4E.md) compared automatic discovery on the saved export. All expanded arms offered 62/66 positive relationships and recovered 54/66 on the independent PDF panel. Continuous indexing took 29.2 ms per warm book scan versus 45.6 and 64.5 ms for paired and sliding windows. Keep the continuous index as the research control. Retire repeated window traversal. Three wrong owners escaped detection. A separate review rejected three of 25 added continuations.
+
+Keep Goal 5 held. First test competing predecessors across interrupted paragraphs and distinguish the nearest heading from the governing entity. Preserve the existing packet path. Require fresh source-first verification, including all new links on the qualification sample, before adoption. [Failure ledger](https://github.com/Drakosfire/RulesIngestion/blob/7ecaf405dfbe4e2cbd347539664fe4ec2f7f445b/Docs/Research/Docling-SRD/ledger-4e.csv) · [Performance](https://github.com/Drakosfire/RulesIngestion/blob/7ecaf405dfbe4e2cbd347539664fe4ec2f7f445b/Docs/Research/Docling-SRD/speed-4e.csv)
 
 ## Deferred source work
 
