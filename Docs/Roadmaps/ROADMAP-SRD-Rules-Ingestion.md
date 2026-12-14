@@ -1,6 +1,6 @@
 # SRD source verification roadmap
 
-**2026-12-14 · Representation study complete. Scoped identity next. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/c722b4eecd25345d8bf6a34bba2a8801bae57418/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
+**2026-12-14 · Scoped identity failed blind review. [Addressability](../Research/Docling-SRD/IDENTITY.md) next. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/c722b4eecd25345d8bf6a34bba2a8801bae57418/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
 
 ## Settled decisions
 
@@ -68,7 +68,7 @@ Use the [current structural gate and sequential Goal 4G](https://github.com/Drak
 
 [Evidence, costs and qualification](https://github.com/Drakosfire/RulesIngestion/blob/916ef9d2e2f35443c935260a796aa03066929b2e/Docs/Research/Docling-SRD/BINDING.md) · 2026-12-14. Preserve native headings, original physical spans, grid orientation and column scope for research. Reject whole-section inheritance. One table supplied 276 of 293 provisional gains. On three additional pilot pages the independent audit found 15/15 sampled assertions supported and five connected paths. The full graph recovered 26/132 required relationships and one complete set in 36. No added links matched those required relationships. Preserve these pages as regressions.
 
-**[Representation evidence](https://github.com/Drakosfire/RulesIngestion/blob/918dd772e7c3826bc3155dd4ced39f2d9b716b2c/Docs/Research/Docling-SRD/REPRESENTATIONS.md).** Keep Buddy as the deployed control. Use keyed assertions for the offline comparison with identical saved evidence. Test document-wide identity resolution, deferred dependencies and predicate specificity in sequence. Require consumer evidence before adopting a more complex representation. Preserve the original packets, 4F and the existing qualification gates. Defer new inference and whole-book ingestion.
+**[Representation evidence](https://github.com/Drakosfire/RulesIngestion/blob/918dd772e7c3826bc3155dd4ced39f2d9b716b2c/Docs/Research/Docling-SRD/REPRESENTATIONS.md).** Keep Buddy as the deployed control. Use keyed assertions for the offline comparison with identical saved evidence. Repair missing addresses and verify scoped identity before testing deferred dependencies and predicate specificity. Require consumer evidence before adopting a more complex representation. Preserve the original packets, 4F and the existing qualification gates. Defer new inference and whole-book ingestion.
 
 ## Deferred source work
 
