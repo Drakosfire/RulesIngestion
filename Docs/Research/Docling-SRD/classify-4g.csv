@@ -1,0 +1,14 @@
+ref,page,first_failure,reason
+6343,220,ancestry,table header treated as scope inside intact entry
+tables/188,207,semantic,intact path
+5969,207,semantic,intact path
+5981,207,semantic,intact path
+11687,329,boundary,two printed titles flattened into one
+tables/92,62,ambiguity,floating table interrupts feature per independent inventory
+tables/28,24,ancestry,required heading 525 present later in traversal than table
+tables/66,45,semantic,intact path
+tables/67,45,semantic,intact path
+tables/68,45,semantic,intact path
+1034,45,semantic,intact path
+344,17,boundary,boxed title 343 labeled text
+12609,346,boundary,record title inside code 12605

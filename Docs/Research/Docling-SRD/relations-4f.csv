@@ -1,0 +1,405 @@
+arm,panel,id,family,p,q,left,right,offered,original_ok,revised_ok,changed_label,status
+A,a,0,J,220,220,#/texts/6352@0,#/texts/6353@0,True,True,True,False,negative
+A,a,1,J,220,221,#/texts/6366@0,#/texts/6368@0,True,False,True,True,negative
+A,a,2,S,220,220,#/texts/6341@0,#/texts/6343@0,False,False,False,False,not discovered
+A,a,3,S,220,220,#/texts/6348@0,#/tables/203@0,True,False,False,False,declined
+A,a,4,S,220,220,#/texts/6341@0,#/tables/203@0,False,True,True,False,negative
+A,a,5,J,217,218,#/tables/199@0,#/tables/200@0,True,False,True,True,negative
+A,a,6,J,218,218,#/texts/6296@0,#/texts/6296@1,True,True,True,False,hit
+A,a,7,J,218,219,#/texts/6307@0,#/texts/6307@1,True,True,True,False,hit
+A,a,8,J,218,218,#/texts/6304@0,#/texts/6307@0,False,True,True,False,negative
+A,a,9,S,218,218,#/texts/6284@0,#/tables/200@0,True,False,False,False,declined
+A,a,10,S,218,218,#/texts/6284@0,#/tables/201@0,False,True,True,False,negative
+A,a,11,S,218,218,#/texts/6302@0,#/tables/201@0,True,False,False,False,declined
+A,a,12,J,206,207,#/texts/5957@0,#/texts/5959@0,True,False,True,True,negative
+A,a,13,J,207,207,#/texts/5967@0,#/texts/5968@0,True,False,True,True,negative
+A,a,14,J,207,207,#/texts/5969@0,#/texts/5971@0,False,True,True,False,negative
+A,a,15,S,207,207,#/texts/5969@0,#/tables/189@0,True,False,False,False,declined
+A,a,16,S,207,207,#/texts/5969@0,#/tables/188@0,False,True,True,False,negative
+A,a,17,S,206,207,#/texts/5957@0,#/tables/188@0,True,False,False,False,declined
+A,a,18,J,298,299,#/texts/9893@0,#/texts/9897@0,False,False,True,True,negative
+A,a,19,J,299,299,#/texts/9925@0,#/texts/9929@0,False,False,True,True,negative
+A,a,20,J,299,300,#/texts/9955@0,#/texts/9957@0,True,False,True,True,negative
+A,a,21,J,299,299,#/texts/9935@0,#/texts/9938@0,False,True,True,False,negative
+A,a,22,J,158,159,#/texts/4484@0,#/texts/4485@1,False,False,True,True,negative
+A,a,23,J,159,159,#/texts/4503@0,#/texts/4503@1,True,False,True,True,negative
+A,a,24,J,159,159,#/texts/4500@0,#/texts/4501@0,True,True,True,False,negative
+A,a,25,J,5,5,#/texts/23@0,#/texts/27@0,True,True,True,False,hit
+A,a,26,R,5,5,#/texts/23@0,#/texts/27@0,True,True,True,False,hit
+A,a,27,I,5,5,#/texts/24@0,#/texts/23@0,True,True,True,False,hit
+A,a,28,J,5,5,#/texts/27@0,#/texts/28@0,True,True,True,False,negative
+A,a,29,S,5,5,#/texts/32@0,#/tables/2@0,True,False,False,False,declined
+A,a,30,S,5,5,#/texts/32@0,#/tables/1@0,True,True,True,False,negative
+A,a,31,J,5,6,#/texts/35@0,#/tables/3@0,False,False,True,True,negative
+A,a,32,R,5,6,#/texts/35@0,#/tables/3@0,False,False,False,False,not discovered
+A,a,33,I,5,5,#/texts/36@0,#/texts/35@0,True,False,False,False,declined
+A,a,34,J,36,37,#/texts/849@0,#/texts/851@0,True,False,True,True,negative
+A,a,35,R,36,37,#/texts/849@0,#/texts/851@0,False,False,False,False,not discovered
+A,a,36,I,36,36,#/texts/840@0,#/texts/849@0,False,False,False,False,not discovered
+A,a,37,J,37,37,#/texts/864@0,#/texts/865@0,True,False,True,True,negative
+A,a,38,J,37,37,#/texts/858@0,#/texts/859@0,True,True,True,False,negative
+A,a,39,J,135,136,#/texts/3714@0,#/texts/3716@0,True,False,True,True,negative
+A,a,40,J,136,136,#/texts/3716@0,#/texts/3718@0,True,True,True,False,negative
+A,a,41,J,136,136,#/texts/3741@0,#/texts/3743@0,False,False,True,True,negative
+A,a,42,J,136,137,#/texts/3757@0,#/texts/3757@1,True,True,True,False,hit
+A,a,43,J,267,268,#/texts/8047@0,#/texts/8047@1,True,True,True,False,hit
+A,a,44,J,268,268,#/texts/8047@1,#/texts/8050@0,True,True,True,False,negative
+A,a,45,J,268,268,#/texts/8090@0,#/texts/8091@0,True,False,True,True,negative
+A,a,46,J,268,269,#/texts/8117@0,#/texts/8120@0,True,False,True,True,negative
+A,a,47,J,355,356,#/texts/13341@0,#/texts/13345@0,False,False,True,True,negative
+A,a,48,J,356,356,#/texts/13367@0,#/texts/13368@0,True,True,True,False,negative
+A,a,49,J,356,357,#/texts/13418@0,#/texts/13422@0,False,False,True,True,negative
+A,b,0,J,329,329,#/texts/11667@0,#/texts/11669@0,False,False,True,True,negative
+A,b,1,J,329,330,#/texts/11691@0,#/texts/11698@0,False,False,True,True,negative
+A,b,2,J,329,329,#/texts/11672@0,#/texts/11674@0,False,True,True,False,negative
+A,b,3,J,61,62,#/texts/1455@0,#/texts/1455@1,True,True,True,False,hit
+A,b,4,R,61,62,#/texts/1455@0,#/texts/1455@1,False,False,False,False,not discovered
+A,b,5,J,62,62,#/texts/1462@0,#/texts/1463@0,True,False,True,True,negative
+A,b,6,J,62,62,#/texts/1463@0,#/texts/1465@0,False,True,True,False,negative
+A,b,7,S,61,62,#/texts/1450@0,#/tables/92@0,False,False,False,False,not discovered
+A,b,8,S,62,62,#/texts/1460@0,#/tables/92@0,True,True,True,False,negative
+A,b,9,J,77,78,#/texts/1877@0,#/texts/1879@0,True,False,True,True,negative
+A,b,10,R,77,78,#/texts/1877@0,#/texts/1879@0,False,False,False,False,not discovered
+A,b,11,J,78,78,#/texts/1891@0,#/texts/1891@1,True,True,True,False,hit
+A,b,12,J,78,78,#/texts/1891@1,#/texts/1893@0,False,True,True,False,negative
+A,b,13,R,78,79,#/texts/1898@0,#/texts/1905@0,True,True,True,False,hit
+A,b,14,I,78,78,#/texts/1899@0,#/texts/1898@0,True,True,True,False,hit
+A,b,15,J,78,79,#/texts/1898@0,#/texts/1905@0,True,True,True,False,hit
+A,b,16,J,23,24,#/texts/507@0,#/texts/507@1,True,True,True,False,hit
+A,b,17,R,24,24,#/texts/520@0,#/texts/524@0,True,True,True,False,hit
+A,b,18,I,24,24,#/texts/522@0,#/texts/520@0,True,True,True,False,hit
+A,b,19,J,24,24,#/texts/520@0,#/texts/524@0,True,True,True,False,hit
+A,b,20,J,24,25,#/texts/531@0,#/texts/531@1,True,True,True,False,hit
+A,b,21,R,24,25,#/texts/531@0,#/texts/531@1,False,False,False,False,not discovered
+A,b,22,J,24,24,#/texts/524@0,#/texts/526@0,False,True,True,False,negative
+A,b,23,S,24,24,#/texts/526@0,#/tables/28@0,True,False,False,False,declined
+A,b,24,S,24,24,#/texts/523@0,#/tables/28@0,True,True,True,False,negative
+A,b,25,S,44,45,#/texts/996@0,#/tables/66@0,False,False,False,False,not discovered
+A,b,26,S,44,45,#/texts/996@0,#/tables/67@0,False,False,False,False,not discovered
+A,b,27,S,44,45,#/texts/996@0,#/tables/68@0,False,False,False,False,not discovered
+A,b,28,S,44,45,#/texts/996@0,#/texts/1034@0,False,False,False,False,not discovered
+A,b,29,J,45,45,#/tables/67@0,#/tables/68@0,False,True,True,False,negative
+A,b,30,S,46,45,#/texts/1039@0,#/tables/68@0,False,True,True,False,negative
+A,b,31,J,16,17,#/texts/330@0,#/texts/330@1,True,True,True,False,hit
+A,b,32,R,17,17,#/texts/342@0,#/texts/345@0,True,False,False,False,declined
+A,b,33,I,17,17,#/texts/343@0,#/texts/342@0,True,False,False,False,declined
+A,b,34,J,17,17,#/texts/342@0,#/texts/345@0,True,False,True,True,negative
+A,b,35,J,17,18,#/texts/359@0,#/texts/361@0,True,False,True,True,negative
+A,b,36,J,17,17,#/texts/345@0,#/texts/347@0,False,True,True,False,negative
+A,b,37,J,108,109,#/texts/2785@0,#/texts/2785@1,True,True,True,False,hit
+A,b,38,J,109,109,#/texts/2807@0,#/texts/2807@1,True,True,True,False,hit
+A,b,39,J,109,110,#/texts/2824@0,#/texts/2826@0,True,False,False,False,declined
+A,b,40,J,109,109,#/texts/2789@0,#/texts/2791@0,True,True,True,False,negative
+A,b,41,J,165,166,#/texts/4739@0,#/texts/4741@0,True,False,True,True,negative
+A,b,42,J,166,166,#/texts/4753@0,#/texts/4755@0,False,True,True,False,negative
+A,b,43,J,166,166,#/texts/4742@0,#/texts/4744@0,False,True,True,False,negative
+A,b,44,J,258,259,#/texts/7524@0,#/texts/7526@0,True,False,True,True,negative
+A,b,45,J,259,259,#/texts/7560@0,#/texts/7564@0,False,False,True,True,negative
+A,b,46,J,259,259,#/texts/7569@0,#/texts/7572@0,False,True,True,False,negative
+A,b,47,J,345,346,#/texts/12605@0,#/texts/12609@0,False,False,True,True,negative
+A,b,48,J,346,346,#/texts/12646@0,#/texts/12647@0,True,False,True,True,negative
+A,b,49,J,346,347,#/texts/12691@0,#/texts/12695@0,False,False,True,True,negative
+A,b,50,J,346,346,#/texts/12611@0,#/texts/12613@0,True,True,True,False,negative
+B,a,0,J,220,220,#/texts/6352@0,#/texts/6353@0,True,True,True,False,negative
+B,a,1,J,220,221,#/texts/6366@0,#/texts/6368@0,True,False,True,True,negative
+B,a,2,S,220,220,#/texts/6341@0,#/texts/6343@0,False,False,False,False,not discovered
+B,a,3,S,220,220,#/texts/6348@0,#/tables/203@0,True,False,False,False,declined
+B,a,4,S,220,220,#/texts/6341@0,#/tables/203@0,False,True,True,False,negative
+B,a,5,J,217,218,#/tables/199@0,#/tables/200@0,True,False,True,True,negative
+B,a,6,J,218,218,#/texts/6296@0,#/texts/6296@1,True,True,True,False,hit
+B,a,7,J,218,219,#/texts/6307@0,#/texts/6307@1,True,True,True,False,hit
+B,a,8,J,218,218,#/texts/6304@0,#/texts/6307@0,False,True,True,False,negative
+B,a,9,S,218,218,#/texts/6284@0,#/tables/200@0,True,False,False,False,declined
+B,a,10,S,218,218,#/texts/6284@0,#/tables/201@0,False,True,True,False,negative
+B,a,11,S,218,218,#/texts/6302@0,#/tables/201@0,True,False,False,False,declined
+B,a,12,J,206,207,#/texts/5957@0,#/texts/5959@0,True,False,True,True,negative
+B,a,13,J,207,207,#/texts/5967@0,#/texts/5968@0,True,False,True,True,negative
+B,a,14,J,207,207,#/texts/5969@0,#/texts/5971@0,False,True,True,False,negative
+B,a,15,S,207,207,#/texts/5969@0,#/tables/189@0,True,False,False,False,declined
+B,a,16,S,207,207,#/texts/5969@0,#/tables/188@0,False,True,True,False,negative
+B,a,17,S,206,207,#/texts/5957@0,#/tables/188@0,True,False,False,False,declined
+B,a,18,J,298,299,#/texts/9893@0,#/texts/9897@0,False,False,True,True,negative
+B,a,19,J,299,299,#/texts/9925@0,#/texts/9929@0,False,False,True,True,negative
+B,a,20,J,299,300,#/texts/9955@0,#/texts/9957@0,True,False,True,True,negative
+B,a,21,J,299,299,#/texts/9935@0,#/texts/9938@0,False,True,True,False,negative
+B,a,22,J,158,159,#/texts/4484@0,#/texts/4485@1,False,False,True,True,negative
+B,a,23,J,159,159,#/texts/4503@0,#/texts/4503@1,True,False,True,True,negative
+B,a,24,J,159,159,#/texts/4500@0,#/texts/4501@0,True,True,True,False,negative
+B,a,25,J,5,5,#/texts/23@0,#/texts/27@0,True,True,True,False,hit
+B,a,26,R,5,5,#/texts/23@0,#/texts/27@0,True,True,True,False,hit
+B,a,27,I,5,5,#/texts/24@0,#/texts/23@0,True,True,True,False,hit
+B,a,28,J,5,5,#/texts/27@0,#/texts/28@0,True,True,True,False,negative
+B,a,29,S,5,5,#/texts/32@0,#/tables/2@0,True,False,False,False,declined
+B,a,30,S,5,5,#/texts/32@0,#/tables/1@0,True,True,True,False,negative
+B,a,31,J,5,6,#/texts/35@0,#/tables/3@0,False,False,True,True,negative
+B,a,32,R,5,6,#/texts/35@0,#/tables/3@0,False,False,False,False,not discovered
+B,a,33,I,5,5,#/texts/36@0,#/texts/35@0,True,False,False,False,declined
+B,a,34,J,36,37,#/texts/849@0,#/texts/851@0,True,False,True,True,negative
+B,a,35,R,36,37,#/texts/849@0,#/texts/851@0,False,False,False,False,not discovered
+B,a,36,I,36,36,#/texts/840@0,#/texts/849@0,False,False,False,False,not discovered
+B,a,37,J,37,37,#/texts/864@0,#/texts/865@0,True,False,True,True,negative
+B,a,38,J,37,37,#/texts/858@0,#/texts/859@0,True,True,True,False,negative
+B,a,39,J,135,136,#/texts/3714@0,#/texts/3716@0,True,False,True,True,negative
+B,a,40,J,136,136,#/texts/3716@0,#/texts/3718@0,True,True,True,False,negative
+B,a,41,J,136,136,#/texts/3741@0,#/texts/3743@0,False,False,True,True,negative
+B,a,42,J,136,137,#/texts/3757@0,#/texts/3757@1,True,True,True,False,hit
+B,a,43,J,267,268,#/texts/8047@0,#/texts/8047@1,True,True,True,False,hit
+B,a,44,J,268,268,#/texts/8047@1,#/texts/8050@0,True,True,True,False,negative
+B,a,45,J,268,268,#/texts/8090@0,#/texts/8091@0,True,False,True,True,negative
+B,a,46,J,268,269,#/texts/8117@0,#/texts/8120@0,True,False,True,True,negative
+B,a,47,J,355,356,#/texts/13341@0,#/texts/13345@0,False,False,True,True,negative
+B,a,48,J,356,356,#/texts/13367@0,#/texts/13368@0,True,True,True,False,negative
+B,a,49,J,356,357,#/texts/13418@0,#/texts/13422@0,False,False,True,True,negative
+B,b,0,J,329,329,#/texts/11667@0,#/texts/11669@0,False,False,True,True,negative
+B,b,1,J,329,330,#/texts/11691@0,#/texts/11698@0,False,False,True,True,negative
+B,b,2,J,329,329,#/texts/11672@0,#/texts/11674@0,False,True,True,False,negative
+B,b,3,J,61,62,#/texts/1455@0,#/texts/1455@1,True,True,True,False,hit
+B,b,4,R,61,62,#/texts/1455@0,#/texts/1455@1,False,False,False,False,not discovered
+B,b,5,J,62,62,#/texts/1462@0,#/texts/1463@0,True,False,True,True,negative
+B,b,6,J,62,62,#/texts/1463@0,#/texts/1465@0,False,True,True,False,negative
+B,b,7,S,61,62,#/texts/1450@0,#/tables/92@0,False,False,False,False,not discovered
+B,b,8,S,62,62,#/texts/1460@0,#/tables/92@0,True,True,True,False,negative
+B,b,9,J,77,78,#/texts/1877@0,#/texts/1879@0,True,False,True,True,negative
+B,b,10,R,77,78,#/texts/1877@0,#/texts/1879@0,False,False,False,False,not discovered
+B,b,11,J,78,78,#/texts/1891@0,#/texts/1891@1,True,True,True,False,hit
+B,b,12,J,78,78,#/texts/1891@1,#/texts/1893@0,False,True,True,False,negative
+B,b,13,R,78,79,#/texts/1898@0,#/texts/1905@0,True,True,True,False,hit
+B,b,14,I,78,78,#/texts/1899@0,#/texts/1898@0,True,True,True,False,hit
+B,b,15,J,78,79,#/texts/1898@0,#/texts/1905@0,True,True,True,False,hit
+B,b,16,J,23,24,#/texts/507@0,#/texts/507@1,True,True,True,False,hit
+B,b,17,R,24,24,#/texts/520@0,#/texts/524@0,True,True,True,False,hit
+B,b,18,I,24,24,#/texts/522@0,#/texts/520@0,True,True,True,False,hit
+B,b,19,J,24,24,#/texts/520@0,#/texts/524@0,True,True,True,False,hit
+B,b,20,J,24,25,#/texts/531@0,#/texts/531@1,True,True,True,False,hit
+B,b,21,R,24,25,#/texts/531@0,#/texts/531@1,False,False,False,False,not discovered
+B,b,22,J,24,24,#/texts/524@0,#/texts/526@0,False,True,True,False,negative
+B,b,23,S,24,24,#/texts/526@0,#/tables/28@0,True,False,False,False,declined
+B,b,24,S,24,24,#/texts/523@0,#/tables/28@0,True,True,True,False,negative
+B,b,25,S,44,45,#/texts/996@0,#/tables/66@0,False,False,False,False,not discovered
+B,b,26,S,44,45,#/texts/996@0,#/tables/67@0,False,False,False,False,not discovered
+B,b,27,S,44,45,#/texts/996@0,#/tables/68@0,False,False,False,False,not discovered
+B,b,28,S,44,45,#/texts/996@0,#/texts/1034@0,False,False,False,False,not discovered
+B,b,29,J,45,45,#/tables/67@0,#/tables/68@0,False,True,True,False,negative
+B,b,30,S,46,45,#/texts/1039@0,#/tables/68@0,False,True,True,False,negative
+B,b,31,J,16,17,#/texts/330@0,#/texts/330@1,True,True,True,False,hit
+B,b,32,R,17,17,#/texts/342@0,#/texts/345@0,True,False,False,False,declined
+B,b,33,I,17,17,#/texts/343@0,#/texts/342@0,True,False,False,False,declined
+B,b,34,J,17,17,#/texts/342@0,#/texts/345@0,True,False,True,True,negative
+B,b,35,J,17,18,#/texts/359@0,#/texts/361@0,True,False,True,True,negative
+B,b,36,J,17,17,#/texts/345@0,#/texts/347@0,False,True,True,False,negative
+B,b,37,J,108,109,#/texts/2785@0,#/texts/2785@1,True,True,True,False,hit
+B,b,38,J,109,109,#/texts/2807@0,#/texts/2807@1,True,True,True,False,hit
+B,b,39,J,109,110,#/texts/2824@0,#/texts/2826@0,True,False,False,False,declined
+B,b,40,J,109,109,#/texts/2789@0,#/texts/2791@0,True,True,True,False,negative
+B,b,41,J,165,166,#/texts/4739@0,#/texts/4741@0,True,False,True,True,negative
+B,b,42,J,166,166,#/texts/4753@0,#/texts/4755@0,False,True,True,False,negative
+B,b,43,J,166,166,#/texts/4742@0,#/texts/4744@0,False,True,True,False,negative
+B,b,44,J,258,259,#/texts/7524@0,#/texts/7526@0,True,False,True,True,negative
+B,b,45,J,259,259,#/texts/7560@0,#/texts/7564@0,False,False,True,True,negative
+B,b,46,J,259,259,#/texts/7569@0,#/texts/7572@0,False,True,True,False,negative
+B,b,47,J,345,346,#/texts/12605@0,#/texts/12609@0,False,False,True,True,negative
+B,b,48,J,346,346,#/texts/12646@0,#/texts/12647@0,True,False,True,True,negative
+B,b,49,J,346,347,#/texts/12691@0,#/texts/12695@0,False,False,True,True,negative
+B,b,50,J,346,346,#/texts/12611@0,#/texts/12613@0,True,True,True,False,negative
+C,a,0,J,220,220,#/texts/6352@0,#/texts/6353@0,True,True,True,False,negative
+C,a,1,J,220,221,#/texts/6366@0,#/texts/6368@0,True,False,True,True,negative
+C,a,2,S,220,220,#/texts/6341@0,#/texts/6343@0,False,False,False,False,not discovered
+C,a,3,S,220,220,#/texts/6348@0,#/tables/203@0,True,False,False,False,declined
+C,a,4,S,220,220,#/texts/6341@0,#/tables/203@0,False,True,True,False,negative
+C,a,5,J,217,218,#/tables/199@0,#/tables/200@0,True,False,True,True,negative
+C,a,6,J,218,218,#/texts/6296@0,#/texts/6296@1,True,True,True,False,hit
+C,a,7,J,218,219,#/texts/6307@0,#/texts/6307@1,True,True,True,False,hit
+C,a,8,J,218,218,#/texts/6304@0,#/texts/6307@0,False,True,True,False,negative
+C,a,9,S,218,218,#/texts/6284@0,#/tables/200@0,True,True,True,False,hit
+C,a,10,S,218,218,#/texts/6284@0,#/tables/201@0,False,True,True,False,negative
+C,a,11,S,218,218,#/texts/6302@0,#/tables/201@0,True,False,False,False,declined
+C,a,12,J,206,207,#/texts/5957@0,#/texts/5959@0,True,False,True,True,negative
+C,a,13,J,207,207,#/texts/5967@0,#/texts/5968@0,True,False,True,True,negative
+C,a,14,J,207,207,#/texts/5969@0,#/texts/5971@0,False,True,True,False,negative
+C,a,15,S,207,207,#/texts/5969@0,#/tables/189@0,True,True,True,False,hit
+C,a,16,S,207,207,#/texts/5969@0,#/tables/188@0,False,True,True,False,negative
+C,a,17,S,206,207,#/texts/5957@0,#/tables/188@0,True,True,True,False,hit
+C,a,18,J,298,299,#/texts/9893@0,#/texts/9897@0,False,False,True,True,negative
+C,a,19,J,299,299,#/texts/9925@0,#/texts/9929@0,False,False,True,True,negative
+C,a,20,J,299,300,#/texts/9955@0,#/texts/9957@0,True,False,True,True,negative
+C,a,21,J,299,299,#/texts/9935@0,#/texts/9938@0,False,True,True,False,negative
+C,a,22,J,158,159,#/texts/4484@0,#/texts/4485@1,False,False,True,True,negative
+C,a,23,J,159,159,#/texts/4503@0,#/texts/4503@1,True,False,True,True,negative
+C,a,24,J,159,159,#/texts/4500@0,#/texts/4501@0,True,True,True,False,negative
+C,a,25,J,5,5,#/texts/23@0,#/texts/27@0,True,True,True,False,hit
+C,a,26,R,5,5,#/texts/23@0,#/texts/27@0,True,True,True,False,hit
+C,a,27,I,5,5,#/texts/24@0,#/texts/23@0,True,True,True,False,hit
+C,a,28,J,5,5,#/texts/27@0,#/texts/28@0,True,True,True,False,negative
+C,a,29,S,5,5,#/texts/32@0,#/tables/2@0,True,True,True,False,hit
+C,a,30,S,5,5,#/texts/32@0,#/tables/1@0,True,True,True,False,negative
+C,a,31,J,5,6,#/texts/35@0,#/tables/3@0,False,False,True,True,negative
+C,a,32,R,5,6,#/texts/35@0,#/tables/3@0,False,False,False,False,not discovered
+C,a,33,I,5,5,#/texts/36@0,#/texts/35@0,True,False,False,False,declined
+C,a,34,J,36,37,#/texts/849@0,#/texts/851@0,True,False,True,True,negative
+C,a,35,R,36,37,#/texts/849@0,#/texts/851@0,False,False,False,False,not discovered
+C,a,36,I,36,36,#/texts/840@0,#/texts/849@0,False,False,False,False,not discovered
+C,a,37,J,37,37,#/texts/864@0,#/texts/865@0,True,False,True,True,negative
+C,a,38,J,37,37,#/texts/858@0,#/texts/859@0,True,True,True,False,negative
+C,a,39,J,135,136,#/texts/3714@0,#/texts/3716@0,True,False,True,True,negative
+C,a,40,J,136,136,#/texts/3716@0,#/texts/3718@0,True,True,True,False,negative
+C,a,41,J,136,136,#/texts/3741@0,#/texts/3743@0,False,False,True,True,negative
+C,a,42,J,136,137,#/texts/3757@0,#/texts/3757@1,True,True,True,False,hit
+C,a,43,J,267,268,#/texts/8047@0,#/texts/8047@1,True,True,True,False,hit
+C,a,44,J,268,268,#/texts/8047@1,#/texts/8050@0,True,True,True,False,negative
+C,a,45,J,268,268,#/texts/8090@0,#/texts/8091@0,True,False,True,True,negative
+C,a,46,J,268,269,#/texts/8117@0,#/texts/8120@0,True,False,True,True,negative
+C,a,47,J,355,356,#/texts/13341@0,#/texts/13345@0,False,False,True,True,negative
+C,a,48,J,356,356,#/texts/13367@0,#/texts/13368@0,True,True,True,False,negative
+C,a,49,J,356,357,#/texts/13418@0,#/texts/13422@0,False,False,True,True,negative
+C,b,0,J,329,329,#/texts/11667@0,#/texts/11669@0,False,False,True,True,negative
+C,b,1,J,329,330,#/texts/11691@0,#/texts/11698@0,False,False,True,True,negative
+C,b,2,J,329,329,#/texts/11672@0,#/texts/11674@0,False,True,True,False,negative
+C,b,3,J,61,62,#/texts/1455@0,#/texts/1455@1,True,True,True,False,hit
+C,b,4,R,61,62,#/texts/1455@0,#/texts/1455@1,False,False,False,False,not discovered
+C,b,5,J,62,62,#/texts/1462@0,#/texts/1463@0,True,False,True,True,negative
+C,b,6,J,62,62,#/texts/1463@0,#/texts/1465@0,False,True,True,False,negative
+C,b,7,S,61,62,#/texts/1450@0,#/tables/92@0,False,False,False,False,not discovered
+C,b,8,S,62,62,#/texts/1460@0,#/tables/92@0,True,True,True,False,negative
+C,b,9,J,77,78,#/texts/1877@0,#/texts/1879@0,True,False,True,True,negative
+C,b,10,R,77,78,#/texts/1877@0,#/texts/1879@0,False,False,False,False,not discovered
+C,b,11,J,78,78,#/texts/1891@0,#/texts/1891@1,True,True,True,False,hit
+C,b,12,J,78,78,#/texts/1891@1,#/texts/1893@0,False,True,True,False,negative
+C,b,13,R,78,79,#/texts/1898@0,#/texts/1905@0,True,True,True,False,hit
+C,b,14,I,78,78,#/texts/1899@0,#/texts/1898@0,True,True,True,False,hit
+C,b,15,J,78,79,#/texts/1898@0,#/texts/1905@0,True,True,True,False,hit
+C,b,16,J,23,24,#/texts/507@0,#/texts/507@1,True,True,True,False,hit
+C,b,17,R,24,24,#/texts/520@0,#/texts/524@0,True,True,True,False,hit
+C,b,18,I,24,24,#/texts/522@0,#/texts/520@0,True,True,True,False,hit
+C,b,19,J,24,24,#/texts/520@0,#/texts/524@0,True,True,True,False,hit
+C,b,20,J,24,25,#/texts/531@0,#/texts/531@1,True,True,True,False,hit
+C,b,21,R,24,25,#/texts/531@0,#/texts/531@1,False,False,False,False,not discovered
+C,b,22,J,24,24,#/texts/524@0,#/texts/526@0,False,True,True,False,negative
+C,b,23,S,24,24,#/texts/526@0,#/tables/28@0,True,True,True,False,hit
+C,b,24,S,24,24,#/texts/523@0,#/tables/28@0,True,True,True,False,negative
+C,b,25,S,44,45,#/texts/996@0,#/tables/66@0,False,False,False,False,not discovered
+C,b,26,S,44,45,#/texts/996@0,#/tables/67@0,False,False,False,False,not discovered
+C,b,27,S,44,45,#/texts/996@0,#/tables/68@0,False,False,False,False,not discovered
+C,b,28,S,44,45,#/texts/996@0,#/texts/1034@0,False,False,False,False,not discovered
+C,b,29,J,45,45,#/tables/67@0,#/tables/68@0,False,True,True,False,negative
+C,b,30,S,46,45,#/texts/1039@0,#/tables/68@0,False,True,True,False,negative
+C,b,31,J,16,17,#/texts/330@0,#/texts/330@1,True,True,True,False,hit
+C,b,32,R,17,17,#/texts/342@0,#/texts/345@0,True,False,False,False,declined
+C,b,33,I,17,17,#/texts/343@0,#/texts/342@0,True,False,False,False,declined
+C,b,34,J,17,17,#/texts/342@0,#/texts/345@0,True,False,True,True,negative
+C,b,35,J,17,18,#/texts/359@0,#/texts/361@0,True,False,True,True,negative
+C,b,36,J,17,17,#/texts/345@0,#/texts/347@0,False,True,True,False,negative
+C,b,37,J,108,109,#/texts/2785@0,#/texts/2785@1,True,True,True,False,hit
+C,b,38,J,109,109,#/texts/2807@0,#/texts/2807@1,True,True,True,False,hit
+C,b,39,J,109,110,#/texts/2824@0,#/texts/2826@0,True,False,False,False,declined
+C,b,40,J,109,109,#/texts/2789@0,#/texts/2791@0,True,True,True,False,negative
+C,b,41,J,165,166,#/texts/4739@0,#/texts/4741@0,True,False,True,True,negative
+C,b,42,J,166,166,#/texts/4753@0,#/texts/4755@0,False,True,True,False,negative
+C,b,43,J,166,166,#/texts/4742@0,#/texts/4744@0,False,True,True,False,negative
+C,b,44,J,258,259,#/texts/7524@0,#/texts/7526@0,True,False,True,True,negative
+C,b,45,J,259,259,#/texts/7560@0,#/texts/7564@0,False,False,True,True,negative
+C,b,46,J,259,259,#/texts/7569@0,#/texts/7572@0,False,True,True,False,negative
+C,b,47,J,345,346,#/texts/12605@0,#/texts/12609@0,False,False,True,True,negative
+C,b,48,J,346,346,#/texts/12646@0,#/texts/12647@0,True,False,True,True,negative
+C,b,49,J,346,347,#/texts/12691@0,#/texts/12695@0,False,False,True,True,negative
+C,b,50,J,346,346,#/texts/12611@0,#/texts/12613@0,True,True,True,False,negative
+D,a,0,J,220,220,#/texts/6352@0,#/texts/6353@0,True,True,True,False,negative
+D,a,1,J,220,221,#/texts/6366@0,#/texts/6368@0,True,False,True,True,negative
+D,a,2,S,220,220,#/texts/6341@0,#/texts/6343@0,False,False,False,False,not discovered
+D,a,3,S,220,220,#/texts/6348@0,#/tables/203@0,True,False,False,False,declined
+D,a,4,S,220,220,#/texts/6341@0,#/tables/203@0,False,True,True,False,negative
+D,a,5,J,217,218,#/tables/199@0,#/tables/200@0,True,False,True,True,negative
+D,a,6,J,218,218,#/texts/6296@0,#/texts/6296@1,True,True,True,False,hit
+D,a,7,J,218,219,#/texts/6307@0,#/texts/6307@1,True,True,True,False,hit
+D,a,8,J,218,218,#/texts/6304@0,#/texts/6307@0,False,True,True,False,negative
+D,a,9,S,218,218,#/texts/6284@0,#/tables/200@0,True,True,True,False,hit
+D,a,10,S,218,218,#/texts/6284@0,#/tables/201@0,False,True,True,False,negative
+D,a,11,S,218,218,#/texts/6302@0,#/tables/201@0,True,False,False,False,declined
+D,a,12,J,206,207,#/texts/5957@0,#/texts/5959@0,True,False,True,True,negative
+D,a,13,J,207,207,#/texts/5967@0,#/texts/5968@0,True,False,True,True,negative
+D,a,14,J,207,207,#/texts/5969@0,#/texts/5971@0,False,True,True,False,negative
+D,a,15,S,207,207,#/texts/5969@0,#/tables/189@0,True,True,True,False,hit
+D,a,16,S,207,207,#/texts/5969@0,#/tables/188@0,False,True,True,False,negative
+D,a,17,S,206,207,#/texts/5957@0,#/tables/188@0,True,True,True,False,hit
+D,a,18,J,298,299,#/texts/9893@0,#/texts/9897@0,False,False,True,True,negative
+D,a,19,J,299,299,#/texts/9925@0,#/texts/9929@0,False,False,True,True,negative
+D,a,20,J,299,300,#/texts/9955@0,#/texts/9957@0,True,False,True,True,negative
+D,a,21,J,299,299,#/texts/9935@0,#/texts/9938@0,False,True,True,False,negative
+D,a,22,J,158,159,#/texts/4484@0,#/texts/4485@1,False,False,True,True,negative
+D,a,23,J,159,159,#/texts/4503@0,#/texts/4503@1,True,False,True,True,negative
+D,a,24,J,159,159,#/texts/4500@0,#/texts/4501@0,True,True,True,False,negative
+D,a,25,J,5,5,#/texts/23@0,#/texts/27@0,True,True,True,False,hit
+D,a,26,R,5,5,#/texts/23@0,#/texts/27@0,True,True,True,False,hit
+D,a,27,I,5,5,#/texts/24@0,#/texts/23@0,True,True,True,False,hit
+D,a,28,J,5,5,#/texts/27@0,#/texts/28@0,True,True,True,False,negative
+D,a,29,S,5,5,#/texts/32@0,#/tables/2@0,True,True,True,False,hit
+D,a,30,S,5,5,#/texts/32@0,#/tables/1@0,True,True,True,False,negative
+D,a,31,J,5,6,#/texts/35@0,#/tables/3@0,False,False,True,True,negative
+D,a,32,R,5,6,#/texts/35@0,#/tables/3@0,False,False,False,False,not discovered
+D,a,33,I,5,5,#/texts/36@0,#/texts/35@0,True,False,False,False,declined
+D,a,34,J,36,37,#/texts/849@0,#/texts/851@0,True,False,True,True,negative
+D,a,35,R,36,37,#/texts/849@0,#/texts/851@0,False,False,False,False,not discovered
+D,a,36,I,36,36,#/texts/840@0,#/texts/849@0,False,False,False,False,not discovered
+D,a,37,J,37,37,#/texts/864@0,#/texts/865@0,True,False,True,True,negative
+D,a,38,J,37,37,#/texts/858@0,#/texts/859@0,True,True,True,False,negative
+D,a,39,J,135,136,#/texts/3714@0,#/texts/3716@0,True,False,True,True,negative
+D,a,40,J,136,136,#/texts/3716@0,#/texts/3718@0,True,True,True,False,negative
+D,a,41,J,136,136,#/texts/3741@0,#/texts/3743@0,False,False,True,True,negative
+D,a,42,J,136,137,#/texts/3757@0,#/texts/3757@1,True,True,True,False,hit
+D,a,43,J,267,268,#/texts/8047@0,#/texts/8047@1,True,True,True,False,hit
+D,a,44,J,268,268,#/texts/8047@1,#/texts/8050@0,True,True,True,False,negative
+D,a,45,J,268,268,#/texts/8090@0,#/texts/8091@0,True,False,True,True,negative
+D,a,46,J,268,269,#/texts/8117@0,#/texts/8120@0,True,False,True,True,negative
+D,a,47,J,355,356,#/texts/13341@0,#/texts/13345@0,False,False,True,True,negative
+D,a,48,J,356,356,#/texts/13367@0,#/texts/13368@0,True,True,True,False,negative
+D,a,49,J,356,357,#/texts/13418@0,#/texts/13422@0,False,False,True,True,negative
+D,b,0,J,329,329,#/texts/11667@0,#/texts/11669@0,False,False,True,True,negative
+D,b,1,J,329,330,#/texts/11691@0,#/texts/11698@0,False,False,True,True,negative
+D,b,2,J,329,329,#/texts/11672@0,#/texts/11674@0,False,True,True,False,negative
+D,b,3,J,61,62,#/texts/1455@0,#/texts/1455@1,True,True,True,False,hit
+D,b,4,R,61,62,#/texts/1455@0,#/texts/1455@1,False,False,False,False,not discovered
+D,b,5,J,62,62,#/texts/1462@0,#/texts/1463@0,True,False,True,True,negative
+D,b,6,J,62,62,#/texts/1463@0,#/texts/1465@0,False,True,True,False,negative
+D,b,7,S,61,62,#/texts/1450@0,#/tables/92@0,False,False,False,False,not discovered
+D,b,8,S,62,62,#/texts/1460@0,#/tables/92@0,True,True,True,False,negative
+D,b,9,J,77,78,#/texts/1877@0,#/texts/1879@0,True,False,True,True,negative
+D,b,10,R,77,78,#/texts/1877@0,#/texts/1879@0,False,False,False,False,not discovered
+D,b,11,J,78,78,#/texts/1891@0,#/texts/1891@1,True,True,True,False,hit
+D,b,12,J,78,78,#/texts/1891@1,#/texts/1893@0,False,True,True,False,negative
+D,b,13,R,78,79,#/texts/1898@0,#/texts/1905@0,True,True,True,False,hit
+D,b,14,I,78,78,#/texts/1899@0,#/texts/1898@0,True,True,True,False,hit
+D,b,15,J,78,79,#/texts/1898@0,#/texts/1905@0,True,True,True,False,hit
+D,b,16,J,23,24,#/texts/507@0,#/texts/507@1,True,True,True,False,hit
+D,b,17,R,24,24,#/texts/520@0,#/texts/524@0,True,True,True,False,hit
+D,b,18,I,24,24,#/texts/522@0,#/texts/520@0,True,True,True,False,hit
+D,b,19,J,24,24,#/texts/520@0,#/texts/524@0,True,True,True,False,hit
+D,b,20,J,24,25,#/texts/531@0,#/texts/531@1,True,True,True,False,hit
+D,b,21,R,24,25,#/texts/531@0,#/texts/531@1,False,False,False,False,not discovered
+D,b,22,J,24,24,#/texts/524@0,#/texts/526@0,False,True,True,False,negative
+D,b,23,S,24,24,#/texts/526@0,#/tables/28@0,True,True,True,False,hit
+D,b,24,S,24,24,#/texts/523@0,#/tables/28@0,True,True,True,False,negative
+D,b,25,S,44,45,#/texts/996@0,#/tables/66@0,False,False,False,False,not discovered
+D,b,26,S,44,45,#/texts/996@0,#/tables/67@0,False,False,False,False,not discovered
+D,b,27,S,44,45,#/texts/996@0,#/tables/68@0,False,False,False,False,not discovered
+D,b,28,S,44,45,#/texts/996@0,#/texts/1034@0,False,False,False,False,not discovered
+D,b,29,J,45,45,#/tables/67@0,#/tables/68@0,False,True,True,False,negative
+D,b,30,S,46,45,#/texts/1039@0,#/tables/68@0,False,True,True,False,negative
+D,b,31,J,16,17,#/texts/330@0,#/texts/330@1,True,True,True,False,hit
+D,b,32,R,17,17,#/texts/342@0,#/texts/345@0,True,False,False,False,declined
+D,b,33,I,17,17,#/texts/343@0,#/texts/342@0,True,False,False,False,declined
+D,b,34,J,17,17,#/texts/342@0,#/texts/345@0,True,False,True,True,negative
+D,b,35,J,17,18,#/texts/359@0,#/texts/361@0,True,False,True,True,negative
+D,b,36,J,17,17,#/texts/345@0,#/texts/347@0,False,True,True,False,negative
+D,b,37,J,108,109,#/texts/2785@0,#/texts/2785@1,True,True,True,False,hit
+D,b,38,J,109,109,#/texts/2807@0,#/texts/2807@1,True,True,True,False,hit
+D,b,39,J,109,110,#/texts/2824@0,#/texts/2826@0,True,False,False,False,declined
+D,b,40,J,109,109,#/texts/2789@0,#/texts/2791@0,True,True,True,False,negative
+D,b,41,J,165,166,#/texts/4739@0,#/texts/4741@0,True,False,True,True,negative
+D,b,42,J,166,166,#/texts/4753@0,#/texts/4755@0,False,True,True,False,negative
+D,b,43,J,166,166,#/texts/4742@0,#/texts/4744@0,False,True,True,False,negative
+D,b,44,J,258,259,#/texts/7524@0,#/texts/7526@0,True,False,True,True,negative
+D,b,45,J,259,259,#/texts/7560@0,#/texts/7564@0,False,False,True,True,negative
+D,b,46,J,259,259,#/texts/7569@0,#/texts/7572@0,False,True,True,False,negative
+D,b,47,J,345,346,#/texts/12605@0,#/texts/12609@0,False,False,True,True,negative
+D,b,48,J,346,346,#/texts/12646@0,#/texts/12647@0,True,False,True,True,negative
+D,b,49,J,346,347,#/texts/12691@0,#/texts/12695@0,False,False,True,True,negative
+D,b,50,J,346,346,#/texts/12611@0,#/texts/12613@0,True,True,True,False,negative

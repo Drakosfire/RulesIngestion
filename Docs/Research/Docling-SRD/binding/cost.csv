@@ -1,0 +1,8 @@
+pass_id,requested,returned,uncached,cached,output,cost,seconds
+direct,gpt-6.1-terra,gpt-6.1-terra,848,0,18,0.000938,1.6885893729049712
+final-edges-0,gpt-6.1-terra,gpt-6.1-terra,3756,0,123,0.004371,3.013351091882214
+final-edges-100,gpt-6.1-terra,gpt-6.1-terra,1914,0,28,0.002054,1.3024676400236785
+final-edges-20,gpt-6.1-terra,gpt-6.1-terra,2094,0,107,0.002629,2.987476497888565
+final-edges-40,gpt-6.1-terra,gpt-6.1-terra,2831,0,50,0.003081,3.39072930207476
+final-edges-60,gpt-6.1-terra,gpt-6.1-terra,3750,0,91,0.004205,2.174532698933035
+final-edges-80,gpt-6.1-terra,gpt-6.1-terra,3875,0,108,0.004415,2.628421059111133

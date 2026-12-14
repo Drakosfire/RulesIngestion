@@ -1,0 +1,337 @@
+page,claim,owner,title,pdf,overlap,lines,support,gold,status,first_loss,issue,replay
+17,1,Knocking Out a Creature,Substitute for reducing to zero,b001 b002,t343@0 t344@0,27,n8,0,covered,supported,,prior support
+17,2,Knocking Out a Creature,End Unconscious,b002,t344@0,27,n8,1,covered,supported,,prior support
+17,3,Resistance and Vulnerability,Resistance,b004,t333@0,5,n2,2,covered,supported,,prior support
+17,4,Resistance and Vulnerability,Vulnerability,b004,t333@0,5,n3,3,covered,supported,,prior support
+17,5,Resistance and Vulnerability,No stacking,b005,t334@0 t335@0,9,n4 m3,4,partial,semantic omission,,same passage already in input
+17,6,Resistance and Vulnerability,Order of application,b006,t336@0 t337@0 t338@0 t339@0,13,n5,5,covered,supported,,prior support
+17,7,Immunity,Damage and condition,b007,t340@0 t341@0,19,n6,6 7,covered,supported,,prior support
+17,8,Healing,Ways to restore and cap,b008 b009,t342@0 t345@0 t346@0,23 29,n7 n9,8 9,covered,supported,,prior support
+17,9,Dropping to 0 Hit Points,Outright death versus unconscious,b010,t347@0,33,n10,10 11 12 13,covered,supported,,prior support
+17,10,Instant Death,Monster Death,b011,t348@0 t349@0 t350@0 t351@0,37,n11,10,covered,supported,,prior support
+17,11,Instant Death,HP maximum reaches zero,b011,t348@0 t349@0 t350@0 t351@0,39,n12,11,covered,supported,,prior support
+17,12,Instant Death,Massive Damage,b011,t348@0 t349@0 t350@0 t351@0,41,n13,12,covered,supported,,prior support
+17,13,Falling Unconscious,Unconscious and death saves,b013,t354@0 t355@0,49,n15,13,covered,supported,,prior support
+17,14,Death Saving Throws,Timing and roll,b014,t356@0 t357@0 t358@0 t359@0,53 55,n16 n17,14 15,covered,supported,,prior support
+17,15,Death Saving Throws,Track and resolve,b014,t356@0 t357@0 t358@0 t359@0,55 57,n17 n18,16,covered,supported,,prior support
+17,16,Damage Types,General context and cross-reference,b003,t330@1 t332@0,1,n1 e1,17,partial,missing previous paragraph start,,"4F confirmed paragraph join, transfer unproven"
+17,17,Character Demise,Revival and new-character guidance,b012,t352@0 t353@0,45,n14 m17 m18,18,partial,semantic omission,,same passage already in input
+45,1,Level 4 Druid Spells,Blight,b001 b002 b003,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,2,Level 4 Druid Spells,Charm Monster,b001 b002 b004,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,3,Level 4 Druid Spells,Confusion,b001 b002 b005,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,4,Level 4 Druid Spells,Conjure Minor Elementals,b001 b002 b006,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,5,Level 4 Druid Spells,Conjure Woodland Beings,b001 b002 b007,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,6,Level 4 Druid Spells,Control Water,b001 b002 b008,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,7,Level 4 Druid Spells,Divination,b001 b002 b009,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,8,Level 4 Druid Spells,Dominate Beast,b001 b002 b010,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,9,Level 4 Druid Spells,Fire Shield,b001 b002 b011,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,10,Level 4 Druid Spells,Freedom of Movement,b001 b002 b012,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,11,Level 4 Druid Spells,Giant Insect,b001 b002 b013,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,12,Level 4 Druid Spells,Hallucinatory Terrain,b001 b002 b014,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,13,Level 4 Druid Spells,Ice Storm,b001 b002 b015,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,14,Level 4 Druid Spells,Locate Creature,b001 b002 b016,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,15,Level 4 Druid Spells,Polymorph,b001 b002 b017,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,16,Level 4 Druid Spells,Stone Shape,b001 b002 b018,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,17,Level 4 Druid Spells,Stoneskin,b001 b002 b019,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,18,Level 4 Druid Spells,Wall of Fire,b001 b002 b020,g66@0 t1002@0,1 3,m1 t1,19,covered,supported,,prior support
+45,19,Level 5 Druid Spells,Antilife Shell,b021 b022 b023,g67@0 t1003@0,5 7,m2 t2,20,covered,supported,,prior support
+45,20,Level 5 Druid Spells,Awaken,b021 b022 b024,g67@0 t1003@0,5 7,m2 t2,20,covered,supported,,prior support
+45,21,Level 5 Druid Spells,Commune with Nature,b021 b022 b025,g67@0 t1003@0,5 7,m2 t2,20,covered,supported,,prior support
+45,22,Level 5 Druid Spells,Cone of Cold,b021 b022 b026,g67@0 t1003@0,5 7,m2 t2,20,covered,supported,,prior support
+45,23,Level 5 Druid Spells,Conjure Elemental,b021 b022 b027,g67@0 t1003@0,5 7,m2 t2,20,covered,supported,,prior support
+45,24,Level 5 Druid Spells,Contagion,b021 b022 b028,g67@0 t1003@0,5 7,m2 t2,20,covered,supported,,prior support
+45,25,Level 5 Druid Spells,Geas,b021 b022 b029,g67@0 t1003@0,5 7,m2 t2,20,covered,supported,,prior support
+45,26,Level 5 Druid Spells,Greater Restoration,b021 b022 b030,g67@0 t1003@0,5 7,m2 t2,20,covered,supported,,prior support
+45,27,Level 5 Druid Spells,Insect Plague,b021 b022 b031,g67@0 t1003@0,5 7,m2 t2,20,covered,supported,,prior support
+45,28,Level 5 Druid Spells,Mass Cure Wounds,b021 b022 b032,g67@0 t1003@0,5 7,m2 t2,20,covered,supported,,prior support
+45,29,Level 5 Druid Spells,Planar Binding,b021 b022 b033,g67@0 t1003@0,5 7,m2 t2,20,covered,supported,,prior support
+45,30,Level 5 Druid Spells,Reincarnate,b021 b022 b034,g67@0 t1003@0,5 7,m2 t2,20,covered,supported,,prior support
+45,31,Level 5 Druid Spells,Scrying,b021 b022 b035,g67@0 t1003@0,5 7,m2 t2,20,covered,supported,,prior support
+45,32,Level 5 Druid Spells,Tree Stride,b021 b022 b036,g67@0 t1003@0,5 7,m2 t2,20,covered,supported,,prior support
+45,33,Level 5 Druid Spells,Wall of Stone,b021 b022 b037,g67@0 t1003@0,5 7,m2 t2,20,covered,supported,,prior support
+45,34,Level 6 Druid Spells,Conjure Fey,b038 b039 b040,g68@0 t1004@0,9 11,m3 t3,21,covered,supported,,prior support
+45,35,Level 6 Druid Spells,Find the Path,b038 b039 b041,g68@0 t1004@0,9 11,m3 t3,21,covered,supported,,prior support
+45,36,Level 6 Druid Spells,Flesh to Stone,b038 b039 b042,g68@0 t1004@0,9 11,m3 t3,21,covered,supported,,prior support
+45,37,Level 6 Druid Spells,Heal,b038 b039 b043,g68@0 t1004@0,9 11,m3 t3,21,covered,supported,,prior support
+45,38,Level 6 Druid Spells,Heroes’ Feast,b038 b039 b044,g68@0 t1004@0,9 11,m3 t3,21,covered,supported,,prior support
+45,39,Level 6 Druid Spells,Move Earth,b038 b039 b045,g68@0 t1004@0,9 11,m3 t3,21,covered,supported,,prior support
+45,40,Level 6 Druid Spells,Sunbeam,b038 b039 b046,g68@0 t1004@0,9 11,m3 t3,21,covered,supported,,prior support
+45,41,Level 6 Druid Spells,Transport via Plants,b038 b039 b047,g68@0 t1004@0,9 11,m3 t3,21,covered,supported,,prior support
+45,42,Level 6 Druid Spells,Wall of Thorns,b038 b039 b048,g68@0 t1004@0,9 11,m3 t3,21,covered,supported,,prior support
+45,43,Level 6 Druid Spells,Wind Walk,b038 b039 b049,g68@0 t1004@0,9 11,m3 t3,21,covered,supported,,prior support
+45,44,Level 7 Druid Spells,Fire Storm,b050 b051 b052,t1005@0 t1006@0 t1006@1 t1006@2 t1007@0 t1007@1 t1008@0,13 15 17 19 21 23 25 27 29 31 33 35,m4,22,covered,supported,,prior support
+45,45,Level 7 Druid Spells,Mirage Arcane,b050 b051 b053,t1005@0 t1006@0 t1006@1 t1006@2 t1009@0 t1009@1 t1010@0,13 15 17 19 21 23 25 27 29 31 33 35,m4,22,covered,supported,,prior support
+45,46,Level 7 Druid Spells,Plane Shift,b050 b051 b054,t1005@0 t1006@0 t1006@1 t1006@2 t1011@0 t1011@1 t1012@0,13 15 17 19 21 23 25 27 29 31 33 35,m4,22,covered,supported,,prior support
+45,47,Level 7 Druid Spells,Regenerate,b050 b051 b055,t1005@0 t1006@0 t1006@1 t1006@2 t1013@0 t1013@1,13 15 17 19 21 23 25 27 29 31 33 35,m4,22,covered,supported,,prior support
+45,48,Level 7 Druid Spells,Reverse Gravity,b050 b051 b056,t1005@0 t1006@0 t1006@1 t1006@2 t1014@0 t1014@1,13 15 17 19 21 23 25 27 29 31 33 35,m4,22,covered,supported,,prior support
+45,49,Level 7 Druid Spells,Symbol,b050 b051 b057,t1005@0 t1006@0 t1006@1 t1006@2 t1015@0 t1015@1 t1016@0,13 15 17 19 21 23 25 27 29 31 33 35,m4,22,covered,supported,,prior support
+45,50,Level 8 Druid Spells,Animal Shapes,b058 b059 b060,t1017@0 t1018@0 t1018@1 t1018@2 t1019@0 t1019@1,37 39 41 43 45 47 49 51 53 55 57 59 61,m5,23,covered,supported,,prior support
+45,51,Level 8 Druid Spells,Antipathy/Sympathy,b058 b059 b061,t1017@0 t1018@0 t1018@1 t1018@2 t1020@0 t1020@1,37 39 41 43 45 47 49 51 53 55 57 59 61,m5,23,covered,supported,,prior support
+45,52,Level 8 Druid Spells,Befuddlement,b058 b059 b062,t1017@0 t1018@0 t1018@1 t1018@2 t1021@0 t1021@1,37 39 41 43 45 47 49 51 53 55 57 59 61,m5,23,covered,supported,,prior support
+45,53,Level 8 Druid Spells,Control Weather,b058 b059 b063,t1017@0 t1018@0 t1018@1 t1018@2 t1022@0 t1022@1,37 39 41 43 45 47 49 51 53 55 57 59 61,m5,23,covered,supported,,prior support
+45,54,Level 8 Druid Spells,Earthquake,b058 b059 b064,t1017@0 t1018@0 t1018@1 t1018@2 t1023@0 t1023@1,37 39 41 43 45 47 49 51 53 55 57 59 61,m5,23,covered,supported,,prior support
+45,55,Level 8 Druid Spells,Incendiary Cloud,b058 b059 b065,t1017@0 t1018@0 t1018@1 t1018@2 t1024@0 t1024@1 t1025@0,37 39 41 43 45 47 49 51 53 55 57 59 61,m5,23,covered,supported,,prior support
+45,56,Level 8 Druid Spells,Sunburst,b058 b059 b066,t1017@0 t1018@0 t1018@1 t1018@2 t1026@0 t1026@1 t1027@0,37 39 41 43 45 47 49 51 53 55 57 59 61,m5,23,covered,supported,,prior support
+45,57,Level 8 Druid Spells,Tsunami,b058 b059 b067,t1017@0 t1018@0 t1018@1 t1018@2 t1028@0 t1028@1 t1029@0,37 39 41 43 45 47 49 51 53 55 57 59 61,m5,23,covered,supported,,prior support
+45,58,Level 9 Druid Spells,Foresight,b068 b069 b070,t1030@0 t1031@0 t1031@1 t1031@2 t1032@0 t1032@1,63 65 67 69 71 73 75,m6,24,covered,supported,,prior support
+45,59,Level 9 Druid Spells,Shapechange,b068 b069 b071,t1030@0 t1031@0 t1031@1 t1031@2 t1033@0 t1033@1,63 65 67 69 71 73 75,m6,24,covered,supported,,prior support
+45,60,Level 9 Druid Spells,Storm of Vengeance,b068 b069 b072,t1030@0 t1031@0 t1031@1 t1031@2 t1034@0 t1034@1 t1035@0,63 65 67 69 71 73 75,m6,24,covered,supported,,prior support
+45,61,Level 9 Druid Spells,True Resurrection,b068 b069 b073,t1030@0 t1031@0 t1031@1 t1031@2 t1036@0 t1036@1,63 65 67 69 71 73 75,m6,24,covered,supported,,prior support
+74,1,Misty Visions,Slot-free cast and eligibility,b001 b002,t1763@0 t1764@0 t1765@0,1 3 5,n1,25,covered,supported,,prior support
+74,2,One with Shadows,Slot-free cast and eligibility,b003 b004,t1766@0 t1767@0 t1768@0,7 9 11,n2,26,covered,supported,,prior support
+74,3,Otherworldly Leap,Slot-free cast and eligibility,b005 b006,t1769@0 t1770@0 t1771@0,13 15 17,n3,27,covered,supported,,prior support
+74,4,Pact of the Blade,Conjure and bond or bond existing,b007,t1772@0 t1773@0 t1774@0 t1775@0,19 21,n4,28,covered,supported,,prior support
+74,5,Pact of the Blade,Bond benefits,b007,t1772@0 t1773@0 t1774@0 t1775@0,19 21,n4,28,covered,supported,,prior support
+74,6,Pact of the Blade,Attack and damage alternatives,b007,t1772@0 t1773@0 t1774@0 t1775@0,19 23,n5,29,covered,supported,,prior support
+74,7,Pact of the Blade,End and disappear,b007,t1772@0 t1773@0 t1774@0 t1775@0,19 25,n6,30,covered,supported,,prior support
+74,8,Pact of the Chain,Learning and casting,b008,t1776@0 t1777@0 t1778@0 t1779@0,27 29,n7,31,covered,supported,,prior support
+74,9,Pact of the Chain,Forms,b008,t1776@0 t1777@0 t1778@0 t1779@0,27 31,n8,31,covered,supported,,prior support
+74,10,Pact of the Chain,Reaction attack,b008,t1776@0 t1777@0 t1778@0 t1779@0,27 33,n9,31,covered,supported,,prior support
+74,11,Pact of the Tome,Book creation and exclusivity,b009 b010,t1780@0 t1781@0 t1781@1 t1782@0 t1783@0,35 37,n10,32,covered,supported,,prior support
+74,12,Pact of the Tome,Prepared spells,b010,t1781@1 t1782@0 t1783@0,39,n11,33,covered,supported,,prior support
+74,13,Pact of the Tome,Focus,b010,t1781@1 t1782@0 t1783@0,37 41,n12,32,covered,supported,,prior support
+74,14,Repelling Blast,Prerequisite and selection,b011 b012,t1784@0 t1785@0 t1786@0 t1787@0,43 45 47,n13,34,covered,supported,,prior support
+74,15,Repelling Blast,Push,b012,t1786@0 t1787@0,43 45 47,n13,34,covered,supported,,prior support
+74,16,Repelling Blast,Repeatable,b012,t1786@0 t1787@0,43 49,n14,34,covered,supported,,prior support
+74,17,Thirsting Blade,Extra Attack and prerequisite,b013 b014,t1788@0 t1789@0 t1790@0,51 53 55,n15,35,covered,supported,,prior support
+74,18,Visions of Distant Realms,Slot-free cast and eligibility,b015 b016,t1791@0 t1792@0 t1793@0,57 59 61,n16,36,covered,supported,,prior support
+74,19,Whispers of the Grave,Slot-free cast and eligibility,b017 b018,t1794@0 t1795@0 t1796@0,63 65 67,n17,37,covered,supported,,prior support
+74,20,Witch Sight,Truesight and prerequisite,b019 b020,t1797@0 t1798@0 t1799@0 t1800@0,69 71 73,n18,38,covered,supported,,prior support
+74,21,Warlock Spell List,Column legend,b021,t1801@0,75 77,n19,39,covered,supported,,prior support
+91,1,Simple Melee Weapons,Club,b003 b002 b004,g135@0,3,t1,40,covered,supported,,prior support
+91,2,Simple Melee Weapons,Dagger,b003 b002 b005,g135@0,3,t1,41,covered,supported,,prior support
+91,3,Simple Melee Weapons,Greatclub,b003 b002 b006,g135@0,3,t1,42,covered,supported,,prior support
+91,4,Simple Melee Weapons,Handaxe,b003 b002 b007,g135@0,3,t1,43,covered,supported,,prior support
+91,5,Simple Melee Weapons,Javelin,b003 b002 b008,g135@0,3,t1,44,covered,supported,,prior support
+91,6,Simple Melee Weapons,Light Hammer,b003 b002 b009,g135@0,3,t1,45,covered,supported,,prior support
+91,7,Simple Melee Weapons,Mace,b003 b002 b010,g135@0,3,t1,46,covered,supported,,prior support
+91,8,Simple Melee Weapons,Quarterstaff,b003 b002 b011,g135@0,3,t1,47,covered,supported,,prior support
+91,9,Simple Melee Weapons,Sickle,b003 b002 b012,g135@0,3,t1,48,covered,supported,,prior support
+91,10,Simple Melee Weapons,Spear,b003 b002 b013,g135@0,3,t1,49,covered,supported,,prior support
+91,11,Simple Ranged Weapons,Dart,b014 b002 b015,g135@0,3,t1,50,covered,supported,,prior support
+91,12,Simple Ranged Weapons,Light Crossbow,b014 b002 b016,g135@0,3,t1,51,covered,supported,,prior support
+91,13,Simple Ranged Weapons,Shortbow,b014 b002 b017,g135@0,3,t1,52,covered,supported,,prior support
+91,14,Simple Ranged Weapons,Sling,b014 b002 b018,g135@0,3,t1,53,covered,supported,,prior support
+91,15,Martial Melee Weapons,Battleaxe,b019 b002 b020,g135@0,3,t1,54,covered,supported,,prior support
+91,16,Martial Melee Weapons,Flail,b019 b002 b021,g135@0,3,t1,55,covered,supported,,prior support
+91,17,Martial Melee Weapons,Glaive,b019 b002 b022,g135@0,3,t1,56,covered,supported,,prior support
+91,18,Martial Melee Weapons,Greataxe,b019 b002 b023,g135@0,3,t1,57,covered,supported,,prior support
+91,19,Martial Melee Weapons,Greatsword,b019 b002 b024,g135@0,3,t1,58,covered,supported,,prior support
+91,20,Martial Melee Weapons,Halberd,b019 b002 b025,g135@0,3,t1,59,covered,supported,,prior support
+91,21,Martial Melee Weapons,Lance,b019 b002 b026,g135@0,3,t1,60,covered,supported,,prior support
+91,22,Martial Melee Weapons,Longsword,b019 b002 b027,g135@0,3,t1,61,covered,supported,,prior support
+91,23,Martial Melee Weapons,Maul,b019 b002 b028,g135@0,3,t1,62,covered,supported,,prior support
+91,24,Martial Melee Weapons,Morningstar,b019 b002 b029,g135@0,3,t1,63,covered,supported,,prior support
+91,25,Martial Melee Weapons,Pike,b019 b002 b030,g135@0,3,t1,64,covered,supported,,prior support
+91,26,Martial Melee Weapons,Rapier,b019 b002 b031,g135@0,3,t1,65,covered,supported,,prior support
+91,27,Martial Melee Weapons,Scimitar,b019 b002 b032,g135@0,3,t1,66,covered,supported,,prior support
+91,28,Martial Melee Weapons,Shortsword,b019 b002 b033,g135@0,3,t1,67,covered,supported,,prior support
+91,29,Martial Melee Weapons,Trident,b019 b002 b034,g135@0,3,t1,68,covered,supported,,prior support
+91,30,Martial Melee Weapons,Warhammer,b019 b002 b035,g135@0,3,t1,69,covered,supported,,prior support
+91,31,Martial Melee Weapons,War Pick,b019 b002 b036,g135@0,3,t1,70,covered,supported,,prior support
+91,32,Martial Melee Weapons,Whip,b019 b002 b037,g135@0,3,t1,71,covered,supported,,prior support
+91,33,Martial Ranged Weapons,Blowgun,b038 b002 b039,g135@0,3,t1,72,covered,supported,,prior support
+91,34,Martial Ranged Weapons,Hand Crossbow,b038 b002 b040,g135@0,3,t1,73,covered,supported,,prior support
+91,35,Martial Ranged Weapons,Heavy Crossbow,b038 b002 b041,g135@0,3,t1,74,covered,supported,,prior support
+91,36,Martial Ranged Weapons,Longbow,b038 b002 b042,g135@0,3,t1,75,covered,supported,,prior support
+91,37,Martial Ranged Weapons,Musket,b038 b002 b043,g135@0,3,t1,76,covered,supported,,prior support
+91,38,Martial Ranged Weapons,Pistol,b038 b002 b044,g135@0,3,t1,77,covered,supported,,prior support
+161,1,Seeming,Duration and limits of physical disguise,b001,t4550@1 t4552@0 t4553@0,3 5 7,n1 n2,78,covered,supported,,prior support
+161,2,Seeming,Examining target,b001,t4550@1 t4552@0 t4553@0,5 7,n2,79,covered,supported,,prior support
+161,3,Sending,Spell metadata,b002 b003,t4554@0 t4555@0 t4556@0,11 13,n3,80,covered,supported,,prior support
+161,4,Sending,"Message, target and reply",b004,t4557@0 t4558@0 t4559@0,15,n4,81,covered,supported,,prior support
+161,5,Sending,Cross-plane failure,b004,t4557@0 t4558@0 t4559@0,17,n5,82,covered,supported,,prior support
+161,6,Sending,Blocking,b004,t4557@0 t4558@0 t4559@0,19,n6,82,covered,supported,,prior support
+161,7,Sequester,Spell metadata,b005 b006,t4560@0 t4561@0 t4562@0,23 25,n7,83,covered,supported,,prior support
+161,8,Sequester,Initial target and wards,b007,t4563@0 t4564@0 t4565@0,27,n8,84,covered,supported,,prior support
+161,9,Sequester,Creature-specific suspended animation,b007,t4563@0 t4564@0 t4565@0,29,n9,84,covered,supported,,prior support
+161,10,Sequester,Early endings,b007,t4563@0 t4564@0 t4565@0,31,n10,85,covered,supported,,prior support
+161,11,Shapechange,Spell metadata,b008 b009,t4566@0 t4567@0 t4568@0,35 37,n11,86,covered,supported,,prior support
+161,12,Shapechange,Forms and duration,b010,t4569@0 t4570@0 t4571@0 t4572@0,39,n12,87 88,covered,supported,,prior support
+161,13,Shapechange,Temporary HP,b010,t4569@0 t4570@0 t4571@0 t4572@0,41,n13,89,covered,supported,,prior support
+161,14,Shapechange,Replaced and retained statistics,b010,t4569@0 t4570@0 t4571@0 t4572@0,43,n14,90,covered,supported,,prior support
+161,15,Shapechange,Equipment,b010,t4569@0 t4570@0 t4571@0 t4572@0,45,n15,91,covered,supported,,prior support
+161,16,Shatter,Spell metadata,b011 b012,t4573@0 t4574@0 t4575@0,49 51,n16,92,covered,supported,,prior support
+161,17,Shatter,"Area, save, and creature damage",b013,t4576@0 t4577@0,53,n17,93,covered,supported,,prior support
+161,18,Shatter,Nonmagical objects,b013,t4576@0 t4577@0,55,n18,93,covered,supported,,prior support
+161,19,Shatter,Slot scaling,b013,t4576@0 t4577@0,55,n18,93,covered,supported,,prior support
+161,20,Shield,Casting trigger and metadata,b014 b015,t4578@0 t4579@0 t4580@0 t4581@0,59 61 63,n19,94,covered,supported,,prior support
+161,21,Shield,"Bonus and end timing, continued on p. 162",b016,t4582@0,65,n20 m45,95,covered,supported,,prior support
+162,1,Shield,AC and Magic Missile effects,b001,t4584@0,1 3,n1,95,partial,missing previous paragraph start,,"4F confirmed paragraph join, transfer unproven"
+162,2,Shield of Faith,Spell metadata,b002 b003,t4585@0 t4586@0 t4587@0 t4588@0 t4589@0 t4590@0,5 7 9 11 13 15,n2,96,covered,supported,,prior support
+162,3,Shield of Faith,Armor class bonus,b004,t4591@0,5 7 9 11 13 15 17,n2 n3,97,covered,supported,,prior support
+162,4,Shillelagh,Spell metadata,b005 b006,t4592@0 t4593@0 t4594@0,19 21 23,n4,98,covered,supported,,prior support
+162,5,Shillelagh,"Weapon, ability and damage",b007,t4595@0 t4596@0 t4597@0,25,n5,99,covered,supported,,prior support
+162,6,Shillelagh,Early end and scaling,b007,t4595@0 t4596@0 t4597@0,27 29,n6 n7,99,covered,supported,,prior support
+162,7,Shining Smite,Spell metadata and trigger,b008 b009,t4598@0 t4599@0 t4600@0 t4601@0 t4602@0 t4603@0,31 33 35 37 39 41,n8,100,covered,supported,,prior support
+162,8,Shining Smite,"Hit, light and conditions",b010,t4604@0 t4605@0,43,n9,101,covered,supported,,prior support
+162,9,Shining Smite,Slot scaling,b010,t4604@0 t4605@0,45,n10,101,covered,supported,,prior support
+162,10,Shocking Grasp,Spell metadata,b011 b012,t4606@0 t4607@0 t4608@0,47 49 51,n11,102,covered,supported,,prior support
+162,11,Shocking Grasp,Attack and effect,b013 b014,t4609@0 t4609@1 t4610@0,53 55,m18 m19 m20,103,covered,supported,"Node n12 says the target is a creature already touched, which can be read as a prerequisite. Line 53 requires only trying to touch it, with the melee spell attack resolving success. Mechanics m18 preserves the correct targeting.","attempt target ambiguous in node, mechanics disambiguates"
+162,12,Shocking Grasp,Cantrip scaling,b014,t4609@1 t4610@0,55,n13,103,covered,supported,,prior support
+162,13,Silence,Spell metadata,b015 b016,t4611@0 t4612@0 t4613@0 t4614@0 t4615@0 t4616@0,57 59 61 63 65 67,n14,104,covered,supported,,prior support
+162,14,Silence,Sound restrictions,b017,t4617@0,69,n15,105,covered,supported,,prior support
+162,15,Silence,Immunity and Deafened,b017,t4617@0,69,n16,105,covered,supported,,prior support
+162,16,Silence,Verbal casting,b017,t4617@0,69,n15,105,covered,supported,,prior support
+162,17,Silent Image,Spell metadata,b018 b019,t4618@0 t4619@0 t4620@0,71 73 75,n17,106,covered,supported,,prior support
+162,18,Silent Image,Create image,b020,t4621@0 t4622@0 t4623@0,77,n18,107,covered,supported,,prior support
+162,19,Silent Image,Move image,b020,t4621@0 t4622@0 t4623@0,79,n19,107,covered,supported,,prior support
+162,20,Silent Image,Detect and see through image,b020,t4621@0 t4622@0 t4623@0,81,n20,108,covered,supported,,prior support
+162,21,Simulacrum,Spell metadata,b021 b022,t4624@0 t4625@0,83 85,n21,109,covered,supported,,prior support
+220,1,Efreeti Bottle,Opening and first roll,b001 b002 b003,t6338@0 t6339@0 t6340@0 t6341@0 t6342@0,5 7 9,n2 n3,110,covered,supported,,prior support
+220,2,Efreeti Bottle,1d10 = 1,b003 b004,t6342@0 t6343@0,11,n4,111,covered,supported,,prior support
+220,3,Efreeti Bottle,1d10 = 2–9,b003 b005,t6342@0 t6344@0,12,n5,111,covered,supported,,prior support
+220,4,Efreeti Bottle,1d10 = 10,b003 b006,t6342@0 t6345@0,13,n6,111,covered,supported,,prior support
+220,5,Elemental Gem,Activation and summon,b007 b008,t6346@0 t6347@0 t6348@0,19,n8,112,covered,supported,,prior support
+220,6,Elemental Gem,Service and termination,b008,t6348@0,19,n8,112,covered,supported,,prior support
+220,7,Elixir of Health,Drink effects,b014 b015,t6349@0 t6350@0 t6351@0 t6352@0,23 25 27 29,n10,113,covered,supported,,prior support
+220,8,Elven Chain,Wear benefits,b016 b017,t6353@0 t6354@0 t6355@0,31 33 35,n11,114,covered,supported,,prior support
+220,9,Energy Bow,Weapon metadata and attack/damage modifier,b018 b019,t6356@0 t6357@0 t6358@0 t6359@0 t6360@0 t6361@0 t6362@0,37 39 41,n12,115,covered,supported,,prior support
+220,10,Energy Bow,Energy arrows,b019,t6358@0 t6359@0 t6360@0 t6361@0 t6362@0,37 39 41,n12 n13,115,covered,supported,,prior support
+220,11,Energy Bow,Arrow of Restraint,b019,t6358@0 t6359@0 t6360@0 t6361@0 t6362@0,45,n14,116,covered,supported,,prior support
+220,12,Energy Bow,Arrow of Transport,b019,t6358@0 t6359@0 t6360@0 t6361@0 t6362@0,47,n15 m25,117,covered,supported,,prior support
+220,13,Energy Bow,Energy Ladder,b019,t6358@0 t6359@0 t6360@0 t6361@0 t6362@0,49,n16,118,covered,supported,,prior support
+220,14,Eversmoking Bottle,"Opening, smoke, and growth",b020 b021,t6363@0 t6364@0 t6365@0 t6366@0,51 53 55 57,n17,119,covered,supported,,prior support
+220,15,Elemental Gem,Blue sapphire,b009 b010,g203@0,19 21,m9,112,covered,supported,,prior support
+220,16,Elemental Gem,Emerald,b009 b011,g203@0,19 21,m9,112,covered,supported,,prior support
+220,17,Elemental Gem,Red corundum,b009 b012,g203@0,19 21,m9,112,covered,supported,,prior support
+220,18,Elemental Gem,Yellow diamond,b009 b013,g203@0,19 21,m9,112,covered,supported,,prior support
+303,1,Kraken,Amphibious,b007,t10143@0,41,n3,120,covered,supported,,prior support
+303,2,Kraken,Legendary Resistance,b008,t10144@0,43,n4,121,covered,supported,"The replace_outcome mechanic specifies success whenever the Kraken fails a saving throw and omits the choice. Applied as written this automatically converts a failure, whereas the bound node correctly says the Kraken can choose.","choice in node, modality uncertain in mechanics"
+303,3,Kraken,Siege Monster,b009,t10145@0,45,n5,122,covered,supported,,prior support
+303,4,Kraken,Multiattack,b011,t10147@0,49,n6 m6,123,covered,supported,,prior support
+303,5,Kraken,Tentacle,b012,t10148@0,51,n7,124,covered,supported,,prior support
+303,6,Kraken,Fling,b013,t10149@0,53,n8,125,covered,supported,,prior support
+303,7,Kraken,Lightning Strike,b014,t10150@0,55,n9,126,covered,supported,,prior support
+303,8,Kraken,Swallow and ongoing effects,b015,t10151@0,57,n10,127,covered,supported,,prior support
+303,9,Kraken,Swallow regurgitation,b015 b016,t10151@0 t10151@1,57,m25 m26,127,covered,supported,,prior support
+303,10,Kraken,Swallow corpse exit,b016,t10151@1,57,n11,127,covered,supported,,prior support
+303,11,Kraken,Legendary action economy,b017,t10152@0 t10153@0,61,n12,128,covered,supported,,prior support
+303,12,Kraken,Storm Bolt,b018,t10154@0,59 63,n13,129,covered,supported,,prior support
+303,13,Kraken,Toxic Ink,b019,t10155@0 t10156@0 t10157@0,59 65,n14 m36,130,covered,supported,,prior support
+303,14,Lamia,Multiattack,b025,t10168@0,93,n16,131,covered,supported,,prior support
+303,15,Lamia,Claw,b026,t10169@0,95,n17,132,covered,supported,,prior support
+303,16,Lamia,Corrupting Touch,b027,t10170@0,97,n18,133,covered,supported,,prior support
+303,17,Lamia,Spellcasting,b028 b029,t10171@0 t10172@0 t10173@0,99 101 103,n19 m46,134,covered,supported,,prior support
+303,18,Kraken,Creature statistics,b002,p126@0 t10126@0,5 9 11 13 15 23 25 27 33 35 37,n1,135,covered,supported,,prior support
+303,19,Kraken,Creature statistics,b003,p126@0 t10127@0 t10128@0 t10129@0 t10130@0,5 9 11 13 15 23 25 27 33 35 37,n1,135,covered,supported,,prior support
+303,20,Kraken,Creature statistics,b004,p126@0 t10131@0 t10132@0 t10133@0 t10134@0 t10135@0,5 9 11 13 15 23 25 27 33 35 37,n1,135,covered,supported,,prior support
+303,21,Kraken,Creature statistics,b005,t10136@0 t10137@0 t10138@0 t10139@0 t10140@0 t10141@0,5 9 11 13 15 23 25 27 29 31 33 35 37,n1 n2,135,covered,supported,,prior support
+303,22,Lamia,Creature statistics,b020,p127@0 t10158@0,73 75 77 85 87 89,n15,136,covered,supported,,prior support
+303,23,Lamia,Creature statistics,b021,p127@0 t10159@0 t10160@0,73 75 77 85 87 89,n15,136,covered,supported,,prior support
+303,24,Lamia,Creature statistics,b022,p127@0 t10161@0 t10162@0 t10163@0 t10164@0 t10165@0,73 75 77 85 87 89,n15,136,covered,supported,,prior support
+303,25,Lamia,Creature statistics,b023,p127@0 t10166@0,73 75 77 85 87 89,n15,136,covered,supported,,prior support
+342,1,Will-o’-Wisp,Ephemeral,b004,t12346@0,21,n2,137,covered,supported,,prior support
+342,2,Will-o’-Wisp,Illumination,b005,t12347@0,23,n3,138,covered,supported,,prior support
+342,3,Will-o’-Wisp,Incorporeal Movement,b006,t12348@0,25,n4,139,covered,supported,,prior support
+342,4,Will-o’-Wisp,Shock,b007 b008,t12349@0 t12350@0,27 29,n5 m6,140,covered,supported,,prior support
+342,5,Will-o’-Wisp,Consume Life,b009 b010,t12351@0 t12352@0,31 33,n6,141,covered,supported,,prior support
+342,6,Will-o’-Wisp,Vanish,b009 b011,p223@0 t12351@0 t12353@0 t12354@0 t12355@0,31 35,n7,142,covered,supported,The edge says Consume Life causes Vanish; using Consume Life immediately ends an active Vanish.,"edge label says ends, generic causes lost polarity in projection"
+342,7,Winter Wolf,Pack Tactics,b016 b017,t12367@0 t12368@0,67,n9,143,covered,supported,,prior support
+342,8,Winter Wolf,Bite,b018 b019,t12369@0 t12370@0,71,n10,144,covered,supported,,prior support
+342,9,Winter Wolf,Cold Breath,b018 b020,t12369@0 t12371@0 t12372@0 t12373@0,73,n11,145,covered,supported,,prior support
+342,10,Worg,Bite,b025 b026,p225@0 t12385@0 t12386@0 t12387@0 t12388@0,105,n13,146,covered,supported,,prior support
+342,11,Will-o’-Wisp,Creature statistics,b001,p222@0 t12337@0 t12338@0 t12339@0 t12340@0 t12341@0,9 11 13 15 17,m1,147,covered,supported,,prior support
+342,12,Will-o’-Wisp,Creature statistics,b002,t12342@0 t12343@0 t12344@0,9 11 13 15 17,m1,147,covered,supported,,prior support
+342,13,Winter Wolf,Creature statistics,b012,p223@0 t12356@0,41 43 45 47 49 51 59 61 63,n8,148,covered,supported,,prior support
+342,14,Winter Wolf,Creature statistics,b013,p223@0 t12357@0 t12358@0 t12359@0 t12360@0,41 43 45 47 49 51 59 61 63,n8,148,covered,supported,,prior support
+342,15,Winter Wolf,Creature statistics,b014,p223@0 t12361@0 t12362@0 t12363@0 t12364@0 t12365@0,41 43 45 47 49 51 59 61 63,m13,148,covered,supported,,prior support
+342,16,Winter Wolf,Creature statistics,b015,p223@0 t12366@0,41 43 45 47 49 51 59 61 63,n8,148,covered,supported,,prior support
+342,17,Worg,Creature statistics,b021,p224@0 t12374@0,77 81 83 85 87 89 97 99 101,n12,149,covered,supported,,prior support
+342,18,Worg,Creature statistics,b022,p224@0 t12375@0 t12376@0 t12377@0 t12378@0,77 81 83 85 87 89 97 99 101,n12,149,covered,supported,,prior support
+342,19,Worg,Creature statistics,b023,p224@0 t12379@0 t12380@0 t12381@0 t12382@0 t12383@0,77 81 83 85 87 89 97 99 101,m21,149,covered,supported,,prior support
+342,20,Worg,Creature statistics,b024,t12384@0,77 81 83 85 87 89 97 99 101,n12,149,covered,supported,,prior support
+342,21,Wraith,Creature statistics,b027,p225@0 t12389@0,111 113 115 117 119 121 129 131 133 135 137,n14,150,covered,supported,,prior support
+342,22,Wraith,Creature statistics,b028,p225@0 t12390@0 t12391@0 t12392@0 t12393@0,111 113 115 117 119 121 129 131 133 135 137,n14,150,covered,supported,,prior support
+342,23,Wraith,Creature statistics,b029,p225@0 t12394@0 t12395@0 t12396@0 t12397@0 t12398@0,111 113 115 117 119 121 129 131 133 135 137,m25,150,covered,supported,,prior support
+342,24,Wraith,Creature statistics,b030,t12399@0 t12400@0 t12401@0,111 113 115 117 119 121 129 131 133 135 137,m25,150,covered,supported,,prior support
+345,1,Archelon,Amphibious,b003 b004,t12556@0 t12557@0,23,n1,151,covered,supported,,prior support
+345,2,Archelon,Multiattack,b005 b006,t12558@0 t12559@0,27,n2,152,covered,supported,,prior support
+345,3,Archelon,Bite,b005 b007,t12558@0 t12560@0,27 29,n3,153,covered,supported,,prior support
+345,4,Baboon,Pack Tactics,b013 b014,p234@0 t12561@0 t12576@0,63,n4,154,covered,supported,,prior support
+345,5,Baboon,Bite,b015 b016,t12577@0 t12578@0,35 67,n5,155,covered,supported,,prior support
+345,6,Badger,Bite,b022 b023,t12581@0 t12582@0,71 79,n7,156,covered,supported,,prior support
+345,7,Bat,Bite,b029 b030,t12585@0 t12586@0,83 93,n8,157,covered,supported,,prior support
+345,8,Black Bear,Multiattack,b036 b037,t12602@0 t12603@0,97 129,n9,158,covered,supported,,prior support
+345,9,Black Bear,Rend,b036 b038,t12602@0 t12604@0,97 131,n10,159,covered,supported,,prior support
+345,10,Archelon,Creature statistics,b001,p233@0 t12547@0 t12548@0 t12549@0 t12550@0 t12551@0,9 11 13 15 17 19,m1,160,covered,supported,,prior support
+345,11,Archelon,Creature statistics,b002,t12552@0 t12553@0 t12554@0 t12555@0,9 11 13 15 17 19,m1,160,covered,supported,,prior support
+345,12,Baboon,Creature statistics,b009,p234@0 t12563@0,35 37 39 41 43 45 53 55 57 59 61,m5,161,covered,supported,,prior support
+345,13,Baboon,Creature statistics,b010,p234@0 t12564@0 t12565@0 t12566@0 t12567@0,35 37 39 41 43 45 53 55 57 59 61,m5,161,covered,supported,,prior support
+345,14,Baboon,Creature statistics,b011,p234@0 t12568@0 t12569@0 t12570@0 t12571@0 t12572@0,35 37 39 41 43 45 53 55 57 59 61,m5,161,covered,supported,,prior support
+345,15,Baboon,Creature statistics,b012,p234@0 t12573@0 t12574@0 t12575@0,35 37 39 41 43 45 53 55 57 59 61,m5,161,covered,supported,,prior support
+345,16,Badger,Creature statistics,b018,p235@0 t12580@0,71 74,m8,162,covered,supported,,prior support
+345,17,Badger,Creature statistics,b019,p235@0 t12580@0,71 74,m8,162,covered,supported,,prior support
+345,18,Badger,Creature statistics,b020,p235@0 t12580@0,71 74,m8,162,covered,supported,,prior support
+345,19,Badger,Creature statistics,b021,p235@0 t12580@0,71 74,m8 m9,162,covered,supported,,prior support
+345,20,Bat,Creature statistics,b025,p236@0 t12583@0,83 86 89,m11,163,covered,supported,,prior support
+345,21,Bat,Creature statistics,b026,p236@0 t12583@0,83 86 89,m11,163,covered,supported,,prior support
+345,22,Bat,Creature statistics,b027,p236@0 t12583@0,83 86 89,m11,163,covered,supported,,prior support
+345,23,Bat,Creature statistics,b028,t12584@0,83 86 89,m11,163,covered,supported,,prior support
+345,24,Black Bear,Creature statistics,b032,p237@0 t12588@0,97 99 101 103 105 107 115 117 119 121 123 125,m13,164,covered,supported,,prior support
+345,25,Black Bear,Creature statistics,b033,p237@0 t12589@0 t12590@0 t12591@0 t12592@0,97 99 101 103 105 107 115 117 119 121 123 125,m13,164,covered,supported,,prior support
+345,26,Black Bear,Creature statistics,b034,p237@0 t12593@0 t12594@0 t12595@0 t12596@0 t12597@0,97 99 101 103 105 107 115 117 119 121 123 125,m13,164,covered,supported,,prior support
+345,27,Black Bear,Creature statistics,b035,p237@0 t12598@0 t12599@0 t12600@0 t12601@0,97 99 101 103 105 107 115 117 119 121 123 125,m13,164,covered,supported,,prior support
+345,28,Blood Hawk,Creature statistics,b040,p238@0 t12605@0,135 138,m16,165,covered,supported,,prior support
+345,29,Blood Hawk,Creature statistics,b041,p238@0 t12605@0,135 138,m16,165,covered,supported,,prior support
+345,30,Blood Hawk,Creature statistics,b042,p238@0 t12605@0,135 138,m16,165,covered,supported,,prior support
+345,31,Blood Hawk,Creature statistics,b043,p238@0 t12605@0,135 138,m16,165,covered,supported,,prior support
+354,1,Giant Spider,Spider Climb,b003 b004,t13236@0 t13237@0,17,n1,166,covered,supported,,prior support
+354,2,Giant Spider,Web Walker,b003 b005,t13236@0 t13238@0,19,n2,167,covered,supported,,prior support
+354,3,Giant Spider,Bite,b006 b007,t13239@0 t13240@0,23,n3,168,covered,supported,,prior support
+354,4,Giant Spider,Web,b006 b008,t13239@0 t13241@0,25,n4,169,covered,supported,,prior support
+354,5,Giant Toad,Amphibious,b014 b015,t13254@0 t13255@0,55,n5,170,covered,supported,,prior support
+354,6,Giant Toad,Standing Leap,b014 b016,t13254@0 t13256@0,57,n6,171,covered,supported,,prior support
+354,7,Giant Toad,Bite,b017 b018,t13257@0 t13258@0,61,n7,172,covered,supported,,prior support
+354,8,Giant Toad,Swallow effects,b017 b019,t13257@0 t13259@0,63,n8,173,covered,supported,,prior support
+354,9,Giant Toad,Swallow capacity and Bite restriction,b019 b020,t13259@0 t13259@1,63,n8,173,covered,supported,,prior support
+354,10,Giant Toad,Escape upon death,b020,t13259@1,63,n8,173,covered,supported,,prior support
+354,11,Giant Venomous Snake,Bite,b026 b027,t13272@0 t13273@0,93,n9,174,covered,supported,,prior support
+354,12,Giant Vulture,Pack Tactics,b033 b034,t13286@0 t13287@0,123,n10,175,covered,supported,,prior support
+354,13,Giant Vulture,Gouge,b035 b036,t13288@0 t13289@0,127,n11 m32,176,covered,supported,,prior support
+354,14,Giant Spider,Creature statistics,b001,p274@0 t13230@0 t13231@0 t13232@0 t13233@0 t13234@0,9 11 13 17,m37,177,covered,supported,,prior support
+354,15,Giant Spider,Creature statistics,b002,t13235@0,9 11 13 17,m37,177,covered,supported,,prior support
+354,16,Giant Toad,Creature statistics,b010,p275@0 t13243@0,31 33 35 37 39 47 49 51,m33,178,covered,supported,,prior support
+354,17,Giant Toad,Creature statistics,b011,p275@0 t13244@0 t13245@0 t13246@0 t13247@0,31 33 35 37 39 47 49 51,m33,178,covered,supported,,prior support
+354,18,Giant Toad,Creature statistics,b012,p275@0 t13248@0 t13249@0 t13250@0 t13251@0 t13252@0,31 33 35 37 39 47 49 51,m33,178,covered,supported,,prior support
+354,19,Giant Toad,Creature statistics,b013,t13253@0,31 33 35 37 39 47 49 51,m33,178,covered,supported,,prior support
+354,20,Giant Venomous Snake,Creature statistics,b022,p276@0 t13261@0,69 71 73 75 77 85 87 89,m34,179,covered,supported,,prior support
+354,21,Giant Venomous Snake,Creature statistics,b023,p276@0 t13262@0 t13263@0 t13264@0 t13265@0,69 71 73 75 77 85 87 89,m34,179,covered,supported,,prior support
+354,22,Giant Venomous Snake,Creature statistics,b024,p276@0 t13266@0 t13267@0 t13268@0 t13269@0 t13270@0,69 71 73 75 77 85 87 89,m34,179,covered,supported,,prior support
+354,23,Giant Venomous Snake,Creature statistics,b025,t13271@0,69 71 73 75 77 85 87 89,m34,179,covered,supported,,prior support
+354,24,Giant Vulture,Creature statistics,b029,p277@0 t13275@0,99 101 103 105 107 115 117 119,m35,180,covered,supported,,prior support
+354,25,Giant Vulture,Creature statistics,b030,p277@0 t13276@0 t13277@0 t13278@0 t13279@0,99 101 103 105 107 115 117 119,m35,180,covered,supported,,prior support
+354,26,Giant Vulture,Creature statistics,b031,p277@0 t13280@0 t13281@0 t13282@0 t13283@0 t13284@0,99 101 103 105 107 115 117 119,m35,180,covered,supported,,prior support
+354,27,Giant Vulture,Creature statistics,b032,p277@0 t13285@0,99 101 103 105 107 115 117 119,m35,180,covered,supported,,prior support
+354,28,Giant Wasp,Creature statistics,b038,t13291@0,131 133 135,m36,181,covered,supported,,prior support
+354,29,Giant Wasp,Creature statistics,b039,t13292@0 t13293@0,131 133 135,m36,181,covered,supported,,prior support
+359,1,Plesiosaurus,Bite,b001 b002,t13582@0 t13583@0,1 5,n1,182,covered,supported,,prior support
+359,2,Polar Bear,Multiattack,b008 b009,t13587@0 t13588@0,21,n3,183,covered,supported,,prior support
+359,3,Polar Bear,Rend,b008 b010,t13587@0 t13589@0,23,n4,184,covered,supported,,prior support
+359,4,Pony,Hooves,b016 b017,t13604@0 t13605@0,57,n6,185,covered,supported,,prior support
+359,5,Pteranodon,Flyby,b023 b024,t13621@0 t13622@0,93,n8,186,covered,supported,,prior support
+359,6,Pteranodon,Bite,b025 b026,t13623@0 t13624@0,97,n9,187,covered,supported,,prior support
+359,7,Rat,Agile,b032 b033,t13628@0 t13629@0,113,n11,188,covered,supported,,prior support
+359,8,Rat,Bite,b034 b035,t13630@0 t13631@0,117,n12,189,covered,supported,,prior support
+359,9,Raven,Mimicry,b041 b042,t13647@0 t13648@0,153,n14,190,covered,supported,,prior support
+359,10,Raven,Beak,b043 b044,t13649@0 t13650@0,157,n15,191,covered,supported,,prior support
+359,11,Polar Bear,Creature statistics,b004,p296@0 t13585@0,7 12 16,n2,192,covered,supported,,prior support
+359,12,Polar Bear,Creature statistics,b005,p296@0 t13585@0,7 12 16,n2,192,covered,supported,,prior support
+359,13,Polar Bear,Creature statistics,b006,p296@0 t13585@0,7 12 16,n2,192,covered,supported,,prior support
+359,14,Polar Bear,Creature statistics,b007,t13586@0,7 12 16,n2,192,covered,supported,,prior support
+359,15,Pony,Creature statistics,b012,t13591@0,25 27 31 33 35 37 39 45 47 49 51 53,n5,193,covered,supported,,prior support
+359,16,Pony,Creature statistics,b013,p297@0 t13592@0 t13593@0 t13594@0 t13595@0,25 27 31 33 35 37 39 45 47 49 51 53,n5,193,covered,supported,,prior support
+359,17,Pony,Creature statistics,b014,p297@0 t13596@0 t13597@0 t13598@0 t13599@0 t13600@0,25 27 31 33 35 37 39 45 47 49 51 53,n5,193,covered,supported,,prior support
+359,18,Pony,Creature statistics,b015,t13601@0 t13602@0 t13603@0,25 27 31 33 35 37 39 45 47 49 51 53,n5,193,covered,supported,,prior support
+359,19,Pteranodon,Creature statistics,b019,t13607@0,59 61 65 67 69 71 73 79 81 83 85 87 89,n7,194,covered,supported,,prior support
+359,20,Pteranodon,Creature statistics,b020,p298@0 t13608@0 t13609@0 t13610@0 t13611@0,59 61 65 67 69 71 73 79 81 83 85 87 89,n7,194,covered,supported,,prior support
+359,21,Pteranodon,Creature statistics,b021,p298@0 t13612@0 t13613@0 t13614@0 t13615@0 t13616@0,59 61 65 67 69 71 73 79 81 83 85 87 89,n7,194,covered,supported,,prior support
+359,22,Pteranodon,Creature statistics,b022,t13617@0 t13618@0 t13619@0 t13620@0,59 61 65 67 69 71 73 79 81 83 85 87 89,n7,194,covered,supported,,prior support
+359,23,Rat,Creature statistics,b028,p299@0 t13626@0,99 104 108,n10,195,covered,supported,,prior support
+359,24,Rat,Creature statistics,b029,p299@0 t13626@0,99 104 108,n10,195,covered,supported,,prior support
+359,25,Rat,Creature statistics,b030,p299@0 t13626@0,99 104 108,n10,195,covered,supported,,prior support
+359,26,Rat,Creature statistics,b031,t13627@0,99 104 108,n10,195,covered,supported,,prior support
+359,27,Raven,Creature statistics,b037,p300@0 t13633@0,121 123 125 127 129 131 133 139 141 143 145 147 149,n13,196,covered,supported,,prior support
+359,28,Raven,Creature statistics,b038,p300@0 t13634@0 t13635@0 t13636@0 t13637@0,121 123 125 127 129 131 133 139 141 143 145 147 149,n13,196,covered,supported,,prior support
+359,29,Raven,Creature statistics,b039,p300@0 t13638@0 t13639@0 t13640@0 t13641@0 t13642@0,121 123 125 127 129 131 133 139 141 143 145 147 149,n13,196,covered,supported,,prior support
+359,30,Raven,Creature statistics,b040,t13643@0 t13644@0 t13645@0 t13646@0,121 123 125 127 129 131 133 139 141 143 145 147 149,n13,196,covered,supported,,prior support

@@ -1,0 +1,184 @@
+panel,id,p,q,family,left,right,A,B,C,D,B6,C6,D6
+dev,0,221,222,J,#/texts/6391@0,#/texts/6391@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,1,222,222,J,#/texts/6412@0,#/texts/6412@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,2,222,222,J,#/texts/6409@0,#/texts/6410@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+dev,3,222,222,O,#/texts/6397@0,#/texts/6401@0,miss,miss,miss,miss,rejected positive,rejected positive,rejected positive
+dev,4,221,222,O,#/texts/6389@0,#/texts/6410@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,5,222,222,O,#/texts/6397@0,#/texts/6410@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+dev,6,205,206,J,#/texts/5928@0,#/texts/5930@0,miss,recovered,recovered,recovered,recovered,recovered,recovered
+dev,7,206,206,J,#/texts/5941@0,#/texts/5941@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,8,206,206,J,#/texts/5936@0,#/texts/5937@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+dev,9,206,206,O,#/texts/5931@0,#/texts/5932@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,10,206,206,O,#/texts/5933@0,#/texts/5932@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+dev,11,206,206,O,#/texts/5944@0,#/texts/5945@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,12,247,248,J,#/texts/7176@0,#/texts/7178@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+dev,13,246,247,O,#/texts/7153@0,#/tables/226@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,14,247,247,O,#/texts/7166@0,#/tables/226@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+dev,15,247,248,O,#/texts/7172@0,#/texts/7178@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,16,247,247,O,#/texts/7166@0,#/tables/227@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,17,247,247,T,#/texts/7177@0,#/texts/7177@0,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+dev,18,257,257,J,#/texts/7456@0,#/texts/7457@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+dev,19,257,257,O,#/texts/7451@0,#/texts/7452@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,20,257,257,T,#/texts/7451@0,#/texts/7451@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,21,257,257,O,#/texts/7467@0,#/texts/7468@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,22,257,257,O,#/texts/7464@0,#/texts/7468@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+dev,23,142,143,J,#/texts/3972@0,#/texts/3975@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+dev,24,142,143,O,#/texts/3968@0,#/texts/3975@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,25,143,143,O,#/texts/3976@0,#/texts/3975@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+dev,26,143,144,O,#/texts/4008@0,#/texts/4010@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,27,144,144,O,#/texts/4016@0,#/texts/4010@1,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+dev,28,182,183,J,#/texts/5277@0,#/texts/5277@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,29,182,182,J,#/texts/5247@0,#/texts/5248@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+dev,30,182,183,O,#/texts/5275@0,#/texts/5280@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,31,183,183,O,#/texts/5281@0,#/texts/5280@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+dev,32,182,182,T,#/texts/5240@0,#/texts/5240@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,33,21,22,J,#/texts/459@0,#/texts/462@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,34,22,22,J,#/texts/459@1,#/texts/462@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+dev,35,22,22,O,#/texts/461@0,#/texts/459@1,miss,miss,miss,miss,rejected positive,rejected positive,rejected positive
+dev,36,21,22,O,#/texts/459@0,#/texts/462@0,miss,miss,miss,miss,rejected positive,rejected positive,rejected positive
+dev,37,22,22,O,#/texts/461@0,#/texts/462@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+dev,38,22,22,O,#/texts/480@0,#/tables/25@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,39,23,24,J,#/texts/507@0,#/texts/507@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,40,24,24,J,#/texts/520@0,#/texts/524@0,miss,recovered,recovered,recovered,recovered,recovered,recovered
+dev,41,24,25,J,#/texts/531@0,#/texts/531@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,42,24,24,J,#/texts/523@0,#/texts/524@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+dev,43,24,24,O,#/texts/519@0,#/texts/524@0,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive
+dev,44,24,24,O,#/texts/522@0,#/texts/524@0,false link,false link,false link,false link,false link,false link,false link
+dev,45,108,109,J,#/texts/2785@0,#/texts/2785@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,46,109,109,J,#/texts/2807@0,#/texts/2807@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,47,109,110,J,#/texts/2824@0,#/texts/2826@0,miss,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive
+dev,48,109,109,J,#/texts/2785@1,#/texts/2787@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+dev,49,109,109,O,#/texts/2790@0,#/texts/2791@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,50,108,109,O,#/texts/2782@0,#/texts/2791@0,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+dev,51,147,147,J,#/texts/4137@0,#/texts/4137@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,52,147,147,J,#/texts/4137@1,#/texts/4138@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+dev,53,146,147,O,#/texts/4116@0,#/texts/4119@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,54,147,147,O,#/texts/4123@0,#/texts/4119@1,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+dev,55,147,147,O,#/texts/4131@0,#/texts/4139@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,56,310,311,J,#/texts/10583@0,#/texts/10585@0,miss,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive
+dev,57,310,310,J,#/texts/10564@0,#/texts/10565@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+dev,58,309,310,O,#/texts/10531@0,#/texts/10547@0,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive
+dev,59,310,310,O,#/texts/10565@0,#/texts/10547@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+dev,60,310,310,O,#/texts/10560@0,#/texts/10562@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,61,310,310,O,#/texts/10565@0,#/texts/10568@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,62,47,47,J,#/texts/1098@0,#/texts/1099@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+dev,63,47,47,O,#/texts/1086@0,#/tables/71@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,64,47,47,O,#/texts/1087@0,#/tables/72@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,65,47,47,O,#/texts/1097@0,#/tables/72@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+dev,66,47,47,T,#/texts/1087@0,#/texts/1087@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+dev,67,47,47,T,#/texts/1100@0,#/texts/1100@0,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind1,0,360,360,O,#/texts/13689@0,#/texts/13700@0,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive
+blind1,1,360,360,O,#/texts/13653@0,#/texts/13700@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind1,2,360,360,J,#/texts/13700@0,#/texts/13701@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind1,3,360,360,O,#/texts/13720@0,#/texts/13733@0,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive
+blind1,4,360,360,T,#/texts/13653@0,#/texts/13653@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,5,360,360,T,#/texts/13734@0,#/texts/13734@0,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind1,6,64,65,J,#/texts/1537@0,#/texts/1540@0,miss,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,7,64,64,J,#/texts/1535@0,#/texts/1536@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind1,8,64,64,O,#/texts/1523@0,#/tables/93@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,9,64,65,O,#/texts/1533@0,#/texts/1540@0,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive
+blind1,10,65,65,O,#/texts/1539@0,#/texts/1540@0,false link,false link,false link,false link,false link,false link,false link
+blind1,11,64,64,T,#/texts/1503@0,#/texts/1503@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,12,184,185,J,#/texts/5343@0,#/texts/5343@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,13,184,184,J,#/texts/5325@0,#/texts/5326@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind1,14,184,184,O,#/texts/5323@0,#/tables/173@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,15,184,185,O,#/texts/5342@0,#/texts/5343@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,16,184,185,O,#/texts/5332@0,#/texts/5343@1,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind1,17,184,184,T,#/texts/5344@0,#/texts/5344@0,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind1,18,7,8,J,#/texts/87@0,#/texts/94@0,recovered,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive
+blind1,19,8,9,J,#/texts/112@0,#/texts/112@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,20,7,8,O,#/texts/85@0,#/texts/94@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,21,8,8,O,#/texts/87@1,#/texts/94@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind1,22,8,8,O,#/texts/87@1,#/texts/91@0,miss,miss,miss,miss,rejected positive,rejected positive,rejected positive
+blind1,23,8,8,J,#/texts/93@0,#/texts/94@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind1,24,8,9,O,#/texts/110@0,#/texts/112@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,25,38,38,J,#/texts/879@0,#/texts/880@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind1,26,38,39,O,#/texts/895@0,#/tables/50@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,27,39,39,O,#/texts/899@0,#/tables/50@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind1,28,38,38,O,#/texts/883@0,#/texts/885@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,29,38,38,O,#/texts/877@0,#/texts/885@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind1,30,38,38,T,#/texts/893@0,#/texts/893@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,31,131,131,J,#/texts/3567@0,#/texts/3567@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,32,130,131,O,#/texts/3529@0,#/texts/3539@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,33,131,131,O,#/texts/3539@0,#/texts/3550@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,34,131,131,O,#/texts/3560@0,#/texts/3567@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,35,131,131,O,#/texts/3539@0,#/texts/3567@1,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind1,36,131,131,J,#/texts/3559@0,#/texts/3560@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind1,37,158,158,O,#/texts/4464@0,#/texts/4468@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,38,158,158,O,#/texts/4469@0,#/texts/4470@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,39,158,158,O,#/texts/4455@0,#/texts/4470@1,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind1,40,158,159,O,#/texts/4482@0,#/texts/4485@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,41,158,158,J,#/texts/4474@0,#/texts/4475@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind1,42,158,158,T,#/texts/4455@0,#/texts/4455@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,43,260,260,O,#/texts/7615@0,#/texts/7626@0,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive
+blind1,44,260,260,O,#/texts/7627@0,#/texts/7626@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind1,45,260,260,O,#/texts/7614@0,#/texts/7627@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,46,260,260,J,#/texts/7609@0,#/texts/7610@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind1,47,260,260,O,#/texts/7627@0,#/texts/7638@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,48,260,260,T,#/texts/7656@0,#/texts/7656@0,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind1,49,279,279,J,#/texts/8723@0,#/texts/8723@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,50,278,279,O,#/texts/8688@0,#/texts/8700@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,51,279,279,O,#/texts/8706@0,#/texts/8700@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind1,52,279,279,O,#/texts/8706@0,#/texts/8723@1,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive
+blind1,53,279,279,O,#/texts/8724@0,#/texts/8723@1,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind1,54,279,279,J,#/texts/8703@0,#/texts/8704@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind1,55,53,54,O,#/texts/1261@0,#/texts/1264@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,56,53,54,J,#/texts/1262@0,#/texts/1264@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind1,57,54,54,O,#/texts/1275@0,#/texts/1277@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,58,54,54,O,#/texts/1286@0,#/texts/1287@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind1,59,54,55,O,#/texts/1283@0,#/texts/1291@0,miss,miss,miss,miss,miss,miss,miss
+blind1,60,54,55,O,#/texts/1286@0,#/texts/1291@0,false link,false link,false link,false link,false link,false link,false link
+blind1,61,54,55,J,#/texts/1285@0,#/texts/1291@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind2,2,185,185,O,#/texts/5347@0,#/texts/5343@1,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind2,3,185,185,J,#/texts/5363@0,#/texts/5364@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind2,4,185,185,O,#/tables/174@0,#/tables/174@0,miss,miss,miss,miss,miss,miss,miss
+blind2,5,185,185,T,#/texts/5380@0,#/texts/5380@0,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind2,6,361,361,O,#/texts/13771@0,#/texts/13779@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,7,361,361,O,#/texts/13784@0,#/texts/13779@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind2,8,361,361,J,#/texts/13767@0,#/texts/13768@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind2,9,361,361,O,#/texts/13784@0,#/texts/13789@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,10,361,361,T,#/texts/13735@0,#/texts/13735@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,11,160,161,J,#/texts/4550@0,#/texts/4550@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,12,160,161,O,#/texts/4546@0,#/texts/4550@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,13,161,161,O,#/texts/4566@0,#/texts/4550@1,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind2,14,160,160,O,#/texts/4520@0,#/texts/4525@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,15,160,160,J,#/texts/4525@0,#/texts/4526@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind2,16,13,13,J,#/texts/219@0,#/texts/219@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,17,13,13,O,#/texts/227@0,#/texts/229@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,18,13,14,O,#/texts/220@0,#/texts/236@0,miss,miss,miss,miss,miss,miss,miss
+blind2,19,13,14,O,#/texts/227@0,#/texts/236@0,false link,false link,false link,false link,false link,false link,false link
+blind2,20,13,14,J,#/texts/233@0,#/texts/236@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind2,21,13,13,T,#/texts/206@0,#/texts/206@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,22,36,36,O,#/texts/835@0,#/tables/45@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,23,36,36,O,#/texts/840@0,#/tables/46@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,24,36,37,O,#/texts/846@0,#/texts/851@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,25,36,37,O,#/texts/840@0,#/texts/851@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind2,26,36,37,J,#/texts/849@0,#/texts/851@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind2,27,136,137,J,#/texts/3757@0,#/texts/3757@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,28,135,136,O,#/texts/3710@0,#/texts/3716@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,29,136,136,O,#/texts/3717@0,#/texts/3716@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind2,30,136,136,O,#/texts/3717@0,#/texts/3720@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,31,136,136,O,#/texts/3740@0,#/texts/3743@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,32,135,136,J,#/texts/3714@0,#/texts/3716@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind2,33,165,166,O,#/texts/4733@0,#/texts/4741@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,34,166,166,O,#/texts/4743@0,#/texts/4741@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind2,35,166,166,J,#/texts/4741@0,#/texts/4742@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind2,36,166,166,O,#/texts/4754@0,#/texts/4756@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,37,166,166,O,#/texts/4770@0,#/texts/4773@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,38,166,166,O,#/texts/4754@0,#/texts/4773@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind2,39,171,172,O,#/texts/4932@0,#/texts/4934@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,40,172,172,O,#/texts/4938@0,#/texts/4934@1,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind2,41,172,173,O,#/texts/4955@0,#/texts/4964@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,42,172,172,J,#/texts/4934@1,#/texts/4937@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind2,43,172,172,T,#/texts/4950@0,#/texts/4950@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,44,94,94,J,#/texts/2350@0,#/texts/2350@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,45,94,94,O,#/texts/2348@0,#/texts/2350@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,46,94,94,O,#/texts/2351@0,#/texts/2350@1,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind2,47,93,94,O,#/texts/2326@0,#/texts/2329@0,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,48,93,94,J,#/texts/2327@0,#/texts/2329@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
+blind2,49,337,338,J,#/texts/12105@0,#/texts/12105@1,recovered,recovered,recovered,recovered,recovered,recovered,recovered
+blind2,50,336,337,O,#/texts/12045@0,#/texts/12057@0,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive
+blind2,51,337,337,O,#/texts/12060@0,#/texts/12057@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind2,52,337,337,O,#/texts/12078@0,#/texts/12093@0,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive,rejected positive
+blind2,53,337,337,O,#/texts/12099@0,#/texts/12093@0,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative,unoffered negative
+blind2,54,337,337,J,#/texts/12093@0,#/texts/12094@0,unoffered negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative,rejected negative
