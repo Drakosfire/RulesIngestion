@@ -6,6 +6,7 @@ import re
 import json
 from pathlib import Path
 
+from extraction.table_candidates import candidates as table_candidates
 from extraction.native_grid import bounds, members
 from extraction.native_source import HEADINGS, usable, load, overlaps
 
@@ -72,6 +73,7 @@ def enrich(index, structure=None):
                 dict(key=f"{key}::{i}", headers=grid["headers"][entry["column"]+j],
                      slices=members(grid["cells"][i]["text"]))
                 for j, i in enumerate(entry["cells"])]
+    index["table_candidates"] = table_candidates(index)
     return index
 
 
