@@ -13,6 +13,8 @@ Source-only callers use `extraction.native_source.load(export_path, book, versio
 
 ## Table candidates outside the native grid
 
+[Paired replay, fixtures, performance and retirement record](../Research/Docling-SRD/CONSOLIDATION.md).
+
 Keep the older fixtures as regression controls. Use the source's repeated header signatures, numbered sibling titles, provenance boxes and attested cell values to expose additional **review candidates**. Require a unique literal split for a fused final pair. Leave unclear rows in the held list. Cross-page carryover is a suggestion between adjacent, matching grids corroborated by the next numbered heading. The proposal preserves its own physical page and the heading's earlier address. These candidates never mutate grid admission or assertions.
 
 Compare with an inventory using `python -m scripts.compare_native_tables INPUTS fixtures.json`. Each page maps to a list of tables with owner, headers and rows. Report direct, candidate, missing and unmatched rows separately. The source-only command does not read this file.
