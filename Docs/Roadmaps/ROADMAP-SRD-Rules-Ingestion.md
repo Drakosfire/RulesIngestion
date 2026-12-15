@@ -10,6 +10,10 @@ Keep the verified 364-page export and unchanged adapter. Goal 1 established the 
 
 Reuse saved measurements, inventories and packets whenever applicable. Skip repeated benchmarks, conversion and model calls. Test only a decision still open, a changed boundary or an outstanding blind qualification.
 
+## Goal 2P · Keep flat extraction
+
+[Discovery and refinement results](../Research/Docling-SRD/SELF-DISCOVERY.md) retain native evidence, 4F and reviewed projections. The detector found 82 of 96 problems. Selective refinement restored four blind claims, all already supported by the control. Keep expansion held. Test grouping containers and verb-only assertions separately against saved failures before spending on more inference.
+
 ## Goal 3 · Configuration selected
 
 Keep flat JSON for packets with core 2.108.0 as the reproduction control. Use docling-slim 2.158.0 with core 2.109.0 and parse 7.28.0 for separate hierarchy analysis. Enable bookmarks and style, disable numbering and key results by export hash and item reference. Keep outline destinations, line geometry and typography available with the original PDF, native spans, boxes and page bindings.
