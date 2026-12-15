@@ -1,5 +1,7 @@
 # Docling for rulebooks · evidence and limitations
 
+[3D retrieval and physical binding audit](PRECISION-3D.md) · Keep the saved source while testing missing relationships.
+
 Research snapshot, 2026-12-13. [Decision and replacement test](../../Design/DECISION-Docling.md) · [Per-page heading measurements](heading-summary.csv)
 
 **The important distinction is between four different questions.** Did the converter find the title? How deep is it? What content belongs under it? Which rule governs the claim? Each requires its own measurement. The saved SRD answers much of the first question. Native Docling can help with the second. The last two remain open.
