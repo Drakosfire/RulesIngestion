@@ -75,3 +75,17 @@ Replace the output filename with --check for validation only. Native-only must
 declare removal of 4F. Keep the original pinned results untouched. Old commands
 in the offline bundle predate this gate. Run the focused admission test with
 `python -m unittest discover -s tests -p test_replay_preflight.py`.
+
+### Construction verification
+
+Use DungeonOverMind #142 or later. The check flag validates the plan only.
+After construction the shared gate requires populated grids, headers and rows,
+bound records in all four arms and exact physical citation round trips.
+The 4F profile must also add headings beyond the native path. Only then
+does the comparison read the reviewed witnesses. Reuse the verified objects.
+
+The saved paired and native-only replays each produced 117 populated grids,
+1,314 entries, 463 populated header columns and 10,175 citation bindings.
+4F added headings on 14,349 items versus zero for native-only.
+The explicit ablation still lost 17 C and three D claims. These checks
+detect inactive capabilities. Claim correctness remains a separate comparison.
