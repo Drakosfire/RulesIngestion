@@ -17,3 +17,9 @@ Replacing passages, bindings and the saved vector cache together cost 13 of 440 
 Audit the direction, predicate, scope and owning entity of failed dependencies. Reuse saved evidence first. Test recovery from existing subject, condition, exception, timing and reference fields before proposing new inference. A field match can nominate a retrieval candidate. Its presence does not authorize an executable relation.
 
 The automatic result used no new extraction or Writer calls. Its 366/440 groups and 70/113 complete questions are retrieval measurements. The reference graph remains an imperfect diagnostic. No execution or cross-corpus claim follows.
+
+## Table check
+
+Compared by cell text and row and column boundaries, 243 of 244 table-shaped units matched the saved native grids. The page 2 contents index survives as text. All 62 tables required by the frozen benchmark matched. Two required tables had no automatic claim binding. They account for the three unbound witness occurrences above.
+
+The Cleric and Wizard progression tables reached the saved page 36 and 77 extraction inputs. All 19 and 18 returned records respectively were accepted. They cite other material on those pages, leaving the progression grids without a bound claim. Preserve direct table lookup independently of proposal coverage. Reuse the existing table projector and audit the 10 unbound native grids before changing extraction.
