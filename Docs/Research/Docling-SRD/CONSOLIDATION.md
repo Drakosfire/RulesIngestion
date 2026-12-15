@@ -49,8 +49,8 @@ Median integrated throughput was 1,490 indexed pages/s with only 22 pages of pro
 From the repository root, with the private bundle directory assigned to `BUNDLE`, use fresh output paths.
 
 ```sh
-python -S -m scripts.replay_native_evidence "$BUNDLE/inputs" paired.json
-python -S -m scripts.replay_native_evidence "$BUNDLE/inputs" native.json --native-only
+python -S -m scripts.replay_native_evidence "$BUNDLE/inputs" paired.json --plan "$PAIRED_PLAN" --evidence "$BUNDLE/benchmark/0.json"
+python -S -m scripts.replay_native_evidence "$BUNDLE/inputs" native.json --native-only --plan "$ABLATION_PLAN" --evidence "$BUNDLE/benchmark/0.json"
 python -S -m scripts.compare_native_tables "$BUNDLE/inputs" "$BUNDLE/fixtures.json"
 python -m pytest -q tests/test_native_source.py tests/test_native_evidence.py tests/test_table_candidates.py
 ```
@@ -62,3 +62,16 @@ The bundle contains the saved export, book/version metadata, structural candidat
 Retire the research HTML parser, repeated packet scanning and per-arm reconstruction from the active evidence path. Preserve the old replay as a control. Keep the separate packet adapter for existing callers. Do not port corpus-specific parsing, silently inherit owners or assume a printed dash means zero.
 
 D still has 196 bundled outcomes, 30 incomplete proposals and one scope error. Its six evidence-only outcomes are included in the bundles. The missing trigger for Sleep still prevents admission. Investigate the twelve class associations already present as unbound names offline. Require a separate decision for semantic work and fresh blind qualification before adoption.
+
+## Research preflight
+
+Set DUNGEON_RESEARCH_ROOT to the absolute path of a trusted current
+DungeonOverMind checkout. Follow the [shared research contract](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/README.md).
+Reuse the saved 2M results first. For a justified repeat, copy
+`scripts/research/native-4f.json` and `scripts/research/native-only.json`
+to local PAIRED_PLAN and ABLATION_PLAN paths. Update the decision and add a
+specific repeat_reason to each. The examples deliberately reject routine repeats.
+Replace the output filename with --check for validation only. Native-only must
+declare removal of 4F. Keep the original pinned results untouched. Old commands
+in the offline bundle predate this gate. Run the focused admission test with
+`python -m unittest discover -s tests -p test_replay_preflight.py`.

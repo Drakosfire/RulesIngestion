@@ -1,5 +1,8 @@
 """Offline paired witness comparison. Run as python -m scripts.replay_native_evidence."""
 import argparse
+import importlib.util
+import os
+import sys
 from collections import defaultdict
 from hashlib import sha256
 import json
@@ -170,13 +173,58 @@ def compare(folder, index, results):
     return ledger
 
 
-def main():
+def policy():
+    root = os.environ.get("DUNGEON_RESEARCH_ROOT")
+    if not root or not Path(root).is_absolute():
+        raise ValueError("Set DUNGEON_RESEARCH_ROOT to the trusted OverMind checkout")
+    path = Path(root) / "Research/preflight/gate.py"
+    spec = importlib.util.spec_from_file_location("research_preflight", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def preflight(args):
+    gate = policy()
+    folder = Path(__file__).resolve().parents[1] / "extraction"
+    modules = {
+        "native_source": "2084640eb539a1dbfcc10976116a061be17265798ef8bcc840d03af022e2172d",
+        "native_evidence": "c5698ae10deee1e641fad3a47b29074cf35ee969f3c0526e400856b8ba76f8f2",
+        "native_grid": "b5423f47ba576a5784198bdd696f14ba98677d8706771a46cf7e4593a4a90e13",
+        "table_candidates": "e4827e94ae9c832c020edf30f2c84d92df900a25267405e25699d1d603c32bcd",
+    }
+    for name, expected in modules.items():
+        require(gate.digest(folder / f"{name}.py") == expected,
+                f"Review changed implementation before replay: {name}")
+    check_manifest(args.folder)
+    frozen = dict(inputs=gate.digest(args.folder / "pins.json"),
+                  evaluation=gate.digest(args.folder / "paired.json"), writer="off")
+    actual = dict(grid="native", citations="rebound",
+                  structure="absent" if args.native_only else "4F")
+    return gate.experiment("native-evidence", args.plan, args.evidence,
+                           actual, frozen, check=args.check)
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
-    parser.add_argument("output", type=Path)
+    parser.add_argument("output", type=Path, nargs="?")
+    parser.add_argument("--plan", type=Path, required=True)
+    parser.add_argument("--evidence", type=Path, required=True)
+    parser.add_argument("--check", action="store_true")
     parser.add_argument("--native-only", action="store_true")
-    args = parser.parse_args()
-    check_manifest(args.folder)
+    args = parser.parse_args(argv)
+    if args.check == bool(args.output):
+        parser.error("Supply either --check or a new output path")
+    with preflight(args) as receipt:
+        if args.check:
+            print("Admitted for diagnostic replay" if args.native_only else "Admitted for reproduction")
+            return
+        print("Preflight receipt", receipt, file=sys.stderr)
+        replay(args)
+
+
+def replay(args):
     index, results, stats = run(args.folder, not args.native_only)
     ledger = compare(args.folder, index, results)
     frozen = read(args.folder, "queue")

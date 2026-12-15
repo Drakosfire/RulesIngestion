@@ -64,3 +64,18 @@ boundaries, explicit holds and each repository’s review and merge rules.
   inventory and keep gold and evaluator notes outside extraction. Preserve
   first-pass results, report corrections separately, and avoid per-book or
   per-question exceptions that make a benchmark pass.
+
+## Research preflight
+
+Before implementation, benchmarking or inference for research, follow the
+[shared preflight](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/README.md).
+Name the strongest applicable baseline, locate its code and evidence, check
+prior answers, state the unresolved decision and success criteria, and account
+for every inherited or changed capability. A newer implementation cannot
+silently replace the baseline. Use saved evidence first.
+
+Require a validated plan before running. Bind the gate to the runner's actual
+settings and inputs. For a new workflow register its baseline and wire the
+gate before experimenting, including scratch runs. Declare intentional
+ablations and justify repeats. Preserve receipts, report gains and regressions,
+and promote only by an explicit reviewed decision. Keep private evidence local.
