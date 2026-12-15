@@ -1,5 +1,32 @@
 # SRD source verification roadmap
 
+## 3B · Whole-book retrieval ingestion
+
+**Retain the saved extraction for offline experiments. Retrieval remains unqualified.** The authorized full-book run supersedes the earlier expansion hold for this SRD experiment only. Execution, answer generation and portability remain separate.
+
+The SRD 5.2.1 run covered all 364 physical pages. Input PDF SHA-256 was `8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87`. The saved Docling export was `cada40ad993b6abd7f4d14cfae7b041d8b064ceb101b165423248bbb2413af6f`. Reuse the 4F structure sidecar, native evidence builder, and flat D contract from 2K. Neither Docling nor Writer ran.
+
+### Reproduction and cost
+
+1. Verify input hashes. Form one packet per physical page from 23,367 indexed lines. Retain the source keys locally and send numbered line, label or cell coordinates, and text. Pin the serialized request and the direct OpenAI model, `gpt-6.1-terra` at low reasoning.
+2. Reuse responses only on matching input, contract, model and payload hashes. Verify a new request and restart behavior before six-worker dispatch. Persist request hashes, response bodies and usage receipts per page. Keep unresolved attempts separate from transport retries.
+3. Validate each proposal independently, checking schema, nonempty fields, evidence offsets and references. Reconcile citations to native source spans and retain dependency failures. Replay without provider calls before retrieval.
+
+| Source | Pages | Uncached input | Cached | Output | Estimated USD |
+|---|---:|---:|---:|---:|---:|
+| Saved | 28 | 62,479 | 0 | 172,917 | 0.9271 historical |
+| New | 336 | 688,098 | 0 | 2,523,031 | 13.3033 new |
+
+New calls took 79m36s from first dispatch to last response, including canary verification. Mean request time was 83.77s. No billed retries were observed. Output included 12,466 reasoning tokens. The prior contract estimates $1 per million uncached, $0.05 per million cached and $5 per million output. Input accounted for $0.6881 and output $12.6152. No invoice reconciliation was available.
+
+### Validation
+
+26,514 of 27,256 statements bound to evidence. Of 742 exclusions, 473 depended on a missing or rejected statement and 174 referenced the page 2 contents grid. The remaining 95 include reference, physical span, field and citation failures. Retain 519 alerts separately. Source binding alone cannot establish a correct claim or complete ownership.
+
+Rebuilding from saved responses reproduced the assembled records, passages and both link indexes byte for byte. Preserve the 3B-full-srd kit in Projects. Investigate rejected dependencies offline before proposing any fresh model calls. The automatic graph supplied 225/440 groups in Buddy's full-book workstation comparison.
+
+### Prior checkpoint
+
 **2026-12-14 · [Terra recovered local rule statements but no complete consumer chains](../Research/Docling-SRD/RELATIONSHIPS.md). Goal 2I stopped before blind qualification. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/0ddd9a8d66178b3116db8a60fd68a33663f2236f/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
 
 ## Settled decisions
