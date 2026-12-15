@@ -4,7 +4,11 @@
 
 ## Settled decisions
 
-**Current implementation · [2M consolidation](../Research/Docling-SRD/CONSOLIDATION.md).** Use native evidence construction and retain the source-pinned 4F index. Development parity passed. Graph admission and expansion remain held. Investigate the twelve unbound associations offline first.
+**[2O · Consumer granularity](../Research/Docling-SRD/GRANULARITY.md).** Keep D at 975/1,202 strict support. Of 196 bundles, accept 49 intact, expose 51 through parent-preserving views, separate 75, interpret 19 and hold two. A rule is sufficiently granular when the intended consumer can select it with its original scope and evidence. Keep homogeneous collections intact with member offsets. Require distinct assertions for independent grants, triggers, targets and exits. Extraction owns semantic binding. Native construction owns provenance and deduplication. Consumers select views. Retire blanket splitting and avoid routine dual extraction. Preserve the ten unresolved table rows as a separate investigation.
+
+Before additional inference, test offline discovery of independent grants and alternatives. Only then trial selective Terra decomposition with shared and branch-specific guards against unchanged D and negative controls. Keep full-book expansion and graph admission held.
+
+**Current implementation · [2M consolidation](../Research/Docling-SRD/CONSOLIDATION.md).** Use native evidence construction and retain the source-pinned 4F index. Development parity passed. Graph admission and expansion remain held. Keep the twelve unbound associations in the offline review queue.
 
 Keep the verified 364-page export and unchanged adapter. Goal 1 established the native inventory and performance baseline. The Goal 2 overlay scored 82/99 against 83/99. Retire the overlay as a development base and retain its regression cases. The [Docling survey](https://github.com/Drakosfire/RulesIngestion/blob/fda3524f861725404eac51cc7abc7d4fc0c9b066/Docs/Research/Docling-SRD/README.md) already compared versions and hierarchy signals. Use the [decision record](https://github.com/Drakosfire/RulesIngestion/blob/fda3524f861725404eac51cc7abc7d4fc0c9b066/Docs/Design/DECISION-Docling.md) for any proposed replacement.
 
