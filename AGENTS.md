@@ -79,3 +79,7 @@ settings and inputs. For a new workflow register its baseline and wire the
 gate before experimenting, including scratch runs. Declare intentional
 ablations and justify repeats. Preserve receipts, report gains and regressions,
 and promote only by an explicit reviewed decision. Keep private evidence local.
+
+Require measured capabilities on the constructed index before comparing
+results. A plan-only check cannot admit a run. Preserve the shared receipt
+and score the same verified records without rebuilding them.

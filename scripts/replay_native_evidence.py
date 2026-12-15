@@ -14,7 +14,7 @@ import statistics
 from time import perf_counter
 
 from extraction.native_source import build
-from extraction.native_evidence import enrich, reconcile
+from extraction.native_evidence import bind, enrich, reconcile
 
 
 def require(condition, message):
@@ -184,7 +184,32 @@ def policy():
     return module
 
 
-def preflight(args):
+def measure(index, results):
+    """Check live native records without consulting reviewed witnesses."""
+    tables = [g for g in index["tables"].values() if g["entries"]]
+    items = index["items"]
+    paths = sum(any(h not in row["path"] and items[h]["text"].strip()
+                    for h in row["headings"]) for row in items.values())
+    citations = 0
+    require(set(results) == set("ABCD"), "Missing paired arm")
+    for arm, records in results.items():
+        require(records, f"No bound records in {arm}")
+        for record in records.values():
+            require(record["citations"], "Uncited bound record")
+            for loc in record["citations"]:
+                key, _, suffix = loc["key"].partition("::")
+                text = (index["tables"][key]["cells"][int(suffix)]["text"] if suffix
+                        else items[key]["text"])
+                a, b = loc["chars"]
+                evidence = dict(key=loc["key"], offset=a, quote=text[a:b])
+                require(bind(index, loc["physical"], evidence) == loc, "Citation mismatch")
+                citations += 1
+    return dict(grids=len(tables), rows=sum(len(g["entries"]) for g in tables),
+                headers=sum(bool(col) for g in tables for col in g["headers"]),
+                physical_citations=citations, bound_arms=len(results), recovered_paths=paths)
+
+
+def preflight(args, construct):
     gate = policy()
     folder = Path(__file__).resolve().parents[1] / "extraction"
     modules = {
@@ -202,7 +227,7 @@ def preflight(args):
     actual = dict(grid="native", citations="rebound",
                   structure="absent" if args.native_only else "4F")
     return gate.experiment("native-evidence", args.plan, args.evidence,
-                           actual, frozen, check=args.check)
+                           actual, frozen, check=args.check, construct=construct)
 
 
 def main(argv=None):
@@ -216,16 +241,25 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.check == bool(args.output):
         parser.error("Supply either --check or a new output path")
-    with preflight(args) as receipt:
+    built = None
+
+    def construct():
+        nonlocal built
+        built = run(args.folder, not args.native_only)
+        observed = measure(*built[:2])
+        if args.native_only:
+            require(not observed["recovered_paths"], "Unexpected recovered paths in native-only")
+        return observed
+
+    with preflight(args, construct) as receipt:
         if args.check:
-            print("Admitted for diagnostic replay" if args.native_only else "Admitted for reproduction")
+            print("Plan only. Construction has not been verified.")
             return
         print("Preflight receipt", receipt, file=sys.stderr)
-        replay(args)
+        replay(args, *built)
 
 
-def replay(args):
-    index, results, stats = run(args.folder, not args.native_only)
+def replay(args, index, results, stats):
     ledger = compare(args.folder, index, results)
     frozen = read(args.folder, "queue")
     stats["review"] = {}
