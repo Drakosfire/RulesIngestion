@@ -1,4 +1,5 @@
 from hashlib import sha256
+from types import SimpleNamespace
 
 from scripts.docling_review_bundles import build_review_manifest
 
@@ -16,11 +17,11 @@ def ref_map(packets):
 
 
 def native(text, locations, label="text", parent="#/body"):
-    return {"text": text, "label": label, "parent": {"$ref": parent}, "prov": [
-        {"page_no": page, "charspan": [start, stop],
-         "bbox": {"l": left, "b": bottom, "t": top, "coord_origin": "BOTTOMLEFT"}}
+    return SimpleNamespace(text=text, label=label, parent=SimpleNamespace(cref=parent), prov=[
+        SimpleNamespace(page_no=page, charspan=(start, stop),
+                        bbox=SimpleNamespace(l=left, b=bottom, t=top, coord_origin="BOTTOMLEFT"))
         for page, start, stop, left, bottom, top in locations
-    ]}
+    ])
 
 
 def test_cross_page_action_includes_original_suffix_and_refuses_different_column():
@@ -32,23 +33,23 @@ def test_cross_page_action_includes_original_suffix_and_refuses_different_column
         5: [(["Beast"], "## Beast"), (["Beast"], "Large Beast, Unaligned"), (owner, "## Actions"), (owner, prefix)],
         6: [([], suffix), ([], later), (["Next"], "## Next")],
     }
-    doc = {"texts": [
+    texts = [
         native("Beast", [(5, 0, 5, 12, 80, 90)], "section_header"),
         native(prefix + " " + suffix, [(5, 0, len(prefix), 12, 10, 20),
                                         (6, len(prefix)+1, len(prefix)+1+len(suffix), 12, 80, 90)]),
         native("5", [(5, 0, 1, 12, 1, 3)], "page_footer"),
         native(later, [(6, 0, len(later), 12, 65, 75)]),
-    ]}
+    ]
     packets = [packet(page, lines) for page, lines in data.items()]
-    manifest = build_review_manifest(packets, ref_map(data), doc)["pages"]
+    manifest = build_review_manifest(packets, ref_map(data), texts)["pages"]
     bound, = manifest["5"]["review_bundles"]
     assert bound["kind"] == "local_action_label"
     assert (bound["context"][-1]["pdf_page"], bound["context"][-1]["line"]) == (6, 1)
     seam, carry = manifest["6"]["review_bundles"]
     assert seam["owner"] == owner and seam["context"][-1]["pdf_page"] == 5
     assert carry["kind"] == "action_owner_carry"
-    doc["texts"][-1]["prov"][0]["bbox"]["l"] = 200
-    only_seam, = build_review_manifest(packets, ref_map(data), doc)["pages"]["6"]["review_bundles"]
+    texts[-1].prov[0].bbox.l = 200
+    only_seam, = build_review_manifest(packets, ref_map(data), texts)["pages"]["6"]["review_bundles"]
     assert only_seam == seam
 
 
@@ -58,13 +59,13 @@ def test_quantity_span_and_antecedent_include_exact_physical_bytes():
     continuation = "Bolts, Tools; or (B) 50 GP"
     chain = "A ward is triggered on a 20. A creature is immune to this effect. Such a creature moves away."
     data = {3: [(owner, "## Inventor"), (owner, prefix), (owner, continuation), (owner, chain)]}
-    doc = {"texts": [
+    texts = [
         native(prefix, [(3, 0, len(prefix), 12, 85, 95)]),
         native(continuation, [(3, 0, len(continuation), 14, 70, 80)]),
         native(chain, [(3, 0, len(chain), 12, 50, 60)]),
-    ]}
+    ]
     page = packet(3, data[3])
-    bundles = build_review_manifest([page], ref_map(data), doc)["pages"]["3"]["review_bundles"]
+    bundles = build_review_manifest([page], ref_map(data), texts)["pages"]["3"]["review_bundles"]
     quantity, antecedent = bundles
     assert quantity["kind"] == "quantity_continuation"
     assert quantity["primary"]["line"] == 3
@@ -86,12 +87,12 @@ def test_level_heading_requires_printed_class_table_and_all_intervening_pages():
             2: [(["Mage Features"], "## Mage Features"), (["Mage Features"], table)],
             3: [(["Level 2: Sight"], "## Level 2: Sight"), (["Level 3: Sight"], "## Level 3: Sight")]}
     packets = [packet(p, lines) for p, lines in data.items()]
-    rows = build_review_manifest(packets, ref_map(data), {"texts": []})["pages"]["3"]["review_bundles"]
+    rows = build_review_manifest(packets, ref_map(data), [])["pages"]["3"]["review_bundles"]
     heading, = rows
     assert heading["owner"] == [class_name, "Sight"]
     assert heading["primary"]["line"] == 1
     assert {span["pdf_page"] for span in heading["context"]} == {1, 2}
-    assert not build_review_manifest([packets[0], packets[2]], ref_map(data), {"texts": []})["pages"]["3"]["review_bundles"]
+    assert not build_review_manifest([packets[0], packets[2]], ref_map(data), [])["pages"]["3"]["review_bundles"]
 
 
 def test_table_feature_column_refuses_shifted_header_or_body_spans():
@@ -117,7 +118,7 @@ def test_class_bundle_does_not_cross_an_unrecognized_class_boundary():
         data = {1: [(["Mage Class Features"], "## Mage Class Features"), (["Mage Class Features"], clause),
                     (["Mage Features"], "## Mage Features"), (["Mage Features"], row)],
                 2: [(["Fighter"], heading), (["Level 4: Sight"], "## Level 4: Sight")]}
-        manifest = build_review_manifest([packet(p, lines) for p, lines in data.items()], ref_map(data), {"texts": []})
+        manifest = build_review_manifest([packet(p, lines) for p, lines in data.items()], ref_map(data), [])
         assert not manifest["pages"]["2"]["review_bundles"]
 
 
@@ -147,3 +148,23 @@ def test_prepare_cli_accepts_valid_docling_items_with_omitted_provenance(tmp_pat
     assert {p.name for p in (tmp_path / "output").iterdir()} == {
         "packets.json", "citations.json", "physical-citations.json",
     }
+
+
+def test_native_heading_uses_its_parent_and_physical_span():
+    import pytest
+
+    pytest.importorskip("docling_core")
+    from docling_core.types.doc import BoundingBox, DoclingDocument, ProvenanceItem
+    from scripts.docling_review_bundles import native_text
+
+    document = DoclingDocument(name="fixture")
+    box = BoundingBox(l=1, t=90, r=40, b=70)
+    span = ProvenanceItem(page_no=2, charspan=(0, 5), bbox=box)
+    heading = document.add_heading(text="Title", level=3, prov=span)
+    document.add_text(label="text", text="Words", parent=heading, prov=span)
+    positions, headings, seams = native_text(document.texts)
+    assert headings == {(2, "Title")}
+    entry, = positions[2, "Words"]
+    assert entry.parent == heading.self_ref
+    assert entry.box == box
+    assert not seams
