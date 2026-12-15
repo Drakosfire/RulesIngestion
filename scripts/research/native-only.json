@@ -1,0 +1,24 @@
+{
+  "baseline": "native-4f-v1",
+  "evidence_sha256": "f587c5ac8646d87328c245bfe8ada89ee017c733b39b09acce7cfc04e88d62a1",
+  "freeze": {
+    "inputs": "7f04fe6b711b9d291192ff2e5b3ceb0b62273efb51edf33d33232277f57eefef",
+    "evaluation": "fcdd2eb027b6936ec0a897fcd3769a2ccdcdcba480b3e0e4b29bb3a3e9340941",
+    "writer": "off"
+  },
+  "inherit": [
+    "grid",
+    "citations"
+  ],
+  "changes": {
+    "structure": {
+      "to": "absent",
+      "why": "Measure the structural index contribution while retaining identical evidence."
+    }
+  },
+  "mode": "ablation",
+  "question": "How much reviewed support depends on 4F?",
+  "prior_work": "2M preserved the paired A-D decisions with 4F. Reuse that record for identical environments.",
+  "success": "Reproduce the 17 C and three D losses.",
+  "decision": "Check only the saved dependency estimate. Do not promote this arm."
+}
