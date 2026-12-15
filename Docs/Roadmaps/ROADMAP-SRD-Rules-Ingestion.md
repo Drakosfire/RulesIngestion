@@ -102,3 +102,9 @@ The [checkpoint decision and evidence](../Learnings/SRD-Checkpoint/README.md) re
 The [three-Flash comparison](../Learnings/SRD-Three-Flash/README.md) follows the adopted source renderer and records model, schedule, cache and correctness evidence for the next go/no-go.
 
 The [GLM cache-layout decision](../Learnings/SRD-Cache-and-Tables/cache.md) retains the existing request layout. The [dedicated table pass qualification](../Learnings/SRD-Cache-and-Tables/tables.md) records the separate source-table and downstream graph evidence.
+
+## Goal catalog · 3C retrieval diagnosis
+
+**Investigation complete. Adoption held.** The full-book 3B source and graph remain frozen. On the 113-question SRD regression, all eleven residual Lantern 1024 witnesses were present and bound. Eight had no adjacent item in their returned packet, including one isolated table. Three had adjacent items. This separates missing discovery paths from prioritization failures. It does not prove that every graph relationship or governing heading is correct.
+
+Retain native source references and table coordinates. The historical crosswalk lacks 27 of the 104 distinct fresh references, including 25 headings. A reference mismatch must be reported separately from failure to retrieve body text. Keep source construction unchanged until a missing fact or association is independently demonstrated. No re-extraction is justified by this experiment.
