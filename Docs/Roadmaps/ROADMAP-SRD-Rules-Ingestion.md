@@ -14,6 +14,12 @@ Reuse saved measurements, inventories and packets whenever applicable. Skip repe
 
 [Discovery and refinement results](../Research/Docling-SRD/SELF-DISCOVERY.md) retain native evidence, 4F and reviewed projections. The detector found 82 of 96 problems. Selective refinement restored four blind claims, all already supported by the control. Keep expansion held. Test grouping containers and verb-only assertions separately against saved failures before spending on more inference.
 
+## Goal 2Q · Failure inventory complete
+
+[All 127 outcomes traced](../Research/Docling-SRD/FAILURE-PATTERNS.md). All reviewed source lines survived. Five descriptors accounted for 22 persistent misses, 18 with corroborating table evidence. Preserve source context for examples and keep unsupported links on hold.
+
+**Next · 2R.** Qualify cited metadata lookup on distinct layouts and ambiguous controls before considering promotion. Retain the current extraction and hold graph expansion.
+
 ## Goal 3 · Configuration selected
 
 Keep flat JSON for packets with core 2.108.0 as the reproduction control. Use docling-slim 2.158.0 with core 2.109.0 and parse 7.28.0 for separate hierarchy analysis. Enable bookmarks and style, disable numbering and key results by export hash and item reference. Keep outline destinations, line geometry and typography available with the original PDF, native spans, boxes and page bindings.
