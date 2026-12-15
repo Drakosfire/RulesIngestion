@@ -246,7 +246,10 @@ def main(argv=None):
     def construct():
         nonlocal built
         built = run(args.folder, not args.native_only)
-        return measure(*built[:2])
+        observed = measure(*built[:2])
+        if args.native_only:
+            require(not observed["recovered_paths"], "Unexpected recovered paths in native-only")
+        return observed
 
     with preflight(args, construct) as receipt:
         if args.check:

@@ -80,6 +80,8 @@ class NativeAdmission(unittest.TestCase):
                     runner.main(args + ["--check", "--native-only"])
                 use("native-only", repeat_reason="new deployment")
                 runner.main(args + ["--check", "--native-only"])
+                with self.assertRaisesRegex(ValueError, "Unexpected recovered paths"):
+                    runner.main([tmp, "result", *args[1:], "--native-only"])
                 build.return_value = self.built()
                 build.return_value[0]["tables"] = {}
                 with self.assertRaisesRegex(ValueError, "grids"):
