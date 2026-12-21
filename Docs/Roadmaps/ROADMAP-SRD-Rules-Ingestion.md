@@ -102,3 +102,12 @@ The [checkpoint decision and evidence](../Learnings/SRD-Checkpoint/README.md) re
 The [three-Flash comparison](../Learnings/SRD-Three-Flash/README.md) follows the adopted source renderer and records model, schedule, cache and correctness evidence for the next go/no-go.
 
 The [GLM cache-layout decision](../Learnings/SRD-Cache-and-Tables/cache.md) retains the existing request layout. The [dedicated table pass qualification](../Learnings/SRD-Cache-and-Tables/tables.md) records the separate source-table and downstream graph evidence.
+
+## Offline rules bridge · December 21, 2026
+
+[Combat goal](https://github.com/Drakosfire/DungeonMindBuddy/blob/main/Docs/Roadmaps/ROADMAP-combat.md#rules-bridge-delivery-goal) spans two serial changes.
+
+* RB1 defines the [companion contract](../../mechanical_definitions/README.md) and rejection tests with a synthetic drone.
+* RB2 depends on RB1. Check the 2024 PHB Summon Fey and Fey Spirit separately against the book, verify their link, reproduce the third-level cast and check scaling and all moods.
+
+This curated PHB case is outside the SRD retrieval baseline. It does not qualify extraction, change Precision L, admit graph edges or authorize execution. RB3 owns sheet binding, RB4 planning, RB5 confirmed combat actions and RB6 portability.
