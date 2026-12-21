@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from mechanical_definitions.spellbook import enrich
 
 ASSEMBLY = "36fedc4b88b67fbdd4ed8223395096f57844f468d2acd08caa545550f2c91d1e"
 SRD = "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87"
@@ -87,7 +88,8 @@ def export(root):
         spells = srd_entries(lines, book)
     with pymupdf.open(stream=pinned(root/"DnD_PHB_5.5.pdf", PHB), filetype="pdf") as book:
         anchors = phb_anchors(book)
-    return dict(schema="spell-index.v1", assembly=ASSEMBLY, srd=SRD, phb=PHB,
+        enrich(anchors, book)
+    return dict(schema="spell-index.v2", assembly=ASSEMBLY, srd=SRD, phb=PHB,
                 attribution=lines["1"][2][2].replace("/ legalcode", "/legalcode"),
                 changes="Spell excerpts extracted and reflowed. Check the linked PDF for tables and layout.",
                 pdf="https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
