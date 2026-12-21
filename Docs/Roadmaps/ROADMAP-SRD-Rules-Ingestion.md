@@ -130,3 +130,21 @@ maximum in ordered Combat. This is an explicit adapter convention, not a
 new fact extracted from the spell. The profile and definition digests
 guard the fixed layout and paraphrased display fields. Replace the adapter
 when graph admission is approved. No retrieval or graph changes.
+
+### RB6 and RB7 · Read-only spell references
+
+[Combat milestone](https://github.com/Drakosfire/DungeonMindBuddy/blob/main/Docs/Roadmaps/ROADMAP-combat.md#rb6-and-rb7--inspect-every-spell-in-place).
+Generate the pinned inspection artifact with Python 3.13 and PyMuPDF 1.26.7
+using `python -m mechanical_definitions.spell_index PATH_TO_BOOK_DIRECTORY`.
+The retained 3B Docling line identifiers and the matching SRD 5.2.1 PDF
+agree on 339 spell headings. The excerpts follow PDF column order and
+include the SRD attribution. Tables may lose formatting. Link the original
+page. Expose only title fingerprints, level and printed page from the private
+2024 PHB where heading and index agree (362 entries, incomplete). Exclude
+third-party text outside the CC release, private sheets and personal data.
+
+Source keys belong to one edition. Same-name SRD entries are alternatives,
+never replacements for a PHB rule. Do not treat an indexed heading as an
+admitted graph edge or grant execution. Preserve Precision L and all holds.
+RB8 and beyond require independent mechanical review. Cross-game and
+second-summon portability remain separate acceptance gates.
