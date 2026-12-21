@@ -120,3 +120,30 @@ about Sleep. Retrieval success is not an execution score.
 Based on the [System Reference Document 5.2.1](https://www.dndbeyond.com/srd)
 by Wizards of the Coast LLC, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 The graph interpretation and tests are adaptations.
+
+## SL4 · Automatic discovery
+
+Goal for 2026-12-21. Start from Sleep alone and recover the dependencies
+of the two-save profile from automatic SRD proposals. Require cited roles,
+an unchanged SL3 compiler and interpreter, all 14 original snapshots and
+renamed controls. Record the first gap instead of filling missing links.
+Keep graph admission and Combat execution on hold.
+
+Use [automatic.json](automatic.json) and the
+[shared registration](https://github.com/Drakosfire/DungeonOverMind/pull/183).
+Point AUTO3 to Projects/Rules/DnD5e/PHB/ingestion/3B-full-srd, SRD_GRAPH
+to the original ZIP above, DUNGEON_RESEARCH_ROOT to DungeonOverMind,
+BUDDY_ROOT to DungeonMindBuddy. From RulesIngestion use Buddy's Python
+and an existing private run directory. Run
+`python -m scripts.discover_effects "$RUN" --check` before discovery.
+The default requires cached object, edge and mechanics JSON. Only
+--infer permits metered external calls with OPENROUTER_API_KEY.
+Preserve budget.sqlite and usage.jsonl across retries. Use a local plan
+copy with repeat_reason for a changed hypothesis. Never commit credentials
+or raw responses. The original request is recoverable via --original.
+
+The index joins automatic node references to accepted assembled claims
+and physical passage headings, checking excerpt hashes and lengths.
+Model-selected headings limit the second pass. A third pass audits it on
+the same route. Aliases hide record identifiers. A matching quote hash
+establishes provenance only. The model can still misread the quote.
