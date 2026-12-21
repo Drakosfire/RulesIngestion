@@ -163,5 +163,12 @@ a read-only projection with no admission, cost tracking or new execution.
 The independently reviewed staged-save.v1 card binds PHB 2024 Sleep to
 the Archfey grant and a supported Pact pool. Buddy owns remaining uses,
 rest and save decisions. The table chooses eligible targets and handles
-automatic successes. No upcast bonus. Keep Hex and event-driven attack
+automatic successes. No upcast bonus. After SL1–SL2 keep Hex and event-driven attack
 riders next, outside this projection. No general graph admission.
+
+### SL1–SL2 · Cross-entry Sleep experiment before Hex
+
+[Experiment goal and review boundaries](../../evals/semantic_lifting/sleep/README.md).
+SL1 captures cited, actor-qualified candidates independently. SL2 composes
+the frozen observations offline. Keep inferred dependencies separate from GM
+choices. No change to SRD retrieval, graph admission, Buddy or general execution.
