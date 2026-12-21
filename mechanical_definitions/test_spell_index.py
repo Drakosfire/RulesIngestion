@@ -35,3 +35,18 @@ def test_local_spell_index():
     assert all("Component" in row["text"] for row in data["spells"])
     encoded = json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":"))+"\n"
     assert sha256(encoded.encode()).hexdigest() == "6886e124325e3769e1070b0c417bc69568b107d829c92b5332e8b97a2484db07"
+
+
+def test_staged_save():
+    from mechanical_definitions.spell_index import PHB
+    card = json.loads(Path(__file__).with_name("sleep.json").read_text())
+    assert card["source"] == PHB
+    assert card["pool"]["capacity"] == 2 and card["pool"]["level"] == 3
+    assert card["initial"] == "Incapacitated" and card["final"] == "Unconscious"
+    assert card["repeat"] == "target.end" and card["rounds"] == 10
+    assert card["ends_on_damage"] and card["concentration"]
+    if "LOCAL_PHB" in os.environ:
+        import pymupdf
+        with pymupdf.open(stream=pinned(Path(os.environ["LOCAL_PHB"]), PHB), filetype="pdf") as book:
+            for page, heading in zip(card["pages"], ("Short or Long Rest", "Archfey Spells", "Sleep\nLevel 1")):
+                assert heading in book[page-2].get_text()

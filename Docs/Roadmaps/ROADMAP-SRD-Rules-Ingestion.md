@@ -157,3 +157,11 @@ Bind grant context only within a verified spell. Keep CC comparisons labeled
 and supplied rules intact. Do not publish private prose. Expand exact coverage
 through reviewed entries, including other books when available. This remains
 a read-only projection with no admission, cost tracking or new execution.
+
+### RB8 · Sleep before Hex
+
+The independently reviewed staged-save.v1 card binds PHB 2024 Sleep to
+the Archfey grant and a supported Pact pool. Buddy owns remaining uses,
+rest and save decisions. The table chooses eligible targets and handles
+automatic successes. No upcast bonus. Keep Hex and event-driven attack
+riders next, outside this projection. No general graph admission.
