@@ -29,6 +29,8 @@ def check(profile):
         assert selector['scope'] in ('page', 'document')
         assert selector['field']
     assert supported['requires'] and supported['context']
+    assert supported == dict(key='slot', value=3, context='Warlock', requires={
+        'spellHeader3': '=== 3rd LEVEL ===', 'spellSlotHeader3': '2 Pact OO'})
     assert type(supported['value']) is int
     assert definition.inputs[key].minimum <= supported['value'] <= definition.inputs[key].maximum
 
@@ -38,6 +40,6 @@ def test_profile():
                          object_pairs_hook=unique)
     check(profile)
     for drift in (dict(variants=[]), dict(definition='0'*64), dict(numbers={}),
-                  dict(supported=dict(profile['supported'], value=2))):
+                  dict(supported=dict(profile['supported'], value=4))):
         with pytest.raises(AssertionError):
             check({**profile, **drift})
