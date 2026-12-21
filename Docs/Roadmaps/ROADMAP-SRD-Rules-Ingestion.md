@@ -148,3 +148,12 @@ never replacements for a PHB rule. Do not treat an indexed heading as an
 admitted graph edge or grant execution. Preserve Precision L and all holds.
 RB8 and beyond require independent mechanical review. Cross-game and
 second-summon portability remain separate acceptance gates.
+
+### Spellbook · Description-first inspection
+
+Version 2 keeps the same pinned books and adds original editorial reminders
+for four confirmed PHB anchors plus three distinct Misty Step grants (p. 159).
+Bind grant context only within a verified spell. Keep CC comparisons labeled
+and supplied rules intact. Do not publish private prose. Expand exact coverage
+through reviewed entries, including other books when available. This remains
+a read-only projection with no admission, cost tracking or new execution.

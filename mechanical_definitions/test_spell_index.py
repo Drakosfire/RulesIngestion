@@ -23,10 +23,15 @@ def test_local_spell_index():
     assert len({s["name"] for s in data["spells"]}) == len(data["spells"]) == 339
     for name, page in (("Hex", 285), ("Summon Fey", 326), ("Misty Step", 299)):
         assert data["anchors"][sha256(name.lower().encode()).hexdigest()]["page"] == page
+    assert data["schema"] == "spell-index.v2"
+    mist = data["anchors"][sha256(b"misty step").hexdigest()]
+    assert "30 feet" in mist["description"] and mist["grantPage"] == 159
+    assert "reaction" in mist["grants"]["Misty Escape"]
+    assert sum("grants" in row for row in data["anchors"].values()) == 1
     spells = {r["name"]: r for r in data["spells"]}
     assert "Summon Fey" not in spells
     assert spells["Hex"]["page"] == 140
     assert "1d6 Necrotic" in spells["Hex"]["text"]
     assert all("Component" in row["text"] for row in data["spells"])
     encoded = json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":"))+"\n"
-    assert sha256(encoded.encode()).hexdigest() == "9a9671549d305200c91b29d204c1d6d4ef847acccf9d20f63926a546f0c5ec34"
+    assert sha256(encoded.encode()).hexdigest() == "6886e124325e3769e1070b0c417bc69568b107d829c92b5332e8b97a2484db07"
