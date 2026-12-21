@@ -111,3 +111,12 @@ The [GLM cache-layout decision](../Learnings/SRD-Cache-and-Tables/cache.md) reta
 * RB2 adds the [reviewed PHB case](../../mechanical_definitions/README.md#rb2--summon-fey) on RB1. The offline checks cover both entries, their link, the third-level cast, all three moods and scaling through slot 9.
 
 This curated PHB case is outside the SRD retrieval baseline. It does not qualify extraction, change Precision L, admit graph edges or authorize execution. RB3 owns sheet binding, RB4 planning, RB5 confirmed combat actions and RB6 portability.
+
+### RB3 · Bind reviewed character capabilities
+
+Publish the [binding profile](../../mechanical_definitions/README.md#rb3--sheet-binding-v1)
+with checks against RB2 for source identity, numeric requirements, supported
+value and choices. Buddy owns accepted evidence, context joins, gaps and
+revision isolation. Verify a third-level capacity without inferring remaining
+resources. RB4 planning, casting, graph publication and general extraction
+qualification remain separate.

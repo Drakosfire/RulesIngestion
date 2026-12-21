@@ -48,3 +48,17 @@ preview limits. The tests vary slot independently of caster eligibility.
 No inventory, legal casting, availability, live movement, damage or expiry
 is inferred. This manually reviewed case provides no evidence of automatic
 extraction accuracy or portability to a second game.
+
+## RB3 · Sheet binding v1
+
+The reviewed [profile](fey.binding.json) is an inert projection pinned to
+the definition bytes. Consumers pin the profile bytes independently. Join
+one indexed name and reference on the same page and decimal suffix. Require
+the row context to equal the page context. Read only known integer facts
+within bounds and within the declared scope. Require every literal in the
+support table on that page and the specified context before offering its
+value. The example supports one printed Pact capacity layout only. Other
+layouts need review. The value denotes supported capacity, never remaining
+uses. Return choice options without a default. Carry source span IDs,
+revision and accepted reading version. No private sheet identifiers, PDF,
+arbitrary expressions or invocation are part of the profile.
