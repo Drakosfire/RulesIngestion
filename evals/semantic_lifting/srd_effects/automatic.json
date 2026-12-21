@@ -1,0 +1,38 @@
+{
+  "baseline": "sl3-reviewed-d523091",
+  "evidence_sha256": "030b0adf2bdd7061a373e48c87dd20a146a798ed0da06e64b2ecf10d931dbc42",
+  "freeze": {
+    "start": "Sleep",
+    "calls": 3,
+    "cap_nano": 1000000000,
+    "tariff": [
+      200,
+      600
+    ],
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "route": "deepinfra/fp8",
+    "semantic_lifting/srd_program.py": "21329c31d5132b8e39d62a910552193cacf613153f047e7c9e92a9792bb1e1d1",
+    "semantic_lifting/effect_program.py": "6cafc82d003dea292097bbcb4dbd72f461709088649645f9da43f35a9544dada",
+    "scripts/run_srd_effects.py": "714f3d7d57d18b66caf0ccdb26857d3b4224a0e4d8f36573a9ad9770967d4ab0",
+    "auto.json": "afd7e0de89f21cc649d70d993511e3029b06c6bd43f5c74f55f0910140fb26f1",
+    "assembled.json": "36fedc4b88b67fbdd4ed8223395096f57844f468d2acd08caa545550f2c91d1e",
+    "passages.json": "4bf1bfd36cbfe53d52334a84ef84f670caf36eba217354be4a2ecc1432e27ecb",
+    "rules_pilot_runner.py": "58c5bdd0d07b6c61f8188c608078548cf4ac6d6b6ad7882eb771bffbb5fa8d14",
+    "rules_pilot_provider.py": "2b79c18a1be81fc2a8a131f054201b1f70ea02acb9d6b6bf8571a24f8917b154",
+    "rules_pilot_spend.py": "0c7a2e1ba360e51a70dc6efbdbba65fca5a38516981cc09c93ba02c8fd71d559"
+  },
+  "mode": "comparison",
+  "inherit": [
+    "resolver"
+  ],
+  "changes": {
+    "source": {
+      "to": "automatic",
+      "why": "Can discovery over frozen bound claims replace the reviewed graph as input?"
+    }
+  },
+  "question": "Can one seed recover all required roles without oracle access?",
+  "prior_work": "SL3 reached 14/14 on reviewed input. 3B passage links remained local. Precision L retrieval does not measure execution. The identity study warns against unique wrong destinations.",
+  "decision": "Keep as a development candidate only. Report missing or incorrect roles separately from outcome parity.",
+  "success": "All required roles cited and validated with no manual supplementation, unchanged SL3, all 14 exact outcomes plus renamed controls."
+}
