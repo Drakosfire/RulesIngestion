@@ -39,6 +39,25 @@ class Facts:
     def support(self, op, subject):
         return set.union(*self.refs[op, subject].values())
 
+    def derive_priority(self, local):
+        """Apply a cited exception principle only across strict entry/general scopes."""
+        self.get("conflict", "exception", "overrides_general")
+        self.get("can_choose_failure", "save", "without_roll")
+        general = self.support("can_choose_failure", "save")
+        principle = self.support("conflict", "exception")
+        require(not (general | principle) & local and not general & principle, "overlapping scopes")
+        derived = {}
+        for stage in ("initial", "repeat"):
+            self.values("auto_pass", stage)
+            exceptions = self.refs["auto_pass", stage]
+            require(all(refs <= local for refs in exceptions.values()), "nonlocal exception")
+            if ("priority", stage) in self.refs:
+                continue
+            refs = general | principle | self.support("auto_pass", stage)
+            self.refs["priority", stage] = {"auto_pass": refs}
+            derived[stage] = sorted(refs)
+        return derived
+
     def validate(self):
         self.get("kind", self.root, "spell")
         mode = self.get("maintained_by", self.root)
