@@ -112,5 +112,33 @@ lifecycle needs an explicit statement about the whole effect on success, otherwi
 Emit the conflict principle independently of derived priorities. Each priority must include
 the references for can_choose_failure, conflict and the specific exception. Check completeness
 against the excerpts before returning. Report unresolved items separately."""
+AUDITS = [AUDIT,
+"""
+Validate every value against the vocabulary. test_failure values MUST be bare names only, without
+time clauses or descriptions. creator_effect is a literal enum, never replace it with a name.
+Traverse beyond the entry: inspect glossary rules for ALL granted states, including downstream
+entails and persists. Inspect general test procedures for can_choose_failure, conflict, and priority
+for EACH stage. Do not omit the general rules in the review. For each operation without evidence
+include its name and why in unresolved. Return only the specified JSON.""",
+"""
+The subject of initial_until, repeat_when, repeat_until, repeat_success is literally "target".
+No status or name in that field. Use the exact same controlled vocabulary throughout.
+Separate unresolved conflicts from derived decisions: when a general principle governs a conflict
+include its inference with citations even if no direct pair-specific statement exists. If priority
+is genuinely unresolved omit the priority fact. Never return the same relation as both decided
+and unresolved.""",
+"""
+For repeat_success the literal value "unspecified" is the typed representation of textual silence.
+If there is a repeat test always serialize this field with its citations. A note in unresolved
+alone is invalid. Use ends or continues when the text explicitly says so.""",
+"""
+Before submission check each supported op against this list for lost facts during review:
+kind maintained_by test_failure initial_until repeat_when repeat_until repeat_success target_end
+auto_pass can_choose_failure conflict priority loss_ends breaks entails persists.
+Inspect loss events of every discovered resource. Evaluate general versus specific scope for
+each clash using the cited conflict principle, without demanding pair-specific examples.
+Cite evidence for each premise. Do not infer any facts from this checklist alone.""",
+]
+AUDIT = "".join(AUDITS)
 LIFT += AUDIT
 REVIEW += AUDIT

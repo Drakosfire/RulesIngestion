@@ -147,3 +147,5 @@ and physical passage headings, checking excerpt hashes and lengths.
 Model-selected headings limit the second pass. A third pass audits it on
 the same route. Aliases hide record identifiers. A matching quote hash
 establishes provenance only. The model can still misread the quote.
+
+[SL4 results, input locations, failure ledger and offline replay](SL4.md)

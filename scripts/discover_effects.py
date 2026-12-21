@@ -47,7 +47,12 @@ def main():
     parser.add_argument("--start", default="Sleep")
     parser.add_argument("--infer", action="store_true", help="Allow metered remote cache misses")
     parser.add_argument("--original", action="store_true", help="Replay original prompts from cache")
+    parser.add_argument("--qualify", type=Path, help="Write cache-only qualification report")
+    parser.add_argument("--compose", action="store_true")
+    parser.add_argument("--revision", type=int, choices=range(1, 7), default=6)
     args = parser.parse_args()
+    require(not args.compose or args.qualify, "composition is qualification only")
+    require(not (args.qualify and args.infer), "offline qualification only")
     require(not (args.original and args.infer), "original is replay only")
     buddy = Path(os.environ["BUDDY_ROOT"]).resolve()
     sys.path[:0] = [os.environ["DUNGEON_RESEARCH_ROOT"], str(buddy), str(buddy/"src")]
@@ -87,10 +92,21 @@ def main():
         if args.check:
             return
         def ask(prompt, packet):
-            from semantic_lifting.automatic_source import AUDIT
-            return state["worker"].ask(prompt.removesuffix(AUDIT) if args.original else prompt, packet)
+            from semantic_lifting.automatic_source import AUDIT, AUDITS
+            if prompt.endswith(AUDIT):
+                version = 1 if args.original else args.revision
+                prompt = prompt.removesuffix(AUDIT) + "".join(AUDITS[:version-1])
+            return state["worker"].ask(prompt, packet)
 
         candidate = discover(state["index"], state["seed"], args.start, ask)
+        if args.qualify:
+            from scripts.qualify_automatic import qualify
+            data = (args.directory/"candidate.json").read_bytes()
+            sealed = json.loads(data)
+            sealed.pop("receipt")
+            require(sealed == dict(candidate, frozen=frozen), "candidate drift")
+            return qualify(state["index"], candidate, os.environ["SRD_GRAPH"],
+                           args.qualify, receipt.stem, digest(data), args.compose)
         candidate.update(receipt=receipt.stem, frozen=frozen)
         with (args.directory/"candidate.json").open("x") as out:
             json.dump(candidate, out, sort_keys=True)
