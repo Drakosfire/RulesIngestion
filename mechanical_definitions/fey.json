@@ -1,0 +1,336 @@
+{
+  "version": "companion.v1",
+  "book": "phb_2024",
+  "pdf_sha256": "bb82d30895cd1da116dfb94d6bee210805888516be79b8247a625d16f29621ff",
+  "printed_page": 326,
+  "pdf_page": 325,
+  "regions": {
+    "casting": {
+      "owner": "summon_fey",
+      "box": [
+        69,
+        320,
+        353,
+        423
+      ],
+      "pixels": "4b4d3fe690a355bd4ac224497f5aa1284d9b96e333ea9ece2a0350d265e49e8d"
+    },
+    "bond": {
+      "owner": "summon_fey",
+      "box": [
+        68,
+        363,
+        354,
+        669
+      ],
+      "pixels": "c1e255204a339dfd5ecae1f0a2e895592dcd0b22791e4c20263348dba78d72a5"
+    },
+    "identity": {
+      "owner": "fey_spirit",
+      "box": [
+        361,
+        303,
+        655,
+        347
+      ],
+      "pixels": "be5fa8c0bfd56f773e159a99aa3f56812317caca9a4e42555d87d6c8caf31292"
+    },
+    "body": {
+      "owner": "fey_spirit",
+      "box": [
+        361,
+        347,
+        655,
+        392
+      ],
+      "pixels": "d2f8e4accae4ed1f768646c5a19dfec10c84114f939276061be908598d440a9e"
+    },
+    "scores": {
+      "owner": "fey_spirit",
+      "box": [
+        361,
+        392,
+        655,
+        441
+      ],
+      "pixels": "6023e8706cac61a1ebf69aece93a3bf31c2d47f1a7864f26b6ae70b663b4cca9"
+    },
+    "traits": {
+      "owner": "fey_spirit",
+      "box": [
+        361,
+        441,
+        655,
+        521
+      ],
+      "pixels": "d0494164cb513daaedf3ad1152bc3873b6c2c56928d680e7fac4eb9189ac78d8"
+    },
+    "multi": {
+      "owner": "fey_spirit",
+      "box": [
+        361,
+        540,
+        655,
+        578
+      ],
+      "pixels": "e8870fbde27c74d361826a5ba8b9094724c3cee8f660c772e21aa02664486a04"
+    },
+    "blade": {
+      "owner": "fey_spirit",
+      "box": [
+        361,
+        578,
+        655,
+        629
+      ],
+      "pixels": "3beb14532535bbda922de71a2111717ca46035aedb49277bd5570a0e05f7856a"
+    },
+    "step": {
+      "owner": "fey_spirit",
+      "box": [
+        361,
+        630,
+        655,
+        705
+      ],
+      "pixels": "d4144644dbf68e68fe7ed408a8aee29dae8eafb5cbd40c11f7612af60057a1ac"
+    },
+    "fuming": {
+      "owner": "fey_spirit",
+      "box": [
+        361,
+        706,
+        658,
+        738
+      ],
+      "pixels": "3697014076f75e496bf50cef2a51c133617fab0e7bf8bac63e2101c4d09da168"
+    },
+    "mirthful": {
+      "owner": "fey_spirit",
+      "box": [
+        361,
+        738,
+        658,
+        815
+      ],
+      "pixels": "c4c7e9a44ec71033fe6afa67db52f695b0a9fa0fdecbb6af8f2d4b694f2a8955"
+    },
+    "tricksy": {
+      "owner": "fey_spirit",
+      "box": [
+        361,
+        815,
+        658,
+        866
+      ],
+      "pixels": "10cb36b26d289d0b4d71de70394582f8d4c445968e3145c6c9a84f4c0f001980"
+    }
+  },
+  "inputs": {
+    "slot": {
+      "cite": "casting",
+      "minimum": 3,
+      "maximum": 9
+    },
+    "attack": {
+      "cite": "blade",
+      "minimum": -100,
+      "maximum": 100
+    },
+    "dc": {
+      "cite": "mirthful",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "proficiency": {
+      "cite": "traits",
+      "minimum": 1,
+      "maximum": 100
+    }
+  },
+  "ability": {
+    "cast": {
+      "cite": "casting",
+      "fields": {
+        "level": 3,
+        "school": "conjuration",
+        "classes": "druid_ranger_warlock_wizard",
+        "cost": "action",
+        "range_ft": 90,
+        "components": "v_s_m",
+        "material": "gilded_flower",
+        "min_gp": 300
+      }
+    },
+    "placement": {
+      "cite": "bond",
+      "fields": {
+        "space": "visible_unoccupied_in_range",
+        "appearance": "caster_choice_fey",
+        "mood_at": "casting"
+      }
+    },
+    "command": {
+      "cite": "bond",
+      "fields": {
+        "allied_to": "caster_and_allies",
+        "command": "verbal_free",
+        "default_action": "dodge",
+        "default_move": "avoid_danger"
+      }
+    }
+  },
+  "creature": {
+    "type": {
+      "cite": "identity",
+      "fields": {
+        "size": "small",
+        "kind": "fey",
+        "alignment": "neutral"
+      }
+    },
+    "body": {
+      "cite": "body",
+      "fields": {
+        "ac": {
+          "ref": "slot",
+          "offset": 12
+        },
+        "hp": {
+          "ref": "slot",
+          "scale": 10
+        },
+        "walk_ft": 30,
+        "fly_ft": 30
+      }
+    },
+    "scores": {
+      "cite": "scores",
+      "fields": {
+        "str": 13,
+        "dex": 16,
+        "con": 14,
+        "int": 14,
+        "wis": 11,
+        "cha": 16,
+        "str_mod": 1,
+        "dex_mod": 3,
+        "con_mod": 2,
+        "int_mod": 2,
+        "wis_mod": 0,
+        "cha_mod": 3,
+        "str_save": 1,
+        "dex_save": 3,
+        "con_save": 2,
+        "int_save": 2,
+        "wis_save": 0,
+        "cha_save": 3
+      }
+    },
+    "traits": {
+      "cite": "traits",
+      "fields": {
+        "immune": "charmed",
+        "darkvision_ft": 60,
+        "passive_perception": 10,
+        "speaks": "sylvan",
+        "understands": "caster_languages",
+        "cr": "none",
+        "xp": 0,
+        "proficiency": {
+          "ref": "proficiency"
+        }
+      }
+    },
+    "multiattack": {
+      "cite": "multi",
+      "fields": {
+        "attacks": {
+          "ref": "slot",
+          "divisor": 2
+        },
+        "action": "fey_blade"
+      }
+    },
+    "fey_blade": {
+      "cite": "blade",
+      "fields": {
+        "roll": "melee",
+        "attack": {
+          "ref": "attack"
+        },
+        "reach_ft": 5,
+        "damage": {
+          "count": 2,
+          "sides": 6,
+          "bonus": {
+            "ref": "slot",
+            "offset": 3
+          }
+        },
+        "damage_type": "force"
+      }
+    },
+    "fey_step": {
+      "cite": "step",
+      "fields": {
+        "cost": "bonus_action",
+        "teleport_max_ft": 30,
+        "destination": "visible_unoccupied",
+        "then": "mood"
+      }
+    }
+  },
+  "choice": "mood",
+  "choice_cite": "bond",
+  "variants": {
+    "fuming": {
+      "cite": "fuming",
+      "fields": {
+        "roll": "spirit_next_attack",
+        "grant": "advantage",
+        "until": "current_turn_end"
+      }
+    },
+    "mirthful": {
+      "cite": "mirthful",
+      "fields": {
+        "targets": 1,
+        "target": "visible_creature",
+        "from_spirit_ft": 10,
+        "save": "wisdom",
+        "dc": {
+          "ref": "dc"
+        },
+        "failure": "charmed",
+        "by": "caster_and_spirit",
+        "minutes": 1,
+        "early_end": "target_takes_damage"
+      }
+    },
+    "tricksy": {
+      "cite": "tricksy",
+      "fields": {
+        "area": "magical_darkness",
+        "cube_ft": 10,
+        "from_spirit_ft": 5,
+        "until": "spirit_next_turn_end"
+      }
+    }
+  },
+  "link": {
+    "cite": "bond",
+    "origin": "summon_fey",
+    "companion": "fey_spirit",
+    "count": 1,
+    "controller": "initiator",
+    "initiative": "shared",
+    "turn": "after_initiator",
+    "duration": 1,
+    "unit": "hour",
+    "sustain": "concentration",
+    "end_stat": "hp",
+    "at_or_below": 0,
+    "ends_with_origin": true
+  }
+}

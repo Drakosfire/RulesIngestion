@@ -22,3 +22,29 @@ records control, initiative, relative turn, duration, sustain and stop condition
 There is no interpreter for game vocabulary, sheet access, graph write, time
 conversion, encounter mutation or model call. Retain the definition and inputs
 with any preview to trace fields back through their group citations.
+
+## RB2 · Summon Fey
+
+The hand-curated [definition](fey.json) covers the 2024 Player’s Handbook,
+printed page 326 (PDF page 325). [Acceptance tests](test_fey.py) pin its bytes.
+Run locally with LOCAL_PHB set to the licensed file path to check the file
+and all twelve regions, including a deliberately incorrect region digest.
+Without it, only that source test skips. No page images or sheet data are needed
+for the calculation tests.
+
+The independent source-only reading checked both entries and their directed
+link. Visual inspection resolved ambiguous currency OCR as 300 GP and
+confirmed the charm involves both caster and spirit. The expanded bond crop includes the casting details and
+also supports sustain and duration on the link. The bond region supports
+the turn, commands, mood choice and disappearance. A shared count with
+after_initiator means a separate turn immediately following the initiator.
+The hour is a maximum. HP uses the equivalent 10 × slot formula.
+
+Use slot 3, attack +7, DC 15 and proficiency +3 for the anonymous level-five
+case. Expect AC 15, 30 HP, one +7 attack and 2d6+6 Force. Slot 4 gives AC 16,
+40 HP and two attacks for 2d6+7 each. All variants follow the teleport.
+Only the selected branch appears. Slots 3–9 and caster value bounds are
+preview limits. The tests vary slot independently of caster eligibility.
+No inventory, legal casting, availability, live movement, damage or expiry
+is inferred. This manually reviewed case provides no evidence of automatic
+extraction accuracy or portability to a second game.

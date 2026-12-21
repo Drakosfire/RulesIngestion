@@ -108,6 +108,6 @@ The [GLM cache-layout decision](../Learnings/SRD-Cache-and-Tables/cache.md) reta
 [Combat goal](https://github.com/Drakosfire/DungeonMindBuddy/blob/main/Docs/Roadmaps/ROADMAP-combat.md#rules-bridge-delivery-goal) spans two serial changes.
 
 * RB1 defines the [companion contract](../../mechanical_definitions/README.md) and rejection tests with a synthetic drone.
-* RB2 depends on RB1. Check the 2024 PHB Summon Fey and Fey Spirit separately against the book, verify their link, reproduce the third-level cast and check scaling and all moods.
+* RB2 adds the [reviewed PHB case](../../mechanical_definitions/README.md#rb2--summon-fey) on RB1. The offline checks cover both entries, their link, the third-level cast, all three moods and scaling through slot 9.
 
 This curated PHB case is outside the SRD retrieval baseline. It does not qualify extraction, change Precision L, admit graph edges or authorize execution. RB3 owns sheet binding, RB4 planning, RB5 confirmed combat actions and RB6 portability.
