@@ -172,3 +172,9 @@ riders next, outside this projection. No general graph admission.
 SL1 captures cited, actor-qualified candidates independently. SL2 composes
 the frozen observations offline. Keep inferred dependencies separate from GM
 choices. No change to SRD retrieval, graph admission, Buddy or general execution.
+
+**2026-12-21 · SL1 and SL2 completed offline.** Eight cited observations
+matched. Seven scenarios passed with the original and substituted identities.
+No automatic generalization. Concentration loss follows from the evidence.
+Early removal of the separately timed condition remains a ruling. Require
+independent lifetime review and unseen phrasing before SL3.

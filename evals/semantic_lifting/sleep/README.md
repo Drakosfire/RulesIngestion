@@ -35,3 +35,53 @@ Use an anonymous substitution as a control. Save eligibility, automatic
 successes and damage are external decisions. Test the first failed save only.
 The effect-ending relationship does not by itself prove that a condition
 with its own deadline ends early. Test both interpretations separately.
+
+## Development result · 2026-12-21
+
+Run 5dc40bc590f7ddbc89636356 completed in 1.87 seconds after reading input
+bytes. No paid calls, retries or tokens. Five distinct pages yielded five
+units. The gate measured one synthetic proposal, rejection of a mismatched
+observation and one synthetic termination. All eight scoped tuples matched
+with no additions or losses. Two units corroborated the same relationship.
+Keep individual observations and evidence receipts on the local host.
+
+| Case | Observed in the simulator |
+| --- | --- |
+| Caster fails first or last | Maintenance ends, pending saves clear, spent slot remains spent |
+| Another actor fails | Caster maintains the effect |
+| That actor maintains a different effect | Only the affected actor loses maintenance |
+| Direct condition on a summoner | Maintenance ends, the independent condition remains |
+| Overlapping sources | Linked cleanup preserves the other instance |
+| Condition removed | No automatic restoration |
+| Missing break or uncertain lifetime | Request a ruling |
+
+All seven checks passed again with opaque concept names after lifting. This
+tests composition only. The scenario driver supplies cast state and save
+outcomes. It does not infer area, immunity, eligibility, summon dismissal
+or the subsequent save. The book and case are frozen by the shared gate.
+The grammar sees one evidence unit at a time. Only a perfect fixture match
+allows simulation. Roles and predicates control the joins.
+
+**Decision — retain for research.** Losing concentration ends the maintained
+effect. We did not recover an explicit rule that truncates a separately timed
+initial condition. The default reports the affected instances for review.
+A linked ruling removes both instances. A deadline ruling leaves both until
+their separate deadlines. Neither ruling was scored as extracted knowledge.
+These controls cannot establish a gain over occupancy, Terra or Precision L.
+Do not promote to graph or Combat. Before SL3, adjudicate lifetime and test
+unseen language with independently reviewed evidence.
+
+## Reproduce locally
+
+Use locked Python 3.13 dependencies and a trusted DungeonOverMind checkout
+containing [the registration](https://github.com/Drakosfire/DungeonOverMind/pull/180).
+Set DUNGEON_RESEARCH_ROOT to that checkout and LOCAL_PHB to the matching
+private PDF. Use a new output path outside Git. For any repeat supply a local
+copy of plan.json with a meaningful repeat_reason via --plan. Preserve the
+first report and gate receipt. Keep the detailed report private.
+
+```sh
+python -m scripts.run_sleep_composition "$TMPDIR/sl-result.json" --check
+python -m scripts.run_sleep_composition "$TMPDIR/sl-result.json"
+python -m pytest -q tests/semantic_lifting
+```
