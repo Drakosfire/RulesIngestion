@@ -25,6 +25,8 @@ def enrich(anchors, book):
         if entry["page"] != page:
             raise ValueError("Unexpected spell page")
         entry["description"] = description
+        if name == "hunger of hadar":
+            entry["endPage"] = 287
         if name == "misty step":
             entry["grants"] = GRANTS
             entry["grantPage"] = 159

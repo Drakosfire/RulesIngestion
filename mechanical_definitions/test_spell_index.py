@@ -34,4 +34,4 @@ def test_local_spell_index():
     assert "1d6 Necrotic" in spells["Hex"]["text"]
     assert all("Component" in row["text"] for row in data["spells"])
     encoded = json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":"))+"\n"
-    assert sha256(encoded.encode()).hexdigest() == "b12a94307b69c322851994eb0b20681412d255383c1aa4cfe1a03dd1c267ce8d"
+    assert sha256(encoded.encode()).hexdigest() == "6886e124325e3769e1070b0c417bc69568b107d829c92b5332e8b97a2484db07"
