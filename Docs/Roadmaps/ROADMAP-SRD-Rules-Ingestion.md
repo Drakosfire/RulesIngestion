@@ -120,3 +120,13 @@ value and choices. Buddy owns accepted evidence, context joins, gaps and
 revision isolation. Verify a third-level capacity without inferring remaining
 resources. RB4 planning, casting, graph publication and general extraction
 qualification remain separate.
+
+### RB4 and RB5 · Disposable Combat provider
+
+Run `python -m mechanical_definitions.companion_export` for the reviewed
+third-level profile only. Buddy pins the resulting bytes and substitutes
+only typed integers. The six-second round convention yields a 600-round
+maximum in ordered Combat. This is an explicit adapter convention, not a
+new fact extracted from the spell. The profile and definition digests
+guard the fixed layout and paraphrased display fields. Replace the adapter
+when graph admission is approved. No retrieval or graph changes.
