@@ -1,5 +1,7 @@
 # SRD source verification roadmap
 
+**Sleep research · [SL3 replay and SL4 starting points](../../evals/semantic_lifting/srd_effects/README.md)** · Reviewed SRD graph, 14/14 offline. Automatic recovery remains open.
+
 **2026-12-14 · [Terra recovered local rule statements but no complete consumer chains](../Research/Docling-SRD/RELATIONSHIPS.md). Goal 2I stopped before blind qualification. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/0ddd9a8d66178b3116db8a60fd68a33663f2236f/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
 
 ## Settled decisions
@@ -163,7 +165,7 @@ a read-only projection with no admission, cost tracking or new execution.
 The independently reviewed staged-save.v1 card binds PHB 2024 Sleep to
 the Archfey grant and a supported Pact pool. Buddy owns remaining uses,
 rest and save decisions. The table chooses eligible targets and handles
-automatic successes. No upcast bonus. After SL1–SL2 keep Hex and event-driven attack
+automatic successes. No upcast bonus. After the condition work keep Hex and event-driven attack
 riders next, outside this projection. No general graph admission.
 
 ### SL1–SL2 · Cross-entry Sleep experiment before Hex
@@ -177,4 +179,20 @@ choices. No change to SRD retrieval, graph admission, Buddy or general execution
 matched. Seven scenarios passed with the original and substituted identities.
 No automatic generalization. Concentration loss follows from the evidence.
 Early removal of the separately timed condition remains a ruling. Require
-independent lifetime review and unseen phrasing before SL3.
+independent lifetime review and unseen phrasing before generalization.
+
+### SL3 · Reviewed graph execution completed offline
+
+[Archive, paths, ruling and commands](../../evals/semantic_lifting/srd_effects/README.md).
+SRD 5.2.1 candidate f262116c already had the self-target ruling. All 14
+cases matched without the fixture evaluator, including cast-wide cleanup,
+target-specific early termination and persistent Prone. Keep successful
+repeat lifecycle uncertainty. No runtime or automatic admission.
+
+### SL4 · Recover cross-entry roles from automatic ingestion
+
+Start with the existing 3B assembled proposals and automatic links.
+Recover failure_condition, entailed_condition, duration_mode, termination,
+priority and ownership without reviewed inputs. Hold the SL3 interpreter
+fixed, compare edge recovery and replay all 14 cases. Disclose gaps and
+test unseen transfers separately before considering promotion.
