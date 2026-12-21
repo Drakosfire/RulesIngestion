@@ -1,0 +1,23 @@
+{
+  "baseline": "srd-521-fixed-replay-f262116c",
+  "evidence_sha256": "030b0adf2bdd7061a373e48c87dd20a146a798ed0da06e64b2ecf10d931dbc42",
+  "freeze": {
+    "cases": "08dc6ae545c4ebd0cc67bbd99000fa6fabd3866cdde682dab7b3a9fbe4fe3881",
+    "graph": "72b36d3b6fba482e4e964bca743590a3e7c590ae7495b8c13b3705a43a8e5bbf",
+    "control": "63fc3820e9f320586e391ab2af872c7a0537b390c7fd8f00e0261ddffd11a45e"
+  },
+  "mode": "comparison",
+  "inherit": [
+    "source"
+  ],
+  "changes": {
+    "resolver": {
+      "to": "role-interpreter",
+      "why": "Resolve grants and end events via graph roles instead of a self-target branch."
+    }
+  },
+  "question": "Can the SRD candidate graph reproduce all 14 fixed development outcomes without spell-specific execution?",
+  "prior_work": "Fixed replay covers 14 supplied cases. PHB SL2 covers seven narrower scenarios. Precision L retrieves evidence and does not resolve these cases.",
+  "decision": "Retain only as an offline control for automatic recovery in SL4 if all cases and negative controls hold.",
+  "success": "Exact full snapshots for 14/14, stable anonymous substitution, missing termination link refused, independent and persistent grants preserved."
+}

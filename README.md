@@ -28,6 +28,7 @@ references.
 Use the [Docling source preparation workflow](Docs/Workflows/WORKFLOW-Ingestion-Best-Practices.md). Mark III is archived for historical reproduction.
 
 See the [SRD source roadmap](Docs/Roadmaps/ROADMAP-SRD-Rules-Ingestion.md) for qualification status and proposed work.
+For Sleep, Incapacitated and concentration, start with the [SL3 archive, replay and SL4 handoff](evals/semantic_lifting/srd_effects/README.md).
 
 ### Retrieval benchmarking
 
