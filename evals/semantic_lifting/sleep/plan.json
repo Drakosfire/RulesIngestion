@@ -1,0 +1,20 @@
+{
+  "baseline":"occupancy-v1",
+  "evidence_sha256":"063548531a298c06bbd8d106860688870e16fc95471a6c440daf14f297e4ffab",
+  "freeze":{
+    "book":"bb82d30895cd1da116dfb94d6bee210805888516be79b8247a625d16f29621ff",
+    "case":"40e0c5a174abe81efe0418bb399568dc61734db72e48d41daf2aaba76595cf22",
+    "reader":"1.26.7"
+  },
+  "question":"Can clauses from distinct entries terminate the affected actor's maintained effect without prescribing the chain?",
+  "prior_work":"Occupancy adjudicated four claims from one unit. Terra 2I recovered no complete chains. Precision L scores retrieval only. The reviewed RB8 card supplies no condition consequence.",
+  "decision":"Determine whether typed joins warrant a follow-up. No production admission.",
+  "success":"Recover all eight scoped observations, distinguish ambiguous lifetime, pass seven actor and ownership scenarios plus anonymous substitutions.",
+  "mode":"ablation",
+  "inherit":["evidence"],
+  "changes":{
+    "proposal":{"to":"clause-grammar","why":"Bound development to reproducible surface patterns without sending private passages."},
+    "review":{"to":"fixture-comparison","why":"Compare against a source-inspected development fixture, not independent human gold."},
+    "composition":{"to":"actor-bound","why":"Test causal joins and holder identity offline."}
+  }
+}

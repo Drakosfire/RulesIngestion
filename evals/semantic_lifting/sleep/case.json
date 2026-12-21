@@ -1,0 +1,22 @@
+{
+  "edition": "PHB-2024",
+  "entries": [
+    {"page":317, "lines":[59,77]},
+    {"page":363, "lines":[46,67]},
+    {"page":369, "lines":[36,45]},
+    {"page":29, "lines":[91,103]},
+    {"page":326, "box":[69,320,353,423]}
+  ],
+  "expected": [
+    [317,"Sleep","requires","Concentration","creator","up to 1 minute"],
+    [317,"Sleep","failed-save","Incapacitated","target","Wisdom / end of next turn / repeat / automatic successes"],
+    [363,"Concentration","loss-ends","maintained effect","creator",""],
+    [363,"Incapacitated","breaks","Concentration","holder",""],
+    [369,"Incapacitated","breaks","Concentration","holder",""],
+    [29,"condition","duration","imposing effect","holder","specified or countered"],
+    [29,"condition","instances","separate","holder","Exhaustion exception"],
+    [326,"Summon Fey","requires","Concentration","creator","up to 1 hour"]
+  ],
+  "review": "Does ending the parent truncate an independent target turn deadline?",
+  "scenarios": ["self","other","other-focus","summon","overlap","remove","unresolved"]
+}
