@@ -1,5 +1,7 @@
 # SL6 · Broader packets recovered evidence and lost mechanical meaning
 
+[Uncapped rerun](SL6-uncapped.md) · Removing the host checks restored all 58 rejected requirements across both panels. The librarian now wins the development comparison. Qualification still fails.
+
 **Decision · Do not promote.** With the same extractor, C supplied six
 more requirements than A but yielded nineteen fewer supported links.
 Keep Precision L as the reviewed retrieval reference. Preserve SL5 as
