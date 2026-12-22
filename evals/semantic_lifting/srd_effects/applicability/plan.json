@@ -1,0 +1,39 @@
+{
+  "baseline": "h4-life-v9",
+  "evidence_sha256": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+  "freeze": {
+    "archive": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "fixtures": "3764c13a7dbd59f99ac3155310779b2a437bb9600750ca03be21c1f90ab06188",
+    "protocol": "54ae6abd09206800b039238ce8d0d651ac072b9f1e1d7b20758434a19c352991",
+    "damage": "c1c40a7966d4365948bf07232151b0994013ed69a6d0c8b85e16e380572fc2b4",
+    "allocation": "2e5f4355535c81a11ae355ebcabc3d33616c8ded8c727400581937528b131444",
+    "reader": "77650ed65f83f3722bf8a4965cd7bd9b6bbc38c8604edf4fa858335cf4d5cd80",
+    "baseline": "0ce26394c07f0b15f5284c0c62a68b268e8cae4ecf2a3041278149a41a54d205",
+    "lifecycle": "59dbbb185075a86e1bcf40b136e3459c2d52d3f001cc68c176ef6b4ebb801252",
+    "pins": "9aaffe0b92338f0c2a829243854cfaf82989c26bebb3570f202daa7203e9e579",
+    "amount": "392cac0ee88280755f0b2d6f0522c129539cf1d2b1ef806f1705c569fa7fb0f7",
+    "subscriptions": "32da586664a68f8f386413e023967d8866c7c3aef6747a7d6f9550c582cced4e",
+    "parent": "d223b68318972ae5230c28aa34773fbc010451c0015bdbbc6b31084f7a11c767",
+    "triggers": "1be9045d1862854a9752b73e169d10aef2df5df8258027308699aee00efef761",
+    "death": "ee29b45015b8a038d29be2747599ab83e870fdff10e5d2ac714e9588c306e175",
+    "life": "a788480beca724239376d83a3506da166f6b909dff02aaad3877e084a4a8e61f",
+    "life_pin": "21c40c451c2ade2b14fd5e45db37828fdf6ad1d8877ca8bb2ab23e8193c9da4c",
+    "actors": "b1fff6cbcb0d38874222af3791fe75cf1029bcd50cc8dbb5eaf63d3e7c79f500",
+    "effects": "abef851c9cd72bfac6b8f16f76e18a7bead1e4d29fd14b24a591ffc2e2f32b91"
+  },
+  "mode": "comparison",
+  "question": "Can actor facts select damage defenses and scoped concentration exceptions?",
+  "prior_work": "Revision 9 actor life, explicit defenses, seven concentration controls. Reuse the archived death evidence.",
+  "decision": "Offline only.",
+  "success": "Shared predicates, exact 11/5/0 allocation, five feature controls, source explanations and incomplete fact holds.",
+  "inherit": [
+    "inputs"
+  ],
+  "changes": {
+    "consumer": {
+      "to": "applicability",
+      "why": "Derive sources before applying existing policies."
+    }
+  },
+  "repeat_reason": "Repeat to verify deterministic integration and preserve prior controls."
+}
