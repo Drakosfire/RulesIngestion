@@ -1,0 +1,26 @@
+{
+  "baseline": "native5-audit",
+  "evidence_sha256": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+  "freeze": {
+    "native": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "protocol": "ede890fba9c2321e71f74e83fd49ec8a44b3f8ddb67fb8a1507471d177eb3311",
+    "reader": "77650ed65f83f3722bf8a4965cd7bd9b6bbc38c8604edf4fa858335cf4d5cd80",
+    "successor": "8cecaa95d7776f994ca40127b665ef6f7e2dad2be3fce3be2bf20f2062ec5aed",
+    "proof": "bc9c9ff46d3b4315c4ca948c39ed9852f152a877be0fbc172038204a1045988d"
+  },
+  "mode": "comparison",
+  "question": "Can one typed damage operation transfer across saves and scaling?",
+  "prior_work": "Revision 5 initial and lifecycle controls plus 339-spell audit.",
+  "decision": "Offline qualification only.",
+  "success": "Independent exact amounts, source joins, negative cases and unchanged prior proofs.",
+  "inherit": [
+    "graph"
+  ],
+  "changes": {
+    "consumer": {
+      "to": "damage",
+      "why": "Compile and replay reviewed bindings over the frozen parent."
+    }
+  },
+  "repeat_reason": "Rebuild exact artifacts and replay Rust controls."
+}
