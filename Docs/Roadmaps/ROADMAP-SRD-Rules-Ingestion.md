@@ -56,7 +56,7 @@ remain caller inputs. No production transition was authorized.
 
 **[H4 interactions](../../evals/semantic_lifting/srd_effects/interactions/README.md).** Passed nine overlap fixtures in both orders and composed Acid Splash and concentration saves on ten synthetic snapshots. Keep unsupported providers open. One recipient per offline invocation.
 
-**[H4 simultaneous casts](../../evals/semantic_lifting/srd_effects/multitarget/README.md).** Verify save and damage scope on existing graph revision 11. Compare Acid Splash and Circle of Death with one proposal per occurrence.
+**[H4 simultaneous casts](../../evals/semantic_lifting/srd_effects/multitarget/README.md).** Passed five-target Acid Splash and Circle of Death on revision 11. One offline proposal covers life, concentration and dependent histories. Ambiguous order remains open.
 
 **[H4 applicability](../../evals/semantic_lifting/srd_effects/applicability/README.md).** Passed 22 offline evaluations and seven rejection checks for Acid Splash and Relentless Hunter on 17 Combat snapshots. Keep review separate from automatic feature discovery.
 

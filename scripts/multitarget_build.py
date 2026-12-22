@@ -18,7 +18,7 @@ DATA = ROOT / "evals/semantic_lifting/srd_effects/multitarget"
 RELEASE = "cbbd18c252303d5f36a15e3d2a68aff92b70094487b860cbb264dbe350576798"
 
 
-def run(archive, fixtures, out):
+def run(archive, fixtures, out, score=False):
     om = Path(os.environ["OM"])
     re = Path(os.environ["RE"])
     buddy = Path(os.environ["B"]) / "src/application_state/combat_encounters"
@@ -153,6 +153,10 @@ def run(archive, fixtures, out):
         check=out is None,
         construct=construct if out else None,
     ) as receipt:
+        if score:
+            from scripts.multitarget_replay import replay
+
+            replay(out, cases)
         print(receipt.stem if out else "validated")
 
 
@@ -161,5 +165,8 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     parser.add_argument("fixtures", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--score", action="store_true")
     args = parser.parse_args()
-    run(args.archive, args.fixtures, args.out)
+    if args.score and not args.out:
+        parser.error("--score requires --out")
+    run(args.archive, args.fixtures, args.out, args.score)
