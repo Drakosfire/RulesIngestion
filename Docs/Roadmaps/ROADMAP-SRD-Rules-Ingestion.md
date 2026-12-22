@@ -48,7 +48,7 @@ histories with the same compiler and Rust evaluation code. Keep the
 reviewed SRD graph separate from PHB. Qualified events and roll outcomes
 remain caller inputs. No production transition was authorized.
 
-**[Mechanical coverage audited](../../evals/semantic_lifting/srd_effects/spell_coverage/FINDINGS.md).** All 339 SRD spells inventoried. Three initial decisions and two pinned lifecycle programs. Next candidate within H4 is typed save damage with Inflict Wounds and Circle of Death. Keep automatic reconstruction and production held.
+**[Mechanical coverage audited](../../evals/semantic_lifting/srd_effects/spell_coverage/FINDINGS.md).** All 339 SRD spells inventoried. Three initial decisions and two pinned lifecycle programs. [H4 damage goal](../../evals/semantic_lifting/srd_effects/damage/plan.json) active. Derive shared amounts and independent results for Inflict Wounds, Circle of Death and Acid Splash. Keep automatic reconstruction and production held.
 
 ## Automatic reconstruction under Goal 3
 
