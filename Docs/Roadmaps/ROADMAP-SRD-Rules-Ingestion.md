@@ -198,3 +198,13 @@ specific and general scopes recovered both decisions. All 14 snapshots
 and 14 renamed controls matched the fixed SL3 resolver. The six extraction
 revisions make this development evidence. Test a withheld entry and
 adversarial scope collisions before considering admission. Keep execution on hold.
+
+### SL5 · Blind transfer
+
+**Complete offline · hold admission.** [Paired findings and receipts](../../evals/semantic_lifting/srd_effects/SL5-results.md).
+Generalized lifting recovered 86/176 links against 17/176 for SL4.
+Seven shared selection failures capped positive coverage at 65%.
+B completed 7/20, with six invented consequences across the evaluation.
+Next research question is bounded dependency discovery with measured
+passage coverage. Keep the 24 cases closed and the 12 reserves sealed
+pending separate registration. No live execution.
