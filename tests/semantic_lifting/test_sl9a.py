@@ -20,3 +20,12 @@ def test_profile():
     routes=read(DOC/'sl9a-routes.json')
     assert len(routes)==10 and sum(len(r[-1]) for r in routes.values())==13
     assert all(0<exposure(r)<=CAP for r in routes.values())
+
+
+def test_remaining_money_only():
+    from scripts.sl9a import funding
+    route=next(iter(read(DOC/'sl9a-routes.json').values()))
+    assert funding(route,{},1)==(0,None)
+    reserve,limit=funding(route,{},100_000_000)
+    assert reserve<=100_000_000 and 0<limit<route[2]
+    assert funding(route,{},CAP)[1] is None

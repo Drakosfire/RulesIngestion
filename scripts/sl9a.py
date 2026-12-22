@@ -33,6 +33,16 @@ def exposure(route):
     return context * price + maximum * output
 
 
+def funding(route, payload, remaining):
+    # Plain text only. Cover four tokens per escaped byte plus envelope overhead.
+    _, context, maximum, pi, po, _ = route
+    inputs = min(context, 4096 + 4 * len(json.dumps(payload).encode()))
+    limit = min(maximum, (remaining - inputs*pi)//po)
+    if limit <= 0:
+        return 0, None
+    return inputs*pi + limit*po, limit if limit < maximum else None
+
+
 def used(root):
     total = 0
     for path in root.glob('*.hold'):
@@ -61,12 +71,14 @@ def dispatch(root, name, model, effort, route, prompt, packet):
         if read(hold)['request'] != fingerprint:
             raise ValueError('changed payload')
         return read(output)['parsed'] if output.exists() else None
-    reserve = exposure(route)
-    if reserve + used(root) > CAP:
+    reserve, financial_limit = funding(route, payload, CAP-used(root))
+    if not reserve:
         print('insufficient headroom', name, flush=True)
         return None
+    if financial_limit:
+        payload['max_tokens'] = financial_limit
     key = os.environ['OPENROUTER_API_KEY']
-    write(hold, dict(request=fingerprint, reserve=reserve, model=model, effort=effort, tag=tag))
+    write(hold, dict(request=fingerprint, financial_limit=financial_limit, reserve=reserve, model=model, effort=effort, tag=tag))
     start = time.monotonic()
     r = httpx.post('https://openrouter.ai/api/v1/chat/completions',
                    headers={'Authorization': 'Bearer ' + key}, json=payload, timeout=300)
@@ -119,8 +131,11 @@ def main(mode):
                          dict(packet='roles', lifting='SL5', profile='smoke'),
                          frozen, construct=build) as receipt:
         print(receipt.stem, used(root), flush=True)
+        if mode == 'mask':
+            from scripts.sl9a_review import mask
+            print(len(mask(root,source,packets)))
         if mode == 'run':
-            for i, (m, e, r) in sorted(enumerate(profiles), key=lambda x: -exposure(x[1][2])):
+            for i, (m, e, r) in enumerate(profiles):
                 for j, case in enumerate(CASES):
                     prefix = f'{i:02}-{j}-'
                     p = packets[case]
