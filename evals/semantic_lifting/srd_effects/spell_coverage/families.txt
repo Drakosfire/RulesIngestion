@@ -1,0 +1,25 @@
+S|save|Bind ability, DC, exception and branch|save|saving_throw|success_scope
+C|condition|Apply and revoke scoped conditions|condition|prone|incapacitated|unconscious|charmed|poisoned|frightened|restrained|blinded|paralyzed|invisible|on_failure
+T|trigger|Subscribe to events and expire per recipient|trigger|event
+Q|concentration|Track holder and interrupt dependents|maintenance|concentration|duration_mode
+U|scaling|Compute slot or character tier changes|slot|per_level|upgrade|scaling|cantrip|character_level
+D|damage|Resolve typed amounts and HP loss|damage|(?:base|failure|initial)_d(?:[0-9]|ice)
+A|attack|Bind attack, defense and hit result|attack|attack_roll
+H|healing|Restore HP with limits|heal|regain
+P|health pool|Replace temporary or adjust maximum HP|temporary|maximum_hp
+B|modifier|Resolve bonuses, penalties, resistance and overrides|bonus|advantage|resistance|modifier|penalty|armor_class
+R|cleanse|Remove conditions or curses selectively|remove|end_condition
+K|permission|Grant or restrict actions and capabilities|action|block|allow|prohibit
+J|check|Resolve ability checks against thresholds|check|escape_dc
+M|movement|Validate and apply relocation or movement modes|move|teleport|speed|push|fly
+Z|zone|Maintain area membership and terrain|radius|area
+N|sense|Change perception, light or detection|sight|light|vision|obscured
+L|mortality|Resolve dying, death and revival|dead|death
+E|entity|Instantiate and control independent actors or objects|creature|summon
+V|behavior|Enforce directions and control|command|control
+X|form|Replace statistics and restore prior form|form|shape
+W|world|Modify objects and environment|object|create
+Y|magic interaction|Suppress, interrupt or invoke another spell|spell_level|dispel
+O|branching|Resolve special choices, tables and allocation|option|choice
+F|information|Deliver messages or contextual knowledge|message|language
+I|illusion|Represent apparent reality and disbelief|illusion|image

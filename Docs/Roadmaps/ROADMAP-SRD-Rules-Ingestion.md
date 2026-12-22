@@ -48,6 +48,8 @@ histories with the same compiler and Rust evaluation code. Keep the
 reviewed SRD graph separate from PHB. Qualified events and roll outcomes
 remain caller inputs. No production transition was authorized.
 
+**Active · [mechanical coverage](../../evals/semantic_lifting/srd_effects/spell_coverage/plan.json).** Audit all 339 spells against the reviewed graph and the current consumer. Count overlapping requirements separately from marginal gains.
+
 ## Automatic reconstruction under Goal 3
 
 **Initial save proof passed. Held pending retrieval and Writer evidence.** Preserve saved inputs and use the same artifact
