@@ -3,8 +3,6 @@ import hashlib
 import json
 import os
 import sys
-import time
-from decimal import Decimal, ROUND_CEILING
 from pathlib import Path
 
 from semantic_lifting.bounded import wire
@@ -55,56 +53,9 @@ def used(root):
     return total
 
 
-def dispatch(root, name, model, effort, route, prompt, packet):
-    import httpx
-    hold = root / (name + '.hold')
-    output = root / (name + '.json')
-    tag, _, _, pi, po, _ = route
-    payload = dict(model=model, messages=[
-        dict(role='system', content=prompt),
-        dict(role='user', content=wire(packet).decode())],
-        provider=dict(order=[tag], allow_fallbacks=False, require_parameters=True,
-                      max_price=dict(prompt=pi/1000, completion=po/1000)),
-        response_format=dict(type='json_object'), reasoning=dict(effort=effort))
-    fingerprint = hashlib.sha256(wire(payload)).hexdigest()
-    if hold.exists():
-        if read(hold)['request'] != fingerprint:
-            raise ValueError('changed payload')
-        return read(output)['parsed'] if output.exists() else None
-    reserve, financial_limit = funding(route, payload, CAP-used(root))
-    if not reserve:
-        print('insufficient headroom', name, flush=True)
-        return None
-    if financial_limit:
-        payload['max_tokens'] = financial_limit
-    key = os.environ['OPENROUTER_API_KEY']
-    write(hold, dict(request=fingerprint, financial_limit=financial_limit, reserve=reserve, model=model, effort=effort, tag=tag))
-    start = time.monotonic()
-    r = httpx.post('https://openrouter.ai/api/v1/chat/completions',
-                   headers={'Authorization': 'Bearer ' + key}, json=payload, timeout=300)
-    data = r.json()
-    usage = data.get('usage') or {}
-    cost = usage.get('cost')
-    charge = None if cost is None else int((Decimal(str(cost))*10**9).to_integral_value(rounding=ROUND_CEILING))
-    parsed = None
-    if r.is_success and data.get('model') == model:
-        try:
-            choice = data['choices'][0]
-            obj = json.loads(choice['message']['content'])
-            if choice['finish_reason'] == 'stop' and isinstance(obj.get('facts'), list):
-                parsed = obj
-        except (AttributeError, KeyError, IndexError, TypeError, ValueError):
-            pass
-    write(output, dict(parsed=parsed, usage=usage, charge=charge, model=data.get('model'),
-                       provider=data.get('provider'), response=data.get('id'), status=r.status_code,
-                       elapsed=round(time.monotonic()-start, 3), error=data.get('error',{}).get('message')))
-    print(name, r.status_code, data.get('model'), charge, parsed is not None, used(root), flush=True)
-    if charge is None or r.status_code in (401, 403):
-        raise RuntimeError('inspect missing bill or authorization')
-    return parsed
-
-
 def main(mode):
+    if mode not in ('report','verify','mask'):
+        raise ValueError('Paid SL9a screening closed. Replay only.')
     om = Path(os.environ['DUNGEON_RESEARCH_ROOT'])
     sys.path.insert(0, str(om))
     from Research.preflight import gate
@@ -121,7 +72,10 @@ def main(mode):
 
     def build():
         packets.extend(read(source/p) for p in FILES)
-        root.mkdir(exist_ok=True)
+        files = sorted(root.glob('*')) + [root.parent/'votes.json']
+        hashes = {str(p.relative_to(root.parent)): gate.digest(p) for p in files}
+        if hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() != '4226eabf80afe0b9000da3f5cde3a5ce13319cbe8c0a95c473c2e84d0f296549':
+            raise ValueError('sealed receipts or votes changed')
         return dict(claims=min(len(p['claims']) for p in packets),
                     obligations=sum(len(read(source/p)['gold']['atoms']) for p in CARDS),
                     control=sum(e == 'none' and m.endswith('flash-1017') for m,e,r in profiles),
@@ -131,17 +85,12 @@ def main(mode):
                          dict(packet='roles', lifting='SL5', profile='smoke'),
                          frozen, construct=build) as receipt:
         print(receipt.stem, used(root), flush=True)
+        if mode == 'report':
+            from scripts.sl9a_review import summarize
+            print(json.dumps(summarize(root,source,packets)))
         if mode == 'mask':
             from scripts.sl9a_review import mask
             print(len(mask(root,source,packets)))
-        if mode == 'run':
-            for i, (m, e, r) in enumerate(profiles):
-                for j, case in enumerate(CASES):
-                    prefix = f'{i:02}-{j}-'
-                    p = packets[case]
-                    proposal = dispatch(root, prefix+'edge', m, e, r, RELATIONS, p)
-                    if proposal is not None:
-                        dispatch(root, prefix+'audit', m, e, r, AUDIT, dict(p, proposals=proposal))
 
 
 if __name__ == '__main__':

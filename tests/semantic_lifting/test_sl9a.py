@@ -1,12 +1,12 @@
 import pytest
-from scripts.sl9a import CAP, dispatch, used, write, exposure, read, DOC
+from scripts.sl9a import CAP, main, used, write, exposure, read, DOC
 
 
 def test_cap(tmp_path):
     write(tmp_path/'a.hold',dict(reserve=CAP))
     assert used(tmp_path)==CAP
-    route=next(iter(read(DOC/'sl9a-routes.json').values()))
-    assert dispatch(tmp_path,'b','m','high',route,'x',{}) is None
+    with pytest.raises(ValueError, match='Replay only'):
+        main('run')
     assert not (tmp_path/'b.hold').exists()
     write(tmp_path/'a.json',dict(charge=None))
     assert used(tmp_path)==CAP
