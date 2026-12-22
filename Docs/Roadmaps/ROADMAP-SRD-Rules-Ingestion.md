@@ -39,13 +39,14 @@ The compiler implements typed selection, eligibility, cost and save semantics.
 No runtime language interpretation or automatic extraction was tested.
 
 One level-one profile, one instance per feature and one eligible target.
-Staged outcomes and resource mutation remain unqualified. Combat owns the
+Live use and resource mutation remain unqualified. Combat owns the
 [Rules Bridge](https://github.com/Drakosfire/DungeonMindBuddy/blob/main/Docs/Roadmaps/ROADMAP-combat.md#rules-graph-and-combat).
 
-**Active · effect lifecycle.** Extend the native reference with reviewed
-condition ownership, timing, exceptions and maintenance. Require derived
-Rust parity on 14 Sleep cases and transfer after freeze to Hideous Laughter.
-Keep the [SL3 replay](../../evals/semantic_lifting/srd_effects/README.md) as a control.
+**Offline effect lifecycle passed.** [Results and reproduction](../../evals/semantic_lifting/srd_effects/README.md#rust-lifecycle-qualification)
+record 14/14 Sleep cases, 14/14 renamed cases and seven Hideous Laughter
+histories with the same compiler and Rust evaluation code. Keep the
+reviewed SRD graph separate from PHB. Qualified events and roll outcomes
+remain caller inputs. No production transition was authorized.
 
 ## Automatic reconstruction under Goal 3
 
