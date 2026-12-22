@@ -74,7 +74,9 @@ def infer(t,names):
 
 def stage(mode,t):
     check_lock()
-    names = read(FIVE/'reserve.json')
+    groups = read(FIVE/'reserve.json')
+    require(len(groups)==6 and all(len(v)==2 for v in groups.values()),'families')
+    names = [name for group in groups.values() for name in group]
     require(len(set(names))==len(names)==N and not set(names)&set(read(FIVE/'seeds.json')),'inventory')
     if mode=='source':
         # No packets, predictions or automatic links given to the source reviewer.
