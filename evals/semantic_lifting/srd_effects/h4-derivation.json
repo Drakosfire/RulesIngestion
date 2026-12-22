@@ -1,0 +1,27 @@
+{
+  "baseline": "h4-authored-0d74b52",
+  "evidence_sha256": "3764c13a7dbd59f99ac3155310779b2a437bb9600750ca03be21c1f90ab06188",
+  "freeze": {
+    "reference": "3764c13a7dbd59f99ac3155310779b2a437bb9600750ca03be21c1f90ab06188",
+    "protocol": "cd58c63c5e56eeeb13130d5207b156d8bc28111607086e784bc0a5bf3e40f913",
+    "evaluator": "2e55ac7baf97053785d1c57aa4ac3fe61c4047864bb8679657c933aecefaecec",
+    "operators": "22bc60b98029ca999a6b532ef2c448ed26d16c092eaecb0bf920e6ed181ffaee",
+    "adapter": "fed4b5cc0eb6f0ca4bdebd92df48001bdbfcdd7dc3eec1520aad9a4df123e51f",
+    "reader": "63e92e9e1985f13af23bd8ff6828b93133f2de31c0e4a070d610927d04f0ee7a"
+  },
+  "mode": "comparison",
+  "question": "Do source-typed rules derive the initial save without fixture or authored programs?",
+  "prior_work": "H4 #96 validated supplied ordered operations and selected routes. See #97 for omitted cross-file contexts.",
+  "decision": "Offline derivation only. Preserve all protection and production holds.",
+  "success": "Preserve independent casting, formula perturbations, negative controls and replay. Hold then transfer to a second spell after freezing behavior.",
+  "inherit": [
+    "reference"
+  ],
+  "changes": {
+    "construction": {
+      "to": "derived",
+      "why": "Replace supplied paths by graph derivation while retaining Rust and evidence."
+    }
+  },
+  "repeat_reason": "Construction checks, graph-only ablations and paired replay after exact digest review."
+}
