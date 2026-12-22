@@ -21,7 +21,7 @@ DATA = ROOT / "evals/semantic_lifting/srd_effects/concentration"
 RELEASE = "0c87d140491e8d0bd960a938a44379ebac1d8a7d85d131005ab0c862ed92d0ea"
 
 
-def run(archive, fixtures, out):
+def run(archive, fixtures, out, score=False):
     om = Path(os.environ["OM"])
     re = Path(os.environ["RE"])
     root = ROOT
@@ -123,6 +123,10 @@ def run(archive, fixtures, out):
         if out:
             for key, art in files.items():
                 (out / (key + ".json")).write_bytes(canonical(art))
+            if score:
+                from scripts.concentration_replay import replay
+
+                replay(out, vectors)
             print(receipt.stem, files["subscriptions"]["canonical_sha256"])
         else:
             print("validated")
@@ -133,5 +137,8 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     parser.add_argument("fixtures", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--score", action="store_true")
     args = parser.parse_args()
-    run(args.archive, args.fixtures, args.out)
+    if args.score and not args.out:
+        parser.error("--score requires --out")
+    run(args.archive, args.fixtures, args.out, args.score)
