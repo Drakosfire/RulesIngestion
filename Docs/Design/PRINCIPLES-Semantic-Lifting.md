@@ -5,6 +5,16 @@ They apply across rulesets. A research result changes neither the
 [source projection hold](../Workflows/WORKFLOW-Ingestion-Best-Practices.md)
 nor graph admission or runtime authority.
 
+## Start by tracing one miss through prior work
+
+Before proposing a new extraction pass or a model change, trace one
+missing requirement from its source through saved claims, ownership
+candidates and the exact packet delivered. Identify the first point
+where the information disappeared. Record the earlier decision, what
+the current consumer reused or bypassed, and which safety holds remain.
+[SL7](../../evals/semantic_lifting/srd_effects/SL7-results.md#milestone--prior-work-changed-the-experiment)
+shows how that check recovered mechanics already present in the source.
+
 ## Five decisions
 
 1. **Measure discovery before judging extraction.** Trace each required

@@ -7,6 +7,24 @@ invented consequences or forbidden inferences. No execution, admission,
 source promotion or generalization claim. [Reproduction and implementation
 map](SL7.md) · [Uncapped baseline](SL6-uncapped.md).
 
+## Milestone · Prior work changed the experiment
+
+The user insisted on checking earlier research when an Animal Friendship
+audit reached 230,456 input tokens. That request redirected the next
+experiment from changing model reasoning to tracing how evidence reached
+the model. [4F](../../../Docs/Research/Docling-SRD/GOAL-4F.md) had already
+distinguished a local Actions heading from the creature it belonged to.
+[2M](../../../Docs/Research/Docling-SRD/CONSOLIDATION.md) had already
+provided the physical addresses needed to reconnect the page break.
+SL6 grouped claims by heading text and bypassed those distinctions.
+
+With the same uncapped librarian choices, model, reasoning and lifting
+prompts, Animal Friendship went from 2/5 to 5/5 supported requirements.
+Across 36 known spells, reconciliation recovered 16 evidence requirements
+and lost 10. Record this as progress from reusing prior work, with a net
+gain of six and a remaining ambiguity problem. The study did not isolate
+the contribution of each component or compare reasoning settings.
+
 ## Do not rediscover this split
 
 3B already extracted both missing facts. It assigned an unidentified
