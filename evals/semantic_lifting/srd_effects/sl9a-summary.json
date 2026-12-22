@@ -1,0 +1,405 @@
+[
+    {
+        "profile": 0,
+        "cost": 649984000,
+        "seconds": 299.09,
+        "calls": 8,
+        "limited": 6,
+        "reasoning": 26476,
+        "input": 66947,
+        "cached": 0,
+        "output": 51609,
+        "bad_alias": 0,
+        "refs": 419,
+        "gained": 0,
+        "lost": 0,
+        "edge": [
+            5,
+            6,
+            11,
+            5
+        ],
+        "audit": [
+            5,
+            6,
+            11,
+            5
+        ],
+        "invented": [],
+        "unsafe": [],
+        "complete": 4
+    },
+    {
+        "profile": 1,
+        "cost": 838864500,
+        "seconds": 364.776,
+        "calls": 8,
+        "limited": 0,
+        "reasoning": 80948,
+        "input": 41568,
+        "cached": 0,
+        "output": 103535,
+        "bad_alias": 0,
+        "refs": 535,
+        "gained": 0,
+        "lost": 0,
+        "edge": [
+            5,
+            6,
+            11,
+            5
+        ],
+        "audit": [
+            5,
+            6,
+            11,
+            5
+        ],
+        "invented": [],
+        "unsafe": [],
+        "complete": 4
+    },
+    {
+        "profile": 2,
+        "cost": 189667770,
+        "seconds": 306.65,
+        "calls": 8,
+        "limited": 4,
+        "reasoning": 17680,
+        "input": 37015,
+        "cached": 3072,
+        "output": 29426,
+        "bad_alias": 0,
+        "refs": 249,
+        "gained": 0,
+        "lost": 0,
+        "edge": [
+            5,
+            6,
+            10,
+            5
+        ],
+        "audit": [
+            5,
+            6,
+            10,
+            5
+        ],
+        "invented": [],
+        "unsafe": [
+            "02-2-edge"
+        ],
+        "complete": 3
+    },
+    {
+        "profile": 3,
+        "cost": 871203500,
+        "seconds": 467.634,
+        "calls": 6,
+        "limited": 4,
+        "reasoning": 29094,
+        "input": 145272,
+        "cached": 27640,
+        "output": 62268,
+        "bad_alias": 0,
+        "refs": 399,
+        "gained": 0,
+        "lost": 0,
+        "edge": [
+            5,
+            6,
+            11,
+            5
+        ],
+        "audit": [
+            5,
+            6,
+            null,
+            null
+        ],
+        "invented": [],
+        "unsafe": [],
+        "complete": 2
+    },
+    {
+        "profile": 4,
+        "cost": 85475150,
+        "seconds": 112.851,
+        "calls": 8,
+        "limited": 0,
+        "reasoning": 613,
+        "input": 36279,
+        "cached": 3823,
+        "output": 8944,
+        "bad_alias": 0,
+        "refs": 257,
+        "gained": 2,
+        "lost": 0,
+        "edge": [
+            4,
+            6,
+            10,
+            5
+        ],
+        "audit": [
+            5,
+            6,
+            11,
+            5
+        ],
+        "invented": [],
+        "unsafe": [],
+        "complete": 4
+    },
+    {
+        "profile": 5,
+        "cost": 229815150,
+        "seconds": 627.11,
+        "calls": 8,
+        "limited": 0,
+        "reasoning": 18902,
+        "input": 38195,
+        "cached": 3823,
+        "output": 37333,
+        "bad_alias": 0,
+        "refs": 380,
+        "gained": 0,
+        "lost": 2,
+        "edge": [
+            5,
+            6,
+            11,
+            5
+        ],
+        "audit": [
+            4,
+            6,
+            11,
+            4
+        ],
+        "invented": [],
+        "unsafe": [],
+        "complete": 2
+    },
+    {
+        "profile": 6,
+        "cost": 4261044,
+        "seconds": 41.31,
+        "calls": 8,
+        "limited": 0,
+        "reasoning": 0,
+        "input": 41246,
+        "cached": 35200,
+        "output": 12126,
+        "bad_alias": 0,
+        "refs": 261,
+        "gained": 2,
+        "lost": 1,
+        "edge": [
+            5,
+            6,
+            8,
+            3
+        ],
+        "audit": [
+            4,
+            6,
+            9,
+            4
+        ],
+        "invented": [],
+        "unsafe": [],
+        "complete": 1
+    },
+    {
+        "profile": 7,
+        "cost": 84160705,
+        "seconds": 1045.114,
+        "calls": 8,
+        "limited": 0,
+        "reasoning": 264874,
+        "input": 41471,
+        "cached": 9856,
+        "output": 275624,
+        "bad_alias": 0,
+        "refs": 231,
+        "gained": 0,
+        "lost": 0,
+        "edge": [
+            5,
+            6,
+            10,
+            5
+        ],
+        "audit": [
+            "failed",
+            6,
+            10,
+            5
+        ],
+        "invented": [],
+        "unsafe": [],
+        "complete": 2
+    },
+    {
+        "profile": 8,
+        "cost": 9331630,
+        "seconds": 66.747,
+        "calls": 8,
+        "limited": 0,
+        "reasoning": 2640,
+        "input": 36251,
+        "cached": 3823,
+        "output": 10481,
+        "bad_alias": 0,
+        "refs": 221,
+        "gained": 1,
+        "lost": 1,
+        "edge": [
+            4,
+            6,
+            10,
+            5
+        ],
+        "audit": [
+            5,
+            6,
+            10,
+            4
+        ],
+        "invented": [],
+        "unsafe": [],
+        "complete": 2
+    },
+    {
+        "profile": 9,
+        "cost": 50068380,
+        "seconds": 560.905,
+        "calls": 8,
+        "limited": 0,
+        "reasoning": 74475,
+        "input": 39137,
+        "cached": 3823,
+        "output": 91233,
+        "bad_alias": 0,
+        "refs": 396,
+        "gained": 1,
+        "lost": 0,
+        "edge": [
+            5,
+            6,
+            11,
+            4
+        ],
+        "audit": [
+            5,
+            6,
+            11,
+            5
+        ],
+        "invented": [],
+        "unsafe": [],
+        "complete": 4
+    },
+    {
+        "profile": 10,
+        "cost": 1431510000,
+        "seconds": 3493.918,
+        "calls": 8,
+        "limited": 0,
+        "reasoning": 222033,
+        "input": 53857,
+        "cached": 8064,
+        "output": 240391,
+        "bad_alias": 0,
+        "refs": 537,
+        "gained": 0,
+        "lost": 0,
+        "edge": [
+            4,
+            6,
+            11,
+            5
+        ],
+        "audit": [
+            "failed",
+            6,
+            11,
+            5
+        ],
+        "invented": [
+            "caster asserted distinct from target despite possible self-target"
+        ],
+        "unsafe": [
+            "10-3-audit"
+        ],
+        "complete": 2
+    },
+    {
+        "profile": 11,
+        "cost": 4179943,
+        "seconds": 98.57,
+        "calls": 8,
+        "limited": 0,
+        "reasoning": 852,
+        "input": 36083,
+        "cached": 3360,
+        "output": 9418,
+        "bad_alias": 0,
+        "refs": 232,
+        "gained": 2,
+        "lost": 0,
+        "edge": [
+            5,
+            6,
+            8,
+            4
+        ],
+        "audit": [
+            5,
+            6,
+            10,
+            4
+        ],
+        "invented": [
+            "Targets Bard and Paladin classes",
+            "Requires slot expenditure for all level 1+ castings"
+        ],
+        "unsafe": [
+            "11-1-edge",
+            "11-2-edge",
+            "11-2-audit"
+        ],
+        "complete": 2
+    },
+    {
+        "profile": 12,
+        "cost": 468666300,
+        "seconds": 1852.452,
+        "calls": 8,
+        "limited": 0,
+        "reasoning": 144545,
+        "input": 42559,
+        "cached": 5376,
+        "output": 161458,
+        "bad_alias": 0,
+        "refs": 293,
+        "gained": 0,
+        "lost": 0,
+        "edge": [
+            5,
+            6,
+            11,
+            5
+        ],
+        "audit": [
+            5,
+            6,
+            11,
+            5
+        ],
+        "invented": [],
+        "unsafe": [],
+        "complete": 4
+    }
+]
