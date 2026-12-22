@@ -1,0 +1,184 @@
+"""Compile a single post-save damage event from reviewed effect ownership."""
+
+import itertools
+import re
+
+from semantic_lifting.derive import Route
+from semantic_lifting.reviewed import canonical, digest, require
+from semantic_lifting.srd_program import Review
+
+
+def positive(n):
+    require(type(n) is int and 0 < n <= 100, "invalid quantity")
+    return n
+
+
+def pool(fields):
+    flat = [
+        (positive(value), positive(int(key[6:])))
+        for key, value in fields.items()
+        if re.fullmatch(r"base_d[1-9][0-9]*", key)
+    ]
+    if "base_dice" in fields or "die_sides" in fields:
+        flat.append(
+            (positive(fields.get("base_dice")), positive(fields.get("die_sides")))
+        )
+    require(len(flat) == 1 and flat[0][1] >= 2, "ambiguous pool")
+    return flat[0]
+
+
+def scaling(level, fields, policy, count, sides):
+    require(type(level) is int and 0 <= level <= 9, "spell level")
+    table = fields.get("dice_at_minimum_character_level")
+    increments = [k for k in fields if k.startswith("extra_")]
+    if level:
+        require(
+            policy.get("effective_level_source") == "slot_level"
+            and policy.get("scope") == "this_casting"
+            and table is None,
+            "slot policy",
+        )
+        require(
+            positive(fields.get("base_slot")) == level
+            and len(increments) == 1
+            and increments[0] in {"extra_dice_per_slot", f"extra_d{sides}_per_slot"},
+            "slot increment",
+        )
+        return {
+            "basis": "slot",
+            "base": level,
+            "increment": positive(fields[increments[0]]),
+        }
+    require(
+        policy.get("level_basis") == "total_character_level"
+        and not increments
+        and "base_slot" not in fields
+        and isinstance(table, dict)
+        and table.get("1") == count,
+        "tier policy",
+    )
+    require(
+        all(re.fullmatch(r"[1-9][0-9]?", k) and int(k) <= 20 for k in table), "tier key"
+    )
+    tiers = sorted((int(k), positive(n)) for k, n in table.items())
+    require(
+        len(tiers) > 1 and all(a[1] < b[1] for a, b in itertools.pairwise(tiers)),
+        "tier counts",
+    )
+    return {"basis": "character", "tiers": tiers}
+
+
+class Damage(Route):
+    def mechanics(self, key):
+        value = self.node(key).get("mechanics")
+        require(isinstance(value, dict), "missing mechanics")
+        return value
+
+    def lower(self, action):
+        root = self.node(action)
+        effect = self.single(action, "deals_damage")
+        scale = self.single(action, "scales_damage_by")
+        require(
+            root.get("kind") == "Spell"
+            and self.links(action, "has_rule") == {effect, scale},
+            "unsupported ownership",
+        )
+        rule = self.node(effect)
+        data = self.mechanics(effect)
+        amount = self.mechanics(self.concept(effect, "amount"))
+        require(amount == {"minimum_damage": 0}, "damage policy")
+        resolution = self.concept(effect, "resolution")
+        self.node(resolution)
+        ability = self.concept(effect, "save_ability")
+        label = self.node(ability).get("ability_label")
+        require(label and data.get("save") == label, "ability conflict")
+        count, sides = pool(data)
+        kinds = [data[k] for k in ("damage_type", "type") if k in data]
+        require(
+            len(kinds) == 1 and isinstance(kinds[0], str) and kinds[0].strip(),
+            "damage type",
+        )
+        growth = scaling(
+            root.get("level"),
+            self.mechanics(scale),
+            self.mechanics(self.concept(scale, "scale_basis")),
+            count,
+            sides,
+        )
+        scope = rule.get("recipients")
+        if scope == "simultaneous":
+            policy = self.mechanics(self.concept(effect, "distribution"))
+            require(
+                policy
+                == {
+                    "min_targets": 2,
+                    "requires_simultaneous_saves": True,
+                    "roll_count": 1,
+                },
+                "unsupported distribution",
+            )
+        else:
+            require(
+                scope == "one"
+                and not self.links(effect, "uses_concept", "distribution"),
+                "scope",
+            )
+        success = rule.get("successful_save")
+        if success == "fraction":
+            policy = self.mechanics(self.concept(effect, "success_policy"))
+            require(
+                policy.get("rounding") == "down"
+                and policy.get("requires_effect_permission") is True
+                and positive(data.get("success_divisor")) == policy.get("divisor")
+                and data["success_divisor"] > 1,
+                "fraction",
+            )
+            result = {"kind": "floor", "divisor": data["success_divisor"]}
+        else:
+            require(
+                success == "none"
+                and "success_divisor" not in data
+                and not self.links(effect, "uses_concept", "success_policy"),
+                "unspecified success",
+            )
+            result = {"kind": "none"}
+        return {
+            "op": "save_damage",
+            "ability": ability,
+            "resolution": resolution,
+            "damage_type": kinds[0],
+            "base": count,
+            "sides": sides,
+            "growth": growth,
+            "scope": scope,
+            "success": result,
+        }
+
+
+def compile_damage(graph, meta, action, revision):
+    route = Damage(graph, {})
+    try:
+        step = route.lower(action)
+    except (KeyError, TypeError, ValueError) as exc:
+        raise Review("malformed damage graph") from exc
+    units = {i: graph.evidence[i] for ids in route.proof.values() for i in ids}
+    body = {
+        "schema_version": "rules_formal_artifact_v2",
+        "rule_id": action,
+        "rule_version": str(meta["revision"]),
+        "ruleset_id": meta["ruleset"],
+        "decision": {
+            "routes": [
+                {
+                    "id": action,
+                    "steps": [step],
+                    "proof": route.proof,
+                    "edges": sorted(route.edges),
+                }
+            ]
+        },
+        "evidence": {"graph": meta, "units": units},
+        "compiler": {"id": "rulesingestion.damage", "revision": revision},
+        "review": meta["review"],
+    }
+    return dict(body, canonical_sha256=digest(canonical(body)))
