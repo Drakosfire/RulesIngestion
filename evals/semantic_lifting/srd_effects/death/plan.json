@@ -1,0 +1,34 @@
+{
+  "baseline": "h4-subscriptions-v8",
+  "evidence_sha256": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+  "freeze": {
+    "archive": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "fixtures": "3764c13a7dbd59f99ac3155310779b2a437bb9600750ca03be21c1f90ab06188",
+    "protocol": "1279998e5cc1ac22eb540a6aad4723e6cdcd02b628544daa47dad0213e929fb3",
+    "damage": "c1c40a7966d4365948bf07232151b0994013ed69a6d0c8b85e16e380572fc2b4",
+    "allocation": "2e5f4355535c81a11ae355ebcabc3d33616c8ded8c727400581937528b131444",
+    "reader": "77650ed65f83f3722bf8a4965cd7bd9b6bbc38c8604edf4fa858335cf4d5cd80",
+    "baseline": "0ce26394c07f0b15f5284c0c62a68b268e8cae4ecf2a3041278149a41a54d205",
+    "lifecycle": "59dbbb185075a86e1bcf40b136e3459c2d52d3f001cc68c176ef6b4ebb801252",
+    "pins": "9aaffe0b92338f0c2a829243854cfaf82989c26bebb3570f202daa7203e9e579",
+    "amount": "392cac0ee88280755f0b2d6f0522c129539cf1d2b1ef806f1705c569fa7fb0f7",
+    "subscriptions": "32da586664a68f8f386413e023967d8866c7c3aef6747a7d6f9550c582cced4e",
+    "parent": "d223b68318972ae5230c28aa34773fbc010451c0015bdbbc6b31084f7a11c767",
+    "triggers": "1be9045d1862854a9752b73e169d10aef2df5df8258027308699aee00efef761"
+  },
+  "mode": "comparison",
+  "question": "Can allocation derive death, unconsciousness and recovery?",
+  "prior_work": "Revision 8 supplied two outcomes. Keep all seven vectors and reviewed zero-HP controls.",
+  "decision": "Offline qualification only.",
+  "success": "Seven unchanged outcomes, reviewed in-scope fixtures, ownership, turn and recovery sequences, explicit holds.",
+  "inherit": [
+    "inputs"
+  ],
+  "changes": {
+    "consumer": {
+      "to": "life",
+      "why": "Derive terminal outcomes and follow subsequent actor events."
+    }
+  },
+  "repeat_reason": "Confirm deterministic reproduction after integration and negative checks."
+}
