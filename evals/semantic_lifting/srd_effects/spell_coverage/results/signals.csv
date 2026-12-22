@@ -1,0 +1,1408 @@
+spell,code,requirement,qualification_needed,field_signals,concept_signals,signal
+spell_acid_splash,D,damage,Resolve typed amounts and HP loss,mechanics.base_d6,,field
+spell_acid_splash,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_acid_splash,U,scaling,Compute slot or character tier changes,mechanics.dice_at_minimum_character_level,multi_cantrip_scaling sorcerer_cantrip_list,both
+spell_chill_touch,A,attack,"Bind attack, defense and hit result",mechanics.attack,attack_roll glossary_spell_attack,both
+spell_chill_touch,D,damage,Resolve typed amounts and HP loss,mechanics.base_d10,,field
+spell_chill_touch,K,permission,Grant or restrict actions and capabilities,mechanics.blocks_regaining_hp_until,,field
+spell_chill_touch,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_chill_touch,U,scaling,Compute slot or character tier changes,mechanics.dice_by_minimum_character_level,multi_cantrip_scaling sorcerer_cantrip_list spell_chill_touch_upgrade,both
+spell_dancing_lights,K,permission,Grant or restrict actions and capabilities,mechanics.action,,field
+spell_dancing_lights,M,movement,Validate and apply relocation or movement modes,mechanics.move_feet,spell_dancing_lights_movement,both
+spell_dancing_lights,N,sense,"Change perception, light or detection",mechanics.lights_to_combine mechanics.maximum_separate_lights,spell_dancing_lights spell_dancing_lights_form spell_dancing_lights_movement,both
+spell_dancing_lights,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_dancing_lights,Z,zone,Maintain area membership and terrain,mechanics.dim_radius_feet,,field
+spell_druidcraft,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_druidcraft,N,sense,"Change perception, light or detection",,,inspect source
+spell_druidcraft,W,world,Modify objects and environment,,,inspect source
+spell_eldritch_blast,A,attack,"Bind attack, defense and hit result",mechanics.separate_attack_rolls,glossary_spell_attack,both
+spell_eldritch_blast,D,damage,Resolve typed amounts and HP loss,mechanics.hit_damage,,field
+spell_eldritch_blast,U,scaling,Compute slot or character tier changes,mechanics.beams_by_minimum_character_level,spell_eldritch_blast_upgrade,both
+spell_elementalism,N,sense,"Change perception, light or detection",,,inspect source
+spell_elementalism,W,world,Modify objects and environment,,,inspect source
+spell_fire_bolt,A,attack,"Bind attack, defense and hit result",,glossary_spell_attack,concept
+spell_fire_bolt,D,damage,Resolve typed amounts and HP loss,mechanics.damage_type,,field
+spell_fire_bolt,U,scaling,Compute slot or character tier changes,,multi_cantrip_scaling sorcerer_cantrip_list spell_fire_bolt_upgrade,concept
+spell_fire_bolt,W,world,Modify objects and environment,,,inspect source
+spell_guidance,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.bonus,,field
+spell_guidance,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_light,N,sense,"Change perception, light or detection",,bright_light dim_light spell_light,concept
+spell_light,W,world,Modify objects and environment,,,inspect source
+spell_mage_hand,K,permission,Grant or restrict actions and capabilities,mechanics.forbidden_actions mechanics.later_turn_action,magic_action spell_mage_hand_actions,both
+spell_mage_hand,M,movement,Validate and apply relocation or movement modes,mechanics.maximum_move_feet,,field
+spell_mage_hand,W,world,Modify objects and environment,,,inspect source
+spell_mending,W,world,Modify objects and environment,,,inspect source
+spell_message,F,information,Deliver messages or contextual knowledge,mechanics.message_listener,spell_message,both
+spell_minor_illusion,I,illusion,Represent apparent reality and disbelief,mechanics.limits_to_object_image,spell_minor_illusion spell_school_illusion,both
+spell_minor_illusion,J,check,Resolve ability checks against thresholds,mechanics.discern_check,,field
+spell_minor_illusion,N,sense,"Change perception, light or detection",,,inspect source
+spell_poison_spray,A,attack,"Bind attack, defense and hit result",,,inspect source
+spell_poison_spray,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_poison_spray,U,scaling,Compute slot or character tier changes,,sorcerer_cantrip_list,concept
+spell_prestidigitation,N,sense,"Change perception, light or detection",,,inspect source
+spell_prestidigitation,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_prestidigitation,W,world,Modify objects and environment,,,inspect source
+spell_produce_flame,A,attack,"Bind attack, defense and hit result",,,inspect source
+spell_produce_flame,D,damage,Resolve typed amounts and HP loss,mechanics.damage_type,,field
+spell_produce_flame,K,permission,Grant or restrict actions and capabilities,mechanics.allowed_subjects,magic_action,both
+spell_produce_flame,N,sense,"Change perception, light or detection",,bright_light dim_light,concept
+spell_produce_flame,U,scaling,Compute slot or character tier changes,,,inspect source
+spell_ray_of_frost,A,attack,"Bind attack, defense and hit result",,,inspect source
+spell_ray_of_frost,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_ray_of_frost,D,damage,Resolve typed amounts and HP loss,mechanics.damage_type,,field
+spell_ray_of_frost,U,scaling,Compute slot or character tier changes,,sorcerer_cantrip_list,concept
+spell_resistance,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,spell_resistance,concept
+spell_resistance,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_sacred_flame,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_sacred_flame,S,save,"Bind ability, DC, exception and branch",mechanics.ignored_save_cover,saving_throw,both
+spell_sacred_flame,U,scaling,Compute slot or character tier changes,,cleric_cantrip_list_p38,concept
+spell_shillelagh,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_shillelagh,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_shillelagh,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_shillelagh,U,scaling,Compute slot or character tier changes,,,inspect source
+spell_shocking_grasp,A,attack,"Bind attack, defense and hit result",mechanics.blocked_attack,opportunity_attack,both
+spell_shocking_grasp,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_shocking_grasp,K,permission,Grant or restrict actions and capabilities,mechanics.blocked_attack,,field
+spell_shocking_grasp,U,scaling,Compute slot or character tier changes,,sorcerer_cantrip_list,concept
+spell_sorcerous_burst,A,attack,"Bind attack, defense and hit result",,attack_roll,concept
+spell_sorcerous_burst,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_sorcerous_burst,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_sorcerous_burst,U,scaling,Compute slot or character tier changes,,sorcerer_cantrip_list,concept
+spell_spare_the_dying,L,mortality,"Resolve dying, death and revival",mechanics.requires_not_dead,,field
+spell_spare_the_dying,U,scaling,Compute slot or character tier changes,,cleric_cantrip_list_p38,concept
+spell_starry_wisp,A,attack,"Bind attack, defense and hit result",,attack_roll,concept
+spell_starry_wisp,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_starry_wisp,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_starry_wisp,N,sense,"Change perception, light or detection",,dim_light,concept
+spell_starry_wisp,U,scaling,Compute slot or character tier changes,,bard_cantrip_list_p33,concept
+spell_thaumaturgy,N,sense,"Change perception, light or detection",,,inspect source
+spell_thaumaturgy,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_thaumaturgy,W,world,Modify objects and environment,,,inspect source
+spell_true_strike,A,attack,"Bind attack, defense and hit result",mechanics.attack_and_damage_ability,attack_roll,both
+spell_true_strike,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.bonus_d6_by_level mechanics.bonus_damage_type,,field
+spell_true_strike,D,damage,Resolve typed amounts and HP loss,mechanics.attack_and_damage_ability mechanics.bonus_damage_type,,field
+spell_true_strike,U,scaling,Compute slot or character tier changes,,bard_cantrip_list_p33 sorcerer_cantrip_list,concept
+spell_vicious_mockery,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,disadvantage,concept
+spell_vicious_mockery,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_vicious_mockery,S,save,"Bind ability, DC, exception and branch",,saving_throw,concept
+spell_vicious_mockery,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_vicious_mockery,U,scaling,Compute slot or character tier changes,,bard_cantrip_list_p33,concept
+spell_alarm,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_alarm,T,trigger,Subscribe to events and expire per recipient,mechanics.designated_do_not_trigger mechanics.events,,field
+spell_alarm,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_animal_friendship,C,condition,Apply and revoke scoped conditions,mechanics.failed_condition,glossary_charmed glossary_charmed_effect,both
+spell_animal_friendship,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_animal_friendship,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_animal_friendship,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_slot,spell_higher_slot_level,both
+spell_bane,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_bane,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_bane,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_bane,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_slot,spell_higher_slot_level,both
+spell_bless,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_bless,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_bless,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_slot,spell_higher_slot_level,both
+spell_burning_hands,D,damage,Resolve typed amounts and HP loss,mechanics.base_d6,,field
+spell_burning_hands,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_burning_hands,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d6_per_slot,spell_higher_slot_level,both
+spell_burning_hands,W,world,Modify objects and environment,,,inspect source
+spell_charm_person,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.advantage_if_fighting_caster_side,advantage,both
+spell_charm_person,C,condition,Apply and revoke scoped conditions,mechanics.condition,glossary_charmed,both
+spell_charm_person,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_charm_person,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_charm_person,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_charm_person,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_slot,spell_higher_slot_level,both
+spell_chromatic_orb,A,attack,"Bind attack, defense and hit result",mechanics.attack mechanics.needs_new_attack_and_damage_rolls,attack_roll glossary_spell_attack,both
+spell_chromatic_orb,D,damage,Resolve typed amounts and HP loss,mechanics.base_d8 mechanics.damage_types mechanics.needs_new_attack_and_damage_rolls,,field
+spell_chromatic_orb,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_chromatic_orb,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_chromatic_orb,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d8_per_slot mechanics.max_leaps_equal_slot mechanics.repeat_leap_minimum_slot,spell_higher_slot_level,both
+spell_color_spray,C,condition,Apply and revoke scoped conditions,mechanics.failed_condition,blinded,both
+spell_color_spray,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_command,C,condition,Apply and revoke scoped conditions,,prone,concept
+spell_command,K,permission,Grant or restrict actions and capabilities,,bonus_action_grant,concept
+spell_command,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_command,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_command,U,scaling,Compute slot or character tier changes,mechanics.additional_targets_per_slot,spell_higher_slot_level,both
+spell_command,V,behavior,Enforce directions and control,,spell_command spell_command_options spell_command_upcast,concept
+spell_comprehend_languages,F,information,Deliver messages or contextual knowledge,,spell_comprehend_languages,concept
+spell_create_or_destroy_water,U,scaling,Compute slot or character tier changes,mechanics.cube_feet_per_additional_slot mechanics.gallons_per_additional_slot,spell_higher_slot_level,both
+spell_create_or_destroy_water,W,world,Modify objects and environment,,spell_create_or_destroy_water spell_create_or_destroy_water_upcast,concept
+spell_cure_wounds,H,healing,Restore HP with limits,,healing_cap,concept
+spell_cure_wounds,U,scaling,Compute slot or character tier changes,mechanics.additional_d8_per_slot,spell_higher_slot_level,both
+spell_detect_evil_and_good,N,sense,"Change perception, light or detection",,,inspect source
+spell_detect_evil_and_good,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_detect_magic,K,permission,Grant or restrict actions and capabilities,mechanics.aura_action,magic_action,both
+spell_detect_magic,N,sense,"Change perception, light or detection",,,inspect source
+spell_detect_magic,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_detect_poison_and_disease,N,sense,"Change perception, light or detection",,,inspect source
+spell_detect_poison_and_disease,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_disguise_self,I,illusion,Represent apparent reality and disbelief,,spell_school_illusion,concept
+spell_disguise_self,J,check,Resolve ability checks against thresholds,mechanics.check,,field
+spell_disguise_self,X,form,Replace statistics and restore prior form,,,inspect source
+spell_dissonant_whispers,D,damage,Resolve typed amounts and HP loss,mechanics.base_d6,,field
+spell_dissonant_whispers,K,permission,Grant or restrict actions and capabilities,mechanics.failure_action,fraction_round_down reaction_trigger,both
+spell_dissonant_whispers,M,movement,Validate and apply relocation or movement modes,mechanics.failure_movement,,field
+spell_dissonant_whispers,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_dissonant_whispers,U,scaling,Compute slot or character tier changes,mechanics.additional_d6_per_slot,spell_higher_slot_level,both
+spell_divine_favor,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_divine_favor,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_divine_smite,D,damage,Resolve typed amounts and HP loss,mechanics.base_d8,,field
+spell_divine_smite,U,scaling,Compute slot or character tier changes,mechanics.additional_d8_per_slot,spell_higher_slot_level,both
+spell_ensnaring_strike,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.advantaged_sizes,,field
+spell_ensnaring_strike,C,condition,Apply and revoke scoped conditions,mechanics.failed_condition,glossary_restrained,both
+spell_ensnaring_strike,D,damage,Resolve typed amounts and HP loss,mechanics.base_damage_d6 mechanics.damage_type,,field
+spell_ensnaring_strike,J,check,Resolve ability checks against thresholds,mechanics.check,,field
+spell_ensnaring_strike,K,permission,Grant or restrict actions and capabilities,,action_general,concept
+spell_ensnaring_strike,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_ensnaring_strike,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw spell_save_dc,both
+spell_ensnaring_strike,T,trigger,Subscribe to events and expire per recipient,mechanics.event,,field
+spell_ensnaring_strike,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d6_per_slot,spell_higher_slot_level,both
+spell_entangle,C,condition,Apply and revoke scoped conditions,mechanics.failed_condition,glossary_restrained,both
+spell_entangle,J,check,Resolve ability checks against thresholds,mechanics.check,,field
+spell_entangle,K,permission,Grant or restrict actions and capabilities,,action_general,concept
+spell_entangle,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_entangle,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw spell_entangle_save_escape spell_save_dc,both
+spell_entangle,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_expeditious_retreat,K,permission,Grant or restrict actions and capabilities,mechanics.dash_action,action_dash bonus_action_grant,both
+spell_expeditious_retreat,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_faerie_fire,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.visible_target_attack_modifier,advantage,both
+spell_faerie_fire,K,permission,Grant or restrict actions and capabilities,mechanics.blocks_invisible_benefits,,field
+spell_faerie_fire,N,sense,"Change perception, light or detection",mechanics.dim_light_feet,,field
+spell_faerie_fire,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_faerie_fire,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_false_life,P,health pool,Replace temporary or adjust maximum HP,mechanics.extra_temporary_hp_per_slot,temporary_hit_points,both
+spell_false_life,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_temporary_hp_per_slot,spell_higher_slot_level,both
+spell_feather_fall,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_feather_fall,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_find_familiar,E,entity,Instantiate and control independent actors or objects,,,inspect source
+spell_find_familiar,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_find_familiar,K,permission,Grant or restrict actions and capabilities,mechanics.action mechanics.delivery_action mechanics.reaction_owner mechanics.share_senses_action,bonus_action_grant magic_action reaction_trigger,both
+spell_find_familiar,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_find_familiar,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_floating_disk,E,entity,Instantiate and control independent actors or objects,,,inspect source
+spell_floating_disk,M,movement,Validate and apply relocation or movement modes,,spell_floating_disk_movement,concept
+spell_fog_cloud,N,sense,"Change perception, light or detection",,heavily_obscured,concept
+spell_fog_cloud,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_fog_cloud,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_fog_cloud,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_radius_per_slot_feet,spell_higher_slot_level,both
+spell_fog_cloud,Z,zone,Maintain area membership and terrain,mechanics.base_radius_feet mechanics.extra_radius_per_slot_feet,,field
+spell_goodberry,E,entity,Instantiate and control independent actors or objects,,,inspect source
+spell_goodberry,H,healing,Restore HP with limits,,,inspect source
+spell_goodberry,K,permission,Grant or restrict actions and capabilities,mechanics.eat_action,bonus_action_grant,both
+spell_grease,C,condition,Apply and revoke scoped conditions,mechanics.condition_on_failure,prone,both
+spell_grease,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw spell_grease_save,both
+spell_grease,T,trigger,Subscribe to events and expire per recipient,mechanics.triggers,,field
+spell_grease,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_guiding_bolt,A,attack,"Bind attack, defense and hit result",mechanics.next_attack,glossary_spell_attack,both
+spell_guiding_bolt,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,advantage,concept
+spell_guiding_bolt,D,damage,Resolve typed amounts and HP loss,mechanics.base_d6 mechanics.damage_type,,field
+spell_guiding_bolt,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_guiding_bolt,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d6_per_slot,spell_higher_slot_level,both
+spell_healing_word,H,healing,Restore HP with limits,,healing_cap spell_healing_word,concept
+spell_healing_word,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d4_per_slot,spell_higher_slot_level,both
+spell_hellish_rebuke,D,damage,Resolve typed amounts and HP loss,mechanics.base_d10 mechanics.damage_type,,field
+spell_hellish_rebuke,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_hellish_rebuke,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d10_per_slot,,field
+spell_heroism,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_heroism,P,health pool,Replace temporary or adjust maximum HP,mechanics.temporary_hp_event,temporary_hit_points,both
+spell_heroism,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_heroism,T,trigger,Subscribe to events and expire per recipient,mechanics.temporary_hp_event,,field
+spell_heroism,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_level,spell_higher_slot_level,both
+spell_hex,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.modifier,bonus_action_grant disadvantage,both
+spell_hex,D,damage,Resolve typed amounts and HP loss,mechanics.hit_damage,,field
+spell_hex,K,permission,Grant or restrict actions and capabilities,mechanics.action,bonus_action_grant,both
+spell_hex,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_hex,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_hex,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_hex,U,scaling,Compute slot or character tier changes,mechanics.hour_limits_by_minimum_slot,spell_higher_slot_level,both
+spell_hideous_laughter,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.advantage_trigger,advantage,both
+spell_hideous_laughter,C,condition,Apply and revoke scoped conditions,mechanics.can_end_own_prone mechanics.conditions,incapacitated prone,both
+spell_hideous_laughter,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_hideous_laughter,Q,concentration,Track holder and interrupt dependents,dependent_on_maintenance,concentration,both
+spell_hideous_laughter,S,save,"Bind ability, DC, exception and branch",mechanics.save success_scope,save_voluntary_failure saving_throw,both
+spell_hideous_laughter,T,trigger,Subscribe to events and expire per recipient,mechanics.advantage_trigger mechanics.triggers trigger,,field
+spell_hideous_laughter,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_level,,field
+spell_hunters_mark,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.finding_check_modifier,bonus_action_grant,both
+spell_hunters_mark,D,damage,Resolve typed amounts and HP loss,mechanics.hit_damage,,field
+spell_hunters_mark,K,permission,Grant or restrict actions and capabilities,mechanics.transfer_action,bonus_action_grant,both
+spell_hunters_mark,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_hunters_mark,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_hunters_mark,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.hours_by_minimum_slot,spell_higher_slot_level,both
+spell_ice_knife,A,attack,"Bind attack, defense and hit result",mechanics.attack_target_kind,glossary_spell_attack,both
+spell_ice_knife,D,damage,Resolve typed amounts and HP loss,mechanics.hit_damage,,field
+spell_ice_knife,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_ice_knife,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_cold_d6_per_slot,,field
+spell_identify,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_illusory_script,F,information,Deliver messages or contextual knowledge,mechanics.alternate_language_must_be_known,,field
+spell_illusory_script,I,illusion,Represent apparent reality and disbelief,,spell_school_illusion,concept
+spell_inflict_wounds,D,damage,Resolve typed amounts and HP loss,mechanics.base_dice mechanics.damage_type,,field
+spell_inflict_wounds,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_inflict_wounds,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_dice_per_slot,spell_higher_slot_level,both
+spell_jump,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_jump,M,movement,Validate and apply relocation or movement modes,mechanics.movement_cost_feet,,field
+spell_jump,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_slot,spell_higher_slot_level,both
+spell_longstrider,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_longstrider,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_slot,spell_higher_slot_level,both
+spell_mage_armor,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.modifier,ability_modifier armor_class,both
+spell_mage_armor,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_magic_missile,D,damage,Resolve typed amounts and HP loss,mechanics.damage mechanics.damage_type,,field
+spell_magic_missile,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_darts_per_slot,spell_higher_slot_level,both
+spell_protection_from_evil_and_good,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,advantage disadvantage,concept
+spell_protection_from_evil_and_good,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_purify_food_and_drink,W,world,Modify objects and environment,,,inspect source
+spell_ray_of_sickness,A,attack,"Bind attack, defense and hit result",,,inspect source
+spell_ray_of_sickness,C,condition,Apply and revoke scoped conditions,,glossary_poisoned,concept
+spell_ray_of_sickness,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_ray_of_sickness,U,scaling,Compute slot or character tier changes,,spell_higher_slot_level,concept
+spell_sanctuary,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_sanctuary,S,save,"Bind ability, DC, exception and branch",mechanics.required_save_targeting mechanics.save_ability,saving_throw,both
+spell_sanctuary,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_searing_smite,D,damage,Resolve typed amounts and HP loss,mechanics.base_dice_per_event mechanics.damage_type,,field
+spell_searing_smite,S,save,"Bind ability, DC, exception and branch",,saving_throw,concept
+spell_searing_smite,T,trigger,Subscribe to events and expire per recipient,mechanics.base_dice_per_event mechanics.target_turn_event_order,,field
+spell_searing_smite,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.higher_slot_extra_dice,spell_higher_slot_level,both
+spell_shield,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.ac_bonus,armor_class,both
+spell_shield,Y,magic interaction,"Suppress, interrupt or invoke another spell",,,inspect source
+spell_shield_of_faith,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,armor_class,concept
+spell_shield_of_faith,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_silent_image,I,illusion,Represent apparent reality and disbelief,,spell_school_illusion spell_silent_image,concept
+spell_silent_image,J,check,Resolve ability checks against thresholds,,,inspect source
+spell_silent_image,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_silent_image,N,sense,"Change perception, light or detection",,,inspect source
+spell_silent_image,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+sleep,C,condition,Apply and revoke scoped conditions,on_failure,condition_immunity incapacitated unconscious,both
+sleep,K,permission,Grant or restrict actions and capabilities,,action magic_action,concept
+sleep,Q,concentration,Track holder and interrupt dependents,dependent_on_maintenance,concentration,both
+sleep,S,save,"Bind ability, DC, exception and branch",success_scope,save_voluntary_failure saving_throw,both
+sleep,T,trigger,Subscribe to events and expire per recipient,trigger,,field
+spell_speak_with_animals,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_thunderwave,D,damage,Resolve typed amounts and HP loss,mechanics.base_dice,,field
+spell_thunderwave,M,movement,Validate and apply relocation or movement modes,mechanics.push_feet,,field
+spell_thunderwave,S,save,"Bind ability, DC, exception and branch",,saving_throw,concept
+spell_thunderwave,U,scaling,Compute slot or character tier changes,mechanics.base_slot_level mechanics.extra_dice_per_slot_level,spell_higher_slot_level,both
+spell_thunderwave,W,world,Modify objects and environment,,,inspect source
+spell_unseen_servant,E,entity,Instantiate and control independent actors or objects,,,inspect source
+spell_unseen_servant,K,permission,Grant or restrict actions and capabilities,,bonus_action_limit,concept
+spell_unseen_servant,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_unseen_servant,W,world,Modify objects and environment,,,inspect source
+spell_acid_arrow,A,attack,"Bind attack, defense and hit result",mechanics.attack,attack_roll,both
+spell_acid_arrow,D,damage,Resolve typed amounts and HP loss,mechanics.initial_d4,,field
+spell_acid_arrow,T,trigger,Subscribe to events and expire per recipient,mechanics.later_event,,field
+spell_acid_arrow,U,scaling,Compute slot or character tier changes,mechanics.additional_d4_per_slot mechanics.base_slot,spell_higher_slot_level,both
+spell_aid,P,health pool,Replace temporary or adjust maximum HP,mechanics.adds_maximum_hp mechanics.temporary_hp,maximum_hp,both
+spell_aid,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_hp_per_slot,spell_higher_slot_level,both
+spell_alter_self,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.modifier_source,ability_modifier,both
+spell_alter_self,D,damage,Resolve typed amounts and HP loss,mechanics.damage,glossary_unarmed_damage,both
+spell_alter_self,K,permission,Grant or restrict actions and capabilities,,magic_action,concept
+spell_alter_self,M,movement,Validate and apply relocation or movement modes,mechanics.swim_speed_source,,field
+spell_alter_self,O,branching,"Resolve special choices, tables and allocation",mechanics.options mechanics.replacement_requires_different_option mechanics.simultaneous_options,,field
+spell_alter_self,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_alter_self,X,form,Replace statistics and restore prior form,mechanics.keeps_basic_shape,invocation_master_myriad_forms,both
+spell_animal_messenger,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_animal_messenger,M,movement,Validate and apply relocation or movement modes,mechanics.flying_miles_per_day,,field
+spell_animal_messenger,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_animal_messenger,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_hours_per_slot,spell_higher_slot_level,both
+spell_animal_messenger,V,behavior,Enforce directions and control,,,inspect source
+spell_arcane_lock,K,permission,Grant or restrict actions and capabilities,mechanics.allows_caster mechanics.allows_designated mechanics.nonmagical_unlock_allowed,,field
+spell_arcane_lock,W,world,Modify objects and environment,,,inspect source
+spell_arcanists_magic_aura,N,sense,"Change perception, light or detection",,,inspect source
+spell_arcanists_magic_aura,O,branching,"Resolve special choices, tables and allocation",mechanics.choices mechanics.required_status_by_choice,,field
+spell_arcanists_magic_aura,X,form,Replace statistics and restore prior form,,,inspect source
+spell_arcanists_magic_aura,Y,magic interaction,"Suppress, interrupt or invoke another spell",,,inspect source
+spell_augury,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_barkskin,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,armor_class bonus_action_grant,concept
+spell_blindness_deafness,C,condition,Apply and revoke scoped conditions,,blinded,concept
+spell_blindness_deafness,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_blindness_deafness,T,trigger,Subscribe to events and expire per recipient,mechanics.repeat_event,,field
+spell_blindness_deafness,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_slot,spell_higher_slot_level,both
+spell_blur,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.attack_modifier,disadvantage,both
+spell_blur,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_calm_emotions,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_calm_emotions,O,branching,"Resolve special choices, tables and allocation",,spell_calm_emotions_options,concept
+spell_calm_emotions,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_calm_emotions,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_calm_emotions,T,trigger,Subscribe to events and expire per recipient,mechanics.end_indifference_events,,field
+spell_continual_flame,N,sense,"Change perception, light or detection",,,inspect source
+spell_continual_flame,W,world,Modify objects and environment,,,inspect source
+spell_darkness,N,sense,"Change perception, light or detection",mechanics.darkvision_sees_through mechanics.nonmagical_light_illuminates,glossary_darkvision,both
+spell_darkness,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_darkness,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_darkness,Y,magic interaction,"Suppress, interrupt or invoke another spell",mechanics.maximum_spell_level,spell_darkness_dispel,both
+spell_darkness,Z,zone,Maintain area membership and terrain,mechanics.radius_feet,,field
+spell_darkvision,N,sense,"Change perception, light or detection",,glossary_darkvision spell_darkvision,concept
+spell_detect_thoughts,F,information,Deliver messages or contextual knowledge,mechanics.requires_language_or_telepathy mechanics.requires_language_or_telepathy_for_content,,field
+spell_detect_thoughts,J,check,Resolve ability checks against thresholds,mechanics.escape_check mechanics.escape_dc_source,,field
+spell_detect_thoughts,K,permission,Grant or restrict actions and capabilities,mechanics.later_action mechanics.probe_action,magic_action,both
+spell_detect_thoughts,N,sense,"Change perception, light or detection",,,inspect source
+spell_detect_thoughts,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_detect_thoughts,S,save,"Bind ability, DC, exception and branch",mechanics.failed_save_content mechanics.save mechanics.target_notified_either_save_result,saving_throw spell_save_dc,both
+spell_dragons_breath,D,damage,Resolve typed amounts and HP loss,mechanics.base_d6 mechanics.damage_types,,field
+spell_dragons_breath,K,permission,Grant or restrict actions and capabilities,mechanics.action mechanics.action_actor,fraction_round_down magic_action,both
+spell_dragons_breath,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_dragons_breath,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_dragons_breath,U,scaling,Compute slot or character tier changes,mechanics.additional_d6_per_slot mechanics.base_slot,spell_higher_slot_level,both
+spell_enhance_ability,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.modifier,advantage,both
+spell_enhance_ability,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_enhance_ability,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_slot,spell_higher_slot_level,both
+spell_enlarge_reduce,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.strength_modifier,advantage disadvantage,both
+spell_enlarge_reduce,D,damage,Resolve typed amounts and HP loss,mechanics.minimum_hit_damage,,field
+spell_enlarge_reduce,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_enlarge_reduce,S,save,"Bind ability, DC, exception and branch",mechanics.unwilling_creature_save,saving_throw,both
+spell_enlarge_reduce,X,form,Replace statistics and restore prior form,,,inspect source
+spell_enthrall,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.penalty,,field
+spell_enthrall,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_enthrall,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_find_steed,E,entity,Instantiate and control independent actors or objects,,,inspect source
+spell_find_steed,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_find_steed,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_find_steed,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_find_steed,U,scaling,Compute slot or character tier changes,mechanics.slot_level_supplies_statblock_level,spell_higher_slot_level,both
+spell_find_traps,N,sense,"Change perception, light or detection",,,inspect source
+spell_flame_blade,A,attack,"Bind attack, defense and hit result",mechanics.attack_action,glossary_spell_attack spell_flame_blade_attack,both
+spell_flame_blade,D,damage,Resolve typed amounts and HP loss,mechanics.base_d6 mechanics.damage_type,damage_roll,both
+spell_flame_blade,K,permission,Grant or restrict actions and capabilities,mechanics.attack_action mechanics.reevoke_action,bonus_action_grant magic_action,both
+spell_flame_blade,N,sense,"Change perception, light or detection",,spell_flame_blade_light,concept
+spell_flame_blade,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_flame_blade,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d6_per_slot,spell_higher_slot_level,both
+spell_flaming_sphere,D,damage,Resolve typed amounts and HP loss,mechanics.base_d6 mechanics.damage_type,,field
+spell_flaming_sphere,K,permission,Grant or restrict actions and capabilities,mechanics.action,bonus_action_grant fraction_round_down,both
+spell_flaming_sphere,M,movement,Validate and apply relocation or movement modes,mechanics.creature_collision_stops_movement mechanics.maximum_move_feet,spell_flaming_sphere_movement,both
+spell_flaming_sphere,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_flaming_sphere,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_flaming_sphere,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_flaming_sphere,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d6_per_slot,spell_higher_slot_level,both
+spell_flaming_sphere,W,world,Modify objects and environment,,,inspect source
+spell_gentle_repose,L,mortality,"Resolve dying, death and revival",mechanics.cannot_become_undead,spell_raise_dead,both
+spell_gentle_repose,W,world,Modify objects and environment,,,inspect source
+spell_gust_of_wind,K,permission,Grant or restrict actions and capabilities,mechanics.change_action,bonus_action_grant,both
+spell_gust_of_wind,M,movement,Validate and apply relocation or movement modes,mechanics.movement_cost_multiplier_toward_caster_in_line mechanics.push_feet,spell_gust_of_wind_movement spell_gust_of_wind_push,both
+spell_gust_of_wind,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_gust_of_wind,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_gust_of_wind,T,trigger,Subscribe to events and expire per recipient,mechanics.triggers,,field
+spell_gust_of_wind,W,world,Modify objects and environment,,,inspect source
+spell_gust_of_wind,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_heat_metal,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.penalty_ends mechanics.retention_disadvantage,bonus_action_grant disadvantage,both
+spell_heat_metal,D,damage,Resolve typed amounts and HP loss,mechanics.base_d8 mechanics.damage_type,spell_heat_metal_damage,both
+spell_heat_metal,K,permission,Grant or restrict actions and capabilities,mechanics.repeat_action,bonus_action_grant,both
+spell_heat_metal,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_heat_metal,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_heat_metal,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_heat_metal,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d8_per_slot,spell_higher_slot_level,both
+spell_hold_person,C,condition,Apply and revoke scoped conditions,mechanics.failed_condition,glossary_paralyzed,both
+spell_hold_person,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_hold_person,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_hold_person,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_hold_person,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_level,spell_higher_slot_level,both
+spell_invisibility,C,condition,Apply and revoke scoped conditions,mechanics.condition,glossary_invisible,both
+spell_invisibility,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_invisibility,T,trigger,Subscribe to events and expire per recipient,mechanics.end_events,,field
+spell_invisibility,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_slot,spell_higher_slot_level,both
+spell_knock,W,world,Modify objects and environment,,,inspect source
+spell_knock,Y,magic interaction,"Suppress, interrupt or invoke another spell",,,inspect source
+spell_lesser_restoration,R,cleanse,Remove conditions or curses selectively,mechanics.maximum_removed,,field
+spell_levitate,K,permission,Grant or restrict actions and capabilities,mechanics.others_action,magic_action,both
+spell_levitate,M,movement,Validate and apply relocation or movement modes,mechanics.self_movement_mode,spell_levitate_movement,both
+spell_levitate,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_levitate,S,save,"Bind ability, DC, exception and branch",mechanics.unwilling_save,saving_throw,both
+spell_locate_animals_or_plants,N,sense,"Change perception, light or detection",,,inspect source
+spell_locate_object,N,sense,"Change perception, light or detection",mechanics.close_sighting_feet mechanics.nearest_kind_needs_close_sighting mechanics.specific_sighting_scope,,field
+spell_locate_object,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_magic_mouth,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_magic_mouth,T,trigger,Subscribe to events and expire per recipient,mechanics.trigger_distance_from_object_feet mechanics.trigger_senses,,field
+spell_magic_mouth,W,world,Modify objects and environment,mechanics.trigger_distance_from_object_feet,,field
+spell_magic_weapon,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.bonus_by_minimum_slot,,field
+spell_magic_weapon,U,scaling,Compute slot or character tier changes,mechanics.bonus_by_minimum_slot mechanics.minimum_slot,spell_higher_slot_level,both
+spell_mind_spike,D,damage,Resolve typed amounts and HP loss,mechanics.damage_dice mechanics.damage_type,,field
+spell_mind_spike,N,sense,"Change perception, light or detection",,,inspect source
+spell_mind_spike,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_mind_spike,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_mind_spike,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_mind_spike,U,scaling,Compute slot or character tier changes,mechanics.additional_dice_per_level mechanics.base_slot,spell_higher_slot_level,both
+spell_mirror_image,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_mirror_image,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_mirror_image,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_misty_step,M,movement,Validate and apply relocation or movement modes,,glossary_teleport_movement,concept
+spell_moonbeam,D,damage,Resolve typed amounts and HP loss,mechanics.base_dice mechanics.damage_type,,field
+spell_moonbeam,K,permission,Grant or restrict actions and capabilities,,fraction_round_down magic_action,concept
+spell_moonbeam,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_moonbeam,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_moonbeam,S,save,"Bind ability, DC, exception and branch",mechanics.maximum_saves_per_turn mechanics.save_ability,saving_throw spell_moonbeam_save,both
+spell_moonbeam,T,trigger,Subscribe to events and expire per recipient,mechanics.events,,field
+spell_moonbeam,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_dice_per_slot,spell_higher_slot_level,both
+spell_moonbeam,X,form,Replace statistics and restore prior form,mechanics.failed_shape_shift_effect,,field
+spell_moonbeam,Z,zone,Maintain area membership and terrain,,spell_moonbeam_area,concept
+spell_pass_without_trace,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.stealth_bonus,,field
+spell_pass_without_trace,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_phantasmal_force,D,damage,Resolve typed amounts and HP loss,mechanics.damage_type,spell_phantasmal_force_damage,both
+spell_phantasmal_force,I,illusion,Represent apparent reality and disbelief,,spell_school_illusion,concept
+spell_phantasmal_force,J,check,Resolve ability checks against thresholds,mechanics.check,,field
+spell_phantasmal_force,K,permission,Grant or restrict actions and capabilities,mechanics.action,action_study,both
+spell_phantasmal_force,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_phantasmal_force,S,save,"Bind ability, DC, exception and branch",,saving_throw,concept
+spell_phantasmal_force,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_prayer_of_healing,H,healing,Restore HP with limits,,spell_prayer_of_healing,concept
+spell_prayer_of_healing,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_prayer_of_healing,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_prayer_of_healing,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_dice_per_slot,spell_higher_slot_level,both
+spell_protection_from_poison,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,advantage damage_resistance,concept
+spell_protection_from_poison,R,cleanse,Remove conditions or curses selectively,,,inspect source
+spell_ray_of_enfeeblement,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.failed_save_disadvantage_ability,disadvantage,both
+spell_ray_of_enfeeblement,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_ray_of_enfeeblement,S,save,"Bind ability, DC, exception and branch",mechanics.failed_save_disadvantage_ability mechanics.initial_success_scope mechanics.repeat_save mechanics.save_ability,saving_throw,both
+spell_ray_of_enfeeblement,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_rope_trick,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_rope_trick,W,world,Modify objects and environment,,,inspect source
+spell_rope_trick,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_scorching_ray,A,attack,"Bind attack, defense and hit result",,attack_roll,concept
+spell_scorching_ray,D,damage,Resolve typed amounts and HP loss,mechanics.damage_dice_per_hit mechanics.damage_type,,field
+spell_scorching_ray,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.rays_per_higher_slot,spell_higher_slot_level,both
+spell_see_invisibility,N,sense,"Change perception, light or detection",,,inspect source
+spell_shatter,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.disadvantaged_creature_types,disadvantage,both
+spell_shatter,D,damage,Resolve typed amounts and HP loss,mechanics.base_dice mechanics.damage_type,,field
+spell_shatter,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability mechanics.successful_save_divisor,saving_throw,both
+spell_shatter,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.higher_slot_extra_dice,spell_higher_slot_level,both
+spell_shatter,W,world,Modify objects and environment,,,inspect source
+spell_shining_smite,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,advantage,concept
+spell_shining_smite,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_shining_smite,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_shining_smite,N,sense,"Change perception, light or detection",,bright_light,concept
+spell_shining_smite,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_shining_smite,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_shining_smite,U,scaling,Compute slot or character tier changes,,spell_higher_slot_level,concept
+spell_silence,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_silence,C,condition,Apply and revoke scoped conditions,,,inspect source
+spell_silence,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_silence,N,sense,"Change perception, light or detection",,,inspect source
+spell_silence,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_silence,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_spider_climb,M,movement,Validate and apply relocation or movement modes,mechanics.climb_speed_source,movement_speed_source,both
+spell_spider_climb,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_spider_climb,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_slot,spell_higher_slot_level,both
+spell_spike_growth,D,damage,Resolve typed amounts and HP loss,mechanics.damage_type,,field
+spell_spike_growth,J,check,Resolve ability checks against thresholds,,,inspect source
+spell_spike_growth,N,sense,"Change perception, light or detection",,,inspect source
+spell_spike_growth,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_spike_growth,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_spike_growth,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_spiritual_weapon,A,attack,"Bind attack, defense and hit result",,attack_roll,concept
+spell_spiritual_weapon,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_spiritual_weapon,K,permission,Grant or restrict actions and capabilities,,bonus_action_limit,concept
+spell_spiritual_weapon,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_spiritual_weapon,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_spiritual_weapon,U,scaling,Compute slot or character tier changes,,,inspect source
+spell_suggestion,C,condition,Apply and revoke scoped conditions,mechanics.failure_condition,condition_immunity glossary_charmed,both
+spell_suggestion,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_suggestion,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_suggestion,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_suggestion,V,behavior,Enforce directions and control,,,inspect source
+spell_warding_bond,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.ac_and_save_bonus,armor_class damage_resistance,both
+spell_warding_bond,D,damage,Resolve typed amounts and HP loss,,damage_resistance,concept
+spell_warding_bond,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_web,C,condition,Apply and revoke scoped conditions,,glossary_restrained,concept
+spell_web,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_web,J,check,Resolve ability checks against thresholds,,,inspect source
+spell_web,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_web,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_web,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability mechanics.save_triggers,saving_throw,both
+spell_web,T,trigger,Subscribe to events and expire per recipient,mechanics.save_triggers,,field
+spell_web,W,world,Modify objects and environment,,,inspect source
+spell_web,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_zone_of_truth,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_zone_of_truth,K,permission,Grant or restrict actions and capabilities,mechanics.allows_evasion_or_silence,,field
+spell_zone_of_truth,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability mechanics.save_triggers,saving_throw,both
+spell_zone_of_truth,T,trigger,Subscribe to events and expire per recipient,mechanics.save_triggers,,field
+spell_animate_dead,E,entity,Instantiate and control independent actors or objects,mechanics.extra_creatures_per_slot,,field
+spell_animate_dead,K,permission,Grant or restrict actions and capabilities,mechanics.no_order_action,action_dodge bonus_action_grant,both
+spell_animate_dead,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_creatures_per_slot,spell_higher_slot_level,both
+spell_animate_dead,V,behavior,Enforce directions and control,mechanics.needs_same_command_for_group mechanics.requires_created_and_controlled,,field
+spell_beacon_of_hope,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.advantage_on,advantage,both
+spell_beacon_of_hope,H,healing,Restore HP with limits,mechanics.maximum_healing,healing_cap,both
+spell_beacon_of_hope,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_bestow_curse,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.ability_modifier mechanics.attack_modifier,disadvantage,both
+spell_bestow_curse,D,damage,Resolve typed amounts and HP loss,mechanics.extra_damage mechanics.qualifying_damage_sources,spell_bestow_curse_damage_option,both
+spell_bestow_curse,K,permission,Grant or restrict actions and capabilities,mechanics.failed_action,action_dodge,both
+spell_bestow_curse,O,branching,"Resolve special choices, tables and allocation",,spell_bestow_curse_damage_option spell_bestow_curse_options_partial,concept
+spell_bestow_curse,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_bestow_curse,S,save,"Bind ability, DC, exception and branch",mechanics.dodge_save mechanics.save,saving_throw,both
+spell_bestow_curse,T,trigger,Subscribe to events and expire per recipient,mechanics.dodge_event,,field
+spell_bestow_curse,U,scaling,Compute slot or character tier changes,mechanics.by_minimum_slot,spell_higher_slot_level,both
+spell_blink,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_blink,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_blink,N,sense,"Change perception, light or detection",,,inspect source
+spell_blink,O,branching,"Resolve special choices, tables and allocation",mechanics.visible_choice_within_feet,,field
+spell_blink,T,trigger,Subscribe to events and expire per recipient,mechanics.event mechanics.events,,field
+spell_call_lightning,D,damage,Resolve typed amounts and HP loss,mechanics.base_d10,,field
+spell_call_lightning,K,permission,Grant or restrict actions and capabilities,mechanics.repeat_action,fraction_round_down magic_action,both
+spell_call_lightning,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_call_lightning,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_call_lightning,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_call_lightning,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d10_per_slot,spell_higher_slot_level,both
+spell_call_lightning,Z,zone,Maintain area membership and terrain,mechanics.radius_feet,,field
+spell_clairvoyance,N,sense,"Change perception, light or detection",,glossary_truesight,concept
+spell_clairvoyance,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_clairvoyance,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_conjure_animals,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.strength_save_advantage_within_feet,,field
+spell_conjure_animals,D,damage,Resolve typed amounts and HP loss,mechanics.base_d10,,field
+spell_conjure_animals,M,movement,Validate and apply relocation or movement modes,mechanics.moves_with_caster_on_turn_up_to_feet,spell_conjure_animals_movement,both
+spell_conjure_animals,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_conjure_animals,S,save,"Bind ability, DC, exception and branch",mechanics.maximum_saves_per_turn mechanics.save mechanics.strength_save_advantage_within_feet,saving_throw,both
+spell_conjure_animals,T,trigger,Subscribe to events and expire per recipient,mechanics.triggers,spell_conjure_animals_trigger,both
+spell_conjure_animals,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d10_per_slot,spell_higher_slot_level,both
+spell_conjure_animals,Z,zone,Maintain area membership and terrain,mechanics.radius_feet,,field
+spell_counterspell,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_counterspell,Y,magic interaction,"Suppress, interrupt or invoke another spell",,,inspect source
+spell_create_food_and_water,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_create_food_and_water,W,world,Modify objects and environment,,spell_create_food_and_water,concept
+spell_daylight,N,sense,"Change perception, light or detection",,spell_daylight spell_daylight_dispel,concept
+spell_daylight,Y,magic interaction,"Suppress, interrupt or invoke another spell",mechanics.maximum_spell_level,spell_daylight_dispel,both
+spell_daylight,Z,zone,Maintain area membership and terrain,mechanics.bright_radius_feet mechanics.radius_feet,,field
+spell_dispel_magic,J,check,Resolve ability checks against thresholds,mechanics.check,,field
+spell_dispel_magic,U,scaling,Compute slot or character tier changes,mechanics.automatic_through_slot_level,spell_higher_slot_level,both
+spell_dispel_magic,Y,magic interaction,"Suppress, interrupt or invoke another spell",,spell_dispel_magic spell_dispel_magic_upcast,concept
+spell_fear,C,condition,Apply and revoke scoped conditions,mechanics.failed_condition,glossary_frightened,both
+spell_fear,K,permission,Grant or restrict actions and capabilities,mechanics.flee_action,action_dash,both
+spell_fear,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_fear,S,save,"Bind ability, DC, exception and branch",mechanics.repeat_save mechanics.save,saving_throw spell_fear_flee_save,both
+spell_fear,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_fear,V,behavior,Enforce directions and control,,,inspect source
+spell_fireball,D,damage,Resolve typed amounts and HP loss,mechanics.base_d6 mechanics.damage_type,,field
+spell_fireball,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_fireball,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d6_per_slot,spell_higher_slot_level,both
+spell_fireball,W,world,Modify objects and environment,,,inspect source
+spell_fly,M,movement,Validate and apply relocation or movement modes,mechanics.fly_speed_feet,spell_fly spell_fly_upcast,both
+spell_fly,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_fly,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_slot,spell_higher_slot_level,both
+spell_gaseous_form,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.advantaged_saves mechanics.resistances,advantage damage_resistance,both
+spell_gaseous_form,K,permission,Grant or restrict actions and capabilities,mechanics.allowed_target mechanics.self_end_action,,field
+spell_gaseous_form,M,movement,Validate and apply relocation or movement modes,mechanics.movement_mode mechanics.speed_feet,spell_gaseous_form_movement_defense,both
+spell_gaseous_form,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_gaseous_form,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_slot,spell_higher_slot_level,both
+spell_gaseous_form,X,form,Replace statistics and restore prior form,mechanics.transforms_equipment,spell_gaseous_form spell_gaseous_form_movement_defense spell_gaseous_form_restrictions spell_gaseous_form_upcast,both
+spell_glyph_of_warding,D,damage,Resolve typed amounts and HP loss,mechanics.base_d8 mechanics.damage_types,spell_glyph_of_warding_explosive_damage,both
+spell_glyph_of_warding,J,check,Resolve ability checks against thresholds,mechanics.notice_check,,field
+spell_glyph_of_warding,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_glyph_of_warding,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw spell_save_dc,both
+spell_glyph_of_warding,T,trigger,Subscribe to events and expire per recipient,mechanics.trigger_ends_spell,spell_glyph_of_warding_trigger,both
+spell_glyph_of_warding,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d8_per_slot,spell_higher_slot_level,both
+spell_glyph_of_warding,W,world,Modify objects and environment,,,inspect source
+spell_glyph_of_warding,Y,magic interaction,"Suppress, interrupt or invoke another spell",,,inspect source
+spell_haste,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.ac_bonus mechanics.dexterity_save_modifier,advantage,both
+spell_haste,C,condition,Apply and revoke scoped conditions,mechanics.condition,incapacitated,both
+spell_haste,K,permission,Grant or restrict actions and capabilities,mechanics.additional_actions_per_own_turn mechanics.allowed_extra_actions mechanics.maximum_attacks_on_extra_attack_action,action_attack action_dash action_disengage action_hide action_utilize,both
+spell_haste,M,movement,Validate and apply relocation or movement modes,mechanics.speed mechanics.speed_multiplier,,field
+spell_haste,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_haste,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_hypnotic_pattern,C,condition,Apply and revoke scoped conditions,mechanics.conditions,glossary_charmed incapacitated,both
+spell_hypnotic_pattern,K,permission,Grant or restrict actions and capabilities,mechanics.other_creature_action_ends_for_recipient,action_general,both
+spell_hypnotic_pattern,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_hypnotic_pattern,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_hypnotic_pattern,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_lightning_bolt,D,damage,Resolve typed amounts and HP loss,mechanics.base_dice mechanics.damage_type,,field
+spell_lightning_bolt,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_lightning_bolt,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_dice_per_slot,spell_higher_slot_level,both
+spell_lightning_bolt,W,world,Modify objects and environment,,,inspect source
+spell_magic_circle,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.attack_roll_modifier,disadvantage,both
+spell_magic_circle,K,permission,Grant or restrict actions and capabilities,mechanics.blocks_willing_nonmagical_crossing,,field
+spell_magic_circle,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_magic_circle,S,save,"Bind ability, DC, exception and branch",mechanics.save mechanics.saved_crossing_methods,saving_throw,both
+spell_magic_circle,U,scaling,Compute slot or character tier changes,mechanics.additional_hours_per_slot mechanics.base_slot,spell_higher_slot_level,both
+spell_magic_circle,Z,zone,Maintain area membership and terrain,mechanics.radius_feet,,field
+spell_major_image,I,illusion,Represent apparent reality and disbelief,mechanics.discerned_image,spell_major_image spell_school_illusion,both
+spell_major_image,J,check,Resolve ability checks against thresholds,mechanics.check,,field
+spell_major_image,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_major_image,N,sense,"Change perception, light or detection",,,inspect source
+spell_major_image,Q,concentration,Track holder and interrupt dependents,mechanics.requires_concentration,concentration,both
+spell_major_image,U,scaling,Compute slot or character tier changes,mechanics.threshold_slot,spell_higher_slot_level,both
+spell_mass_healing_word,H,healing,Restore HP with limits,,healing_cap spell_mass_healing_word,concept
+spell_mass_healing_word,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_dice_per_slot,spell_higher_slot_level,both
+spell_meld_into_stone,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.outside_hearing_modifier,disadvantage,both
+spell_meld_into_stone,C,condition,Apply and revoke scoped conditions,mechanics.expulsion_condition,prone,both
+spell_meld_into_stone,D,damage,Resolve typed amounts and HP loss,mechanics.damage_type mechanics.destruction_or_transmutation_damage mechanics.minor_damage,,field
+spell_meld_into_stone,K,permission,Grant or restrict actions and capabilities,mechanics.other_movement_allowed mechanics.self_casting_allowed,,field
+spell_meld_into_stone,M,movement,Validate and apply relocation or movement modes,mechanics.exit_movement_feet mechanics.other_movement_allowed,,field
+spell_meld_into_stone,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_meld_into_stone,W,world,Modify objects and environment,,,inspect source
+spell_nondetection,Y,magic interaction,"Suppress, interrupt or invoke another spell",,,inspect source
+spell_phantom_steed,E,entity,Instantiate and control independent actors or objects,,,inspect source
+spell_phantom_steed,M,movement,Validate and apply relocation or movement modes,mechanics.speed_feet,,field
+spell_phantom_steed,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_plant_growth,W,world,Modify objects and environment,,,inspect source
+spell_plant_growth,Z,zone,Maintain area membership and terrain,mechanics.can_exclude_areas,,field
+spell_protection_from_energy,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,damage_resistance,concept
+spell_protection_from_energy,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_remove_curse,R,cleanse,Remove conditions or curses selectively,,spell_remove_curse,concept
+spell_remove_curse,Y,magic interaction,"Suppress, interrupt or invoke another spell",,,inspect source
+spell_revivify,H,healing,Restore HP with limits,,,inspect source
+spell_revivify,L,mortality,"Resolve dying, death and revival",,glossary_dead_revival_state glossary_dead_spirit,concept
+spell_sending,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_sending,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_sleet_storm,C,condition,Apply and revoke scoped conditions,mechanics.failure_condition,prone,both
+spell_sleet_storm,N,sense,"Change perception, light or detection",,glossary_heavily_obscured,concept
+spell_sleet_storm,Q,concentration,Track holder and interrupt dependents,mechanics.failure_ends_concentration,concentration,both
+spell_sleet_storm,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_sleet_storm,T,trigger,Subscribe to events and expire per recipient,mechanics.triggers,,field
+spell_sleet_storm,W,world,Modify objects and environment,,,inspect source
+spell_sleet_storm,Y,magic interaction,"Suppress, interrupt or invoke another spell",,,inspect source
+spell_sleet_storm,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_slow,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.ac_modifier mechanics.dexterity_save_modifier mechanics.on_turn_action_or_bonus_only,armor_class bonus_action_limit,both
+spell_slow,K,permission,Grant or restrict actions and capabilities,mechanics.maximum_attacks_with_attack_action mechanics.on_turn_action_or_bonus_only,action_attack bonus_action_limit reaction_limit,both
+spell_slow,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_slow,S,save,"Bind ability, DC, exception and branch",mechanics.dexterity_save_modifier,saving_throw,both
+spell_slow,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_speak_with_dead,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_speak_with_plants,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_speak_with_plants,W,world,Modify objects and environment,,,inspect source
+spell_speak_with_plants,Z,zone,Maintain area membership and terrain,mechanics.radius_feet,,field
+spell_spirit_guardians,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_spirit_guardians,D,damage,Resolve typed amounts and HP loss,mechanics.base_dice mechanics.damage_by_alignment,spell_spirit_guardians_damage,both
+spell_spirit_guardians,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_spirit_guardians,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability mechanics.saves_per_turn,saving_throw,both
+spell_spirit_guardians,T,trigger,Subscribe to events and expire per recipient,mechanics.trigger_events,,field
+spell_spirit_guardians,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.dice_per_higher_slot,spell_higher_slot_level,both
+spell_spirit_guardians,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_stinking_cloud,C,condition,Apply and revoke scoped conditions,mechanics.condition,glossary_poisoned,both
+spell_stinking_cloud,K,permission,Grant or restrict actions and capabilities,mechanics.blocked_actions,,field
+spell_stinking_cloud,N,sense,"Change perception, light or detection",,glossary_heavily_obscured,concept
+spell_stinking_cloud,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_stinking_cloud,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_stinking_cloud,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_stinking_cloud,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_tiny_hut,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_tiny_hut,N,sense,"Change perception, light or detection",,dim_light,concept
+spell_tiny_hut,Y,magic interaction,"Suppress, interrupt or invoke another spell",mechanics.maximum_barred_spell_level,,field
+spell_tiny_hut,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_tongues,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_vampiric_touch,A,attack,"Bind attack, defense and hit result",,attack_roll,concept
+spell_vampiric_touch,D,damage,Resolve typed amounts and HP loss,mechanics.base_dice mechanics.healing_damage_divisor,,field
+spell_vampiric_touch,H,healing,Restore HP with limits,mechanics.healing_damage_divisor,healing_cap,both
+spell_vampiric_touch,K,permission,Grant or restrict actions and capabilities,mechanics.repeat_action,magic_action,both
+spell_vampiric_touch,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_vampiric_touch,U,scaling,Compute slot or character tier changes,mechanics.base_slot_level mechanics.extra_dice_per_slot_level,spell_higher_slot_level,both
+spell_water_breathing,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_water_walk,K,permission,Grant or restrict actions and capabilities,mechanics.voluntary_crossing_uses_bonus_action,bonus_action_limit,both
+spell_water_walk,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_wind_wall,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_wind_wall,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_wind_wall,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_wind_wall,S,save,"Bind ability, DC, exception and branch",,saving_throw,concept
+spell_wind_wall,W,world,Modify objects and environment,,,inspect source
+spell_wind_wall,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_arcane_eye,K,permission,Grant or restrict actions and capabilities,,bonus_action_grant,concept
+spell_arcane_eye,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_arcane_eye,N,sense,"Change perception, light or detection",mechanics.darkvision_feet,glossary_darkvision,both
+spell_arcane_eye,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_aura_of_life,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.resistance,damage_resistance,both
+spell_aura_of_life,H,healing,Restore HP with limits,,,inspect source
+spell_aura_of_life,P,health pool,Replace temporary or adjust maximum HP,mechanics.prevents_maximum_hp_reduction,maximum_hp,both
+spell_aura_of_life,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_aura_of_life,T,trigger,Subscribe to events and expire per recipient,mechanics.prevents_maximum_hp_reduction mechanics.restore_event,,field
+spell_banishment,C,condition,Apply and revoke scoped conditions,mechanics.condition_there,incapacitated,both
+spell_banishment,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_banishment,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_banishment,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_banishment,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_banishment,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_slot,spell_higher_slot_level,both
+spell_black_tentacles,C,condition,Apply and revoke scoped conditions,mechanics.failed_condition,glossary_restrained,both
+spell_black_tentacles,D,damage,Resolve typed amounts and HP loss,mechanics.failed_damage,,field
+spell_black_tentacles,J,check,Resolve ability checks against thresholds,mechanics.check,ability_check,both
+spell_black_tentacles,K,permission,Grant or restrict actions and capabilities,mechanics.action_required,action_general,both
+spell_black_tentacles,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_black_tentacles,S,save,"Bind ability, DC, exception and branch",mechanics.maximum_saves_per_creature_per_turn mechanics.save,saving_throw spell_black_tentacles_save spell_save_dc,both
+spell_black_tentacles,T,trigger,Subscribe to events and expire per recipient,mechanics.events,,field
+spell_black_tentacles,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_blight,D,damage,Resolve typed amounts and HP loss,mechanics.base_d8,,field
+spell_blight,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_blight,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d8_per_slot,spell_higher_slot_level,both
+spell_blight,W,world,Modify objects and environment,,spell_blight_plant_object,concept
+spell_charm_monster,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.advantage_if_fighting_caster_side,advantage,both
+spell_charm_monster,C,condition,Apply and revoke scoped conditions,mechanics.condition,glossary_charmed,both
+spell_charm_monster,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_charm_monster,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_charm_monster,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_charm_monster,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_slot,spell_higher_slot_level,both
+spell_compulsion,C,condition,Apply and revoke scoped conditions,mechanics.condition,glossary_charmed,both
+spell_compulsion,K,permission,Grant or restrict actions and capabilities,mechanics.direction_action,,field
+spell_compulsion,M,movement,Validate and apply relocation or movement modes,mechanics.move_timing mechanics.movement,,field
+spell_compulsion,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_compulsion,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_compulsion,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_compulsion,V,behavior,Enforce directions and control,,,inspect source
+spell_confusion,K,permission,Grant or restrict actions and capabilities,mechanics.prohibited_actions,action_attack,both
+spell_confusion,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_confusion,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_confusion,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_confusion,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_confusion,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_confusion,U,scaling,Compute slot or character tier changes,mechanics.additional_radius_per_slot_feet mechanics.base_slot,spell_higher_slot_level,both
+spell_confusion,V,behavior,Enforce directions and control,,,inspect source
+spell_conjure_minor_elementals,D,damage,Resolve typed amounts and HP loss,mechanics.base_d8 mechanics.damage_types,,field
+spell_conjure_minor_elementals,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_conjure_minor_elementals,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_conjure_minor_elementals,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d8_per_slot,spell_higher_slot_level,both
+spell_conjure_minor_elementals,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_conjure_woodland_beings,D,damage,Resolve typed amounts and HP loss,mechanics.base_d8 mechanics.damage_type,,field
+spell_conjure_woodland_beings,K,permission,Grant or restrict actions and capabilities,mechanics.action,fraction_round_down,both
+spell_conjure_woodland_beings,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_conjure_woodland_beings,S,save,"Bind ability, DC, exception and branch",mechanics.maximum_saves_per_creature_per_turn mechanics.save,saving_throw,both
+spell_conjure_woodland_beings,T,trigger,Subscribe to events and expire per recipient,mechanics.events,spell_conjure_woodland_beings_trigger,both
+spell_conjure_woodland_beings,U,scaling,Compute slot or character tier changes,mechanics.additional_d8_per_slot mechanics.base_slot,spell_higher_slot_level,both
+spell_conjure_woodland_beings,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_control_water,D,damage,Resolve typed amounts and HP loss,mechanics.damage,,field
+spell_control_water,J,check,Resolve ability checks against thresholds,mechanics.escape_check mechanics.escape_dc_source,,field
+spell_control_water,K,permission,Grant or restrict actions and capabilities,mechanics.escape_requires_action mechanics.later_action,action_general fraction_round_down,both
+spell_control_water,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_control_water,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_control_water,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_control_water,S,save,"Bind ability, DC, exception and branch",mechanics.save mechanics.save_triggers,saving_throw spell_save_dc,both
+spell_control_water,T,trigger,Subscribe to events and expire per recipient,mechanics.save_triggers mechanics.wave_repeat_event,,field
+spell_control_water,W,world,Modify objects and environment,mechanics.creates,,field
+spell_control_water,Z,zone,Maintain area membership and terrain,mechanics.pull_radius_feet mechanics.resumes_beyond_area,,field
+spell_death_ward,L,mortality,"Resolve dying, death and revival",,spell_death_ward spell_death_ward_instant_death,concept
+spell_death_ward,P,health pool,Replace temporary or adjust maximum HP,,,inspect source
+spell_death_ward,T,trigger,Subscribe to events and expire per recipient,mechanics.trigger_hp,,field
+spell_dimension_door,D,damage,Resolve typed amounts and HP loss,mechanics.damage mechanics.damage_scope,,field
+spell_dimension_door,M,movement,Validate and apply relocation or movement modes,mechanics.teleport_fails,,field
+spell_divination,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_dominate_beast,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.advantage_if_fighting_caster_side,,field
+spell_dominate_beast,C,condition,Apply and revoke scoped conditions,mechanics.failure_condition,glossary_charmed,both
+spell_dominate_beast,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_dominate_beast,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_dominate_beast,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_dominate_beast,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_dominate_beast,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_dominate_beast,U,scaling,Compute slot or character tier changes,mechanics.duration_minutes_by_minimum_slot,spell_higher_slot_level,both
+spell_dominate_beast,V,behavior,Enforce directions and control,,spell_dominate_beast_commands,concept
+spell_fabricate,W,world,Modify objects and environment,,,inspect source
+spell_faithful_hound,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_faithful_hound,K,permission,Grant or restrict actions and capabilities,mechanics.move_action,magic_action,both
+spell_faithful_hound,M,movement,Validate and apply relocation or movement modes,mechanics.move_action mechanics.move_feet,spell_faithful_hound_attack_move,both
+spell_faithful_hound,N,sense,"Change perception, light or detection",mechanics.truesight_feet,glossary_truesight,both
+spell_faithful_hound,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_faithful_hound,T,trigger,Subscribe to events and expire per recipient,mechanics.bite_event,,field
+spell_faithful_hound,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_fire_shield,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.resistance_by_choice,damage_resistance,both
+spell_fire_shield,D,damage,Resolve typed amounts and HP loss,mechanics.damage_by_choice,damage_resistance,both
+spell_fire_shield,N,sense,"Change perception, light or detection",,spell_fire_shield_light,concept
+spell_fire_shield,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_freedom_of_movement,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_freedom_of_movement,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_freedom_of_movement,M,movement,Validate and apply relocation or movement modes,mechanics.immune_to_magical_speed_reduction mechanics.nonmagical_escape_movement_feet mechanics.swim_equals_speed,spell_freedom_of_movement spell_freedom_of_movement_escape spell_freedom_of_movement_upcast,both
+spell_freedom_of_movement,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_slot,spell_higher_slot_level,both
+spell_giant_insect,E,entity,Instantiate and control independent actors or objects,,,inspect source
+spell_giant_insect,K,permission,Grant or restrict actions and capabilities,mechanics.default_action mechanics.verbal_command_costs_caster_action,action_dodge giant_insect_statblock,both
+spell_giant_insect,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_giant_insect,U,scaling,Compute slot or character tier changes,,spell_higher_slot_level,concept
+spell_greater_invisibility,C,condition,Apply and revoke scoped conditions,mechanics.condition,glossary_invisible,both
+spell_greater_invisibility,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_guardian_of_faith,D,damage,Resolve typed amounts and HP loss,mechanics.damage_on_failure mechanics.damage_on_success mechanics.damage_type mechanics.vanishes_at_damage_total,spell_guardian_of_faith_damage,both
+spell_guardian_of_faith,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_guardian_of_faith,T,trigger,Subscribe to events and expire per recipient,mechanics.trigger_range_feet,,field
+spell_guardian_of_faith,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_hallucinatory_terrain,I,illusion,Represent apparent reality and disbelief,,spell_school_illusion,concept
+spell_hallucinatory_terrain,J,check,Resolve ability checks against thresholds,mechanics.check,,field
+spell_hallucinatory_terrain,N,sense,"Change perception, light or detection",,,inspect source
+spell_hallucinatory_terrain,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_ice_storm,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_ice_storm,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_ice_storm,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_bludgeoning_d10_per_slot mechanics.extra_cold_d6_per_slot,spell_higher_slot_level,both
+spell_ice_storm,Z,zone,Maintain area membership and terrain,mechanics.radius_feet,,field
+spell_locate_creature,N,sense,"Change perception, light or detection",mechanics.close_sighting_feet mechanics.nearest_kind_needs_close_sighting mechanics.specific_sighting_scope,,field
+spell_locate_creature,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_phantasmal_killer,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,disadvantage,concept
+spell_phantasmal_killer,D,damage,Resolve typed amounts and HP loss,mechanics.base_dice mechanics.damage_type,,field
+spell_phantasmal_killer,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_phantasmal_killer,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_phantasmal_killer,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_phantasmal_killer,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_dice_per_slot,spell_higher_slot_level,both
+spell_polymorph,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_polymorph,P,health pool,Replace temporary or adjust maximum HP,mechanics.ends_at_zero_temporary_hp,temporary_hit_points,both
+spell_polymorph,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_polymorph,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_polymorph,X,form,Replace statistics and restore prior form,mechanics.eligible_form_type mechanics.melds_into_form,,field
+spell_private_sanctum,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_private_sanctum,N,sense,"Change perception, light or detection",,glossary_darkvision,concept
+spell_private_sanctum,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.slot_side_increase_feet,spell_higher_slot_level,both
+spell_private_sanctum,Y,magic interaction,"Suppress, interrupt or invoke another spell",,,inspect source
+spell_private_sanctum,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_resilient_sphere,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_resilient_sphere,K,permission,Grant or restrict actions and capabilities,mechanics.blocks_inside_creature_damaging_outside mechanics.blocks_outside_damage mechanics.blocks_passage_both_ways mechanics.inside_action,,field
+spell_resilient_sphere,M,movement,Validate and apply relocation or movement modes,mechanics.others_can_move_globe mechanics.speed_divisor,movement_speed_source,both
+spell_resilient_sphere,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_resilient_sphere,S,save,"Bind ability, DC, exception and branch",,saving_throw,concept
+spell_secret_chest,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_secret_chest,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_secret_chest,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_secret_chest,W,world,Modify objects and environment,,,inspect source
+spell_stone_shape,W,world,Modify objects and environment,,,inspect source
+spell_stoneskin,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,damage_resistance,concept
+spell_stoneskin,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_vitriolic_sphere,D,damage,Resolve typed amounts and HP loss,mechanics.initial_dice,,field
+spell_vitriolic_sphere,S,save,"Bind ability, DC, exception and branch",,saving_throw,concept
+spell_vitriolic_sphere,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_vitriolic_sphere,U,scaling,Compute slot or character tier changes,mechanics.base_slot_level mechanics.initial_extra_dice_per_level,,field
+spell_wall_of_fire,D,damage,Resolve typed amounts and HP loss,mechanics.base_dice mechanics.damage_side_reach_ft,,field
+spell_wall_of_fire,N,sense,"Change perception, light or detection",,,inspect source
+spell_wall_of_fire,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_wall_of_fire,S,save,"Bind ability, DC, exception and branch",,saving_throw,concept
+spell_wall_of_fire,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_wall_of_fire,U,scaling,Compute slot or character tier changes,mechanics.base_slot_level,,field
+spell_wall_of_fire,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_animate_objects,D,damage,Resolve typed amounts and HP loss,mechanics.excess_damage_carries,,field
+spell_animate_objects,E,entity,Instantiate and control independent actors or objects,mechanics.requires_creatures_created_by_this_spell mechanics.requires_current_animated_creature,creature,both
+spell_animate_objects,K,permission,Grant or restrict actions and capabilities,,action_dodge bonus_action_grant statblock_animated_object,concept
+spell_animate_objects,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_animate_objects,U,scaling,Compute slot or character tier changes,mechanics.additional_dice_per_slot mechanics.base_slot,spell_higher_slot_level,both
+spell_animate_objects,X,form,Replace statistics and restore prior form,,,inspect source
+spell_antilife_shell,K,permission,Grant or restrict actions and capabilities,mechanics.allowed_methods,,field
+spell_antilife_shell,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_antilife_shell,Z,zone,Maintain area membership and terrain,mechanics.radius_feet,,field
+spell_arcane_hand,A,attack,"Bind attack, defense and hit result",mechanics.attack,attack_roll glossary_spell_attack,both
+spell_arcane_hand,C,condition,Apply and revoke scoped conditions,mechanics.condition,,field
+spell_arcane_hand,D,damage,Resolve typed amounts and HP loss,mechanics.base_d6 mechanics.base_d8,,field
+spell_arcane_hand,E,entity,Instantiate and control independent actors or objects,,creature,concept
+spell_arcane_hand,J,check,Resolve ability checks against thresholds,mechanics.escape_dc_source,,field
+spell_arcane_hand,K,permission,Grant or restrict actions and capabilities,mechanics.allowed_sizes,bonus_action_grant,both
+spell_arcane_hand,M,movement,Validate and apply relocation or movement modes,mechanics.move_feet mechanics.push_base_feet mechanics.push_per_modifier_feet,,field
+spell_arcane_hand,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_arcane_hand,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_arcane_hand,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw spell_save_dc,both
+spell_arcane_hand,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.crush_extra_d6_per_slot mechanics.fist_extra_d8_per_slot,spell_higher_slot_level,both
+spell_awaken,C,condition,Apply and revoke scoped conditions,mechanics.condition,glossary_charmed,both
+spell_awaken,F,information,Deliver messages or contextual knowledge,mechanics.languages_from_caster,,field
+spell_awaken,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_awaken,X,form,Replace statistics and restore prior form,,,inspect source
+spell_cloudkill,D,damage,Resolve typed amounts and HP loss,mechanics.base_d8,,field
+spell_cloudkill,M,movement,Validate and apply relocation or movement modes,,spell_cloudkill_movement,concept
+spell_cloudkill,N,sense,"Change perception, light or detection",mechanics.obscured,heavily_obscured,both
+spell_cloudkill,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_cloudkill,S,save,"Bind ability, DC, exception and branch",mechanics.maximum_saves_per_creature_per_turn mechanics.save,saving_throw spell_cloudkill_save,both
+spell_cloudkill,T,trigger,Subscribe to events and expire per recipient,mechanics.event mechanics.events,,field
+spell_cloudkill,U,scaling,Compute slot or character tier changes,mechanics.additional_d8_per_slot,spell_higher_slot_level,both
+spell_cloudkill,Z,zone,Maintain area membership and terrain,mechanics.radius_feet,,field
+spell_commune,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_commune_with_nature,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_cone_of_cold,D,damage,Resolve typed amounts and HP loss,mechanics.base_d8,,field
+spell_cone_of_cold,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_cone_of_cold,U,scaling,Compute slot or character tier changes,mechanics.additional_d8_per_slot mechanics.base_slot,spell_higher_slot_level,both
+spell_cone_of_cold,W,world,Modify objects and environment,,,inspect source
+spell_conjure_elemental,C,condition,Apply and revoke scoped conditions,mechanics.failure_condition mechanics.one_restrained_creature,glossary_restrained,both
+spell_conjure_elemental,D,damage,Resolve typed amounts and HP loss,mechanics.damage_by_element mechanics.failure_d8,,field
+spell_conjure_elemental,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_conjure_elemental,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw spell_conjure_elemental_repeat_save,both
+spell_conjure_elemental,T,trigger,Subscribe to events and expire per recipient,mechanics.event,,field
+spell_conjure_elemental,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d8_per_slot,spell_higher_slot_level,both
+spell_conjure_elemental,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_contact_other_plane,C,condition,Apply and revoke scoped conditions,mechanics.condition,incapacitated,both
+spell_contact_other_plane,D,damage,Resolve typed amounts and HP loss,mechanics.damage,,field
+spell_contact_other_plane,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_contact_other_plane,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_contagion,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.chosen_save_modifier_while_poisoned,,field
+spell_contagion,C,condition,Apply and revoke scoped conditions,mechanics.chosen_save_modifier_while_poisoned mechanics.condition_on_failure mechanics.damage_on_failure mechanics.on_failure,glossary_poisoned spell_contagion_condition_removal,both
+spell_contagion,D,damage,Resolve typed amounts and HP loss,mechanics.damage_on_failure,,field
+spell_contagion,R,cleanse,Remove conditions or curses selectively,,,inspect source
+spell_contagion,S,save,"Bind ability, DC, exception and branch",mechanics.chosen_save_modifier_while_poisoned mechanics.initial_save_relationship mechanics.save,saving_throw spell_contagion_repeated_saves,both
+spell_contagion,T,trigger,Subscribe to events and expire per recipient,mechanics.event,,field
+spell_creation,U,scaling,Compute slot or character tier changes,mechanics.cube_feet_per_additional_slot,spell_higher_slot_level,both
+spell_creation,W,world,Modify objects and environment,mechanics.created_material_component_fails_other_spell,,field
+spell_dispel_evil_and_good,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.modifier,,field
+spell_dispel_evil_and_good,K,permission,Grant or restrict actions and capabilities,mechanics.action,magic_action,both
+spell_dispel_evil_and_good,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_dispel_evil_and_good,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_dispel_evil_and_good,R,cleanse,Remove conditions or curses selectively,,,inspect source
+spell_dispel_evil_and_good,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_dominate_person,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.advantage_if_fighting_caster_side,,field
+spell_dominate_person,C,condition,Apply and revoke scoped conditions,mechanics.failure_condition,glossary_charmed,both
+spell_dominate_person,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_dominate_person,K,permission,Grant or restrict actions and capabilities,,spell_dominate_beast_reaction,concept
+spell_dominate_person,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_dominate_person,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_dominate_person,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_dominate_person,U,scaling,Compute slot or character tier changes,mechanics.duration_minutes_by_minimum_slot,spell_higher_slot_level,both
+spell_dominate_person,V,behavior,Enforce directions and control,,spell_dominate_beast_commands,concept
+spell_dream,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_dream,C,condition,Apply and revoke scoped conditions,mechanics.condition,incapacitated,both
+spell_dream,D,damage,Resolve typed amounts and HP loss,mechanics.damage_trigger mechanics.failed_damage,,field
+spell_dream,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_dream,H,healing,Restore HP with limits,,,inspect source
+spell_dream,I,illusion,Represent apparent reality and disbelief,,spell_school_illusion,concept
+spell_dream,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_dream,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_dream,T,trigger,Subscribe to events and expire per recipient,mechanics.damage_trigger,,field
+spell_flame_strike,D,damage,Resolve typed amounts and HP loss,mechanics.base_d6_each mechanics.damage_types,,field
+spell_flame_strike,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_flame_strike,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d6_per_slot_each,spell_higher_slot_level,both
+spell_geas,C,condition,Apply and revoke scoped conditions,mechanics.failed_condition,glossary_charmed,both
+spell_geas,D,damage,Resolve typed amounts and HP loss,mechanics.damage,spell_geas_damage,both
+spell_geas,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_geas,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_geas,U,scaling,Compute slot or character tier changes,,spell_higher_slot_level,concept
+spell_geas,V,behavior,Enforce directions and control,mechanics.certain_death_command_ends,spell_geas_command_limit,both
+spell_greater_restoration,R,cleanse,Remove conditions or curses selectively,,,inspect source
+spell_hallow,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,damage_resistance spell_hallow_extra_resistance,concept
+spell_hallow,C,condition,Apply and revoke scoped conditions,mechanics.prevents_condition_gain,glossary_charmed glossary_frightened,both
+spell_hallow,K,permission,Grant or restrict actions and capabilities,mechanics.blocks_magical_light_below_hallow_level mechanics.blocks_normal_light,spell_hallow spell_hallow_extra_courage spell_hallow_extra_darkness spell_hallow_extra_daylight spell_hallow_extra_extradimensional spell_hallow_extra_fear spell_hallow_extra_peaceful_rest spell_hallow_extra_resistance spell_hallow_extra_silence spell_hallow_extra_tongues spell_hallow_extra_vulnerability spell_hallow_ward,both
+spell_hallow,N,sense,"Change perception, light or detection",mechanics.blocks_magical_light_below_hallow_level mechanics.blocks_normal_light,spell_hallow_extra_daylight,both
+spell_hallow,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_hallow,R,cleanse,Remove conditions or curses selectively,,,inspect source
+spell_hallow,W,world,Modify objects and environment,,,inspect source
+spell_hallow,Y,magic interaction,"Suppress, interrupt or invoke another spell",,,inspect source
+spell_hallow,Z,zone,Maintain area membership and terrain,mechanics.maximum_radius_feet,,field
+spell_hold_monster,C,condition,Apply and revoke scoped conditions,mechanics.failed_condition,glossary_paralyzed,both
+spell_hold_monster,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_hold_monster,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw spell_hold_monster_save,both
+spell_hold_monster,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_hold_monster,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_targets_per_level,spell_higher_slot_level,both
+spell_insect_plague,D,damage,Resolve typed amounts and HP loss,mechanics.base_dice mechanics.damage_type,spell_insect_plague_damage,both
+spell_insect_plague,N,sense,"Change perception, light or detection",,lightly_obscured,concept
+spell_insect_plague,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_insect_plague,S,save,"Bind ability, DC, exception and branch",mechanics.maximum_saves_per_turn mechanics.save mechanics.save_triggers,saving_throw,both
+spell_insect_plague,T,trigger,Subscribe to events and expire per recipient,mechanics.save_triggers,,field
+spell_insect_plague,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_dice_per_slot,spell_higher_slot_level,both
+spell_insect_plague,Z,zone,Maintain area membership and terrain,mechanics.radius_feet,,field
+spell_legend_lore,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_mass_cure_wounds,H,healing,Restore HP with limits,,healing_cap,concept
+spell_mass_cure_wounds,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_dice_per_slot,spell_higher_slot_level,both
+spell_mislead,C,condition,Apply and revoke scoped conditions,,glossary_invisible,concept
+spell_mislead,I,illusion,Represent apparent reality and disbelief,,spell_school_illusion,concept
+spell_mislead,K,permission,Grant or restrict actions and capabilities,mechanics.move_action,magic_action,both
+spell_mislead,M,movement,Validate and apply relocation or movement modes,mechanics.move_action mechanics.speed_multiplier,,field
+spell_mislead,N,sense,"Change perception, light or detection",,,inspect source
+spell_mislead,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_modify_memory,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.advantage_if_fighting,advantage,both
+spell_modify_memory,C,condition,Apply and revoke scoped conditions,,glossary_charmed incapacitated,concept
+spell_modify_memory,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_modify_memory,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_modify_memory,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_modify_memory,T,trigger,Subscribe to events and expire per recipient,mechanics.event_age_days_by_slot mechanics.maximum_event_duration_minutes,,field
+spell_modify_memory,U,scaling,Compute slot or character tier changes,mechanics.event_age_days_by_slot,spell_higher_slot_level,both
+spell_modify_memory,V,behavior,Enforce directions and control,,,inspect source
+spell_passwall,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_passwall,W,world,Modify objects and environment,,,inspect source
+spell_planar_binding,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_planar_binding,U,scaling,Compute slot or character tier changes,mechanics.duration_days_by_slot,spell_higher_slot_level,both
+spell_planar_binding,V,behavior,Enforce directions and control,mechanics.command_scope,,field
+spell_planar_binding,Y,magic interaction,"Suppress, interrupt or invoke another spell",,,inspect source
+spell_raise_dead,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.initial_d20_penalty mechanics.penalty_improvement_per_long_rest,,field
+spell_raise_dead,H,healing,Restore HP with limits,,,inspect source
+spell_raise_dead,L,mortality,"Resolve dying, death and revival",mechanics.fails_if_undead_at_death mechanics.maximum_days_dead,glossary_dead_revival_state glossary_dead_spirit spell_raise_dead,both
+spell_raise_dead,R,cleanse,Remove conditions or curses selectively,,,inspect source
+spell_reincarnate,H,healing,Restore HP with limits,,,inspect source
+spell_reincarnate,L,mortality,"Resolve dying, death and revival",,glossary_dead_spirit,concept
+spell_reincarnate,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_reincarnate,X,form,Replace statistics and restore prior form,,,inspect source
+spell_scrying,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,spell_scrying_modifiers,concept
+spell_scrying,N,sense,"Change perception, light or detection",mechanics.location_prior_sighting_required,,field
+spell_scrying,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_scrying,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_seeming,I,illusion,Represent apparent reality and disbelief,,spell_school_illusion,concept
+spell_seeming,J,check,Resolve ability checks against thresholds,,,inspect source
+spell_seeming,S,save,"Bind ability, DC, exception and branch",,saving_throw,concept
+spell_seeming,X,form,Replace statistics and restore prior form,,,inspect source
+spell_summon_dragon,E,entity,Instantiate and control independent actors or objects,,draconic_spirit_summon_dragon spell_summon_dragon,concept
+spell_summon_dragon,K,permission,Grant or restrict actions and capabilities,mechanics.command_requires_action mechanics.default_action,action_dodge,both
+spell_summon_dragon,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_summon_dragon,U,scaling,Compute slot or character tier changes,,,inspect source
+spell_telekinesis,C,condition,Apply and revoke scoped conditions,mechanics.failure_condition,glossary_restrained,both
+spell_telekinesis,K,permission,Grant or restrict actions and capabilities,,magic_action,concept
+spell_telekinesis,M,movement,Validate and apply relocation or movement modes,mechanics.maximum_move_feet,,field
+spell_telekinesis,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_telekinesis,S,save,"Bind ability, DC, exception and branch",mechanics.bearer_save_ability mechanics.save_ability mechanics.suspension_renewal_requires_failed_save,saving_throw,both
+spell_telekinesis,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_telepathic_bond,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_teleportation_circle,M,movement,Validate and apply relocation or movement modes,,spell_teleportation_circle spell_teleportation_circle_permanent spell_teleportation_circle_sigils,concept
+spell_teleportation_circle,W,world,Modify objects and environment,,,inspect source
+spell_teleportation_circle,Z,zone,Maintain area membership and terrain,mechanics.arrival_radius_feet,,field
+spell_tree_stride,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_tree_stride,M,movement,Validate and apply relocation or movement modes,,movement_budget,concept
+spell_tree_stride,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_tree_stride,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_wall_of_force,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_wall_of_force,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_wall_of_force,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_wall_of_force,Y,magic interaction,"Suppress, interrupt or invoke another spell",mechanics.immune_to_dispel_magic,spell_dispel_magic,both
+spell_wall_of_force,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_wall_of_stone,K,permission,Grant or restrict actions and capabilities,,glossary_reaction,concept
+spell_wall_of_stone,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_wall_of_stone,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_wall_of_stone,S,save,"Bind ability, DC, exception and branch",,saving_throw,concept
+spell_wall_of_stone,W,world,Modify objects and environment,,,inspect source
+spell_wall_of_stone,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_blade_barrier,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_blade_barrier,D,damage,Resolve typed amounts and HP loss,mechanics.failed_damage,,field
+spell_blade_barrier,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_blade_barrier,S,save,"Bind ability, DC, exception and branch",mechanics.maximum_saves_per_creature_per_turn mechanics.save,saving_throw spell_blade_barrier_save,both
+spell_blade_barrier,T,trigger,Subscribe to events and expire per recipient,mechanics.events,,field
+spell_blade_barrier,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_chain_lightning,D,damage,Resolve typed amounts and HP loss,,spell_chain_lightning_damage,concept
+spell_chain_lightning,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_chain_lightning,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_secondary_per_slot,spell_higher_slot_level,both
+spell_circle_of_death,D,damage,Resolve typed amounts and HP loss,mechanics.base_d8 mechanics.damage_type,,field
+spell_circle_of_death,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_circle_of_death,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d8_per_slot,spell_higher_slot_level,both
+spell_conjure_fey,A,attack,"Bind attack, defense and hit result",mechanics.attack,glossary_spell_attack,both
+spell_conjure_fey,C,condition,Apply and revoke scoped conditions,mechanics.condition,glossary_frightened,both
+spell_conjure_fey,D,damage,Resolve typed amounts and HP loss,mechanics.base_d12 mechanics.damage_type,,field
+spell_conjure_fey,K,permission,Grant or restrict actions and capabilities,,spell_conjure_fey_bonus_action,concept
+spell_conjure_fey,M,movement,Validate and apply relocation or movement modes,mechanics.teleport_from_current_feet,,field
+spell_conjure_fey,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_conjure_fey,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d12_per_slot,spell_higher_slot_level,both
+spell_contingency,T,trigger,Subscribe to events and expire per recipient,mechanics.requires_consent_at_trigger mechanics.trigger_defined_at_setup,spell_contingency_trigger,both
+spell_contingency,Y,magic interaction,"Suppress, interrupt or invoke another spell",mechanics.maximum_spell_level,,field
+spell_create_undead,E,entity,Instantiate and control independent actors or objects,,,inspect source
+spell_create_undead,K,permission,Grant or restrict actions and capabilities,mechanics.no_order_action,action_dodge bonus_action_grant,both
+spell_create_undead,U,scaling,Compute slot or character tier changes,mechanics.options_by_slot,,field
+spell_create_undead,V,behavior,Enforce directions and control,mechanics.control_hours mechanics.needs_same_command_for_group mechanics.requires_created_and_controlled mechanics.requires_current_control_for_renewal,spell_create_undead_command spell_create_undead_control,both
+spell_disintegrate,D,damage,Resolve typed amounts and HP loss,mechanics.damage_type mechanics.failed_damage_d6 mechanics.flat_damage,,field
+spell_disintegrate,L,mortality,"Resolve dying, death and revival",,,inspect source
+spell_disintegrate,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_disintegrate,U,scaling,Compute slot or character tier changes,mechanics.additional_d6_per_slot,spell_higher_slot_level,both
+spell_disintegrate,W,world,Modify objects and environment,,spell_disintegrate_object,concept
+spell_eyebite,C,condition,Apply and revoke scoped conditions,mechanics.condition,glossary_frightened glossary_poisoned unconscious,both
+spell_eyebite,K,permission,Grant or restrict actions and capabilities,mechanics.action mechanics.other_creature_shake_action_wakes mechanics.prior_success_blocks_retarget mechanics.repeat_action,action_dash action_general magic_action,both
+spell_eyebite,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_eyebite,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_eyebite,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_eyebite,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_eyebite,V,behavior,Enforce directions and control,,,inspect source
+spell_find_the_path,N,sense,"Change perception, light or detection",,,inspect source
+spell_find_the_path,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_flesh_to_stone,C,condition,Apply and revoke scoped conditions,mechanics.condition mechanics.failure_condition,glossary_restrained,both
+spell_flesh_to_stone,Q,concentration,Track holder and interrupt dependents,,concentration concentration_lifecycle,concept
+spell_flesh_to_stone,S,save,"Bind ability, DC, exception and branch",mechanics.save mechanics.save_event,saving_throw,both
+spell_flesh_to_stone,T,trigger,Subscribe to events and expire per recipient,mechanics.save_event,,field
+spell_forbiddance,D,damage,Resolve typed amounts and HP loss,mechanics.damage_d10 mechanics.later_damage_exemption_duration mechanics.possible_damage_types,spell_forbiddance_damage,both
+spell_forbiddance,T,trigger,Subscribe to events and expire per recipient,mechanics.events mechanics.password_trigger,,field
+spell_forbiddance,Y,magic interaction,"Suppress, interrupt or invoke another spell",,,inspect source
+spell_forbiddance,Z,zone,Maintain area membership and terrain,mechanics.maximum_area_sq_feet mechanics.required_same_area_daily_casts,,field
+spell_freezing_sphere,C,condition,Apply and revoke scoped conditions,mechanics.surface_swimmer_condition,glossary_restrained,both
+spell_freezing_sphere,D,damage,Resolve typed amounts and HP loss,mechanics.base_d6,,field
+spell_freezing_sphere,J,check,Resolve ability checks against thresholds,mechanics.escape_check mechanics.escape_dc_source,,field
+spell_freezing_sphere,K,permission,Grant or restrict actions and capabilities,mechanics.escape_requires_action,action_general fraction_round_down,both
+spell_freezing_sphere,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw spell_save_dc,both
+spell_freezing_sphere,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_freezing_sphere,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d6_per_slot,spell_higher_slot_level,both
+spell_freezing_sphere,W,world,Modify objects and environment,,,inspect source
+spell_globe_of_invulnerability,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_globe_of_invulnerability,U,scaling,Compute slot or character tier changes,mechanics.additional_spell_levels_blocked_per_slot mechanics.base_slot,spell_higher_slot_level,both
+spell_globe_of_invulnerability,Y,magic interaction,"Suppress, interrupt or invoke another spell",mechanics.additional_spell_levels_blocked_per_slot mechanics.base_block_through_spell_level,,field
+spell_globe_of_invulnerability,Z,zone,Maintain area membership and terrain,mechanics.radius_feet,,field
+spell_guards_and_wards,I,illusion,Represent apparent reality and disbelief,,,inspect source
+spell_guards_and_wards,N,sense,"Change perception, light or detection",,heavily_obscured spell_dancing_lights,concept
+spell_guards_and_wards,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_guards_and_wards,W,world,Modify objects and environment,,,inspect source
+spell_guards_and_wards,Y,magic interaction,"Suppress, interrupt or invoke another spell",mechanics.direct_dispel_works,spell_dispel_magic spell_guards_and_wards_dispel,both
+spell_guards_and_wards,Z,zone,Maintain area membership and terrain,mechanics.maximum_area_sq_ft mechanics.same_area_daily_casts,,field
+spell_harm,D,damage,Resolve typed amounts and HP loss,mechanics.damage_d6 mechanics.damage_type,,field
+spell_harm,P,health pool,Replace temporary or adjust maximum HP,,maximum_hp,concept
+spell_harm,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_heal,H,healing,Restore HP with limits,mechanics.base_healing mechanics.extra_healing_per_slot,healing_cap spell_heal,both
+spell_heal,R,cleanse,Remove conditions or curses selectively,,,inspect source
+spell_heal,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_healing_per_slot,spell_higher_slot_level,both
+spell_heroes_feast,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.resistance,damage_resistance,both
+spell_heroes_feast,P,health pool,Replace temporary or adjust maximum HP,,maximum_hp,concept
+spell_instant_summons,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_instant_summons,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_instant_summons,W,world,Modify objects and environment,,,inspect source
+spell_irresistible_dance,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,advantage disadvantage,concept
+spell_irresistible_dance,C,condition,Apply and revoke scoped conditions,mechanics.condition mechanics.extra_effects_require_charmed_by_spell,condition_immunity glossary_charmed,both
+spell_irresistible_dance,K,permission,Grant or restrict actions and capabilities,mechanics.repeat_requires_action,action_general,both
+spell_irresistible_dance,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_irresistible_dance,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_irresistible_dance,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_magic_jar,C,condition,Apply and revoke scoped conditions,,incapacitated,concept
+spell_magic_jar,K,permission,Grant or restrict actions and capabilities,mechanics.action,magic_action,both
+spell_magic_jar,L,mortality,"Resolve dying, death and revival",mechanics.host_death_dc mechanics.host_death_save,,field
+spell_magic_jar,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_magic_jar,S,save,"Bind ability, DC, exception and branch",mechanics.host_death_save mechanics.save,saving_throw,both
+spell_magic_jar,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_magic_jar,X,form,Replace statistics and restore prior form,,,inspect source
+spell_mass_suggestion,C,condition,Apply and revoke scoped conditions,mechanics.failed_condition,glossary_charmed,both
+spell_mass_suggestion,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_mass_suggestion,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_mass_suggestion,U,scaling,Compute slot or character tier changes,mechanics.days_by_slot,spell_higher_slot_level,both
+spell_mass_suggestion,V,behavior,Enforce directions and control,,,inspect source
+spell_move_earth,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_move_earth,W,world,Modify objects and environment,,,inspect source
+spell_move_earth,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_planar_ally,E,entity,Instantiate and control independent actors or objects,,,inspect source
+spell_planar_ally,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_programmed_illusion,I,illusion,Represent apparent reality and disbelief,,spell_programmed_illusion spell_school_illusion,concept
+spell_programmed_illusion,J,check,Resolve ability checks against thresholds,,,inspect source
+spell_programmed_illusion,N,sense,"Change perception, light or detection",,,inspect source
+spell_programmed_illusion,T,trigger,Subscribe to events and expire per recipient,mechanics.cannot_retrigger_during_performance mechanics.trigger_distance_feet mechanics.trigger_modalities,,field
+spell_sunbeam,C,condition,Apply and revoke scoped conditions,mechanics.condition_ends mechanics.failure_condition,blinded,both
+spell_sunbeam,D,damage,Resolve typed amounts and HP loss,mechanics.damage_dice,,field
+spell_sunbeam,K,permission,Grant or restrict actions and capabilities,mechanics.repeat_action,fraction_round_down magic_action,both
+spell_sunbeam,N,sense,"Change perception, light or detection",,bright_light dim_light,concept
+spell_sunbeam,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_sunbeam,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_sunbeam,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_sunbeam,Y,magic interaction,"Suppress, interrupt or invoke another spell",,,inspect source
+spell_transport_via_plants,M,movement,Validate and apply relocation or movement modes,,movement_budget,concept
+spell_transport_via_plants,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_true_seeing,N,sense,"Change perception, light or detection",,glossary_truesight,concept
+spell_wall_of_ice,D,damage,Resolve typed amounts and HP loss,mechanics.base_dice,damage_type_immunity damage_vulnerability,both
+spell_wall_of_ice,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_wall_of_ice,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_wall_of_ice,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_wall_of_ice,U,scaling,Compute slot or character tier changes,mechanics.air_extra_dice_per_level mechanics.appearance_extra_dice_per_level mechanics.base_slot_level,spell_higher_slot_level,both
+spell_wall_of_ice,W,world,Modify objects and environment,,,inspect source
+spell_wall_of_ice,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_wall_of_thorns,D,damage,Resolve typed amounts and HP loss,mechanics.base_dice mechanics.damage_divisor_on_success,,field
+spell_wall_of_thorns,N,sense,"Change perception, light or detection",,,inspect source
+spell_wall_of_thorns,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_wall_of_thorns,S,save,"Bind ability, DC, exception and branch",,saving_throw,concept
+spell_wall_of_thorns,T,trigger,Subscribe to events and expire per recipient,mechanics.movement_triggers,,field
+spell_wall_of_thorns,U,scaling,Compute slot or character tier changes,mechanics.base_slot_level,,field
+spell_wall_of_thorns,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_wind_walk,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,damage_resistance,concept
+spell_wind_walk,C,condition,Apply and revoke scoped conditions,,condition_immunity prone,concept
+spell_wind_walk,K,permission,Grant or restrict actions and capabilities,,action_dash magic_action,concept
+spell_wind_walk,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_wind_walk,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_wind_walk,X,form,Replace statistics and restore prior form,,,inspect source
+spell_word_of_recall,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_arcane_sword,A,attack,"Bind attack, defense and hit result",mechanics.attack mechanics.attack_distance_feet,attack_roll glossary_spell_attack,both
+spell_arcane_sword,D,damage,Resolve typed amounts and HP loss,mechanics.damage_d12,,field
+spell_arcane_sword,K,permission,Grant or restrict actions and capabilities,,bonus_action_grant,concept
+spell_arcane_sword,M,movement,Validate and apply relocation or movement modes,mechanics.move_feet,,field
+spell_arcane_sword,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_conjure_celestial,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_conjure_celestial,H,healing,Restore HP with limits,mechanics.healing_adds_ability_modifier mechanics.healing_d12,,field
+spell_conjure_celestial,M,movement,Validate and apply relocation or movement modes,mechanics.moves_with_caster_on_turn_up_to_feet,spell_conjure_celestial_movement,both
+spell_conjure_celestial,N,sense,"Change perception, light or detection",mechanics.bright_light,spell_conjure_celestial_lights,both
+spell_conjure_celestial,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_conjure_celestial,S,save,"Bind ability, DC, exception and branch",mechanics.searing_save,saving_throw,both
+spell_conjure_celestial,T,trigger,Subscribe to events and expire per recipient,mechanics.triggers,spell_conjure_celestial_trigger,both
+spell_conjure_celestial,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.extra_d12_per_slot,spell_higher_slot_level,both
+spell_conjure_celestial,Z,zone,Maintain area membership and terrain,mechanics.radius_feet,,field
+spell_delayed_blast_fireball,D,damage,Resolve typed amounts and HP loss,mechanics.base_d6 mechanics.per_slot_above_base_d6,,field
+spell_delayed_blast_fireball,K,permission,Grant or restrict actions and capabilities,,fraction_round_down,concept
+spell_delayed_blast_fireball,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_delayed_blast_fireball,S,save,"Bind ability, DC, exception and branch",mechanics.failed_save_ends_spell mechanics.save mechanics.throw_requires_successful_touch_save,saving_throw,both
+spell_delayed_blast_fireball,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_delayed_blast_fireball,U,scaling,Compute slot or character tier changes,mechanics.per_slot_above_base_d6,spell_higher_slot_level,both
+spell_delayed_blast_fireball,W,world,Modify objects and environment,,,inspect source
+spell_divine_word,C,condition,Apply and revoke scoped conditions,,blinded,concept
+spell_divine_word,L,mortality,"Resolve dying, death and revival",,,inspect source
+spell_divine_word,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_divine_word,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_etherealness,D,damage,Resolve typed amounts and HP loss,mechanics.force_damage_per_foot_shunted,,field
+spell_etherealness,K,permission,Grant or restrict actions and capabilities,,spell_etherealness_interaction,concept
+spell_etherealness,M,movement,Validate and apply relocation or movement modes,mechanics.vertical_movement_cost_per_foot,,field
+spell_etherealness,N,sense,"Change perception, light or detection",mechanics.original_plane_sight_feet,,field
+spell_etherealness,U,scaling,Compute slot or character tier changes,mechanics.base_slot mechanics.targets_per_slot_above_base,spell_higher_slot_level,both
+spell_finger_of_death,D,damage,Resolve typed amounts and HP loss,mechanics.damage_d8 mechanics.damage_type mechanics.flat_damage,,field
+spell_finger_of_death,E,entity,Instantiate and control independent actors or objects,,,inspect source
+spell_finger_of_death,L,mortality,"Resolve dying, death and revival",,spell_finger_of_death,concept
+spell_finger_of_death,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_finger_of_death,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_finger_of_death,V,behavior,Enforce directions and control,,,inspect source
+spell_fire_storm,D,damage,Resolve typed amounts and HP loss,mechanics.damage_type,,field
+spell_fire_storm,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_fire_storm,W,world,Modify objects and environment,,,inspect source
+spell_forcecage,K,permission,Grant or restrict actions and capabilities,mechanics.blocks_ethereal_travel mechanics.box_blocks_matter mechanics.box_blocks_spells_into_or_out,,field
+spell_forcecage,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_forcecage,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_forcecage,S,save,"Bind ability, DC, exception and branch",mechanics.exit_save,saving_throw,both
+spell_forcecage,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_magnificent_mansion,E,entity,Instantiate and control independent actors or objects,,,inspect source
+spell_magnificent_mansion,W,world,Modify objects and environment,mechanics.removed_created_object,,field
+spell_magnificent_mansion,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_mirage_arcane,I,illusion,Represent apparent reality and disbelief,,spell_school_illusion,concept
+spell_mirage_arcane,N,sense,"Change perception, light or detection",mechanics.truesight_preserves_physical_interaction mechanics.truesight_reveals_true_terrain,glossary_truesight,both
+spell_mirage_arcane,W,world,Modify objects and environment,,,inspect source
+spell_mirage_arcane,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_plane_shift,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_prismatic_spray,C,condition,Apply and revoke scoped conditions,mechanics.condition_on_initial_failure,blinded glossary_restrained,both
+spell_prismatic_spray,D,damage,Resolve typed amounts and HP loss,mechanics.damage_by_color,,field
+spell_prismatic_spray,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_prismatic_spray,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_prismatic_spray,S,save,"Bind ability, DC, exception and branch",mechanics.delayed_save,saving_throw,both
+spell_prismatic_spray,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_project_image,I,illusion,Represent apparent reality and disbelief,,spell_project_image spell_project_image_discovery spell_school_illusion,concept
+spell_project_image,J,check,Resolve ability checks against thresholds,,,inspect source
+spell_project_image,K,permission,Grant or restrict actions and capabilities,mechanics.maximum_feet_per_action mechanics.move_action,action_study magic_action,both
+spell_project_image,M,movement,Validate and apply relocation or movement modes,mechanics.move_action,,field
+spell_project_image,N,sense,"Change perception, light or detection",mechanics.requires_prior_sighting,,field
+spell_project_image,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_regenerate,H,healing,Restore HP with limits,,healing_cap,concept
+spell_regenerate,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_regenerate,W,world,Modify objects and environment,,,inspect source
+spell_resurrection,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.initial_d20_penalty,disadvantage,both
+spell_resurrection,H,healing,Restore HP with limits,,,inspect source
+spell_resurrection,L,mortality,"Resolve dying, death and revival",mechanics.minimum_days_dead,glossary_dead_revival_state glossary_dead_spirit,both
+spell_resurrection,R,cleanse,Remove conditions or curses selectively,,,inspect source
+spell_reverse_gravity,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_reverse_gravity,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_reverse_gravity,S,save,"Bind ability, DC, exception and branch",mechanics.grab_save_ability,saving_throw,both
+spell_reverse_gravity,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_sequester,C,condition,Apply and revoke scoped conditions,mechanics.condition_distance_miles,glossary_invisible unconscious,both
+spell_sequester,N,sense,"Change perception, light or detection",,,inspect source
+spell_sequester,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_simulacrum,E,entity,Instantiate and control independent actors or objects,,,inspect source
+spell_simulacrum,K,permission,Grant or restrict actions and capabilities,,fraction_round_down,concept
+spell_simulacrum,V,behavior,Enforce directions and control,,,inspect source
+spell_simulacrum,X,form,Replace statistics and restore prior form,,,inspect source
+spell_symbol,C,condition,Apply and revoke scoped conditions,mechanics.condition mechanics.condition_minutes,glossary_frightened incapacitated unconscious,both
+spell_symbol,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_symbol,J,check,Resolve ability checks against thresholds,,,inspect source
+spell_symbol,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_symbol,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_symbol,T,trigger,Subscribe to events and expire per recipient,mechanics.maximum_target_events_per_turn mechanics.qualifying_events mechanics.wake_events,,field
+spell_symbol,V,behavior,Enforce directions and control,,,inspect source
+spell_symbol,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_teleport,D,damage,Resolve typed amounts and HP loss,mechanics.damage_dice mechanics.damage_type,,field
+spell_teleport,M,movement,Validate and apply relocation or movement modes,,glossary_teleport_destination glossary_teleport_equipment glossary_teleport_movement spell_teleport spell_teleport_familiarity spell_teleport_mishap spell_teleport_off_target spell_teleport_on_target spell_teleport_outcome_table spell_teleport_similar,concept
+spell_teleport,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_animal_shapes,K,permission,Grant or restrict actions and capabilities,mechanics.reform_action,bonus_action_grant magic_action,both
+spell_animal_shapes,P,health pool,Replace temporary or adjust maximum HP,mechanics.first_form_hp_as_temporary_hp mechanics.reform_grants_new_temporary_hp mechanics.temporary_hp_lost_at_spell_end,temporary_hit_points,both
+spell_animal_shapes,X,form,Replace statistics and restore prior form,mechanics.first_form_hp_as_temporary_hp mechanics.form_sizes mechanics.form_type mechanics.reform_action mechanics.reform_grants_new_temporary_hp mechanics.reform_on_later_caster_turn mechanics.reform_requires_prior_target mechanics.voluntary_end_ends_own_form,spell_animal_shapes,both
+spell_antimagic_field,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_antimagic_field,Y,magic interaction,"Suppress, interrupt or invoke another spell",mechanics.dispel_magic_affects_aura,spell_dispel_magic,both
+spell_antimagic_field,Z,zone,Maintain area membership and terrain,mechanics.radius_feet,,field
+spell_antipathy_sympathy,C,condition,Apply and revoke scoped conditions,mechanics.condition mechanics.requires_target_dealing_damage_to_charmed,glossary_charmed glossary_frightened,both
+spell_antipathy_sympathy,M,movement,Validate and apply relocation or movement modes,mechanics.movement,,field
+spell_antipathy_sympathy,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_antipathy_sympathy,T,trigger,Subscribe to events and expire per recipient,mechanics.trigger_distance_feet mechanics.trigger_requires_entry,,field
+spell_antipathy_sympathy,V,behavior,Enforce directions and control,,,inspect source
+spell_befuddlement,D,damage,Resolve typed amounts and HP loss,mechanics.damage_d12 mechanics.damage_divisor,,field
+spell_befuddlement,K,permission,Grant or restrict actions and capabilities,mechanics.blocks,fraction_round_down magic_action,both
+spell_befuddlement,S,save,"Bind ability, DC, exception and branch",mechanics.save,,field
+spell_befuddlement,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_clone,L,mortality,"Resolve dying, death and revival",,,inspect source
+spell_clone,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_clone,X,form,Replace statistics and restore prior form,,,inspect source
+spell_control_weather,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_control_weather,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_control_weather,W,world,Modify objects and environment,,,inspect source
+spell_control_weather,Z,zone,Maintain area membership and terrain,mechanics.radius_miles,,field
+spell_demiplane,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_demiplane,W,world,Modify objects and environment,mechanics.can_create mechanics.objects_remain,,field
+spell_demiplane,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_dominate_monster,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.advantage_if_fighting_caster_side,,field
+spell_dominate_monster,C,condition,Apply and revoke scoped conditions,mechanics.failure_condition,glossary_charmed,both
+spell_dominate_monster,F,information,Deliver messages or contextual knowledge,,,inspect source
+spell_dominate_monster,K,permission,Grant or restrict actions and capabilities,,spell_dominate_beast_reaction,concept
+spell_dominate_monster,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_dominate_monster,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_dominate_monster,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_dominate_monster,U,scaling,Compute slot or character tier changes,mechanics.duration_minutes_by_minimum_slot,spell_higher_slot_level,both
+spell_dominate_monster,V,behavior,Enforce directions and control,,spell_dominate_beast_commands,concept
+spell_earthquake,C,condition,Apply and revoke scoped conditions,mechanics.breaks_concentration_on_failure mechanics.failed_condition,prone,both
+spell_earthquake,D,damage,Resolve typed amounts and HP loss,mechanics.damage mechanics.damage_type,,field
+spell_earthquake,J,check,Resolve ability checks against thresholds,mechanics.escape_check mechanics.escape_dc,,field
+spell_earthquake,Q,concentration,Track holder and interrupt dependents,mechanics.breaks_concentration_on_failure,concentration,both
+spell_earthquake,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw spell_earthquake_ground_save,both
+spell_earthquake,T,trigger,Subscribe to events and expire per recipient,mechanics.events,,field
+spell_earthquake,W,world,Modify objects and environment,,,inspect source
+spell_earthquake,Z,zone,Maintain area membership and terrain,mechanics.radius_feet,,field
+spell_glibness,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_glibness,Y,magic interaction,"Suppress, interrupt or invoke another spell",,,inspect source
+spell_holy_aura,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,advantage disadvantage,concept
+spell_holy_aura,C,condition,Apply and revoke scoped conditions,mechanics.blind_condition,blinded,both
+spell_holy_aura,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_holy_aura,S,save,"Bind ability, DC, exception and branch",mechanics.beneficiary_saves mechanics.blind_save,saving_throw,both
+spell_holy_aura,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_incendiary_cloud,D,damage,Resolve typed amounts and HP loss,mechanics.damage_type,spell_incendiary_cloud_damage,both
+spell_incendiary_cloud,M,movement,Validate and apply relocation or movement modes,,spell_incendiary_cloud_movement,concept
+spell_incendiary_cloud,N,sense,"Change perception, light or detection",,heavily_obscured,concept
+spell_incendiary_cloud,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_incendiary_cloud,S,save,"Bind ability, DC, exception and branch",mechanics.maximum_saves_per_turn mechanics.save,saving_throw,both
+spell_incendiary_cloud,T,trigger,Subscribe to events and expire per recipient,mechanics.event mechanics.triggers,,field
+spell_incendiary_cloud,Z,zone,Maintain area membership and terrain,mechanics.radius_feet,,field
+spell_maze,J,check,Resolve ability checks against thresholds,mechanics.check,,field
+spell_maze,K,permission,Grant or restrict actions and capabilities,mechanics.action,action_study,both
+spell_maze,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_maze,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_mind_blank,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_mind_blank,Y,magic interaction,"Suppress, interrupt or invoke another spell",,,inspect source
+spell_power_word_stun,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,,inspect source
+spell_power_word_stun,C,condition,Apply and revoke scoped conditions,,condition_immunity,concept
+spell_power_word_stun,S,save,"Bind ability, DC, exception and branch",mechanics.stun_repeat_save mechanics.stun_save_timing,saving_throw,both
+spell_power_word_stun,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_sunburst,C,condition,Apply and revoke scoped conditions,mechanics.condition_minutes mechanics.failure_condition,blinded,both
+spell_sunburst,D,damage,Resolve typed amounts and HP loss,mechanics.damage_dice,,field
+spell_sunburst,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_sunburst,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_sunburst,Y,magic interaction,"Suppress, interrupt or invoke another spell",,,inspect source
+spell_tsunami,D,damage,Resolve typed amounts and HP loss,mechanics.damage_dice mechanics.damage_events_per_round mechanics.largest_damage_target mechanics.later_damage_dice_loss,,field
+spell_tsunami,J,check,Resolve ability checks against thresholds,,,inspect source
+spell_tsunami,M,movement,Validate and apply relocation or movement modes,mechanics.self_movement_requires_successful_athletics,,field
+spell_tsunami,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_tsunami,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_tsunami,T,trigger,Subscribe to events and expire per recipient,mechanics.damage_events_per_round,,field
+spell_tsunami,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_astral_projection,C,condition,Apply and revoke scoped conditions,mechanics.body_condition,unconscious,both
+spell_astral_projection,L,mortality,"Resolve dying, death and revival",,,inspect source
+spell_astral_projection,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_astral_projection,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_astral_projection,X,form,Replace statistics and restore prior form,,spell_astral_projection_form,concept
+spell_foresight,B,modifier,"Resolve bonuses, penalties, resistance and overrides",mechanics.incoming_attack_modifier mechanics.target_d20_test_modifier,advantage disadvantage,both
+spell_gate,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_gate,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_gate,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_imprisonment,C,condition,Apply and revoke scoped conditions,mechanics.condition,glossary_restrained unconscious,both
+spell_imprisonment,K,permission,Grant or restrict actions and capabilities,mechanics.blocks_planar_travel mechanics.trigger_requires_observable_action,,field
+spell_imprisonment,M,movement,Validate and apply relocation or movement modes,mechanics.can_be_moved,,field
+spell_imprisonment,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_imprisonment,S,save,"Bind ability, DC, exception and branch",mechanics.save,saving_throw,both
+spell_imprisonment,T,trigger,Subscribe to events and expire per recipient,mechanics.trigger_likelihood_window_years mechanics.trigger_requires_gm_approval mechanics.trigger_requires_observable_action,,field
+spell_imprisonment,Y,magic interaction,"Suppress, interrupt or invoke another spell",mechanics.dispel_slot mechanics.dispel_targets,spell_dispel_magic spell_dispel_magic_upcast,both
+spell_mass_heal,H,healing,Restore HP with limits,,healing_cap spell_mass_heal,concept
+spell_mass_heal,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_mass_heal,R,cleanse,Remove conditions or curses selectively,mechanics.removed_conditions,,field
+spell_meteor_swarm,D,damage,Resolve typed amounts and HP loss,mechanics.failure_damage,,field
+spell_meteor_swarm,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_meteor_swarm,W,world,Modify objects and environment,mechanics.flammable_object_burns mechanics.object_requirements,,field
+spell_power_word_heal,H,healing,Restore HP with limits,,spell_power_word_heal,concept
+spell_power_word_heal,K,permission,Grant or restrict actions and capabilities,mechanics.prone_stand_action,glossary_reaction,both
+spell_power_word_heal,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_power_word_heal,R,cleanse,Remove conditions or curses selectively,,,inspect source
+spell_power_word_kill,D,damage,Resolve typed amounts and HP loss,mechanics.damage_dice mechanics.damage_type,,field
+spell_power_word_kill,L,mortality,"Resolve dying, death and revival",mechanics.death_hp_threshold,,field
+spell_prismatic_wall,C,condition,Apply and revoke scoped conditions,mechanics.blinded_minutes mechanics.failed_save_condition,blinded glossary_restrained,both
+spell_prismatic_wall,D,damage,Resolve typed amounts and HP loss,,,inspect source
+spell_prismatic_wall,M,movement,Validate and apply relocation or movement modes,,,inspect source
+spell_prismatic_wall,S,save,"Bind ability, DC, exception and branch",mechanics.delayed_save mechanics.failed_save_condition mechanics.proximity_save mechanics.save_per_layer,saving_throw,both
+spell_prismatic_wall,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_prismatic_wall,Y,magic interaction,"Suppress, interrupt or invoke another spell",,spell_dispel_magic,concept
+spell_prismatic_wall,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_shapechange,K,permission,Grant or restrict actions and capabilities,mechanics.later_change_action,magic_action,both
+spell_shapechange,P,health pool,Replace temporary or adjust maximum HP,,temporary_hit_points,concept
+spell_shapechange,Q,concentration,Track holder and interrupt dependents,mechanics.requires_concentration,concentration,both
+spell_shapechange,T,trigger,Subscribe to events and expire per recipient,mechanics.grant_event,,field
+spell_shapechange,X,form,Replace statistics and restore prior form,mechanics.later_change_requires_different_form mechanics.new_form_cr_at_most_caster_level_or_cr,spell_shapechange,both
+spell_storm_of_vengeance,C,condition,Apply and revoke scoped conditions,mechanics.failure_condition,,field
+spell_storm_of_vengeance,D,damage,Resolve typed amounts and HP loss,mechanics.damage_type,,field
+spell_storm_of_vengeance,N,sense,"Change perception, light or detection",,glossary_heavily_obscured,concept
+spell_storm_of_vengeance,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_storm_of_vengeance,S,save,"Bind ability, DC, exception and branch",mechanics.save_ability,saving_throw,both
+spell_storm_of_vengeance,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_storm_of_vengeance,Z,zone,Maintain area membership and terrain,,,inspect source
+spell_time_stop,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_time_stop,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_time_stop,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_true_polymorph,E,entity,Instantiate and control independent actors or objects,,spell_true_polymorph_creature_to_creature spell_true_polymorph_creature_to_object spell_true_polymorph_object_to_creature,concept
+spell_true_polymorph,K,permission,Grant or restrict actions and capabilities,,,inspect source
+spell_true_polymorph,P,health pool,Replace temporary or adjust maximum HP,mechanics.temporary_hp_source mechanics.temporary_hp_vanish_on_end,temporary_hit_points,both
+spell_true_polymorph,Q,concentration,Track holder and interrupt dependents,mechanics.duration_after_full_concentration,concentration glossary_concentration_duration,both
+spell_true_polymorph,S,save,"Bind ability, DC, exception and branch",mechanics.unwilling_save,saving_throw,both
+spell_true_polymorph,X,form,Replace statistics and restore prior form,mechanics.gear_transforms mechanics.new_form_must_differ,,field
+spell_true_resurrection,H,healing,Restore HP with limits,,,inspect source
+spell_true_resurrection,L,mortality,"Resolve dying, death and revival",mechanics.max_years_dead,,field
+spell_true_resurrection,R,cleanse,Remove conditions or curses selectively,,,inspect source
+spell_true_resurrection,W,world,Modify objects and environment,,,inspect source
+spell_weird,C,condition,Apply and revoke scoped conditions,,glossary_frightened,concept
+spell_weird,D,damage,Resolve typed amounts and HP loss,mechanics.initial_damage_dice mechanics.success_damage_divisor,,field
+spell_weird,Q,concentration,Track holder and interrupt dependents,,concentration,concept
+spell_weird,S,save,"Bind ability, DC, exception and branch",,saving_throw,concept
+spell_weird,T,trigger,Subscribe to events and expire per recipient,,,inspect source
+spell_wish,B,modifier,"Resolve bonuses, penalties, resistance and overrides",,advantage damage_resistance disadvantage spell_wish_resistance_immunity,concept
+spell_wish,D,damage,Resolve typed amounts and HP loss,mechanics.can_reduce_or_prevent_damage mechanics.damage_die_sides,damage_resistance,both
+spell_wish,H,healing,Restore HP with limits,,spell_wish_health,concept
+spell_wish,O,branching,"Resolve special choices, tables and allocation",,,inspect source
+spell_wish,R,cleanse,Remove conditions or curses selectively,mechanics.recovery_days_removed_for_light_activity_day,,field
+spell_wish,T,trigger,Subscribe to events and expire per recipient,mechanics.can_reduce_or_prevent_damage,,field
+spell_wish,W,world,Modify objects and environment,,spell_wish_object,concept
+spell_wish,Y,magic interaction,"Suppress, interrupt or invoke another spell",mechanics.maximum_spell_level,,field
