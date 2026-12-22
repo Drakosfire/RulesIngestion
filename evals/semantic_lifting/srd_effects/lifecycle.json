@@ -1,0 +1,28 @@
+{
+  "baseline": "SL3-fourteen-h4-native",
+  "freeze": {
+    "reference": "3764c13a7dbd59f99ac3155310779b2a437bb9600750ca03be21c1f90ab06188",
+    "native": "924adecf9fed3b79384fb1b1d570d65d4607934b1f882d12a37984d54db222cd",
+    "cases": "08dc6ae545c4ebd0cc67bbd99000fa6fabd3866cdde682dab7b3a9fbe4fe3881",
+    "protocol": "39a6da779ab096820fb89cc19685fd24b642c6c56de6a3878198e7bc284746c8",
+    "reader": "77650ed65f83f3722bf8a4965cd7bd9b6bbc38c8604edf4fa858335cf4d5cd80",
+    "baseline": "714f3d7d57d18b66caf0ccdb26857d3b4224a0e4d8f36573a9ad9770967d4ab0",
+    "initial": "bc9c9ff46d3b4315c4ca948c39ed9852f152a877be0fbc172038204a1045988d"
+  },
+  "evidence_sha256": "3764c13a7dbd59f99ac3155310779b2a437bb9600750ca03be21c1f90ab06188",
+  "question": "Do typed dependencies drive the entire reference lifecycle in Rust?",
+  "prior_work": "SL3 matched all snapshots with a two-stage Python resolver. H4 stopped at a request.",
+  "decision": "Offline bridge qualification only",
+  "mode": "comparison",
+  "success": "14/14, renamed parity, scoped causal cleanup, dependency holds, replay and frozen behavior transfer",
+  "inherit": [
+    "reference"
+  ],
+  "changes": {
+    "resolver": {
+      "to": "compiled",
+      "why": "Replace Python decision logic with reviewed graph compilation and pure Rust evaluation."
+    }
+  },
+  "repeat_reason": "Validate construction, paired controls, frozen transfer and merged replay."
+}

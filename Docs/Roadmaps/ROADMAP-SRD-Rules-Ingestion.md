@@ -42,6 +42,11 @@ One level-one profile, one instance per feature and one eligible target.
 Staged outcomes and resource mutation remain unqualified. Combat owns the
 [Rules Bridge](https://github.com/Drakosfire/DungeonMindBuddy/blob/main/Docs/Roadmaps/ROADMAP-combat.md#rules-graph-and-combat).
 
+**Active · effect lifecycle.** Extend the native reference with reviewed
+condition ownership, timing, exceptions and maintenance. Require derived
+Rust parity on 14 Sleep cases and transfer after freeze to Hideous Laughter.
+Keep the [SL3 replay](../../evals/semantic_lifting/srd_effects/README.md) as a control.
+
 ## Automatic reconstruction under Goal 3
 
 **Initial save proof passed. Held pending retrieval and Writer evidence.** Preserve saved inputs and use the same artifact
