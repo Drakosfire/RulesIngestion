@@ -18,6 +18,8 @@ Current policy note (2026-03): NextPlaid/GTE is retained as a profile-gated firs
 
 ## SRD rules ingestion
 
+[H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge) owns bridge acceptance. The studies below are evidence for that work.
+
 Start with [current decisions and retired paths](../Roadmaps/ROADMAP-SRD-Rules-Ingestion.md#current-decisions-for-rules-work).
 
 The [representation comparison](../Research/Docling-SRD/REPRESENTATIONS.md) led to the [scoped identity study](../Research/Docling-SRD/IDENTITY.md). The [addressability test](../Research/Docling-SRD/ADDRESSABILITY.md) and [role experiment](../Research/Docling-SRD/ROLES.md) both failed independent qualification. Keep dependency discovery held. The [Goal 4B hold](../Research/Docling-SRD/GOAL-4B.md) still applies to source projection.
