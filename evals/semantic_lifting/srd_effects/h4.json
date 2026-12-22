@@ -1,0 +1,28 @@
+{
+  "baseline": "de2ab44-reviewed-grants",
+  "evidence_sha256": "3764c13a7dbd59f99ac3155310779b2a437bb9600750ca03be21c1f90ab06188",
+  "freeze": {
+    "reference": "3764c13a7dbd59f99ac3155310779b2a437bb9600750ca03be21c1f90ab06188",
+    "profile": "2419589348521339c72f963e8f93b34d9de1d966efc5513ee7aad2bf46004d4f",
+    "protocol": "e5a7a7395317c09d44b50267b4424e60e19007a646156242fe891d2b6c2f6af2",
+    "mira": "8578598c43d2fb574e30b7944ba92b4382556472930b8fc4935755197175a3c1",
+    "sleep": "714f3d7d57d18b66caf0ccdb26857d3b4224a0e4d8f36573a9ad9770967d4ab0",
+    "reader": "21329c31d5132b8e39d62a910552193cacf613153f047e7c9e92a9792bb1e1d1",
+    "effects": "6cafc82d003dea292097bbcb4dbd72f461709088649645f9da43f35a9544dada"
+  },
+  "question": "Can reviewed graph relationships drive the initial decision in Rust?",
+  "prior_work": "SL3 receives outcomes. SL11 rebuilt routes. The richer grant probe chooses applicability by name. Occupancy only accepts a fixed restriction.",
+  "mode": "comparison",
+  "decision": "Offline acceptance only. No product, publication or inference.",
+  "success": "Exact four route cases and first save, negative and perturbation controls, deterministic proof, frozen regressions.",
+  "inherit": [
+    "graph"
+  ],
+  "changes": {
+    "decision": {
+      "to": "compiled",
+      "why": "Compare the graph-derived artifact and its evaluator as a single replacement decision path."
+    }
+  },
+  "repeat_reason": "Verify construction, negative controls and exact replay on unchanged evidence."
+}
