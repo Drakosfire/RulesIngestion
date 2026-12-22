@@ -1,0 +1,15 @@
+{
+  "choice": "C",
+  "files": {
+    "scripts/sl6.py": "0cddbd371a089cd943c10e83549f94f7a57db594cc99dac52f82efc5683348b4",
+    "scripts/sl6_blind.py": "510dda0821129fd6237d1d5987e2ad1f5375f564412426c5efec55c6e355f4d1",
+    "semantic_lifting/bounded.py": "4e17b8a759a7f3c893952fa8ec67359d073c296e50c3a9fbc87f78c66aca75b2",
+    "scripts/sl5_score.py": "11a5f05690136a70f4bb0d867417de742db2211a3a8a182cc4d8528fe15805e1",
+    "evals/semantic_lifting/srd_effects/bounded.json": "5beb00ffea57d780363ccbc6f8a58e88f4717e0f84779c49565ec01fc7a1a331"
+  },
+  "local": {
+    "dev-score.json": "f418db496d605d35b3ed34e042451cc0b9e83b43c229dc2068100d44c9c51ba3",
+    "dev-support.json": "eb3b07b3fe46c77a6f90da548d2c09a65952323ddf664996ae15e2e3989690cb",
+    "dev.json": "50075bcb8b58dc2c7a2012b48dd7b7edf2d87cce2a9b64e8b94f4683120338f5"
+  }
+}
