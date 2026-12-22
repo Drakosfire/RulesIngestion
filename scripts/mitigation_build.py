@@ -26,7 +26,7 @@ SETS = [
 ]
 
 
-def run(archive, fixtures, out):
+def run(archive, fixtures, out, score=False):
     om = Path(os.environ["OM"])
     root = ROOT
     re = Path(os.environ["RE"])
@@ -129,6 +129,10 @@ def run(archive, fixtures, out):
             for key, art in files.items():
                 (out / (key + ".json")).write_bytes(canonical(art))
             print(files["allocation"]["canonical_sha256"], receipt.stem)
+            if score:
+                from scripts.mitigation_replay import replay
+
+                replay(out, cases)
         else:
             print("validated")
 
@@ -138,5 +142,8 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     parser.add_argument("fixtures", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--score", action="store_true")
     args = parser.parse_args()
-    run(args.archive, args.fixtures, args.out)
+    if args.score and not args.out:
+        parser.error("--score requires --out")
+    run(args.archive, args.fixtures, args.out, args.score)
