@@ -155,3 +155,5 @@ establishes provenance only. The model can still misread the quote.
 [SL6 bounded discovery findings and replay](SL6-results.md)
 
 [SL7 occurrence reconciliation, Animal Friendship and regressions](SL7-results.md)
+
+[SL8 role resolution, Darkvision and the Animal Friendship regression](SL8-results.md)
