@@ -1,5 +1,7 @@
 # Start here before reconstructing rules for Combat
 
+[SL10 findings and corrected baseline](SL10-results.md) · [Offline replay](SL10.md)
+
 22 December 2026 · Discovery record. No experiment, publication or execution authorized by this note.
 
 **The reference graph, automatic proposals and executable behavior are different artifacts.**
