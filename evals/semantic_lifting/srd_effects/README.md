@@ -153,3 +153,5 @@ establishes provenance only. The model can still misread the quote.
 [SL5 blind transfer results and failure analysis](SL5-results.md)
 
 [SL6 bounded discovery findings and replay](SL6-results.md)
+
+[SL7 occurrence reconciliation, Animal Friendship and regressions](SL7-results.md)
