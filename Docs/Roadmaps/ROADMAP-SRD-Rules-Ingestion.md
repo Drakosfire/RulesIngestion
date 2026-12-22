@@ -201,6 +201,8 @@ adversarial scope collisions before considering admission. Keep execution on hol
 
 ### SL5 · Blind transfer
 
+See the [semantic lifting design principles](../Design/PRINCIPLES-Semantic-Lifting.md).
+
 **Complete offline · hold admission.** [Paired findings and receipts](../../evals/semantic_lifting/srd_effects/SL5-results.md).
 Generalized lifting recovered 86/176 links against 17/176 for SL4.
 Seven shared selection failures capped positive coverage at 65%.

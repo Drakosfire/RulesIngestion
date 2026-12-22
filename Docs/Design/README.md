@@ -7,6 +7,7 @@ Anything under `archive/` is historical reference and not normative by default.
 ## Canonical docs (current)
 
 - **Start here:** [ARCHITECTURE-RulesIngestion-High-Level.md](ARCHITECTURE-RulesIngestion-High-Level.md)
+- [Design principles for semantic lifting](PRINCIPLES-Semantic-Lifting.md)
 - **Retrieval runtime plane:** [ARCHITECTURE-Retrieval-Runtime-Plane.md](ARCHITECTURE-Retrieval-Runtime-Plane.md)
 - **Retrieval Lab current architecture:** [RETRIEVAL_LAB.md](RETRIEVAL_LAB.md)
 - **Benchmark projection lifecycle:** [gold_resolution_design.md](gold_resolution_design.md)
