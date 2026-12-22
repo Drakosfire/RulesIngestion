@@ -40,6 +40,17 @@ tests. Neither the reader nor its resolver belongs on this execution path.
 Buddy's [curated definitions](../../../mechanical_definitions/README.md)
 are another consumer precedent. Do not substitute PHB data for SRD rules.
 
+## Reuse the existing reviewed reader
+
+[SL3 loading](../../../scripts/run_srd_effects.py) verifies archive members,
+edition and physical evidence. [Slice](../../../semantic_lifting/srd_program.py)
+checks scoped dependencies for the two-stage effect. Its
+[Program](../../../semantic_lifting/effect_program.py) consumes supplied save
+outcomes. It does not establish the casting grant or derive the save DC.
+Keep its 14 outcomes as regression cases beyond the first save request.
+The PHB staged definition takes the DC from a sheet and cannot stand in
+for SRD derivation.
+
 ## Existing bridge work
 
 All four were open drafts at inspection. Recheck heads, dependencies,
@@ -48,9 +59,9 @@ have different bases. Neither is a merged general-purpose engine.
 
 | Draft and inspected head | Reusable boundary | Limit |
 |---|---|---|
-| [RI #5](https://github.com/Drakosfire/RulesIngestion/pull/5) 62d2c61 | Bounded evidence closure in semantic_lifting/graph_retrieval.py | Retrieval reachability alone does not authorize execution. |
+| [RI #5](https://github.com/Drakosfire/RulesIngestion/pull/5) 62d2c61 | Bounded evidence closure in semantic_lifting/graph_retrieval.py | Retrieval control only. #6 records graph_closure_used=false. |
 | [RI #6](https://github.com/Drakosfire/RulesIngestion/pull/6) 6165ebb, based on #5 | formal_rule.py checks review, exact evidence and deterministic artifact identity | Compiles one occupancy restriction. |
-| [RulesEngine #1](https://github.com/Drakosfire/RulesEngine/pull/1) 807f483 | Schema, validation and rejection fixtures | Pins an approved occupancy example. Verify the actual imported revision. |
+| [RulesEngine #1](https://github.com/Drakosfire/RulesEngine/pull/1) 807f483 | Schema, validation and rejection fixtures | Pins an approved occupancy example. Verified identical fixture bytes across #6 and #2. |
 | [RulesEngine #2](https://github.com/Drakosfire/RulesEngine/pull/2) 5336588, based on #1 | Rust pure evaluation over supplied facts with trace and digest | Accepts the exact embedded occupancy artifact. Preserve this restriction for v1. |
 
 ## Proposed first proof · stop at the initial save request
@@ -82,6 +93,5 @@ have different bases. Neither is a merged general-purpose engine.
    on replay. Keep occupancy tests passing.
 
 The proof ends before a roll, resource mutation, effect, concentration,
-time advancement or Buddy integration. Resume ingestion only after the
-reviewed path passes. Then require reconstructed rules to drive the same
+time advancement or Buddy integration. Follow the [ecosystem sequence](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#rules-foundation) for later reconstruction. Then require reconstructed rules to drive the same
 compiler and engine with the same acceptance cases.
