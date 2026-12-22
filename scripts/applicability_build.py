@@ -18,7 +18,7 @@ DATA = ROOT / "evals/semantic_lifting/srd_effects/applicability"
 RELEASE = "fa9db71575732900a05db1f1ea673e733e76eefa2b40b00d676aedd142d47756"
 
 
-def run(archive, fixtures, out):
+def run(archive, fixtures, out, score=False):
     om = Path(os.environ["OM"])
     re = Path(os.environ["RE"])
     buddy = Path(os.environ["B"]) / "src/application_state/combat_encounters"
@@ -105,8 +105,14 @@ def run(archive, fixtures, out):
             else:
                 raise Review("missing binding accepted")
         cases.update(snapshots())
+        print("snapshot digest", digest(canonical(cases)))
         require(
-            len(cases) == 15
+            digest(canonical(cases))
+            == "790417d4a8b48918c388580c2b6fc9843d4065845c0c8a2c808030b2f7ee3eb0",
+            "snapshot drift",
+        )
+        require(
+            len(cases) == 17
             and all(v["actors"] and v["record"] for v in cases.values()),
             "snapshots",
         )
@@ -135,6 +141,10 @@ def run(archive, fixtures, out):
         check=out is None,
         construct=construct if out else None,
     ) as receipt:
+        if score:
+            from scripts.applicability_replay import replay
+
+            replay(out, cases)
         print(receipt.stem if out else "validated")
 
 
@@ -143,5 +153,8 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     parser.add_argument("fixtures", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--score", action="store_true")
     args = parser.parse_args()
-    run(args.archive, args.fixtures, args.out)
+    if args.score and not args.out:
+        parser.error("--score requires --out")
+    run(args.archive, args.fixtures, args.out, args.score)
