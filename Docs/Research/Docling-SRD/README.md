@@ -8,6 +8,8 @@ Research snapshot, 2026-12-13. [Decision and replacement test](../../Design/DECI
 
 ## What the tool gives us
 
+[Original Goal 3 and existing rule evaluators](../../../evals/semantic_lifting/srd_effects/PRIOR-WORK.md) · Check the frozen graph, automatic proposals and handwritten behavior before new extraction.
+
 The following are upstream capabilities. Only the measurements below were tested here. Online documentation evolves. Check the installed packages before adopting a setting.
 
 | Stage | Available upstream | Decision for rules |

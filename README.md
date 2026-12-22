@@ -25,6 +25,8 @@ references.
 
 ### Ingestion
 
+[Original Goal 3 and existing rule evaluators](evals/semantic_lifting/srd_effects/PRIOR-WORK.md) · Check the frozen graph, automatic proposals and handwritten behavior before new extraction.
+
 Use the [Docling source preparation workflow](Docs/Workflows/WORKFLOW-Ingestion-Best-Practices.md). Mark III is archived for historical reproduction.
 
 See the [SRD source roadmap](Docs/Roadmaps/ROADMAP-SRD-Rules-Ingestion.md) for qualification status and proposed work.

@@ -244,6 +244,8 @@ were lost to ambiguous titles. On twelve, lifting rose from 57 to 64 of
 repeated titles and relevance of unique matches separately. Require new
 blind qualification. No authority to execute or change saved encounters.
 
+[Original Goal 3 and existing rule evaluators](../../evals/semantic_lifting/srd_effects/PRIOR-WORK.md) · Check the frozen graph, automatic proposals and handwritten behavior before new extraction.
+
 ### SL9a · Extraction smoke complete
 
 [Masked review and receipts](https://github.com/Drakosfire/RulesIngestion/blob/main/evals/semantic_lifting/srd_effects/SL9a-results.md)

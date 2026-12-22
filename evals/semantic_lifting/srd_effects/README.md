@@ -8,6 +8,8 @@ No inference, ingestion, graph publication or production changes.
 
 ## Find the original work first
 
+[Original Goal 3 and existing rule evaluators](PRIOR-WORK.md) · Check the frozen graph, automatic proposals and handwritten behavior before new extraction.
+
 The directory named PHB contains **two books**. Use the SRD 5.2.1 release
 below, never the PHB Docling index or SL1's fitted grammar. Keep the original
 ZIP intact. The graph is reviewed candidate material with an independent
