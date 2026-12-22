@@ -1,0 +1,48 @@
+{
+  "baseline": "sl4-05b3491",
+  "evidence_sha256": "c2c66cc6b3ddb83d3ea5364ca3969c2bb5ea337285b6a339c6fd80743e6773b5",
+  "freeze": {
+    "tariff": [
+      200,
+      600
+    ],
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "route": "deepinfra/fp8",
+    "semantic_lifting/srd_program.py": "21329c31d5132b8e39d62a910552193cacf613153f047e7c9e92a9792bb1e1d1",
+    "semantic_lifting/effect_program.py": "6cafc82d003dea292097bbcb4dbd72f461709088649645f9da43f35a9544dada",
+    "scripts/run_srd_effects.py": "714f3d7d57d18b66caf0ccdb26857d3b4224a0e4d8f36573a9ad9770967d4ab0",
+    "auto.json": "afd7e0de89f21cc649d70d993511e3029b06c6bd43f5c74f55f0910140fb26f1",
+    "assembled.json": "36fedc4b88b67fbdd4ed8223395096f57844f468d2acd08caa545550f2c91d1e",
+    "passages.json": "4bf1bfd36cbfe53d52334a84ef84f670caf36eba217354be4a2ecc1432e27ecb",
+    "rules_pilot_runner.py": "58c5bdd0d07b6c61f8188c608078548cf4ac6d6b6ad7882eb771bffbb5fa8d14",
+    "rules_pilot_provider.py": "2b79c18a1be81fc2a8a131f054201b1f70ea02acb9d6b6bf8571a24f8917b154",
+    "rules_pilot_spend.py": "0c7a2e1ba360e51a70dc6efbdbba65fca5a38516981cc09c93ba02c8fd71d559",
+    "semantic_lifting/automatic_facts.py": "ec3e4753ac5fe9b437650de94aac6453e78b5282440ac07819b1d7e262e21ca1",
+    "semantic_lifting/automatic_slice.py": "efb22cfa0ab44018bd438f303df9c8a7ca48a03c9ff72055f10e6171155d0b04",
+    "semantic_lifting/automatic_source.py": "8b182624e46c842ee7151fc8fc6c7e052f5ccb9349745828650ea0b61fee4ce9",
+    "scripts/sl4_pilot.py": "4c22d1012f9497a616db78418f7b7f6a4357b6d2303dc05224e02ac7818f5349",
+    "scripts/discover_effects.py": "1a48a99bdc7121b8baea5896f62d0e894672e18f70c302cab7c3845ec6a02118",
+    "scripts/qualify_automatic.py": "04c539c535e7892f63c7b1de1be6ad5214b8cd7a0d79284d7bc4d07493afe451",
+    "seeds": "e22e4459ae92cfc729d7efba3c95faa43593c8ad31294b6b212387a2ab7f2f2c",
+    "reserve": "0239a8f0f0d24932f9d353641a563a247e40b213a76f9487e222f8edd4391310",
+    "protocol": "7324e51c1db3c60b6d67319d15d3866e56158dfb9d35f68eb191b232acb1bc41",
+    "calls": 120,
+    "cap_nano": 3000000000,
+    "entries": 24
+  },
+  "question": "Does a composable vocabulary transfer beyond the development spell?",
+  "prior_work": "Six Sleep revisions reached 14/14 with composition. Precision L uses reviewed retrieval. Terra recovered local statements but missed whole chains.",
+  "decision": "Hold admission. Identify the first loss before any new research.",
+  "success": "95% precision, 85% recall, 100% valid references, no invented consequential mechanics, 75% complete positive chains, all negatives safe.",
+  "mode": "comparison",
+  "inherit": [
+    "source",
+    "resolver"
+  ],
+  "changes": {
+    "lifting": {
+      "to": "paired",
+      "why": "Compare SL4 to a composable vocabulary on identical automatically selected evidence."
+    }
+  }
+}

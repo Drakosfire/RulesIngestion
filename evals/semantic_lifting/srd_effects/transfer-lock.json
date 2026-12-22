@@ -1,0 +1,8 @@
+{
+  "files": {
+    "evals/semantic_lifting/srd_effects/transfer.json": "34fa5afc29eca4a97e1d1d5dd0e5ecf8a17072f22ccaa03f4a28e87c1fcdfc34",
+    "scripts/sl5_transfer.py": "fd43f124d2925f2a02fbd7a259c93a03c352df8b399e612419d1c67347cca522",
+    "semantic_lifting/transfer.py": "ed6376e120222ed31f018474493be37ffacf29498282667602dd156cd93e0a69"
+  },
+  "gold": "6b7a57a8aa7d1115fe3172d6de38b6a0a65a46dc1a57637e724da627fc872525"
+}
