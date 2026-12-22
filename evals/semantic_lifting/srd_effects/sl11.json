@@ -1,0 +1,35 @@
+{
+  "baseline": "sl10-f04272b",
+  "evidence_sha256": "3764c13a7dbd59f99ac3155310779b2a437bb9600750ca03be21c1f90ab06188",
+  "freeze": {
+    "reference": "3764c13a7dbd59f99ac3155310779b2a437bb9600750ca03be21c1f90ab06188",
+    "doc.json": "cada40ad993b6abd7f4d14cfae7b041d8b064ceb101b165423248bbb2413af6f",
+    "document.json": "b466ed0ab97393f8ba96d2665b039a86df93c32a386140aa51104416b04f5181",
+    "structure.json": "5546b3ddbb49acc7132fbf7d8cc256241850f13a46f643ce586aa31f4d927e8d",
+    "assembled.json": "36fedc4b88b67fbdd4ed8223395096f57844f468d2acd08caa545550f2c91d1e",
+    "passages.json": "4bf1bfd36cbfe53d52334a84ef84f670caf36eba217354be4a2ecc1432e27ecb",
+    "auto.json": "afd7e0de89f21cc649d70d993511e3029b06c6bd43f5c74f55f0910140fb26f1",
+    "occurrences": "c9cb8668077a7f5028ee8f6153e0cbac5bd4efa32152a92e6186bbabfe117b96",
+    "pdf": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "protocol": "ad8ac02fa2f37e249bf1f436f647ef9067ce066cb83bdc67dcf261dbca9bafcb",
+    "rows": "47beeff7dd510959839b4071728127d79178330ce30fbbe6ce82d39c08fae399",
+    "native_evidence": "c5698ae10deee1e641fad3a47b29074cf35ee969f3c0526e400856b8ba76f8f2",
+    "native_grid": "b5423f47ba576a5784198bdd696f14ba98677d8706771a46cf7e4593a4a90e13",
+    "native_source": "2084640eb539a1dbfcc10976116a061be17265798ef8bcc840d03af022e2172d"
+  },
+  "question": "Can source-bound relationships separate the casting routes?",
+  "mode": "comparison",
+  "prior_work": "SL10 native rows and reviewed Mira. 2P lost support. Listing never implies preparation.",
+  "decision": "Research only, keep all holds.",
+  "success": "Four exact cases, withdrawal abstention, changed choices and alternative spell.",
+  "inherit": [
+    "source"
+  ],
+  "changes": {
+    "resolver": {
+      "to": "automatic",
+      "why": "Replace the reviewed input and resolver as one consumer bundle."
+    }
+  },
+  "repeat_reason": "Verify and repeat frozen developer replay with no inference."
+}
