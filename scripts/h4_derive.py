@@ -20,6 +20,7 @@ def main():
     p.add_argument("--check", action="store_true")
     p.add_argument("--action", required=True)
     p.add_argument("--variants", action="store_true")
+    p.add_argument("--score", action="store_true")
     args = p.parse_args()
     om = Path(os.environ["OM"])
     re = Path(os.environ["RE"]) / "src"
@@ -102,6 +103,7 @@ def main():
             ],
         )
 
+        controls = {}
         if args.variants:
             require(args.action == "sleep", "baseline controls")
             from scripts.h4_variants import variants
@@ -110,7 +112,21 @@ def main():
                 state["graph"], state["meta"], compiler, artifact
             ):
                 (args.out / (name + ".json")).write_bytes(canonical(variation))
-                print(name, [r["hold"] for r in variation["decision"]["routes"]])
+                controls[name] = variation
+        if args.score:
+            from scripts.h4_score import score
+
+            require(args.variants == (args.action == "sleep"), "run complete controls")
+            target = Path(os.environ["CARGO_TARGET_DIR"])
+            score(
+                raw,
+                state["graph"],
+                args.out,
+                target / "release/rulesengine",
+                target / "debug/rulesengine",
+                artifact,
+                controls,
+            )
 
 
 if __name__ == "__main__":
