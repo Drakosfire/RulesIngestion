@@ -41,7 +41,7 @@ def admission(parent, construct=None):
     )
 
 
-def build(parent, folder):
+def build(parent, folder, score=False):
     output = {}
 
     def construct():
@@ -122,6 +122,10 @@ def build(parent, folder):
             print(
                 key, art["canonical_sha256"], art["decision"]["routes"][0]["steps"][0]
             )
+        if score:
+            from scripts.damage_replay import replay
+
+            replay(folder)
         print(receipt.stem)
 
 
@@ -129,9 +133,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("archive", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--score", action="store_true")
     args = parser.parse_args()
+    if args.score and not args.out:
+        parser.error("--score requires --out")
     if args.out:
-        build(args.archive, args.out)
+        build(args.archive, args.out, args.score)
     else:
         with admission(args.archive):
             print("validated")
