@@ -1,5 +1,7 @@
 # SRD 5.2.1 · mechanical coverage
 
+[Findings and next proof](FINDINGS.md) · [339-spell matrix](results/spells.csv) · [Marginal counts](results/sequence.csv)
+
 **Goal within H4.** Account for every reviewed spell identity once. Identify its effect dependencies, source and representation risks, the first real compiler hold, the boundary of Rust support and the next reusable proof. A successful audit must reproduce its tables, preserve the difference between overlap and incremental coverage, and leave gameplay unchanged.
 
 ## Review and reproduction
