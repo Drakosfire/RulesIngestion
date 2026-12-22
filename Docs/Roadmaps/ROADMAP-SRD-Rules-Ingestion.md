@@ -50,7 +50,7 @@ remain caller inputs. No production transition was authorized.
 
 **[Mechanical coverage audited](../../evals/semantic_lifting/srd_effects/spell_coverage/FINDINGS.md).** All 339 SRD spells inventoried. Three initial decisions and two pinned lifecycle programs. [H4 damage passed offline](../../evals/semantic_lifting/srd_effects/damage/README.md). One operation across Inflict Wounds, Circle of Death and Acid Splash. Legal casts and rolls remain external. Keep automatic reconstruction and production held.
 
-**[H4 mitigation active](../../evals/semantic_lifting/srd_effects/mitigation/plan.json).** Derive a shared allocation policy from the Gold Graph. Keep the prior save controls.
+**[H4 mitigation passed offline](../../evals/semantic_lifting/srd_effects/mitigation/README.md).** All three pinned spells use one reviewed allocation policy. Preserve the distinction between damage taken, HP lost and excess. Defense sources and save outcomes remain external.
 
 ## Automatic reconstruction under Goal 3
 
