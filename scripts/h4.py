@@ -18,7 +18,11 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--engine", type=Path)
+    parser.add_argument("--controls", type=Path)
     args = parser.parse_args()
+    if args.controls and not args.engine:
+        parser.error("need --engine")
     om = Path(os.environ["OM"])
     sys.path.insert(0, str(om))
     from Research.preflight import gate
@@ -70,6 +74,13 @@ def main():
         print(artifact["canonical_sha256"], len(artifact["evidence"]["units"]))
         args.output.mkdir()
         (args.output / "artifact.json").write_bytes(canonical(artifact))
+        if args.engine:
+            from scripts.h4_replay import controls, replay
+
+            with ZipFile(BytesIO(raw["reference"])) as archive:
+                replay(state, archive, args.output, args.engine, args.controls)
+            for name, v in controls(state):
+                print(name, v["canonical_sha256"])
 
 
 if __name__ == "__main__":
