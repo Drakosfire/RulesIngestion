@@ -1,0 +1,8 @@
+{
+  "files": {
+    "scripts/sl8.py": "ef2a2ea87a4a2f8f7c41d8575b691476e457585c1e3ef3cbcf3175c5387b9f25",
+    "scripts/sl8_stages.py": "8dbb340c8e6cc03b13184f00b25816e9994770f280e5f2b392e6146a1805c5e1",
+    "semantic_lifting/roles.py": "416e53eb8e6b2fa26001e13026e1cdb85ac6ed2291c878c960e53be2f286cb7a",
+    "evals/semantic_lifting/srd_effects/roles.json": "605fe488e44cc7121e056ac73c6affe32c703e73664126ee42bdf05e0935a267"
+  }
+}
