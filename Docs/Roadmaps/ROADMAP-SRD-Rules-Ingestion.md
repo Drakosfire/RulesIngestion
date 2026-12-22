@@ -54,7 +54,7 @@ remain caller inputs. No production transition was authorized.
 
 **[H4 concentration passed offline](../../evals/semantic_lifting/srd_effects/concentration/README.md).** Seven reviewed vectors and three integrated spell controls passed. Revision 8 supplied two terminal outcomes. Preserve its numeric-zero rulings.
 
-**[H4 interactions](../../evals/semantic_lifting/srd_effects/interactions/README.md).** Compile overlap, roll modes, signed dice and local overrides before replaying Acid Splash and concentration on the same actor. Offline only.
+**[H4 interactions](../../evals/semantic_lifting/srd_effects/interactions/README.md).** Passed nine overlap fixtures in both orders and composed Acid Splash and concentration saves on ten synthetic snapshots. Keep unsupported providers open. One recipient per offline invocation.
 
 **[H4 applicability](../../evals/semantic_lifting/srd_effects/applicability/README.md).** Passed 22 offline evaluations and seven rejection checks for Acid Splash and Relentless Hunter on 17 Combat snapshots. Keep review separate from automatic feature discovery.
 
