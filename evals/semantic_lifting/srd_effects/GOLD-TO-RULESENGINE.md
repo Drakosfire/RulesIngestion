@@ -1,6 +1,6 @@
 # Gold graph to RulesEngine · Mira casts Sleep
 
-22 December 2026 · Discovery and proposed first proof. No runtime qualification.
+22 December 2026 · [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge) reference case. No separate delivery sequence or runtime qualification.
 
 **Prove the reviewed rules can drive a decision first.** Pause further
 automatic reconstruction experiments for this workstream. Preserve the
@@ -64,7 +64,7 @@ have different bases. Neither is a merged general-purpose engine.
 | [RulesEngine #1](https://github.com/Drakosfire/RulesEngine/pull/1) 807f483 | Schema, validation and rejection fixtures | Pins an approved occupancy example. Verified identical fixture bytes across #6 and #2. |
 | [RulesEngine #2](https://github.com/Drakosfire/RulesEngine/pull/2) 5336588, based on #1 | Rust pure evaluation over supplied facts with trace and digest | Accepts the exact embedded occupancy artifact. Preserve this restriction for v1. |
 
-## Proposed first proof · stop at the initial save request
+## H4 acceptance case · stop at the initial save request
 
 1. Inventory every input to the decision as a reviewed graph field or
    relation, caller fact, or general operation. Trace imports and scopes.
