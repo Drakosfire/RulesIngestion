@@ -58,7 +58,7 @@ remain caller inputs. No production transition was authorized.
 
 **[H4 simultaneous casts](../../evals/semantic_lifting/srd_effects/multitarget/README.md).** Passed five-target Acid Splash and Circle of Death on revision 11. One offline proposal covers life, concentration and dependent histories. Ambiguous order remains open.
 
-**[H4 action construction](../../evals/semantic_lifting/srd_effects/action_factory/README.md).** Bind grant and statblock occurrences to admitted damage and lifecycle programs. Verify next decisions and identity transfer before Combat adoption.
+**[H4 action construction](../../evals/semantic_lifting/srd_effects/action_factory/README.md).** Passed offline for four spells, a two-grant player, typed monster groups and an opaque identity control. Preserve unsupported edition holds. Attack transfer and Combat adoption remain separate.
 
 **[H4 applicability](../../evals/semantic_lifting/srd_effects/applicability/README.md).** Passed 22 offline evaluations and seven rejection checks for Acid Splash and Relentless Hunter on 17 Combat snapshots. Keep review separate from automatic feature discovery.
 

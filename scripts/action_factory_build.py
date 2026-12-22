@@ -18,7 +18,7 @@ DATA = ROOT / "evals/semantic_lifting/srd_effects/action_factory"
 RELEASE = "cbbd18c252303d5f36a15e3d2a68aff92b70094487b860cbb264dbe350576798"
 
 
-def run(archive, fixtures, out):
+def run(archive, fixtures, out, score=False):
     om = Path(os.environ["OM"])
     re = Path(os.environ["RE"])
     buddy = Path(os.environ["B"]) / "src/application_state/combat_encounters"
@@ -65,10 +65,12 @@ def run(archive, fixtures, out):
     frozen = {k: gate.digest(p) for k, p in paths.items()}
 
     records = []
+    snapshots = {}
 
     def construct():
         from scripts.action_factory_cases import cases
         from scripts.lifecycle_build import renamed
+        from scripts.multitarget_cases import snapshots as load_snapshots
         from semantic_lifting.action_factory import compile_factory
 
         parent(archive, fixtures, out)
@@ -136,6 +138,12 @@ def run(archive, fixtures, out):
                     raise Review("lost role accepted")
         keys = [r["id"] for r in art["decision"]["routes"]]
         records.extend(cases(g, fixtures, json.loads(paths["live"].read_bytes()), keys))
+        snapshots.update(load_snapshots())
+        require(
+            digest(canonical(snapshots))
+            == "1325a5b4106c9f546cd5cc8d2e02565103040783e05840c2dee90cda1a164b5d",
+            "combat drift",
+        )
         require(
             digest(canonical(records))
             == "364d46cfcbc11c246eefe9a579557e0319d874888a733e492526242be9f95600",
@@ -200,6 +208,10 @@ def run(archive, fixtures, out):
         check=out is None,
         construct=construct if out else None,
     ) as receipt:
+        if score:
+            from scripts.action_factory_replay import replay
+
+            replay(out, records, snapshots)
         print(receipt.stem if out else "validated")
 
 
@@ -208,5 +220,8 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     parser.add_argument("fixtures", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--score", action="store_true")
     args = parser.parse_args()
-    run(args.archive, args.fixtures, args.out)
+    if args.score and not args.out:
+        parser.error("--score requires --out")
+    run(args.archive, args.fixtures, args.out, args.score)
