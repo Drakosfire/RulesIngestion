@@ -1,0 +1,34 @@
+{
+  "baseline": "sl8-fixture-f7dfc4f",
+  "evidence_sha256": "b2f235b62f3df38405df5a89ff4b3068c60dd75cc7ebe43552dcf3188b128166",
+  "freeze": {
+    "test/00/packet.json": "378ed112cf067cb63da11ea28e8e5832b31496ced6aade19fc48c9cc2f84cb44",
+    "test/05/packet.json": "4a31b59f0439eeddc346d4c13c86308586e3f41f1cf09ab816da784d79c02e0b",
+    "dev/15/packet.json": "b5916cbf06ca86d43d810de1bb76b4b49ad906d0c91596d58e6dc4b4a3ccf1a5",
+    "cards/00.json": "1a9b25ee89b8cb49c882d41ede1e4f2e0e60ce9ba5faa62905a5c1556c072460",
+    "cards/05.json": "033a19bfef86dedce9c0baaccffed0b2e7d469d9fc93eefd90dfcf7efc04d25b",
+    "cards/12.json": "23396308265c1dd12ef1345c4eb94a89b092f11c9fd2183b72215c1de1692d15",
+    "protocol": "6c64754ad0b3d3a01f9e929bb10c0f4e1e8aef105973f3c752c43482e24631d7",
+    "routes": "2cf95b867648f9adeb35d4c1f8dff4d9015ad80ba63d8360ed1ab41b292acf78",
+    "prompt": "ed6376e120222ed31f018474493be37ffacf29498282667602dd156cd93e0a69",
+    "wire": "4e17b8a759a7f3c893952fa8ec67359d073c296e50c3a9fbc87f78c66aca75b2",
+    "cap": 5000000000,
+    "attempts": 104
+  },
+  "mode": "comparison",
+  "question": "Which extraction profiles warrant repeated qualification?",
+  "prior_work": "SL7 control held. SL8 retained all Animal Friendship evidence but dropped from 5 to 2. 4H showed repeat variation.",
+  "decision": "Shortlist only, no promotion.",
+  "success": "Rank safe completions, supported obligations and inventions. Compare audits and effort pairs.",
+  "inherit": [
+    "packet",
+    "lifting"
+  ],
+  "changes": {
+    "profile": {
+      "to": "smoke",
+      "why": "Measure route bundle on identical packets."
+    }
+  },
+  "repeat_reason": "Resume only untouched attempts or replay sealed outputs."
+}
