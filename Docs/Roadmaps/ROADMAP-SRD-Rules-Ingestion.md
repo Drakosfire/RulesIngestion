@@ -30,6 +30,8 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
+**H4 attack resolution.** [Compile separate hits](../../evals/semantic_lifting/srd_effects/attacks/README.md) from Gold revision 12. Require independent consequences, explicit ordering and exact retry before qualification.
+
 **Passed offline for two initial saves.** [Results, limits and reproduction](../../evals/semantic_lifting/srd_effects/H4.md#native-graph-transfer)
 cover the source additions, frozen compiler and actual Rust decisions.
 Sleep produced Wisdom and Thunderwave Constitution, DC 13 via Wizard or
