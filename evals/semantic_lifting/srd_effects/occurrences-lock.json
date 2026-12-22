@@ -1,0 +1,9 @@
+{
+  "files": {
+    "scripts/sl7.py": "a676595a1a3276b972cbc7efa8ec2b1262fc972b9fbd931add584dad03233998",
+    "scripts/sl7_stages.py": "d244bf528fe33cfda1a615a2b9d739c09efca642da42d9ed85eead2dfd8dacd1",
+    "semantic_lifting/occurrences.py": "c9cb8668077a7f5028ee8f6153e0cbac5bd4efa32152a92e6186bbabfe117b96",
+    "evals/semantic_lifting/srd_effects/occurrences.json": "f9b255e8bdfc9669ed6ba6783a0bb1d9a138f877b11232e71b7d369f3a0abc7d"
+  },
+  "rubric": "9f300b605e229257866282c118f16d1ff427e1dff9af59eab96d1bd7918af0cf"
+}
