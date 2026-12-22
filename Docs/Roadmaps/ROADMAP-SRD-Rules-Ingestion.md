@@ -52,7 +52,7 @@ remain caller inputs. No production transition was authorized.
 
 **[H4 mitigation passed offline](../../evals/semantic_lifting/srd_effects/mitigation/README.md).** All three pinned spells use one reviewed allocation policy. Preserve the distinction between damage taken, HP lost and excess. Defense sources and save outcomes remain external.
 
-**[H4 concentration active](../../evals/semantic_lifting/srd_effects/concentration/plan.json).** Bind damage taken to maintenance and recipient events. Verify all seven reviewed cases.
+**[H4 concentration passed offline](../../evals/semantic_lifting/srd_effects/concentration/README.md).** Seven reviewed vectors and three integrated spell controls passed. Keep terminal facts external and preserve numeric-zero rulings.
 
 ## Automatic reconstruction under Goal 3
 
