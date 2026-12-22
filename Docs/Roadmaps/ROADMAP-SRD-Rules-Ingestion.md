@@ -54,7 +54,7 @@ remain caller inputs. No production transition was authorized.
 
 **[H4 concentration passed offline](../../evals/semantic_lifting/srd_effects/concentration/README.md).** Seven reviewed vectors and three integrated spell controls passed. Revision 8 supplied two terminal outcomes. Preserve its numeric-zero rulings.
 
-**[H4 applicability](../../evals/semantic_lifting/srd_effects/applicability/README.md).** Compare source selection on typed Combat facts for Acid Splash and Relentless Hunter. Keep review separate from automatic feature discovery.
+**[H4 applicability](../../evals/semantic_lifting/srd_effects/applicability/README.md).** Passed 22 offline evaluations and seven rejection checks for Acid Splash and Relentless Hunter on 17 Combat snapshots. Keep review separate from automatic feature discovery.
 
 **[H4 death lifecycle passed offline](../../evals/semantic_lifting/srd_effects/death/README.md).** Revision 9 derived all seven concentration outcomes without terminal inputs. Passed 27 page fixtures and 12 buffer vectors. Preserve actor ownership, ordered rulings and interrupted recovery. Keep runtime admission separate.
 

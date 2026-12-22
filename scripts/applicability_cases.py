@@ -61,6 +61,8 @@ def build():
         incomplete=False,
         mark=None,
         feature=False,
+        other_holder=False,
+        unbound=False,
         hp=30,
         maximum=30,
         missing=False,
@@ -118,6 +120,10 @@ def build():
                     "bypasses": ["special"] if bypass else [],
                 }
             ]
+        if other_holder:
+            facts["actors"]["b"]["features"] = ["ranger_relentless_hunter"]
+        if unbound:
+            del facts["effects"]["ward"]
         cases[name] = project(saved, facts)
 
     make("base")
@@ -138,6 +144,8 @@ def build():
     ]:
         make(name, mark=spell, feature=feature, hp=hp, maximum=maximum)
     make("unread", mark="spell_hunters_mark", missing=True)
+    make("foreign", mark="spell_hunters_mark", other_holder=True)
+    make("unbound", unbound=True)
     return cases
 
 
