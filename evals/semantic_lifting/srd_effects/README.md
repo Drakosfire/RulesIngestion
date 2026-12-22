@@ -1,5 +1,7 @@
 # SL3 · Start here for the SRD Sleep chain
 
+[Current Rust lifecycle evidence](#rust-lifecycle-qualification)
+
 **2026-12-21 · Offline control.** The goal was exact parity with all 14
 fixed actor snapshots by consuming existing graph relationships. The
 original evaluator contains a caster-equals-target shortcut. The replacement
@@ -159,3 +161,122 @@ establishes provenance only. The model can still misread the quote.
 [SL7 occurrence reconciliation, Animal Friendship and regressions](SL7-results.md)
 
 [SL8 role resolution, Darkvision and the Animal Friendship regression](SL8-results.md)
+
+## Rust lifecycle qualification
+
+**Decision.** Preserve the historical Python comparison above. The
+[compiled path](../../../semantic_lifting/lifecycle.py) now derives the
+stages for a qualified cast and [Rust](https://github.com/Drakosfire/RulesEngine/blob/2b5cc2d/src/lifecycle.rs)
+produces the proposed states. See [reviewed meanings and source pages](https://github.com/Drakosfire/DungeonOverMind/blob/d315b78b/Docs/Plans/RulesGraph/srd-effect-semantics.md).
+This is development parity and a known transfer test.
+
+| Original inventory, in archive order | Verified result |
+|---|---|
+| 1, 9 | Repeat success expires the first grant. Preserve unspecified lifecycle until a separate parent end. |
+| 2 | Damage cancels one pending repeat. The other recipient stays pending. |
+| 3, 4 | Wake or damage after a failed repeat removes the cast's Unconscious. Prone remains. |
+| 5 | Failed self-save interrupts maintenance and releases its own cause within one proposal. |
+| 6, 10 | An independent Unconscious still implies both conditions after cleanup or automatic success. |
+| 7, 11, 12, 14 | Specific automatic success beats voluntary failure, including the repeat. Successful self-targeting leaves concentration intact. Parent cleanup preserves an automatic success. |
+| 8 | Parent end removes pending and sustained effects across recipients. |
+| 13 | An ordinary voluntary failure needs no roll. |
+
+All 14 complete actor snapshots and maintenance flags matched. Renaming
+action, stages, maintenance and conditions before compilation preserved
+14/14. The [scorer](../../../scripts/lifecycle_replay.py) translates
+fixture vocabulary, supplies the existing automatic-eligibility flag as a
+qualifying trait and maps phase labels back for comparison. It reads the
+case file only after construction. The native input has no case sections.
+No outcome is computed by the old interpreter in this path.
+
+### Lessons to retain
+
+1. **Resolve source and holder separately.** In the extra two-recipient
+   probe, incapacitating the other person leaves the caster's maintenance
+   intact. Incapacitating the caster then cancels both pending subscriptions.
+   The interrupt is latched. Releasing the cause cannot restore the cast.
+   Only the settled proposal is actionable. A temporary subscription in a
+   trace may already be canceled by the end of that event.
+2. **Make lifetimes explicit.** Unconscious entails Incapacitated and
+   Prone. One dependency disappears with its source and one persists.
+   Keep independent pre-existing conditions separate. The self-target
+   result uses the reviewed ruling for Sleep. Avoid inheriting this
+   policy from mere graph proximity.
+3. **Transfer by changing semantics.** Freeze at RulesIngestion ac85eba
+   and RulesEngine 3456e85. Before repair, both casting sources held on
+   missing initial event (receipt 2b6a6ab4d2b0b5b25f2e6dcd). Page 140
+   already had both conditions, both triggers and the damage modifier.
+   [Native additions](https://github.com/Drakosfire/DungeonOverMind/pull/227)
+   type the roles, rearming and success scope. After freeze, only the graph
+   and [offline digest pins](https://github.com/Drakosfire/RulesEngine/pull/7)
+   changed behavior or admission inputs. All 15 recorded code and Cargo
+   file hashes matched. Sleep instructions were unchanged on revision 5.
+4. **Damage illustrates the difference.** Sleep ends locally. Hideous
+   Laughter keeps both grants on failure and re-arms both subscriptions.
+   Damage saves have Advantage. Turn-end saves do not. Success ends the
+   single-target cast. All seven predicted histories passed, including
+   a self-interruption, independent Prone, initial success and alternate
+   event order. A foreign boundary was rejected.
+5. **Failure controls matter.** Removing the interruption role, follow-up,
+   failure grants, save ability, corroboration or condition implications
+   blocked construction. Early, duplicate, missing-result, post-end,
+   wrong-recipient and canceled saves were rejected. Corrupt, unreviewed
+   and rehashed artifacts failed exact admission. Default builds refuse
+   lifecycle pins. The compiler validates the shared condition vocabulary
+   even for conditions arriving from external sources.
+
+### Replay the merged result
+
+Use RulesIngestion ac85eba, DungeonOverMind d315b78b and RulesEngine
+2b5cc2d with locked dependencies. Set absolute paths OM, RI, RE, Z
+(original private de2ab44 ZIP), N (H4 native successor.zip) and L (new
+private scratch). Recreate N with the [H4 instructions](H4.md#native-graph-transfer)
+using the exact historical RulesEngine c398369. Its gate pins lib.rs,
+including module declarations. Then restore RE to the lifecycle revision.
+
+```sh
+export OM RE CARGO_TARGET_DIR="$L/target"
+Q="$OM/Docs/Plans/RulesGraph"
+cd "$RE"
+cargo test --locked --all-features
+cargo build --locked --release --features controls
+cd "$RI"
+python -m scripts.lifecycle_gate "$Z" "$N"
+python -m scripts.lifecycle_build "$Z" "$N" "$L/sleep" sleep "$Q/srd-effect-semantics.json" "$Q/srd-laughter-semantics.json" --rename '{"sleep":"nightfall","initial_save":"test_first","repeat_save":"test_second","incapacitated":"locked","prone":"grounded","unconscious":"dreaming","concentration":"focus"}' --score
+python -m scripts.lifecycle_build "$Z" "$N" "$L/transfer" spell_hideous_laughter "$Q/srd-effect-semantics.json" "$Q/srd-laughter-semantics.json" --score
+cmp "$L/sleep/native.zip" "$L/transfer/native.zip"
+```
+
+To repeat the frozen Sleep run omit the laughter patch, keeping the rename
+argument and a new output directory. To reproduce the expected transfer
+hold, omit the laughter patch on the second command. Never publish private
+graphs or traces.
+
+| Evidence | Value |
+|---|---|
+| Frozen Sleep receipt | `b5d0533dd35a83c3e2140eb9` |
+| Revision 5 Sleep and transfer receipts | `10ffffce6657ea22bb4d3690`, `a98d87fd81647f71308dfd91` |
+| Shared native graph | `880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae` |
+| Lifecycle compiler | `f3d140a7fcf2d981c1c74c3b9b75a1279959108913312683ca73d408e6a5bd99` |
+| Sleep trace | `60d33c353da362415c9ff699297be7919b6d49d4fc211348cfc819ca9d4f66df` |
+| Transfer trace | `a08467173d10e3782f971ce5a03b43ff5e13b87a0ce6a5ba31553fa1f0c21bf2` |
+
+The two local commands took 0.89 and 0.71 seconds including construction
+and replay. No model calls. Historical H4 gate rejected the changed Rust
+module file as intended. Pinned replay 69f73fd4bd54f674e17c4e76 passed
+47 and 30 checks. Running those 28 saved program/request batches through
+both builds gave identical exit status, output and errors. Authored control
+035d43f8200907efdf005926 retained all 42 checks. 120 semantic lifting and
+six Rust tests passed.
+
+### Boundary before Combat
+
+The [proposal interface](https://github.com/Drakosfire/RulesEngine/blob/2b5cc2d/contracts/effect-lifecycle.md)
+starts with a legal maintained cast. The artifact includes the initial
+request routes but this replay does not authorize the cast or spend a slot.
+A caller supplies qualified tick occurrences, trait facts and resolved
+rolls. Advantage and self-release restrictions are expressed in the trace
+and state. No roll generation or attempt to stand is tested. One maintained
+cast, up to 32 recipients and 128 ordered occurrences. Cross-cast ownership,
+simultaneous events, live clock scheduling, expiry, duration counting,
+save persistence, PHB parity and combat integration remain open.
