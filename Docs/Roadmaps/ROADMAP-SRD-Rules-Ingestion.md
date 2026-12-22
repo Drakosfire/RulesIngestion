@@ -30,10 +30,10 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
-**Passed offline through the initial save.** [Results and reproduction](../../evals/semantic_lifting/srd_effects/H4.md)
+**Reopened · graph derivation unproven.** [Results and reproduction](../../evals/semantic_lifting/srd_effects/H4.md)
 record 42 checks, preserved occupancy and the Mira and Sleep references.
 [Reviewed bindings](https://github.com/Drakosfire/DungeonOverMind/pull/215)
-supply grant identity and the missing formula connection over frozen de2ab44.
+explicitly program grant paths and formula selection over frozen de2ab44.
 The [compiler](https://github.com/Drakosfire/RulesIngestion/pull/95) reuses SL3
 role checks. [Rust](https://github.com/Drakosfire/RulesEngine/pull/3) consumes
 typed operations and caller facts. Selection yields Wisdom DC 13 or 11.
@@ -42,9 +42,14 @@ Staged resolution and writes require separate qualification. Combat owns the
 [Rules Bridge](https://github.com/Drakosfire/DungeonMindBuddy/blob/main/Docs/Roadmaps/ROADMAP-combat.md#rules-graph-and-combat)
 and its gameplay scenarios.
 
+To close H4, [derive the program](../../evals/semantic_lifting/srd_effects/H4.md#reopened--derive-the-program)
+from reviewed rule semantics without the hand-authored profile. Keep the
+previous replay as a regression. Qualify transfer with a second spell
+after freezing the compiler. Staged effects remain outside this decision.
+
 ## Automatic reconstruction under Goal 3
 
-**H4 initial decision passed. Other prerequisites remain open.** Preserve saved inputs and use the same artifact
+**Held pending H4, retrieval and Writer evidence.** Preserve saved inputs and use the same artifact
 contract and unchanged engine when comparing automatic reconstruction.
 The [capstone](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#goal-3--reconstruct-the-srd-gold-graph)
 owns the other prerequisites and acceptance criteria. Report source coverage,
