@@ -1,0 +1,105 @@
+{
+  "anthropic/claude-sonnet-5.6": [
+    "anthropic",
+    1000000,
+    128000,
+    2000,
+    10000,
+    [
+      "high"
+    ]
+  ],
+  "google/gemini-helium": [
+    "google-ai-studio",
+    1048576,
+    65536,
+    1500,
+    7500,
+    [
+      "high"
+    ]
+  ],
+  "z-ai/glm-5.4": [
+    "amazon-bedrock/global",
+    1048576,
+    131072,
+    1400,
+    4400,
+    [
+      "high"
+    ]
+  ],
+  "openai/gpt-6.2-sol-pro": [
+    "openai",
+    1050000,
+    128000,
+    2000,
+    10000,
+    [
+      "high"
+    ]
+  ],
+  "openai/gpt-6.1-terra": [
+    "openai",
+    1050000,
+    128000,
+    1000,
+    5000,
+    [
+      "low",
+      "high"
+    ]
+  ],
+  "deepseek/deepseek-v4.1-flash-1017": [
+    "deepinfra/fp8",
+    1048576,
+    393216,
+    98,
+    294,
+    [
+      "none",
+      "high"
+    ]
+  ],
+  "openai/gpt-6-luna": [
+    "openai",
+    1050000,
+    128000,
+    100,
+    500,
+    [
+      "low",
+      "high"
+    ]
+  ],
+  "x-ai/grok-4.7": [
+    "xai",
+    500000,
+    450000,
+    2000,
+    6000,
+    [
+      "high"
+    ]
+  ],
+  "z-ai/glm-5.3-flash": [
+    "pareto-inference/nvfp4",
+    1048576,
+    131072,
+    59,
+    235,
+    [
+      "low"
+    ]
+  ],
+  "deepseek/deepseek-v4-pro-0813": [
+    "deepinfra/fp8",
+    1048576,
+    393216,
+    1300,
+    2600,
+    [
+      "high"
+    ]
+  ]
+}
