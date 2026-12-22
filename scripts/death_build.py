@@ -19,7 +19,7 @@ DATA = ROOT / "evals/semantic_lifting/srd_effects/death"
 RELEASE = "0c87d140491e8d0bd960a938a44379ebac1d8a7d85d131005ab0c862ed92d0ea"
 
 
-def run(archive, fixtures, out):
+def run(archive, fixtures, out, score=False):
     om = Path(os.environ["OM"])
     re = Path(os.environ["RE"])
     root = ROOT
@@ -98,7 +98,7 @@ def run(archive, fixtures, out):
             "artifacts": 2,
             "evidence": len(art["evidence"]["units"]),
             "negative": negative,
-            "routes": len(art["decision"]["routes"][0]["steps"][0]["rules"]),
+            "routes": len(art["decision"]["routes"]),
         }
 
     with gate.experiment(
@@ -110,6 +110,10 @@ def run(archive, fixtures, out):
         check=out is None,
         construct=construct if out else None,
     ) as receipt:
+        if score:
+            from scripts.death_replay import replay
+
+            replay(out, fixtures, vectors)
         print(receipt.stem if out else "validated")
 
 
@@ -118,5 +122,8 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     parser.add_argument("fixtures", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--score", action="store_true")
     args = parser.parse_args()
-    run(args.archive, args.fixtures, args.out)
+    if args.score and not args.out:
+        parser.error("--score requires --out")
+    run(args.archive, args.fixtures, args.out, args.score)
