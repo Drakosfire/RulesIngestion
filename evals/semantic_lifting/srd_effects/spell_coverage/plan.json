@@ -1,0 +1,33 @@
+{
+  "baseline": "native-5-h4-lifecycle",
+  "evidence_sha256": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+  "freeze": {
+    "graph": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "protocol": "b5d7f534f024b00f7de636f1e8e9e57774541c92b046486ef67c185d5079045a",
+    "semantic_lifting/decision_graph.py": "77650ed65f83f3722bf8a4965cd7bd9b6bbc38c8604edf4fa858335cf4d5cd80",
+    "semantic_lifting/derive.py": "bc9c9ff46d3b4315c4ca948c39ed9852f152a877be0fbc172038204a1045988d",
+    "semantic_lifting/lifecycle.py": "59dbbb185075a86e1bcf40b136e3459c2d52d3f001cc68c176ef6b4ebb801252",
+    "scripts/h4_transfer.py": "cd7bf246f9feb4fa076395967c361bc6a4723bdadd7126fe98ae8c28bc0b51d9",
+    "scripts/lifecycle_replay.py": "51a46b5f162ebfd82177da8d9bd2d09a9ff9c4bd21311cb61e2ae627d7a2676e",
+    "src/lib.rs": "51faaacd07ef1da481caf93a13fa333f5d2c3ad527445ade69330f9cf9e5fa6b",
+    "src/operations.rs": "22bc60b98029ca999a6b532ef2c448ed26d16c092eaecb0bf920e6ed181ffaee",
+    "src/lifecycle.rs": "cef9a623538877711e2340d0accf55f2fd5906daad955c313e3c8411361edca3",
+    "src/controls.in": "fdcc1e391bd0c930901c237ec0b01ef3559d6c0c5e59ff50ba61f3439c4e5bef",
+    "src/lifecycle.in": "9aaffe0b92338f0c2a829243854cfaf82989c26bebb3570f202daa7203e9e579"
+  },
+  "mode": "comparison",
+  "question": "What reusable mechanics are required across all 339 reviewed spells?",
+  "prior_work": "Header, ownership and class-list checks plus bounded initial and lifecycle proofs. No portfolio dependency inventory.",
+  "decision": "Prioritize future offline qualification only.",
+  "success": "All spells accounted for, evidence and gaps separated, disjoint marginal counts and reproducible output.",
+  "inherit": [
+    "graph"
+  ],
+  "changes": {
+    "inventory": {
+      "to": "mechanical",
+      "why": "Compare requirements and available representations to consumer contracts."
+    }
+  },
+  "repeat_reason": "Verify construction, reviewed classifications and byte replay."
+}

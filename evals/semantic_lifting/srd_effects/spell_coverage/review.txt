@@ -1,0 +1,339 @@
+Acid Splash DSU acid splash
+Chill Touch ADKTU block healing
+Dancing Lights KMNZ move light sources
+Druidcraft FNW small nature signs|sensory outcome
+Eldritch Blast ADU split beams
+Elementalism NW shape elements|scope of shaping
+Fire Bolt ADUW ignite object
+Guidance B skill bonus
+Light NW object light
+Mage Hand KMW remote manipulation|object feasibility
+Mending W repair break|fit and damage
+Message F whispered exchange
+Minor Illusion IJN sound or image|believability
+Poison Spray ADU poison hit
+Prestidigitation NOW minor tricks|chosen trick
+Produce Flame ADKNU light or hurl
+Ray of Frost ABDU slow on hit
+Resistance B mitigate damage
+Sacred Flame DSU ignore cover
+Shillelagh BKTU weapon override
+Shocking Grasp ADKU block reactions
+Sorcerous Burst ADOU exploding dice
+Spare the Dying LU stabilize at range
+Starry Wisp ADKNU reveal on hit
+Thaumaturgy NOW minor wonders|scope of wonder
+True Strike ABDU substitute attack stat
+Vicious Mockery BDSTU impair next attack
+Alarm FTZ intrusion warning
+Animal Friendship CSTU charm until harm
+Bane BSU subtract roll
+Bless BU add roll
+Burning Hands DSUW ignite objects
+Charm Person BCFSTU charm and awareness
+Chromatic Orb ADOTU bouncing orb
+Color Spray CS blind briefly
+Command CKMSUV force order
+Comprehend Languages F interpret speech and text|literal interpretation
+Create or Destroy Water UW change water volume
+Cure Wounds HU touch healing
+Detect Evil and Good N locate supernatural presence
+Detect Magic KN perceive aura
+Detect Poison and Disease N locate hazards
+Disguise Self IJX alter appearance|inspection
+Dissonant Whispers DKMSU reaction flight
+Divine Favor DT extra weapon damage
+Divine Smite DU hit rider
+Ensnaring Strike BCDJKSTU restraint and escape
+Entangle CJKSZ restraint and terrain
+Expeditious Retreat K bonus dash
+Faerie Fire BKNS illuminate and expose
+False Life PU temporary health
+Feather Fall BM slow descent
+Find Familiar EFKMO bonded spirit choices|form and tasks
+Floating Disk EM following platform
+Fog Cloud NTUZ obscure area
+Goodberry EHK food and healing
+Grease CSTZ prone zone
+Guiding Bolt ABDTU advantage on next attack
+Healing Word HU ranged healing
+Hellish Rebuke DSU retaliation
+Heroism BPTU immunity and refreshed buffer
+Hex BDKOTU transferable hit curse
+Hideous Laughter BCKSTU repeated saves and prone
+Hunter’s Mark BDKTU transferable quarry
+Ice Knife ADSU impact then burst
+Identify F reveal properties
+Illusory Script FI restricted message|message interpretation
+Inflict Wounds DSU necrotic burst
+Jump KMU enhanced leap
+Longstrider BU speed increase
+Mage Armor BT armor calculation
+Magic Missile DU distribute darts
+Protection from Evil and Good B guard against types
+Purify Food and Drink W cleanse provisions
+Ray of Sickness ACDU poison on hit
+Sanctuary KST redirect attack
+Searing Smite DSTU burn and repeat save
+Shield BY reactive defense
+Shield of Faith B armor bonus
+Silent Image IJMN moving image|interaction
+Sleep CKST staged sleep and waking
+Speak with Animals F converse with beasts|beast knowledge
+Thunderwave DMSUW push and sound
+Unseen Servant EKMW servant tasks|simple task
+Acid Arrow ADTU delayed acid
+Aid PU raise current and maximum HP
+Alter Self BDKMOX choose body adaptation
+Animal Messenger FMSUV animal courier|destination and delivery
+Arcane Lock KW seal entry
+Arcanist’s Magic Aura NOXY mask detection
+Augury F future omen|predict consequences
+Barkskin B armor floor
+Blindness/Deafness CSTU repeat saves
+Blur B attack disadvantage
+Calm Emotions BOST suppress or pacify|hostility
+Continual Flame NW lasting light
+Darkness NTYZ extinguish lesser light
+Darkvision N grant sense range
+Detect Thoughts FJKNS read thoughts|mental content
+Dragon’s Breath DKSU grant breath action
+Enhance Ability BU check advantage
+Enlarge/Reduce BDSX size and weapon change
+Enthrall BS impair perception
+Find Steed EFMTU bonded mount
+Find Traps N reveal danger|what qualifies
+Flame Blade ADKNU summon blade
+Flaming Sphere DKMSTUW move and ram
+Gentle Repose LW delay decay
+Gust of Wind KMSTWZ redirect wind
+Heat Metal BDKSTU hot object and dropping
+Hold Person CSTU repeat paralysis save
+Invisibility CTU break on action
+Knock WY open or suppress lock
+Lesser Restoration R remove condition
+Levitate KMS vertical movement
+Locate Animals or Plants N direction and distance
+Locate Object N track direction
+Magic Mouth FTW recorded trigger|trigger interpretation
+Magic Weapon BU weapon bonus
+Mind Spike DNSTU track target
+Mirror Image BOT redirect attacks
+Misty Step M teleport
+Moonbeam DKMSTUXZ beam and reversion
+Pass without Trace B prevent tracking
+Phantasmal Force DIJKST convincing phantasm|plausible harm
+Prayer of Healing HKTU rest benefit
+Protection from Poison BR cleanse and resist
+Ray of Enfeeblement BST weaken damage
+Rope Trick MWZ extradimensional refuge
+Scorching Ray ADU multiple rays
+See Invisibility N reveal unseen
+Shatter BDSUW object damage
+Shining Smite BDKNTU mark on hit
+Silence BCKNZ suppress sound and thunder
+Spider Climb MU climbing speed
+Spike Growth DJNTZ hazard per distance
+Spiritual Weapon ADKMU repeat attacks
+Suggestion CSTV sustained direction|achievable instruction
+Warding Bond BDT share damage
+Web CDJKSTWZ restraint and burning
+Zone of Truth FKST prevent deliberate lies|truthfulness
+Animate Dead EKUV reassert command
+Beacon of Hope BH maximize healing
+Bestow Curse BDKOSTU choose curse|custom curse
+Blink KMNOT random planar shift
+Call Lightning DKSTUZ repeat bolts
+Clairvoyance NO remote sensor
+Conjure Animals BDMSTUZ roaming pack
+Counterspell SY interrupt casting
+Create Food and Water TW provisions spoil
+Daylight NYZ dispel darkness
+Dispel Magic JUY level check
+Fear CKSTV flee and drop
+Fireball DSUW blast and ignite
+Fly MU flying speed
+Gaseous Form BKMUX vapor restrictions
+Glyph of Warding DJOSTUWY stored spell or blast|trigger terms
+Haste BCKMT extra action then fatigue
+Hypnotic Pattern CKST charm until disturbed
+Lightning Bolt DSUW line and ignite
+Magic Circle BKMSUZ typed barrier
+Major Image IJMNU mobile illusion|interaction
+Mass Healing Word HU group healing
+Meld into Stone BCDKMTW embedded movement and injury
+Nondetection Y prevent divination
+Phantom Steed EMT ride and fade
+Plant Growth WZ growth or yield|plant boundaries
+Protection from Energy B selected resistance
+Remove Curse RY sever curse
+Revivify HL revive recent death
+Sending FO remote message failure
+Sleet Storm CNSTWYZ obscure trip and interrupt
+Slow BKST impair actions
+Speak with Dead F corpse questions|corpse knowledge
+Speak with Plants FWZ plant response|plant knowledge
+Spirit Guardians BDSTUZ aura damage and slow
+Stinking Cloud CKNSTZ retching cloud
+Tiny Hut BNYZ protective dome
+Tongues F translate speech
+Vampiric Touch ADHKU drain and heal
+Water Breathing K breathe underwater
+Water Walk KM traverse liquid
+Wind Wall DKSWZ deflect projectiles
+Arcane Eye KMN mobile sensor
+Aura of Life BHPT prevent reduction and revive
+Banishment CMSTU planar exile
+Black Tentacles CDJKSTZ restraint hazard
+Blight DSUW damage and wither
+Charm Monster BCFSTU charm and awareness
+Compulsion CKMSTV move on command
+Confusion KMOSTUV random behavior
+Conjure Minor Elementals DTUZ strike rider and terrain
+Conjure Woodland Beings DKSTUZ damage aura and disengage
+Control Water DJKMOSTWZ redirect or whirlpool|water geometry
+Death Ward LPT prevent death
+Dimension Door DM teleport collision
+Divination F future guidance|prophecy
+Dominate Beast BCFKSTUV compel commands|command interpretation
+Fabricate W convert materials|craft quality
+Faithful Hound DKMNSTZ guard and bite
+Fire Shield BDNT resist and retaliate
+Freedom of Movement BKMU bypass impediments
+Giant Insect EKU create insect
+Greater Invisibility C sustained invisibility
+Guardian of Faith DSTZ cumulative damage limit
+Hallucinatory Terrain IJNZ terrain image|interaction
+Ice Storm DSUZ temporary terrain
+Locate Creature N track direction
+Phantasmal Killer BDSTU penalty and ongoing damage
+Polymorph KPSX replace statistics
+Private Sanctum FNUYZ block information and travel
+Resilient Sphere BKMS contain target
+Secret Chest MOTW retrieve or lose chest
+Stone Shape W reshape rock|feasible shape
+Stoneskin B resist physical damage
+Vitriolic Sphere DSTU delayed acid
+Wall of Fire DNSTUZ opaque hot side
+Animate Objects DEKUX command objects
+Antilife Shell KZ creature barrier
+Arcane Hand ACDEJKMOSU hand maneuvers
+Awaken CFTX intelligence and speech|social response
+Cloudkill DMNSTUZ moving toxic cloud
+Commune F divine answers|knowledge
+Commune with Nature F learn region facts|regional facts
+Cone of Cold DSUW freeze slain
+Conjure Elemental CDSTUZ elemental grasp
+Contact Other Plane CDFS risky questions|answers
+Contagion BCDRST disease progression
+Creation UW temporary matter|materials
+Dispel Evil and Good BKMRS break influence or expel
+Dominate Person BCFKSTUV command humanoid|command interpretation
+Dream BCDFHIKST nightmare message|dream content
+Flame Strike DSU mixed damage
+Geas CDSTUV dangerous command|defiance
+Greater Restoration R remove debility
+Hallow BCKNORWYZ sanctify zone|selected effects
+Hold Monster CSTU repeat paralysis save
+Insect Plague DNSTUZ obscured hazard
+Legend Lore F reveal lore|legendary significance
+Mass Cure Wounds HU heal group
+Mislead CIKMN decoy and concealment|illusion
+Modify Memory BCFSTUV rewrite memory|plausibility
+Passwall MW passage and ejection
+Planar Binding SUVY bind service|service interpretation
+Raise Dead BHLR revive with penalties
+Reincarnate HLOX random new body|form
+Scrying BNS remote sensor
+Seeming IJSX group disguise|inspection
+Summon Dragon EKU command dragon
+Telekinesis CKMST move or restrain
+Telepathic Bond F shared communication
+Teleportation Circle MWZ linked portals
+Tree Stride KMT travel through trees
+Wall of Force KMYZ force barrier
+Wall of Stone KMSWZ entrap and persist
+Blade Barrier BDSTZ damaging cover
+Chain Lightning DSU secondary bolts
+Circle of Death DSU necrotic area
+Conjure Fey ACDKMU striking spirit
+Contingency TY conditional spell|trigger wording
+Create Undead EKUV command undead
+Disintegrate DLSUW reduce to dust
+Eyebite CKOSTV repeated choices
+Find the Path N route guidance|route
+Flesh to Stone CST progressive petrification
+Forbiddance DTYZ travel barrier
+Freezing Sphere CDJKSTUW delayed freeze
+Globe of Invulnerability UYZ spell barrier
+Guards and Wards INTWYZ layered defenses|layout
+Harm DPS health reduction
+Heal HRU heal and cleanse
+Heroes’ Feast BP resistance and maximum HP
+Instant Summons FMW recall or locate
+Irresistible Dance BCKST forced dance
+Magic Jar CKLMSTX possession and death
+Mass Suggestion CSTUV group instructions|feasible course
+Move Earth WZ reshape terrain|terrain consequences
+Planar Ally EF service negotiation|terms
+Programmed Illusion IJNT repeating scene|trigger interpretation
+Sunbeam CDKNSTY repeated radiant line
+Transport via Plants MZ plant portal
+True Seeing N truesight
+Wall of Ice DSTUWZ breakable hazard
+Wall of Thorns DNSTUZ damaging obstruction
+Wind Walk BCKMTX group vapor form
+Word of Recall M sanctuary return
+Arcane Sword ADKM repeated sword attack
+Conjure Celestial DHMNSTUZ mobile healing hazard
+Delayed Blast Fireball DKSTUW charging blast
+Divine Word CLMS threshold judgment
+Etherealness DKMNU planar movement
+Finger of Death DELSTV create zombie
+Fire Storm DSW ignite area
+Forcecage KMSZ planar restriction
+Magnificent Mansion EWZ extradimensional home|layout and servants
+Mirage Arcane INWZ tangible terrain|physical boundaries
+Plane Shift M planar travel|arrival
+Prismatic Spray CDMOST random colored rays
+Project Image IJKMN remote illusion|interaction
+Regenerate HTW ongoing healing and limbs
+Resurrection BHLR restore with penalty
+Reverse Gravity MSZ falling upward|obstacles
+Sequester CNT hide and suspend|ending criterion
+Simulacrum EKVX duplicate creature|copied details
+Symbol CDJOSTVZ triggered options|trigger terms
+Teleport DMO destination error|familiarity
+Animal Shapes KPX group forms
+Antimagic Field YZ suppress magic
+Antipathy/Sympathy CMSTV attraction or repulsion
+Befuddlement DKST impair speech and casting
+Clone LTX transfer soul
+Control Weather TWZ weather stages|weather impact
+Demiplane MWZ create doorway
+Dominate Monster BCFKSTUV control creature|command interpretation
+Earthquake CDJSTWZ fissures and collapse|structure damage
+Glibness BY minimum result and truth mask
+Holy Aura BCST defensive blindness
+Incendiary Cloud DMNSTZ moving fire cloud
+Maze JKM extradimensional escape
+Mind Blank BY mental defenses
+Power Word Stun BCST HP gate and repeated save
+Sunburst CDSTY blind and dispel
+Tsunami DJMSTZ shrinking moving wave
+Astral Projection CLMTX silver cord travel|planar events
+Foresight B advantage and defense
+Gate MZ named planar passage|intervention
+Imprisonment CKMOSTY prison variants|release condition
+Mass Heal HOR distribute healing
+Meteor Swarm DSW nonstacking blasts
+Power Word Heal HKMR heal cleanse stand
+Power Word Kill DL death or damage
+Prismatic Wall CDMSTYZ layered barrier
+Shapechange KPTX change forms repeatedly
+Storm of Vengeance CDNSTZ escalating storm
+Time Stop KOT extra turns
+True Polymorph EKPSX object or creature form|form constraints
+True Resurrection HLRW recreate body
+Weird CDST fear and damage
+Wish BDHORTWY duplicate spell or request|open wish
