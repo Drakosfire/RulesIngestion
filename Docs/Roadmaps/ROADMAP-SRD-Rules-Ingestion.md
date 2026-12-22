@@ -52,9 +52,9 @@ remain caller inputs. No production transition was authorized.
 
 **[H4 mitigation passed offline](../../evals/semantic_lifting/srd_effects/mitigation/README.md).** All three pinned spells use one reviewed allocation policy. Preserve the distinction between damage taken, HP lost and excess. Defense sources and save outcomes remain external.
 
-**[H4 death lifecycle passed offline](../../evals/semantic_lifting/srd_effects/death/README.md).** Derived all seven concentration outcomes without terminal inputs. Passed 27 page fixtures and 12 buffer vectors. Preserve actor ownership, ordered rulings and interrupted recovery. Keep runtime admission separate.
+**[H4 concentration passed offline](../../evals/semantic_lifting/srd_effects/concentration/README.md).** Seven reviewed vectors and three integrated spell controls passed. Revision 8 supplied two terminal outcomes. Preserve its numeric-zero rulings.
 
-**[H4 concentration passed offline](../../evals/semantic_lifting/srd_effects/concentration/README.md).** Seven reviewed vectors and three integrated spell controls passed. Keep terminal facts external and preserve numeric-zero rulings.
+**[H4 death lifecycle passed offline](../../evals/semantic_lifting/srd_effects/death/README.md).** Revision 9 derived all seven concentration outcomes without terminal inputs. Passed 27 page fixtures and 12 buffer vectors. Preserve actor ownership, ordered rulings and interrupted recovery. Keep runtime admission separate.
 
 ## Automatic reconstruction under Goal 3
 
