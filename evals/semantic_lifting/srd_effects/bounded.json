@@ -1,0 +1,54 @@
+{
+  "baseline": "sl5-1ed1e20",
+  "evidence_sha256": "17e69af8c67ec2cec408920bd8caa6fd70eb22c1e39b9c1899bbc6d0a18b7b3d",
+  "freeze": {
+    "tariff": [
+      200,
+      600
+    ],
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "route": "deepinfra/fp8",
+    "semantic_lifting/srd_program.py": "21329c31d5132b8e39d62a910552193cacf613153f047e7c9e92a9792bb1e1d1",
+    "semantic_lifting/effect_program.py": "6cafc82d003dea292097bbcb4dbd72f461709088649645f9da43f35a9544dada",
+    "scripts/run_srd_effects.py": "714f3d7d57d18b66caf0ccdb26857d3b4224a0e4d8f36573a9ad9770967d4ab0",
+    "auto.json": "afd7e0de89f21cc649d70d993511e3029b06c6bd43f5c74f55f0910140fb26f1",
+    "assembled.json": "36fedc4b88b67fbdd4ed8223395096f57844f468d2acd08caa545550f2c91d1e",
+    "passages.json": "4bf1bfd36cbfe53d52334a84ef84f670caf36eba217354be4a2ecc1432e27ecb",
+    "rules_pilot_runner.py": "58c5bdd0d07b6c61f8188c608078548cf4ac6d6b6ad7882eb771bffbb5fa8d14",
+    "rules_pilot_provider.py": "2b79c18a1be81fc2a8a131f054201b1f70ea02acb9d6b6bf8571a24f8917b154",
+    "rules_pilot_spend.py": "0c7a2e1ba360e51a70dc6efbdbba65fca5a38516981cc09c93ba02c8fd71d559",
+    "semantic_lifting/automatic_facts.py": "ec3e4753ac5fe9b437650de94aac6453e78b5282440ac07819b1d7e262e21ca1",
+    "semantic_lifting/automatic_slice.py": "efb22cfa0ab44018bd438f303df9c8a7ca48a03c9ff72055f10e6171155d0b04",
+    "semantic_lifting/automatic_source.py": "8b182624e46c842ee7151fc8fc6c7e052f5ccb9349745828650ea0b61fee4ce9",
+    "scripts/sl4_pilot.py": "4c22d1012f9497a616db78418f7b7f6a4357b6d2303dc05224e02ac7818f5349",
+    "scripts/discover_effects.py": "1a48a99bdc7121b8baea5896f62d0e894672e18f70c302cab7c3845ec6a02118",
+    "scripts/qualify_automatic.py": "04c539c535e7892f63c7b1de1be6ad5214b8cd7a0d79284d7bc4d07493afe451",
+    "seeds": "e22e4459ae92cfc729d7efba3c95faa43593c8ad31294b6b212387a2ab7f2f2c",
+    "reserve": "0239a8f0f0d24932f9d353641a563a247e40b213a76f9487e222f8edd4391310",
+    "calls": 60,
+    "cap_nano": 3000000000,
+    "entries": 12,
+    "protocol": "15d377ae297cd4a1f1e88304cbe8c90ac6e2c7612eaa844c7874913b8b645d16",
+    "rows": 800,
+    "bytes": 500000,
+    "hops": 2,
+    "seal": "b660bef80980e024508f7faea1d32a5a434d99c57cc2597e73a9d69ab1d99f55",
+    "scripts/sl5_transfer.py": "fd43f124d2925f2a02fbd7a259c93a03c352df8b399e612419d1c67347cca522",
+    "semantic_lifting/transfer.py": "ed6376e120222ed31f018474493be37ffacf29498282667602dd156cd93e0a69"
+  },
+  "question": "Can automatic traversal supply complete premises under fixed limits?",
+  "prior_work": "SL5 lost seven packets. Precision L requires reviewed roles. 2H addresses do not certify roles.",
+  "decision": "Consider further research only. Hold admission.",
+  "success": "95% available recall, 85% complete evidence and zero budget stops, invalid references or unsupported scope crossings.",
+  "mode": "comparison",
+  "inherit": [
+    "source",
+    "lifting"
+  ],
+  "changes": {
+    "discovery": {
+      "to": "bounded-comparison",
+      "why": "Compare cached heading expansion, directed automatic traversal and printed references."
+    }
+  }
+}
