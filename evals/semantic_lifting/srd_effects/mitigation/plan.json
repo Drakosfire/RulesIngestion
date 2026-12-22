@@ -1,0 +1,30 @@
+{
+  "baseline": "h4-post-save-v6",
+  "evidence_sha256": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+  "freeze": {
+    "archive": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "parent": "c1c40a7966d4365948bf07232151b0994013ed69a6d0c8b85e16e380572fc2b4",
+    "protocol": "391a72b3781ee56a9acb17910a0ad60b1e0794618d1139d66ca3f102c42dfbff",
+    "reader": "77650ed65f83f3722bf8a4965cd7bd9b6bbc38c8604edf4fa858335cf4d5cd80",
+    "compiler": "97ff45217fe8f8fdfd6049dffd29f4c9cff6d41f866805725b324ac5fd01c1c8",
+    "builder": "e9133db45c648f071519051446134d06574e72a21d5ff2a9d182472363e68e15",
+    "pins": "fd685ffd5e5c15b518e9ac6692d400a253e293e41990684ee20484e0eb01a827",
+    "reference": "6b9f0bc6286be7be01de8e4ede00b8e3c04d0b27938cbb1955ab247c79b21932",
+    "fixtures": "3764c13a7dbd59f99ac3155310779b2a437bb9600750ca03be21c1f90ab06188"
+  },
+  "mode": "comparison",
+  "question": "Can one derived policy allocate post-save damage across different spells and defenses?",
+  "prior_work": "H4 save damage and four archived reference sets. No Rust allocation.",
+  "decision": "Qualify allocation offline only.",
+  "success": "Exact expected damage, separate losses and excess, explicit holds, atomic replay, unchanged saves.",
+  "inherit": [
+    "input"
+  ],
+  "changes": {
+    "consumer": {
+      "to": "allocation",
+      "why": "Resolve per-target defenses and HP after saving."
+    }
+  },
+  "repeat_reason": "Verify exact native builds and Rust regression."
+}
