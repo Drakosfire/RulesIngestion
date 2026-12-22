@@ -1,0 +1,65 @@
+{
+  "baseline": "sl6-10b0a35",
+  "evidence_sha256": "8cf6a4b13c6a381810e973d5c8a5f3aa6122df8e6ef2ae0a233dedf25f770f21",
+  "freeze": {
+    "tariff": [
+      200,
+      600
+    ],
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "route": "deepinfra/fp8",
+    "semantic_lifting/srd_program.py": "21329c31d5132b8e39d62a910552193cacf613153f047e7c9e92a9792bb1e1d1",
+    "semantic_lifting/effect_program.py": "6cafc82d003dea292097bbcb4dbd72f461709088649645f9da43f35a9544dada",
+    "scripts/run_srd_effects.py": "714f3d7d57d18b66caf0ccdb26857d3b4224a0e4d8f36573a9ad9770967d4ab0",
+    "auto.json": "afd7e0de89f21cc649d70d993511e3029b06c6bd43f5c74f55f0910140fb26f1",
+    "assembled.json": "36fedc4b88b67fbdd4ed8223395096f57844f468d2acd08caa545550f2c91d1e",
+    "passages.json": "4bf1bfd36cbfe53d52334a84ef84f670caf36eba217354be4a2ecc1432e27ecb",
+    "rules_pilot_runner.py": "58c5bdd0d07b6c61f8188c608078548cf4ac6d6b6ad7882eb771bffbb5fa8d14",
+    "rules_pilot_provider.py": "2b79c18a1be81fc2a8a131f054201b1f70ea02acb9d6b6bf8571a24f8917b154",
+    "rules_pilot_spend.py": "0c7a2e1ba360e51a70dc6efbdbba65fca5a38516981cc09c93ba02c8fd71d559",
+    "semantic_lifting/automatic_facts.py": "ec3e4753ac5fe9b437650de94aac6453e78b5282440ac07819b1d7e262e21ca1",
+    "semantic_lifting/automatic_slice.py": "efb22cfa0ab44018bd438f303df9c8a7ca48a03c9ff72055f10e6171155d0b04",
+    "semantic_lifting/automatic_source.py": "8b182624e46c842ee7151fc8fc6c7e052f5ccb9349745828650ea0b61fee4ce9",
+    "scripts/sl4_pilot.py": "4c22d1012f9497a616db78418f7b7f6a4357b6d2303dc05224e02ac7818f5349",
+    "scripts/discover_effects.py": "1a48a99bdc7121b8baea5896f62d0e894672e18f70c302cab7c3845ec6a02118",
+    "scripts/qualify_automatic.py": "04c539c535e7892f63c7b1de1be6ad5214b8cd7a0d79284d7bc4d07493afe451",
+    "seeds": "e22e4459ae92cfc729d7efba3c95faa43593c8ad31294b6b212387a2ab7f2f2c",
+    "reserve": "0239a8f0f0d24932f9d353641a563a247e40b213a76f9487e222f8edd4391310",
+    "calls": 108,
+    "cap_nano": 3000000000,
+    "entries": 12,
+    "protocol": "de132aa2c0f8d492bc0f0d4ea2b3db6941c51ddc07e21b6fc7a566ce6e7bd489",
+    "hops": 2,
+    "seal": "b660bef80980e024508f7faea1d32a5a434d99c57cc2597e73a9d69ab1d99f55",
+    "scripts/sl5_transfer.py": "fd43f124d2925f2a02fbd7a259c93a03c352df8b399e612419d1c67347cca522",
+    "semantic_lifting/transfer.py": "ed6376e120222ed31f018474493be37ffacf29498282667602dd156cd93e0a69",
+    "scripts/sl6.py": "0cddbd371a089cd943c10e83549f94f7a57db594cc99dac52f82efc5683348b4",
+    "scripts/sl6_blind.py": "510dda0821129fd6237d1d5987e2ad1f5375f564412426c5efec55c6e355f4d1",
+    "semantic_lifting/bounded.py": "4e17b8a759a7f3c893952fa8ec67359d073c296e50c3a9fbc87f78c66aca75b2",
+    "scripts/sl5_score.py": "11a5f05690136a70f4bb0d867417de742db2211a3a8a182cc4d8528fe15805e1",
+    "dev.json": "50075bcb8b58dc2c7a2012b48dd7b7edf2d87cce2a9b64e8b94f4683120338f5",
+    "dev-score.json": "f418db496d605d35b3ed34e042451cc0b9e83b43c229dc2068100d44c9c51ba3",
+    "dev-support.json": "eb3b07b3fe46c77a6f90da548d2c09a65952323ddf664996ae15e2e3989690cb",
+    "gold.json": "42febcb70bc978b12dd74f617aa8746b97f68d95a41f2fe0738295e4d93097f4",
+    "blind-support.json": "464e234e4b738746a290ed5e6caa9254539a2d5845a642c52354989b5db2e05c",
+    "blind/sealed.json": "64b05e23e74348668c4659617ae901b0e6d0e9301244a64deb52c923dcd3d2df",
+    "downstream.json": "a4d2c5f43d543e78499abe281ee29ee5146df3a4155372037be0545449a9dab3",
+    "scope.json": "061a77eb2a09f55fab56dd85e02ecb43e284723abfc4d41c5b576c55203b8e32"
+  },
+  "question": "What changes without title, record and byte ceilings?",
+  "prior_work": "SL6 delivered 68/72 available but 38/74 lifted. Caps and prompt effects are unresolved.",
+  "decision": "Consider further research only. Hold admission.",
+  "success": "95% available recall, 85% complete evidence and zero budget stops, invalid references or unsupported scope crossings.",
+  "mode": "comparison",
+  "inherit": [
+    "source",
+    "lifting",
+    "discovery"
+  ],
+  "changes": {
+    "limits": {
+      "to": "removed",
+      "why": "Isolate delivery ceilings and separate the title instruction effect."
+    }
+  }
+}
