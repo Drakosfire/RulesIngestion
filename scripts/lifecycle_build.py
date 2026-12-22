@@ -151,6 +151,11 @@ def build(args):
             (args.out / (key + ".json")).write_bytes(canonical(a))
             print(key, a["canonical_sha256"], len(a["evidence"]["units"]))
 
+        if args.score:
+            from scripts.lifecycle_replay import score, transfer
+
+            (score if args.rename else transfer)(args, programs)
+
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
@@ -160,4 +165,5 @@ if __name__ == "__main__":
     p.add_argument("action")
     p.add_argument("patch", type=Path, nargs="+")
     p.add_argument("--rename", type=json.loads)
+    p.add_argument("--score", action="store_true")
     build(p.parse_args())
