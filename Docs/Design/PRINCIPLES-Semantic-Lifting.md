@@ -7,6 +7,8 @@ nor graph admission or runtime authority.
 
 ## Start by tracing one miss through prior work
 
+[Original Goal 3 and existing rule evaluators](../../evals/semantic_lifting/srd_effects/PRIOR-WORK.md) · Check the frozen graph, automatic proposals and handwritten behavior before new extraction.
+
 Before proposing a new extraction pass or a model change, trace one
 missing requirement from its source through saved claims, ownership
 candidates and the exact packet delivered. Identify the first point
