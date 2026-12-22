@@ -30,25 +30,21 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
-This is the next assignment. Trace mechanics from the reviewed gold graph
-to the existing RulesEngine contract. Preserve the SRD release digest
-and check every imported rule, typed relationship and source citation.
-Use the [SL3 reader](../../semantic_lifting/srd_program.py) for its role
-and evidence checks. Compare the [occupancy compiler](https://github.com/Drakosfire/RulesIngestion/pull/6)
-and [acceptance contract](https://github.com/Drakosfire/RulesEngine/pull/1)
-before extending either. Keep the approved fixture intact.
-
-Identify missing graph facts, unsupported engine operations and missing
-caller inputs separately. Correct a missing supported relationship in a
-reviewed successor graph. Do not put game-specific joins in a second
-resolver. [Mira and Sleep](../../evals/semantic_lifting/srd_effects/GOLD-TO-RULESENGINE.md)
-is a test of independent grants and the first save. Combat owns the
+**Passed offline through the initial save.** [Results and reproduction](../../evals/semantic_lifting/srd_effects/H4.md)
+record 42 checks, preserved occupancy and the Mira and Sleep references.
+[Reviewed bindings](https://github.com/Drakosfire/DungeonOverMind/pull/215)
+supply grant identity and the missing formula connection over frozen de2ab44.
+The [compiler](https://github.com/Drakosfire/RulesIngestion/pull/95) reuses SL3
+role checks. [Rust](https://github.com/Drakosfire/RulesEngine/pull/3) consumes
+typed operations and caller facts. Selection yields Wisdom DC 13 or 11.
+The level-one profile still requires explicit gates and remaining resources.
+Staged resolution and writes require separate qualification. Combat owns the
 [Rules Bridge](https://github.com/Drakosfire/DungeonMindBuddy/blob/main/Docs/Roadmaps/ROADMAP-combat.md#rules-graph-and-combat)
 and its gameplay scenarios.
 
 ## Automatic reconstruction under Goal 3
 
-**Held until H4 passes.** Preserve saved inputs and use the same artifact
+**H4 initial decision passed. Other prerequisites remain open.** Preserve saved inputs and use the same artifact
 contract and unchanged engine when comparing automatic reconstruction.
 The [capstone](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#goal-3--reconstruct-the-srd-gold-graph)
 owns the other prerequisites and acceptance criteria. Report source coverage,
