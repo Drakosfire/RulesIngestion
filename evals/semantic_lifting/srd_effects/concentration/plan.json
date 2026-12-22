@@ -1,0 +1,31 @@
+{
+  "baseline": "h4-allocation-v7",
+  "evidence_sha256": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+  "freeze": {
+    "archive": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "fixtures": "3764c13a7dbd59f99ac3155310779b2a437bb9600750ca03be21c1f90ab06188",
+    "protocol": "9c158931dec6594807b807f81801d7e9fb66e5ed18f1c5f6e743f039be497f48",
+    "damage": "c1c40a7966d4365948bf07232151b0994013ed69a6d0c8b85e16e380572fc2b4",
+    "allocation": "2e5f4355535c81a11ae355ebcabc3d33616c8ded8c727400581937528b131444",
+    "reader": "77650ed65f83f3722bf8a4965cd7bd9b6bbc38c8604edf4fa858335cf4d5cd80",
+    "baseline": "0ce26394c07f0b15f5284c0c62a68b268e8cae4ecf2a3041278149a41a54d205",
+    "lifecycle": "59dbbb185075a86e1bcf40b136e3459c2d52d3f001cc68c176ef6b4ebb801252",
+    "pins": "9aaffe0b92338f0c2a829243854cfaf82989c26bebb3570f202daa7203e9e579",
+    "amount": "392cac0ee88280755f0b2d6f0522c129539cf1d2b1ef806f1705c569fa7fb0f7"
+  },
+  "mode": "comparison",
+  "question": "Can damage taken drive maintained and recipient effects in one tick?",
+  "prior_work": "H4 allocation and lifecycle replays, seven reviewed SRD vectors.",
+  "decision": "Offline qualification only.",
+  "success": "All seven reviewed outcomes plus ownership, pending, retry and cap controls.",
+  "inherit": [
+    "inputs"
+  ],
+  "changes": {
+    "consumer": {
+      "to": "subscriptions",
+      "why": "Connect allocation to maintained effects."
+    }
+  },
+  "repeat_reason": "Verify deterministic replay with reviewed controls."
+}
