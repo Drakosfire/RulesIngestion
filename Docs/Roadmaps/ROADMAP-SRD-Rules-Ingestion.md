@@ -1,5 +1,7 @@
 # SRD source verification roadmap
 
+**Combat execution · [Gold graph to RulesEngine](../../evals/semantic_lifting/srd_effects/GOLD-TO-RULESENGINE.md).** Prove the reviewed Mira casting path before further automatic reconstruction. Preserve the frozen benchmark.
+
 **Sleep research · [SL3 and SL4 replay](../../evals/semantic_lifting/srd_effects/README.md)** · Reviewed SRD graph, 14/14 offline. Automatic SRD input with composed priority also reached 14/14 on this development case.
 
 **2026-12-14 · [Terra recovered local rule statements but no complete consumer chains](../Research/Docling-SRD/RELATIONSHIPS.md). Goal 2I stopped before blind qualification. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/0ddd9a8d66178b3116db8a60fd68a33663f2236f/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
