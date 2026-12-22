@@ -1,12 +1,42 @@
 # SRD source verification roadmap
 
+## Current decisions for rules work
+
+[Cross-repository foundation](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#rules-foundation) · [Draft and report register](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/Plans/STACK-rules-lawyer-graph-experiment-prs.md) · [Semantic lifting principles](../Design/PRINCIPLES-Semantic-Lifting.md)
+
+**22 December 2026.** Keep the verified input path. Work from reviewed rules
+toward RulesEngine before commissioning additional automatic reconstruction.
+Combat is the first mechanical consumer. Continue serving cited rules through
+Buddy's existing retrieval path. Older milestones below are historical.
+
+| Start with | Keep and test | Retire or hold |
+|---|---|---|
+| [Source workflow](../Workflows/WORKFLOW-Ingestion-Best-Practices.md), [Docling](../Design/DECISION-Docling.md), [2M](../Research/Docling-SRD/CONSOLIDATION.md) | Stage A structure and Stage B evidence, saved native SRD export, 4F ownership, typed row and cell locations, exact source hashes | No repeated conversion to repair downstream logic. Keep optional enrichment retrieval-only. Older layouts remain corpus-specific controls. |
+| [Identity](../Research/Docling-SRD/IDENTITY.md), [roles](../Research/Docling-SRD/ROLES.md), [2P](../Research/Docling-SRD/SELF-DISCOVERY.md) | Flat assertions, reversible views, scoped roles, unresolved endpoints, independent coverage checks | A unique surviving label cannot establish identity. Do not replace source facts with inferred nested objects. |
+| [Retrieval Lab](../Design/RETRIEVAL_LAB.md), [Precision audit](../Research/Docling-SRD/PRECISION-3D.md) | Reproducible ranking and evidence checks. Buddy owns Precision. Benchmark gold stays separate from rule authority. | Retrieval scores, hints and physical co-location never qualify an execution dependency. |
+| [Occupancy](../Design/occupancy_vertical_slice_v1.md), [graph inventory](../../evals/semantic_lifting/srd_effects/PRIOR-WORK.md) | Source correction, reviewed publication and artifact acceptance controls. Pin the reference revision before review. | The retrieval experiment in #5 is outside the compiler. Preserve #6's review checks without its incidental dependency. |
+| [RB definitions](../../mechanical_definitions/README.md) | Arithmetic, provenance, binding, typed choices and controlled exports. Summon Fey and staged Sleep remain PHB-specific compatibility cases. | Do not generalize a disposable provider into a graph store or use PHB fixtures to pass SRD acceptance. |
+| [SL1–4](../../evals/semantic_lifting/srd_effects/README.md) | Actor and event semantics, qualified lifetimes and 14 reviewed effect cases. Use the graph reader's source and role checks. | Retain Python transitions as a test oracle. Automatic Sleep parity required priority composition and does not establish generalization. |
+| [SL5](../../evals/semantic_lifting/srd_effects/SL5-results.md), [SL6](../../evals/semantic_lifting/srd_effects/SL6-results.md), [uncapped](../../evals/semantic_lifting/srd_effects/SL6-uncapped.md) | Keep unsupported consequences, evidence selection and provider rejection diagnostics separate. | Reject generalized promotion. More evidence alone did not improve mechanical correctness. |
+| [SL7](../../evals/semantic_lifting/srd_effects/SL7-results.md), [SL8](../../evals/semantic_lifting/srd_effects/SL8-results.md), [SL9a](../../evals/semantic_lifting/srd_effects/SL9a-results.md) | Preserve Animal Friendship ownership and Darkvision role regressions together. Keep the model screen for later reuse. | No isolated Darkvision promotion. Park the full bakeoff. |
+| [SL10](../../evals/semantic_lifting/srd_effects/SL10-results.md), [SL11](../../evals/semantic_lifting/srd_effects/SL11-results.md) | Reuse the premise ledger, four independent casting cases and 45 controls. | Retire the authored English reader and temporary casting edges as product architecture. Retain reproducibility. |
+
+**Next engineering decision.** [Mira and Sleep](../../evals/semantic_lifting/srd_effects/GOLD-TO-RULESENGINE.md)
+is the first grant and save test. Keep graph loading separate from the
+occupancy approval gate. Record every consumed dependency, caller input
+and ruling before changing the representation. Any new graph revision
+must keep its parent, evidence and scoped change review. No new runtime
+or inference path is authorized by this inventory.
+
+## Source studies and delivery history
+
 **Sleep research · [SL3 and SL4 replay](../../evals/semantic_lifting/srd_effects/README.md)** · Reviewed SRD graph, 14/14 offline. Automatic SRD input with composed priority also reached 14/14 on this development case.
 
 **2026-12-14 · [Terra recovered local rule statements but no complete consumer chains](../Research/Docling-SRD/RELATIONSHIPS.md). Goal 2I stopped before blind qualification. Goal 5 is held.** Follow the [cross-project sequence and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/0ddd9a8d66178b3116db8a60fd68a33663f2236f/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md). RulesIngestion owns source quality. Buddy owns retrieval. Execution and portability qualify separately.
 
 ## Settled decisions
 
-**Current implementation · [2M consolidation](../Research/Docling-SRD/CONSOLIDATION.md).** Use native evidence construction and retain the source-pinned 4F index. Development parity passed. Graph admission and expansion remain held. Investigate the twelve unbound associations offline first.
+**Current implementation · [2M consolidation](../Research/Docling-SRD/CONSOLIDATION.md).** Use native evidence construction and retain the source-pinned 4F index. Development parity passed. Graph admission and expansion remain held. Keep the twelve unbound associations for later offline qualification.
 
 Keep the verified 364-page export and unchanged adapter. Goal 1 established the native inventory and performance baseline. The Goal 2 overlay scored 82/99 against 83/99. Retire the overlay as a development base and retain its regression cases. The [Docling survey](https://github.com/Drakosfire/RulesIngestion/blob/fda3524f861725404eac51cc7abc7d4fc0c9b066/Docs/Research/Docling-SRD/README.md) already compared versions and hierarchy signals. Use the [decision record](https://github.com/Drakosfire/RulesIngestion/blob/fda3524f861725404eac51cc7abc7d4fc0c9b066/Docs/Design/DECISION-Docling.md) for any proposed replacement.
 
