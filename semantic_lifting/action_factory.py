@@ -50,7 +50,22 @@ def lower(graph, key, life=None):
             r.node("creature")
             data = r.mechanics(effect)
             shape = r.links(effect, "uses_concept", "area_shape")
-            if "maximum_cubes" in data or r.links(
+            if "cone_feet" in data and "area_effect" not in op:
+                require(
+                    shape == {"glossary_cone"}
+                    and r.field(key, "range") == "Self"
+                    and not ({"glossary_line", "sphere", "glossary_cube"} & links)
+                    and not r.links(effect, "uses_concept", "spell_area_shape")
+                    and not r.links(effect, "uses_concept", "contiguous_cube_area"),
+                    "conflicting area",
+                )
+                r.node("glossary_cone")
+                spec.update(
+                    target="area_members",
+                    shape="cone",
+                    extent=distance(data["cone_feet"]),
+                )
+            elif "maximum_cubes" in data or r.links(
                 effect, "uses_concept", "contiguous_cube_area"
             ):
                 require(

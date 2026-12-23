@@ -19,7 +19,7 @@ from semantic_lifting.save_condition import extend as add_conditions
 from semantic_lifting.temporary import extend as add_grants
 
 PINS = {
-    "attacks": "b3c33c0f0c32a928f2b7b83eab8686b2fef80273d2b7a7cfb8e8cf72b47311ac",
+    "attacks": "63d67a3b1a482ebc4d4357bc1a51b2a869cfa3b5996612283bb7594174f2f781",
     "subscriptions": "1aef593a0d03085dac2750ff7ae9dd92ec4f3bb7073938dc8eb1558102a77df5",
     "allocation": "741159dfd4298ac15a2e0e2c38fc9ff0074b678c464107b9ebc62c982b09fe3a",
     "life": "fc6134bb68518b64c4748c817650c0c0d8cdf6045deb33fc75037de8bf949678",
@@ -132,6 +132,14 @@ def build(archive, amendment):
         digest(raw)
         == "1a62df542965c1be79861e9ed1ec47a39f493cc18925b388677f2baf4b560850",
         "secondary graph",
+    )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-lethal.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "d526e43f88ac0612f0dab0c0564fe919cdac2e41d7e1b26166082243adbaf6e2",
+        "lethal graph",
     )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = extend(indexed(graph), portfolio.discover(graph, meta))
@@ -345,6 +353,13 @@ def save_row(node, route, book):
     classes = sorted(profiles.keys() & set(node["classes"]))
     area = step["target"] == "area_members"
     selected = step["target"] == "selected_recipients"
+    if "on_death" in damage:
+        require(
+            area
+            and damage["on_death"] == {"kind": "frozen_statue", "until": "thawed"}
+            and not ({"direct", "area_effect", "consequences"} & damage.keys()),
+            "unsupported death outcome",
+        )
     require(("selection" in damage) == selected, "selection mismatch")
     if selected:
         plan = damage["selection"]
@@ -441,6 +456,7 @@ def save_row(node, route, book):
                 if "consequences" in damage
                 else {}
             ),
+            **({"on_death": damage["on_death"]} if "on_death" in damage else {}),
             **({"selection": damage["selection"]} if selected else {}),
             **({"direct": damage["direct"]} if "direct" in damage else {}),
             "ability": step["ability"],

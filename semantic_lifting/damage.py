@@ -33,7 +33,7 @@ def pool(fields):
 def scaling(level, fields, policy, count, sides, *, fixed=False):
     require(type(level) is int and 0 <= level <= 9, "spell level")
     table = fields.get("dice_at_minimum_character_level")
-    increments = [k for k in fields if k.startswith("extra_")]
+    increments = [k for k in fields if k.startswith(("extra_", "additional_"))]
     if level:
         require(
             policy.get("effective_level_source") == "slot_level"
@@ -47,7 +47,12 @@ def scaling(level, fields, policy, count, sides, *, fixed=False):
         require(
             positive(fields.get("base_slot")) == level
             and len(increments) == 1
-            and increments[0] in {"extra_dice_per_slot", f"extra_d{sides}_per_slot"},
+            and increments[0]
+            in {
+                "extra_dice_per_slot",
+                f"extra_d{sides}_per_slot",
+                f"additional_d{sides}_per_slot",
+            },
             "slot increment",
         )
         return {
@@ -135,6 +140,75 @@ class Damage(Route):
             require(rule.get("recipients") == "one" and scale == effect, "direct owner")
             data = rule.get("damage_terms")
             extra["direct"] = direct_policy(self, effect, data)
+        if "killed_result" in data or self.g.links(
+            effect, "uses_concept", "on_damage_death"
+        ):
+            death = self.concept(effect, "on_damage_death")
+            require(
+                not extra
+                and not selection
+                and not consequence
+                and self.links(action, "has_rule") == {effect, scale}
+                and effect != scale
+                and self.concept(effect, "recipient_kind") == "creature"
+                and self.concept(effect, "higher_slot_damage") == scale
+                and self.concept(effect, "successful_save_rounding_context")
+                == "fraction_round_down"
+                and self.concept(effect, "resolution") == "saving_throw"
+                and death == "glossary_dead_spirit"
+                and self.field(death, "requires_revival") is True
+                and self.field(action, "duration") == "Instantaneous"
+                and self.field(action, "casting_time") == "Action"
+                and self.field(action, "components")
+                and rule.get("recipients") == "simultaneous"
+                and rule.get("successful_save") == "fraction"
+                and self.field(effect, "mechanics.killed_result")
+                == "frozen_until_thawed",
+                "unsupported death consequence",
+            )
+            # Native rounding has mixed evidence IDs. It identifies context only.
+            # The reviewed half-save policy supplies the actual rounding rule.
+            self.node("creature")
+            policy_id = self.concept(effect, "success_policy")
+            require(
+                "fraction_round_down"
+                in self.links(policy_id, "uses_concept", "context"),
+                "rounding policy context",
+            )
+            _, die = pool(data)
+            base = {"id", "type", "claim", "mechanics"}
+            require(
+                rule.keys() == base | {"recipients", "successful_save"}
+                and self.node(scale).keys() == base
+                and root.keys()
+                <= {
+                    "id",
+                    "type",
+                    "claim",
+                    "kind",
+                    "name",
+                    "level",
+                    "school",
+                    "classes",
+                    "components",
+                    "casting_time",
+                    "range",
+                    "duration",
+                }
+                and data.keys()
+                == {
+                    f"base_d{die}",
+                    "cone_feet",
+                    "killed_result",
+                    "save",
+                    "success_divisor",
+                    "type",
+                }
+                and self.mechanics(scale).keys()
+                == {"base_slot", f"additional_d{die}_per_slot"},
+                "unreviewed damage terms",
+            )
+            extra["on_death"] = {"kind": "frozen_statue", "until": "thawed"}
         if "push_feet" in data or "push_on" in rule or "audible_feet" in rule:
             require(
                 scale == effect
