@@ -45,7 +45,7 @@ def build(archive, amendment):
     artifact = compile_attacks(graph, meta, selected, PINS["interactions"], rev)
     for route in artifact["decision"]["routes"]:
         require(route == found[route["id"]][0]["attack"], "projection drift")
-    return graph, artifact
+    return graph, artifact, found
 
 
 def catalog_row(node, route, book):
@@ -103,8 +103,82 @@ def catalog_row(node, route, book):
     return {**row, "grants": grants}
 
 
+FACTORY = "92b76827da52e3e07c5347ea4fbe53ce5f15a02612e9c528ba4438c463143495"
+
+
+def checked(source, key, pin):
+    art = json.loads((source / (key + ".json")).read_bytes())
+    require(
+        art.pop("canonical_sha256") == pin and digest(canonical(art)) == pin,
+        "decision drift",
+    )
+    return {**art, "canonical_sha256": pin}
+
+
+def save_row(node, route, book):
+    (step,) = route["steps"]
+    damage = step["damage"]
+    if step["price"] or step["level"]:
+        return None
+    require(
+        step["op"] == "save_damage"
+        and node["level"] == 0
+        and step["target"] == "area_members"
+        and damage["scope"] == "simultaneous"
+        and not step["concentration"]
+        and damage["growth"]["basis"] == "character"
+        and "wizard" in node["classes"],
+        "unsupported save profile",
+    )
+    name = node["name"]
+    (entry,) = [r for r in book["spells"] if r["name"] == name]
+    refs = [f"SRD 5.2.1 {entry['page']}"]
+    anchor = book["anchors"].get(sha256(name.lower().encode()).hexdigest())
+    if anchor:
+        require(anchor["level"] == 0, "source level")
+        refs.append(f"PHB-2024 {anchor['page']}")
+    return {
+        "action": route["id"],
+        "name": name,
+        "type": damage["damage_type"],
+        "references": refs,
+        "grants": [
+            {"caster": "wizard", "source": "Wizard", "ability": PROFILES["wizard"]}
+        ],
+        "save": {
+            "ability": step["ability"],
+            "radius": step["radius"],
+            "sides": damage["sides"],
+            "tiers": damage["growth"]["tiers"],
+        },
+    }
+
+
+def save_release(graph, found, source, book):
+    factory = checked(source, "factory", FACTORY)
+    portfolio.compare(found, {"factory": factory})
+    batch = checked(source, "multitarget", factory["decision"]["batch"])
+    pins = {r["id"]: r["steps"][0]["damage"] for r in batch["decision"]["routes"]}
+    keys = {key for key, (routes, _) in found.items() if "damage" in routes}
+    require(keys == set(pins), "unqualified damage portfolio")
+    payload = {"multitarget": canonical(batch)}
+    rows = []
+    for r in factory["decision"]["routes"]:
+        key = r["id"]
+        if key not in keys:
+            continue
+        require(r["steps"][0]["program"] == pins.pop(key), "program drift")
+        payload[key] = canonical(checked(source, key, r["steps"][0]["program"]))
+        row = save_row(graph.nodes[key], found[key][0]["damage"], book)
+        if row:
+            rows.append(row)
+    require(not pins and rows, "missing damage proofs")
+    payload["saves"] = canonical({"pin": batch["canonical_sha256"], "rows": rows})
+    return payload
+
+
 def export(archive, amendment, source, index, out):
-    graph, artifact = build(archive, amendment)
+    graph, artifact, found = build(archive, amendment)
     book = json.loads(
         pinned(
             index, "6886e124325e3769e1070b0c417bc69568b107d829c92b5332e8b97a2484db07"
@@ -127,6 +201,7 @@ def export(archive, amendment, source, index, out):
     ]
     identities = [(r["name"], ref) for r in rows for ref in r["references"]]
     require(len(set(identities)) == len(identities), "ambiguous catalog")
+    payload.update(save_release(graph, found, source, book))
     out.mkdir(exist_ok=False)
     for key, raw in payload.items():
         (out / (key + ".json")).write_bytes(raw)
