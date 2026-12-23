@@ -36,7 +36,7 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
-**Paid saves.** Seven of 339 audit rows have only damage, save and scaling.
+**Paid saves at revision 13.** Seven of 339 audit rows have only damage, save and scaling.
 Three already project. Two need payment. Use the existing factory and
 accepted single-class printed slots. Require a funded level, confirm range
 and components, and spend once only after all saves. Circle of Death must
@@ -47,9 +47,26 @@ Keep warlock pact resources and unverified class grants outside this release.
 
 [Iteration and release criteria](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#standing-h4h5-goal--deterministic-projection-of-all-srd-spells)
 · [339-spell audit](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/spell_coverage)
-· [Latest measured graph delta](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/poison_spray)
+· [Latest measured graph delta](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/line)
 
-**Current decision.** Revision 13 constructs 8/339, with four live generated
+**Revision 15 · Line dimensions.** [Paired comparison](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/line)
+confirmed 11 constructed, 2 partial and 326 held across 339. All ten
+previous programs retained their route proofs. Full simulation remains
+unmeasured. Keep the historical matrix frozen, but correct the planning
+counts to eight instantaneous damage/save/scaling spells and four with
+an additional world consequence. SRD 5.2.1 page 144 gives Lightning Bolt
+no ignition. Verify each consequence against its owner before extending
+a family. A single effect can own both damage and scaling.
+
+[Activation](https://github.com/Drakosfire/DungeonMindBuddy/actions/runs/51264633108)
+brings generated casting to 10 qualified live paths (four attacks and
+six saves). Sleep remains an authored interaction. The GM selects
+direction and recipients. The Wizard’s level-three cast in the disposable
+encounter used a single 8d6 roll, applied 29 and 14 independently and
+spent one slot. Reload retained the result and undo restored both pools
+of HP and the slot.
+
+**Initial decision.** Revision 13 constructed 8/339, with four live generated
 attacks. Full coverage remains unmeasured. The audit flags 72 roots for
 both damage and saves. Three already construct offline. Start with the
 save-damage path using Acid Splash, a slotless area cast. Prove shared dice
