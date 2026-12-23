@@ -49,6 +49,59 @@ Keep warlock pact resources and unverified class grants outside this release.
 · [339-spell audit](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/spell_coverage)
 · [Latest measured graph delta](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/delayed_damage)
 
+**H4/H5 frozen baseline after revision 33.** The registered replay
+`5169eaf3501b50865c03ce97` reproduced the revision 33 map byte for byte.
+All 339 aliases, 81 entry omissions and 115 exclusions passed. See the
+revision 33 reproduction link below. No new inference or activation.
+
+Read the [audit](../../evals/semantic_lifting/srd_effects/spell_coverage/results/spells.csv)
+against the empty routes in that map. Of 302 without a construction
+(including the partial), 66 have an Instantaneous duration and 236 have
+a different or missing duration. Twenty of the 66 carry the damage
+signal. The five instantaneous attack candidates need exploding dice,
+a reveal on hit, a substituted attack ability, a bounce or an impact
+followed by an area save. Even the four simplest damage entries by
+signal set (only A, D, S, T or U) require a qualifying hit, a reaction,
+impact plus burst, or dart assignment. This triage found no defensible
+new whole spell from the existing paths. It is not an impossibility proof.
+Use Poison Spray as the earlier positive graph-only control.
+
+Keep three questions separate.
+
+1. Can [discovery](../../scripts/projection_probe.py) construct the complete
+   interaction with frozen operators? Never recode Reaction as Action or
+   discard a rider to make a positive result.
+2. Can the [exporter](../../mechanical_definitions/combat_export.py) admit
+   it? Its save_damage profile requires Action and Instantaneous. Its
+   build function also enumerates reviewed graph revisions and checks
+   digests. Account separately for deliberate release pin changes and
+   semantic code changes. Retain all integrity checks.
+3. Can Combat supply the actual event and pay exactly once? Buddy
+   `paid_slots.turn` binds the caster to the active actor. The aggregate
+   damage and before-state in `CastReceipt` do not establish a source
+   for each recipient. A subtraction of HP values also misses temporary
+   HP absorption.
+
+**Decision before extending reaction casting.** The native archive
+contains `reaction_trigger` (any turn), `reaction_limit` (reset on own
+turn start), `reaction_timing` (after the trigger unless overridden)
+and `spell_one_slot_per_turn`. The four Reaction roots are Hellish Rebuke,
+Feather Fall, Shield and Counterspell. The trigger text on a root alone
+is insufficient for a machine predicate. Shield already links a hit and
+a particular targeting alternative. Preserve both.
+
+Prefer a shared event carrying source, recipient, turn identity, phase
+and actual amount taken. Use the current turn for slot expenditure and
+the reacting actor’s turn start for reaction refresh. Keep the original
+actor active. Start with damage taken and a fall as contrasting trigger
+facts. Freeze the event evaluator before the second example. Require
+zero damage, wrong source, duplicate answers, stale revisions, Back
+and already-spent reactions to hold. A hit alone cannot prove damage.
+Shield modifies the triggering attack and Counterspell can prevent
+payment. Keep those interrupts out of an after-event path. Report
+trigger eligibility separately from complete spells. Decide how to
+represent manually adjudicated events before enabling live reactions.
+
 **H4/H5 transfer check across revisions 28–33.** The six 339-root
 comparisons added 11 constructions. Every gain had a corresponding
 spell-owned Gold node edit. Each iteration also changed compilation.
