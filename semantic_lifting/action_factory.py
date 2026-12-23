@@ -181,7 +181,9 @@ def lower(graph, key, life=None):
     return {"id": key, "steps": [spec], "proof": r.proof, "edges": sorted(r.edges)}
 
 
-def compile_factory(graph, meta, batch, life, rev, *, recoveries=(), conditions=()):
+def compile_factory(
+    graph, meta, batch, life, rev, *, recoveries=(), conditions=(), temporary=()
+):
     routes = []
     for route in batch["decision"]["routes"]:
         row = lower(graph, route["id"])
@@ -199,6 +201,7 @@ def compile_factory(graph, meta, batch, life, rev, *, recoveries=(), conditions=
     routes.append(row)
     for operation, group in (
         ("restore_hp", recoveries),
+        ("grant_temporary_hp", temporary),
         ("save_condition", conditions),
     ):
         for item in group:

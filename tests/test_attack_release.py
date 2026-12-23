@@ -295,3 +295,31 @@ def test_condition_metadata_requires_supported_grant_and_no_damage():
     ):
         with pytest.raises(Review):
             condition_row(node, {**route, "steps": [{**step, **change}]}, book)
+
+
+def test_temporary_grant_requires_self_and_supported_class():
+    from mechanical_definitions.combat_export import temporary_row
+
+    node, route, book = sample()
+    node.update(
+        classes=["wizard"], level=1, range="Self", casting_time="Action", components="V"
+    )
+    route["steps"] = [
+        {
+            "op": "grant_temporary_hp",
+            "target": "caster",
+            "range": "Self",
+            "level": 1,
+            "casting_time": "Action",
+            "components": "V",
+        }
+    ]
+    row = temporary_row(node, route, book)
+    assert (
+        row["temporary"]
+        and "recovery" not in row
+        and row["slots"] == list(range(1, 10))
+    )
+    for change in [{"classes": ["sorcerer"]}, {"range": "Touch"}, {"level": 2}]:
+        with pytest.raises(Review, match="temporary grant"):
+            temporary_row({**node, **change}, route, book)
