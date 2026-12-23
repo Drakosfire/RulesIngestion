@@ -94,6 +94,14 @@ def build(archive, amendment):
         == "754dc33f1d4b81fb983d3561af64b74a298a778e6a6727ac7c9dcec6f3093fe3",
         "cube graph",
     )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-fixed-area.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "28691b66066303caf3d48bf789e56d7a903bc682a6e02c807a67108b86a10ef9",
+        "linked graph",
+    )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = extend(indexed(graph), portfolio.discover(graph, meta))
     portfolio.compare(found, {"attacks": artifact})
@@ -233,16 +241,33 @@ def save_row(node, route, book):
         and damage["scope"] == ("simultaneous" if area else "one")
         and not step["concentration"]
         and classes
-        and damage["growth"]["basis"] == ("slot" if paid else "character")
+        and damage["growth"]["basis"] in ({"slot", "fixed"} if paid else {"character"})
         and node["casting_time"] == "Action"
         and node["duration"] == "Instantaneous",
         "unsupported save profile",
     )
     name, refs = references(node, level, book)
+    linked = step.get("shape") == "adjacent_cubes"
+    if linked:
+        require(
+            type(step.get("maximum_cubes")) is int
+            and step["maximum_cubes"] >= 2
+            and type(step.get("range_feet")) is int
+            and step["range_feet"] > 0
+            and node["range"] == f"{step['range_feet']} feet"
+            and "radius" not in step,
+            "linked area",
+        )
+    else:
+        require(
+            not ({"maximum_cubes", "range_feet"} & step.keys()),
+            "unexpected linked terms",
+        )
     if "shape" in step or "area_effect" in damage or "width" in step:
         require(
             area
-            and step.get("shape") in {"sphere", "cone", "line", "cube"}
+            and step.get("shape")
+            in {"sphere", "cone", "line", "cube", "adjacent_cubes"}
             and type(step.get("extent")) is int
             and step["extent"] > 0,
             "missing shape",
@@ -283,6 +308,14 @@ def save_row(node, route, book):
                 {
                     "shape": step["shape"],
                     "extent": step["extent"],
+                    **(
+                        {
+                            "maximum_cubes": step["maximum_cubes"],
+                            "range_feet": step["range_feet"],
+                        }
+                        if linked
+                        else {}
+                    ),
                     **({"width": step["width"]} if "width" in step else {}),
                 }
                 if "shape" in step
