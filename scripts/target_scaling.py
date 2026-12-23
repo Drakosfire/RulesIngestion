@@ -32,10 +32,14 @@ def reject(fn, *args):
     raise AssertionError("missing rejection")
 
 
-def compare(paths, state):
+def compare(paths, state, *, observe=None):
     snapshots = []
-    metrics = prior.paired(paths, state, observe=snapshots.append)
-    (graph,) = snapshots
+    metrics = prior.paired(
+        paths, state, observe=lambda graph, units: snapshots.append((graph, units))
+    )
+    ((graph, units),) = snapshots
+    if observe is not None:
+        observe(graph, units)
     g = indexed(graph)
     roots = state["routes"]
     found, held = discover(g, roots)
