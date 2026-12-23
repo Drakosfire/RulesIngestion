@@ -7,6 +7,7 @@ from semantic_lifting.consequences import movement_terms
 from semantic_lifting.derive import Route
 from semantic_lifting.direct_save import direct_policy
 from semantic_lifting.reviewed import canonical, digest, require
+from semantic_lifting.secondary import selected
 from semantic_lifting.srd_program import Review
 
 
@@ -85,14 +86,22 @@ class Damage(Route):
         scale = self.single(action, "scales_damage_by")
         consequence = self.links(action, "uses_concept", "area_consequence")
         require(len(consequence) <= 1, "ambiguous area consequence")
-        require(
-            root.get("kind") == "Spell"
-            and self.links(action, "has_rule") == {effect, scale} | consequence,
-            "unsupported ownership",
-        )
         rule = self.node(effect)
         data = self.mechanics(effect)
         extra = {}
+        require(root.get("kind") == "Spell", "spell")
+        selection = self.links(action, "uses_concept", "target_selection")
+        if selection:
+            require(
+                len(selection) == 1 and scale == effect and not consequence,
+                "competing owners",
+            )
+            data, extra = selected(self, action, effect, next(iter(selection)))
+        else:
+            require(
+                self.links(action, "has_rule") == {effect, scale} | consequence,
+                "unsupported ownership",
+            )
         require(
             rule.get("area_consequence", False) is bool(consequence),
             "unbound area consequence",

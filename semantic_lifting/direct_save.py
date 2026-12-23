@@ -19,6 +19,10 @@ def direct_policy(r, owner, terms):
     )
     require(r.concept(owner, "recipient") == "creature", "recipient")
     r.node("creature")
+    return cover_policy(r, owner, terms, data["ignored_save_cover"])
+
+
+def cover_policy(r, owner, terms, ignored):
     path = r.concept(owner, "path")
     require(
         r.mechanics(path) == {"blocking_cover": "Total Cover"}
@@ -32,7 +36,6 @@ def direct_policy(r, owner, terms):
         and table.get("degrees") == ["none", "half", "three_quarters", "total"],
         "cover degrees",
     )
-    ignored = data["ignored_save_cover"]
     require(
         isinstance(ignored, list)
         and all(isinstance(x, str) for x in ignored)
@@ -76,7 +79,7 @@ def direct_policy(r, owner, terms):
         blocked == ["total"]
         and set(bonuses) == {"half", "three_quarters"}
         and matched == set(ignored)
-        and terms["save"] == "Dexterity",
+        and terms.get("save") == "Dexterity",
         "incomplete cover",
     )
     return {"visible": True, "blocked": blocked, "save_bonus": {"none": 0, **bonuses}}
