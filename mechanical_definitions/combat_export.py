@@ -8,7 +8,10 @@ from mechanical_definitions.spell_index import pinned, sha256
 from scripts import spell_projection as portfolio
 from scripts.lifecycle_build import revision
 from scripts.poison_projection import successor
+from semantic_lifting.action_factory import compile_factory
 from semantic_lifting.attacks import compile_attacks
+from semantic_lifting.damage import compile_damage
+from semantic_lifting.multitarget import compile_batch
 from semantic_lifting.reviewed import canonical, digest, require
 
 PINS = {
@@ -45,7 +48,22 @@ def build(archive, amendment):
     artifact = compile_attacks(graph, meta, selected, PINS["interactions"], rev)
     for route in artifact["decision"]["routes"]:
         require(route == found[route["id"]][0]["attack"], "projection drift")
-    return graph, artifact, found
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-ignition.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "0f7e059e9312edd9e7800a4f8a8974723b820e4281828724b4a74ca7747b1f6c",
+        "area graph",
+    )
+    graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
+    found = portfolio.discover(graph, meta)
+    portfolio.compare(found, {"attacks": artifact})
+    require(
+        selected == {k for k, (routes, _) in found.items() if "attack" in routes},
+        "attack coverage",
+    )
+    return graph, artifact, found, meta
 
 
 def catalog_row(node, route, book):
@@ -147,6 +165,13 @@ def save_row(node, route, book):
     if anchor:
         require(anchor["level"] == level, "source level")
         refs.append(f"PHB-2024 {anchor['page']}")
+    if "area_effect" in damage:
+        require(
+            area
+            and step.get("shape") in {"sphere", "cone"}
+            and step.get("extent", 0) > 0,
+            "missing shape",
+        )
     return {
         "action": route["id"],
         "name": name,
@@ -159,38 +184,78 @@ def save_row(node, route, book):
         **({"slots": list(range(level, 10))} if paid else {}),
         "save": {
             "ability": step["ability"],
-            "radius": step["radius"] if area else None,
+            **(
+                {"area_effect": damage["area_effect"]}
+                if "area_effect" in damage
+                else {}
+            ),
+            **(
+                {"shape": step["shape"], "extent": step["extent"]}
+                if "shape" in step
+                else {"radius": step["radius"] if area else None}
+            ),
             "components": node["components"],
             "range": node["range"],
         },
     }
 
 
-def save_release(graph, found, source, book):
-    factory = checked(source, "factory", FACTORY)
-    portfolio.compare(found, {"factory": factory})
-    batch = checked(source, "multitarget", factory["decision"]["batch"])
-    pins = {r["id"]: r["steps"][0]["damage"] for r in batch["decision"]["routes"]}
-    keys = {key for key, (routes, _) in found.items() if "damage" in routes}
-    require(keys == set(pins), "unqualified damage portfolio")
-    payload = {"multitarget": canonical(batch), "factory": canonical(factory)}
-    rows = []
-    for r in factory["decision"]["routes"]:
-        key = r["id"]
-        if key not in keys:
-            continue
-        require(r["steps"][0]["program"] == pins.pop(key), "program drift")
-        payload[key] = canonical(checked(source, key, r["steps"][0]["program"]))
-        row = save_row(graph.nodes[key], found[key][0]["damage"], book)
-        if row:
-            rows.append(row)
-    require(not pins and rows, "missing damage proofs")
-    payload["saves"] = canonical({"pin": batch["canonical_sha256"], "rows": rows})
-    return payload
+def save_release(graph, found, source, book, meta):
+    prior = checked(source, "factory", FACTORY)
+    require(
+        "lost" not in portfolio.compare(found, {"factory": prior}).values(),
+        "lost route",
+    )
+    rev = digest(
+        revision().encode()
+        + b"".join(
+            (portfolio.ROOT / "semantic_lifting" / name).read_bytes()
+            for name in ("action_factory.py", "damage.py", "multitarget.py")
+        )
+    )
+    keys = sorted(k for k, (routes, _) in found.items() if "damage" in routes)
+    previous = {r["id"]: r["steps"][0]["program"] for r in prior["decision"]["routes"]}
+    programs = {}
+    for key in keys:
+        art = compile_damage(graph, meta, key, rev)
+        if key in previous:
+            pinned_program = checked(source, key, previous[key])
+            require(
+                canonical(art["decision"]) == canonical(pinned_program["decision"]),
+                "changed program",
+            )
+            art = pinned_program
+        programs[key] = art
+    batch = compile_batch(
+        graph,
+        meta,
+        list(programs.values()),
+        checked(source, "interactions", PINS["interactions"]),
+        rev,
+    )
+    (life,) = [k for k, (routes, _) in found.items() if "lifecycle" in routes]
+    factory = compile_factory(
+        graph, meta, batch, checked(source, life, previous[life]), rev
+    )
+    require(
+        "lost" not in portfolio.compare(found, {"factory": factory}).values(),
+        "factory drift",
+    )
+    rows = [save_row(graph.nodes[key], found[key][0]["damage"], book) for key in keys]
+    for row in rows:
+        row["program"] = programs[row["action"]]["canonical_sha256"]
+    identities = [(r["name"], ref) for r in rows for ref in r["references"]]
+    require(len(set(identities)) == len(identities), "ambiguous saves")
+    return {
+        **{k: canonical(v) for k, v in programs.items()},
+        "factory": canonical(factory),
+        "multitarget": canonical(batch),
+        "saves": canonical({"pin": batch["canonical_sha256"], "rows": rows}),
+    }
 
 
 def export(archive, amendment, source, index, out):
-    graph, artifact, found = build(archive, amendment)
+    graph, artifact, found, meta = build(archive, amendment)
     book = json.loads(
         pinned(
             index, "6886e124325e3769e1070b0c417bc69568b107d829c92b5332e8b97a2484db07"
@@ -213,7 +278,7 @@ def export(archive, amendment, source, index, out):
     ]
     identities = [(r["name"], ref) for r in rows for ref in r["references"]]
     require(len(set(identities)) == len(identities), "ambiguous catalog")
-    payload.update(save_release(graph, found, source, book))
+    payload.update(save_release(graph, found, source, book, meta))
     out.mkdir(exist_ok=False)
     for key, raw in payload.items():
         (out / (key + ".json")).write_bytes(raw)

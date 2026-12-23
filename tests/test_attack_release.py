@@ -92,6 +92,23 @@ def test_save_profile_uses_projected_geometry_and_payment():
         "range": "Touch",
     }
     assert [g["source"] for g in row["grants"]] == ["Wizard"]
+    step["damage"]["area_effect"] = {
+        "condition": "burning",
+        "requires": ["flammable"],
+        "exclude": ["worn", "carried"],
+    }
+    with pytest.raises(Review, match="missing shape"):
+        save_row(node, route, book)
+    step.update(shape="cone", extent=15)
+    save = save_row(node, route, book)["save"]
+    assert (
+        "radius" not in save
+        and save["extent"] == 15
+        and save["area_effect"]["condition"] == "burning"
+    )
+    for key in ["shape", "extent"]:
+        del step[key]
+    del step["damage"]["area_effect"]
     step["price"] = 1
     with pytest.raises(Review, match="unsupported"):
         save_row(node, route, book)
