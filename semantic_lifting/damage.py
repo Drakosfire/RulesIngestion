@@ -3,6 +3,7 @@
 import itertools
 import re
 
+from semantic_lifting.consequences import movement_terms
 from semantic_lifting.derive import Route
 from semantic_lifting.direct_save import direct_policy
 from semantic_lifting.reviewed import canonical, digest, require
@@ -122,6 +123,14 @@ class Damage(Route):
             require(rule.get("recipients") == "one" and scale == effect, "direct owner")
             data = rule.get("damage_terms")
             extra["direct"] = direct_policy(self, effect, data)
+        if "push_feet" in data or "push_on" in rule or "audible_feet" in rule:
+            require(
+                scale == effect
+                and rule.get("recipients") == "simultaneous"
+                and not extra,
+                "movement scope",
+            )
+            data, extra["consequences"] = movement_terms(self, effect, rule, data)
         amount = self.mechanics(self.concept(effect, "amount"))
         require(amount == {"minimum_damage": 0}, "damage policy")
         resolution = self.concept(effect, "resolution")
@@ -137,7 +146,7 @@ class Damage(Route):
         )
         growth = scaling(
             root.get("level"),
-            data if "direct" in extra else self.mechanics(scale),
+            data if effect == scale else self.mechanics(scale),
             self.mechanics(self.concept(scale, "scale_basis")),
             count,
             sides,
