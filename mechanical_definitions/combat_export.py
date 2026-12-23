@@ -56,6 +56,12 @@ def build(archive, amendment):
         == "0f7e059e9312edd9e7800a4f8a8974723b820e4281828724b4a74ca7747b1f6c",
         "area graph",
     )
+    raw = portfolio.successor(raw, json.loads((patches / "srd-line.json").read_bytes()))
+    require(
+        digest(raw)
+        == "9d277f001fe5998e1805ecad2fb7c807ee0d1cd3dc8e371759bd01b508d0ab7d",
+        "line graph",
+    )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = portfolio.discover(graph, meta)
     portfolio.compare(found, {"attacks": artifact})
@@ -165,13 +171,23 @@ def save_row(node, route, book):
     if anchor:
         require(anchor["level"] == level, "source level")
         refs.append(f"PHB-2024 {anchor['page']}")
-    if "area_effect" in damage:
+    if "shape" in step or "area_effect" in damage or "width" in step:
         require(
             area
-            and step.get("shape") in {"sphere", "cone"}
-            and step.get("extent", 0) > 0,
+            and step.get("shape") in {"sphere", "cone", "line"}
+            and type(step.get("extent")) is int
+            and step["extent"] > 0,
             "missing shape",
         )
+        if step["shape"] == "line":
+            require(
+                type(step.get("width")) is int
+                and step["width"] > 0
+                and "radius" not in step,
+                "line width",
+            )
+        else:
+            require("width" not in step, "unexpected width")
     return {
         "action": route["id"],
         "name": name,
@@ -190,7 +206,11 @@ def save_row(node, route, book):
                 else {}
             ),
             **(
-                {"shape": step["shape"], "extent": step["extent"]}
+                {
+                    "shape": step["shape"],
+                    "extent": step["extent"],
+                    **({"width": step["width"]} if "width" in step else {}),
+                }
                 if "shape" in step
                 else {"radius": step["radius"] if area else None}
             ),
