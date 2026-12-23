@@ -17,7 +17,7 @@ from semantic_lifting.restoration import extend
 from semantic_lifting.reviewed import canonical, digest, require
 
 PINS = {
-    "attacks": "ff35d442742ef0f6711c8cad567fd20027ad95f553bc727ff018dc1a81882b54",
+    "attacks": "0f7793debcb755552e9abecbb191a85d0d929b28ef79b1216d6dc4556eaa62fd",
     "subscriptions": "1aef593a0d03085dac2750ff7ae9dd92ec4f3bb7073938dc8eb1558102a77df5",
     "allocation": "741159dfd4298ac15a2e0e2c38fc9ff0074b678c464107b9ebc62c982b09fe3a",
     "life": "fc6134bb68518b64c4748c817650c0c0d8cdf6045deb33fc75037de8bf949678",
@@ -39,17 +39,6 @@ def build(archive, amendment):
         )
     raw = successor(raw, json.loads(amendment.read_bytes()))
     require(digest(raw) == GRAPH, "unreviewed graph")
-    graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
-    found = portfolio.discover(graph, meta)
-    selected = {key for key, (routes, _) in found.items() if "attack" in routes}
-    require(selected, "empty attacks")
-    rev = digest(
-        revision().encode()
-        + (portfolio.ROOT / "semantic_lifting/attacks.py").read_bytes()
-    )
-    artifact = compile_attacks(graph, meta, selected, PINS["interactions"], rev)
-    for route in artifact["decision"]["routes"]:
-        require(route == found[route["id"]][0]["attack"], "projection drift")
     raw = portfolio.successor(
         raw, json.loads((patches / "srd-ignition.json").read_bytes())
     )
@@ -102,13 +91,26 @@ def build(archive, amendment):
         == "28691b66066303caf3d48bf789e56d7a903bc682a6e02c807a67108b86a10ef9",
         "linked graph",
     )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-hit-duration.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "b6b3f60ac7f5b03d33272bfd6c491bb699859a3b45ee7fa8732b0cdc12f95556",
+        "hit duration graph",
+    )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = extend(indexed(graph), portfolio.discover(graph, meta))
-    portfolio.compare(found, {"attacks": artifact})
-    require(
-        selected == {k for k, (routes, _) in found.items() if "attack" in routes},
-        "attack coverage",
+    selected = {key for key, (routes, _) in found.items() if "attack" in routes}
+    require(selected, "empty attacks")
+    rev = digest(
+        revision().encode()
+        + (portfolio.ROOT / "semantic_lifting/attacks.py").read_bytes()
     )
+    artifact = compile_attacks(graph, meta, selected, PINS["interactions"], rev)
+    for route in artifact["decision"]["routes"]:
+        require(route == found[route["id"]][0]["attack"], "projection drift")
+    portfolio.compare(found, {"attacks": artifact})
     return graph, artifact, found, meta
 
 
@@ -125,6 +127,17 @@ def catalog_row(node, route, book):
         "type": spec["kind"],
         "references": [f"SRD 5.2.1 {entry['page']}"],
     }
+    if "on_hit" in spec:
+        require(
+            node.get("duration") == "Instantaneous"
+            and node.get("casting_time") == "Action"
+            and node.get("range")
+            and node.get("components"),
+            "missing attack requirements",
+        )
+        row.update(
+            on_hit=spec["on_hit"], range=node["range"], components=node["components"]
+        )
     grants = []
     if spec["price"]:
         require(
