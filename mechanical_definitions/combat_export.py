@@ -18,7 +18,7 @@ from semantic_lifting.reviewed import canonical, digest, require
 from semantic_lifting.save_condition import extend as add_conditions
 
 PINS = {
-    "attacks": "73c714e2a42c27df12eb5504a5597ddabfca61b5cb0c48e945ec6bb39514f73d",
+    "attacks": "0c89aa120a42d26a9121ad688847570683646af0d9d26bf702f7943fcfc447a8",
     "subscriptions": "1aef593a0d03085dac2750ff7ae9dd92ec4f3bb7073938dc8eb1558102a77df5",
     "allocation": "741159dfd4298ac15a2e0e2c38fc9ff0074b678c464107b9ebc62c982b09fe3a",
     "life": "fc6134bb68518b64c4748c817650c0c0d8cdf6045deb33fc75037de8bf949678",
@@ -108,6 +108,14 @@ def build(archive, amendment):
         == "dc7ed6babafef9a21e709005165f70f434baaf24cb3f72aee76d96c344d6de12",
         "condition graph",
     )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-condition-hit.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "23922e48a2bb9d1e646a303a2996c84aa04fb158c38103571b946261c44b9d80",
+        "condition hit graph",
+    )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = extend(indexed(graph), portfolio.discover(graph, meta))
     found = add_conditions(indexed(graph), found)
@@ -116,6 +124,7 @@ def build(archive, amendment):
     rev = digest(
         revision().encode()
         + (portfolio.ROOT / "semantic_lifting/attacks.py").read_bytes()
+        + (portfolio.ROOT / "semantic_lifting/save_condition.py").read_bytes()
     )
     artifact = compile_attacks(graph, meta, selected, PINS["interactions"], rev)
     for route in artifact["decision"]["routes"]:
@@ -151,14 +160,16 @@ def catalog_row(node, route, book):
     grants = []
     if spec["price"]:
         require(
-            spec["level"] == 2
+            1 <= spec["level"] <= 3
+            and spec["growth"].get("base") == spec["level"]
             and spec["price"] == 1
             and spec["limit"] == 1
             and spec["growth"]["basis"] == "slot"
             and "wizard" in node["classes"],
             "unqualified pool",
         )
-        row["slots"] = [2, 3]
+        # Retain the reviewed live attack slot ceiling.
+        row["slots"] = list(range(spec["level"], 4))
         classes = ["wizard"]
     else:
         require(

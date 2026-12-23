@@ -8,18 +8,45 @@ from semantic_lifting.srd_program import Review
 
 def condition_terms(r, owner, data):
     condition = r.concept(owner, "failed_save_condition")
-    rule = r.concept(condition, "condition_definition")
     name = data["failed_condition"]
     require(isinstance(name, str) and condition == name.lower(), "condition identity")
+    return definition(r, condition, name, data["until"])
+
+
+def definition(r, condition, name, until):
+    """Follow the concept, independent of the event that applied it."""
+    rule = r.concept(condition, "condition_definition")
     r.node(condition)
     policy = r.node(rule)
     links = r.links(rule, "uses_concept")
-    require({condition, "advantage", "disadvantage"} <= links, "roll roles")
-    for role in ("advantage", "disadvantage"):
-        r.node(role)
     context = r.concept(rule, "same_roll_cancellation_context")
     cancel = r.mechanics(context)
     modes = r.mechanics(rule)
+    require(cancel.get("opposed_mode") == "normal", "roll cancellation")
+    if "ability_check_modifiers" in modes:
+        require(
+            modes
+            == {
+                "attack_roll_modifiers": ["outgoing_disadvantage"],
+                "ability_check_modifiers": ["disadvantage"],
+            }
+            and policy.keys() <= {"id", "type", "claim", "mechanics"}
+            and {condition, "disadvantage"} <= links,
+            "unsupported check policy",
+        )
+        r.node("disadvantage")
+        immunity = r.concept(rule, "immunity")
+        require(r.field(immunity, "prevents_condition") is True, "condition immunity")
+        return dict(
+            name=name,
+            until=until,
+            opposed_mode=cancel["opposed_mode"],
+            prevents_condition=True,
+            **modes,
+        )
+    require({condition, "advantage", "disadvantage"} <= links, "roll roles")
+    for role in ("advantage", "disadvantage"):
+        r.node(role)
     require(
         modes
         == {"attack_roll_modifiers": ["outgoing_disadvantage", "incoming_advantage"]}
@@ -32,7 +59,7 @@ def condition_terms(r, owner, data):
     )
     return dict(
         name=name,
-        until=data["until"],
+        until=until,
         cannot_see=policy["cannot_see"],
         automatic_failure=policy["automatic_failure"],
         opposed_mode=cancel["opposed_mode"],
