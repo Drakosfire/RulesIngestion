@@ -52,7 +52,7 @@ def lower(graph, key):
     node = r.node(effect)
     data = r.mechanics(effect)
     require(
-        node.get("recipients") == "one"
+        node.get("recipients") in ("one", "chosen")
         and r.concept(effect, "recipient") == "creature",
         "recipient",
     )
@@ -90,22 +90,7 @@ def lower(graph, key):
         and temp.get("counts_as_healing") is False,
         "healing policy",
     )
-    touch = data.get("requires_touch", False)
-    visible = node.get("requires_visibility", False)
-    require(
-        type(touch) is bool and type(visible) is bool and touch != visible,
-        "eligibility",
-    )
-    if touch:
-        require(root.get("range") == "Touch" and "range_feet" not in data, "touch")
-    else:
-        distance = data.get("range_feet")
-        require(
-            type(distance) is int
-            and distance > 0
-            and root.get("range") == f"{distance} feet",
-            "visible range",
-        )
+    data, visible, group = selection(data, node, root)
     require(
         root.get("casting_time") in {"Action", "Bonus Action"}
         and root.get("components"),
@@ -113,7 +98,8 @@ def lower(graph, key):
     )
     spec.update(
         op="restore_hp",
-        target="single",
+        target="chosen" if group else "single",
+        **group,
         range=root["range"],
         visible=visible,
         casting_time=root["casting_time"],
@@ -140,3 +126,53 @@ def extend(graph, found):
         except Review as exc:
             result[key] = (routes, {**holds, "recovery": str(exc)})
     return result
+
+
+def selection(data, node, root):
+    touch = data.get("requires_touch", False)
+    data = dict(data)
+    group = {}
+    if node["recipients"] == "chosen":
+        maximum = data.pop("maximum_targets", None)
+        require(
+            type(maximum) is int
+            and 1 < maximum <= 6
+            and not touch
+            and "requires_visibility" not in node,
+            "selection",
+        )
+        group["maximum_targets"] = maximum
+        if node.get("visible_origin") is True:
+            radius = data.pop("radius_feet", None)
+            require(
+                type(radius) is int and radius > 0 and "range_feet" not in data, "area"
+            )
+            data["range_feet"] = data.pop("origin_range_feet", None)
+            group["radius_feet"] = radius
+            visible = False
+        else:
+            require(
+                data.pop("requires_visibility", None) is True
+                and "visible_origin" not in node,
+                "visibility",
+            )
+            visible = True
+    else:
+        visible = node.get("requires_visibility", False)
+    require(
+        type(touch) is bool
+        and type(visible) is bool
+        and (bool(group) or touch != visible),
+        "eligibility",
+    )
+    if touch:
+        require(root.get("range") == "Touch" and "range_feet" not in data, "touch")
+    else:
+        distance = data.get("range_feet")
+        require(
+            type(distance) is int
+            and distance > 0
+            and root.get("range") == f"{distance} feet",
+            "visible range",
+        )
+    return data, visible, group

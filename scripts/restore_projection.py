@@ -19,6 +19,7 @@ DATA = portfolio.DATA.parent / "restore"
 
 
 def paired(paths, output):
+    grouped = "restore" in paths
     raw = paths["archive"].read_bytes()
     root = paths["patch"].parent
     for name in portfolio.PATCHES:
@@ -39,8 +40,11 @@ def paired(paths, output):
         == "9d277f001fe5998e1805ecad2fb7c807ee0d1cd3dc8e371759bd01b508d0ab7d",
         "revision 15",
     )
+    if grouped:
+        raw = portfolio.successor(raw, json.loads(paths["restore"].read_bytes()))
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
-    prior = extend(indexed(graph), portfolio.discover(graph, meta))
+    frozen = portfolio.discover(graph, meta)
+    prior = extend(indexed(graph), frozen)
     raw = portfolio.successor(raw, json.loads(paths["patch"].read_bytes()))
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = portfolio.discover(graph, meta)
@@ -51,8 +55,12 @@ def paired(paths, output):
     }
     require(
         digest(canonical(prior_hashes))
-        == "ed5b9273541c852560aa2dbad5b11c0fa9a33baac5f740613970cbc81f3438e8",
-        "revision 15 proof drift",
+        == (
+            "260b210d3d9b76d7db8624248b1296ec72fde414e0c4e2093f453a934016f220"
+            if grouped
+            else "ed5b9273541c852560aa2dbad5b11c0fa9a33baac5f740613970cbc81f3438e8"
+        ),
+        "parent proof drift",
     )
     inventory = {
         row["spell"] for row in csv.DictReader(paths["audit"].read_text().splitlines())
@@ -61,23 +69,30 @@ def paired(paths, output):
         len(inventory) == 339 and inventory == prior.keys() == found.keys(),
         "inventory",
     )
-    require(prior == found, "frozen probe drift")
+    require(frozen == found, "frozen probe drift")
     found = extend(indexed(graph), found)
     changed = {key for key in found if found[key] != prior[key]}
     checks = {
         "spell_cure_wounds": (8, "Touch", "Action", False),
         "spell_healing_word": (4, "60 feet", "Bonus Action", True),
     }
+    expected = set(checks)
+    if grouped:
+        checks = {
+            "spell_mass_cure_wounds": (8, "60 feet", "Action", False),
+            "spell_mass_healing_word": (4, "60 feet", "Bonus Action", True),
+        }
+        expected.update(checks)
     require(changed == checks.keys(), "inventory drift " + str(changed))
     retained = sum(bool(routes) for routes, _ in prior.values())
-    require(retained == 11, "prior controls")
+    require(retained == (13 if grouped else 11), "prior controls")
     names = {k: f"opaque-{i}" for i, k in enumerate(found)}
     other = renamed(graph, names)
     for alias in names.values():
         other.nodes[alias]["name"] = alias
     alt = extend(indexed(other), {v: ({}, {}) for v in names.values()})
     require(
-        {k for k, (routes, _) in alt.items() if routes} == {names[k] for k in checks},
+        {k for k, (routes, _) in alt.items() if routes} == {names[k] for k in expected},
         "alias inventory",
     )
     negatives = 0
@@ -88,17 +103,26 @@ def paired(paths, output):
         require(
             alt[names[key]][0]["recovery"]["steps"] == [step], "identity dependence"
         )
+        level = (3 if visible else 5) if grouped else 1
+        if grouped:
+            require(
+                step["maximum_targets"] == 6
+                and step.get("radius_feet") == (None if visible else 30),
+                "selection",
+            )
         require(
             step["op"] == "restore_hp"
-            and step["level"] == step["price"] == step["turn_limit"] == 1
+            and step["level"] == level
+            and step["price"] == step["turn_limit"] == 1
             and step["sides"] == sides
-            and step["base"] == 2
-            and step["growth"] == {"basis": "slot", "base": 1, "increment": 2}
+            and step["base"] == (5 if level == 5 else 2)
+            and step["growth"]
+            == {"basis": "slot", "base": level, "increment": 1 if grouped else 2}
             and step["range"] == distance
             and step["visible"] is visible
             and step["casting_time"] == casting
             and step["modifiers"][17] == 4
-            and step["target"] == "single"
+            and step["target"] == ("chosen" if grouped else "single")
             and not step["restore_temporary"]
             and step["policy"] == {"cap": "maximum_hp", "excess": "lost"},
             "recovery drift",
@@ -166,7 +190,7 @@ def paired(paths, output):
     }
 
 
-def main():
+def main(name="restore"):
     om = Path(os.environ["OM"])
     sys.path.insert(0, str(om))
     from Research.preflight import gate
@@ -182,11 +206,15 @@ def main():
         "delta": DATA.parent / "poison_spray/gain.csv",
         "probe": Path(__file__).with_name("projection_probe.py"),
     }
+    if name == "group":
+        paths["restore"] = paths["patch"]
+        paths["patch"] = paths["patch"].with_name("srd-group.json")
+        paths["protocol"] = paths["protocol"].with_name("srd-group.md")
     frozen = {k: gate.digest(p) for k, p in paths.items()}
     state = {}
     with gate.experiment(
-        "srd-restore",
-        DATA / "plan.json",
+        "srd-" + name,
+        DATA.parent / name / "plan.json",
         paths["archive"],
         {"graph": "successor", "selection": "portfolio"},
         frozen,

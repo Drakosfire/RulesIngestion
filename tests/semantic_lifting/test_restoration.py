@@ -47,3 +47,24 @@ def test_recovery_holds_duplicate_incomplete_or_unmodeled_terms(extra):
             1,
             POLICY,
         )
+
+
+@pytest.mark.parametrize("area", [True, False])
+def test_required_group_geometry(area):
+    from semantic_lifting.restoration import selection
+
+    node = {"recipients": "chosen"}
+    data = {"maximum_targets": 6}
+    if area:
+        node["visible_origin"] = True
+        data.update(origin_range_feet=60, radius_feet=30)
+    else:
+        data.update(requires_visibility=True, range_feet=60)
+    root = {"range": "60 feet"}
+    _, visible, group = selection(data, node, root)
+    assert visible is not area and group["maximum_targets"] == 6
+    for key in data:
+        with pytest.raises(Review):
+            selection({k: v for k, v in data.items() if k != key}, node, root)
+    with pytest.raises(Review):
+        selection(dict(data, maximum_targets=7), node, root)
