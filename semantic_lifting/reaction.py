@@ -50,12 +50,16 @@ def project_window(graph, key, units):
     window = r.mechanics(roles["reaction_window"])
     cost = r.mechanics(roles["reaction_cost"])
     require(
-        window
-        == {"default": "immediately_after_trigger", "description_can_override": True}
-        and cost
-        == {"reset": "start_of_own_turn", "resume_interrupted_other_turn": True}
-        and r.mechanics(roles["reaction_activation"])
-        == {"any_turn": True, "requires_trigger": True}
+        canonical(window)
+        == canonical(
+            {"default": "immediately_after_trigger", "description_can_override": True}
+        )
+        and canonical(cost)
+        == canonical(
+            {"reset": "start_of_own_turn", "resume_interrupted_other_turn": True}
+        )
+        and canonical(r.mechanics(roles["reaction_activation"]))
+        == canonical({"any_turn": True, "requires_trigger": True})
         and r.concept(roles["reaction_cost"], "context") == "turn",
         "reaction policy",
     )
@@ -63,7 +67,11 @@ def project_window(graph, key, units):
     require(
         not modes
         and terms["level"] > 0
+        and type(terms["price"]) is type(terms["turn_limit"]) is int
         and terms["price"] == terms["turn_limit"] == 1
+        and r.mechanics(roles["reaction_slot"])["requires_slot_at_least_spell_level"]
+        is True
+        and r.mechanics("spell_one_slot_per_turn")["applies_to_slotless_casts"] is False
         and r.single(roles["reaction_slot"], "turn_limit") == "spell_one_slot_per_turn",
         "reaction resource scope",
     )
@@ -98,9 +106,9 @@ def project_window(graph, key, units):
         "price": terms["price"],
         "level": terms["level"],
         "turn_limit": terms["turn_limit"],
-        "proof": digest(
-            canonical({"nodes": r.proof, "trigger": event, "edges": sorted(r.edges)})
-        ),
+        "proof": r.proof,
+        "edges": [list(edge) for edge in sorted(r.edges)],
+        "casting_source": source,
     }
 
 
@@ -110,3 +118,34 @@ def discover_windows(graph, units):
         for key, node in graph.nodes.items()
         if node.get("kind") == "Spell" and "reaction_event" in node
     }
+
+
+def compile_windows(graph, meta, windows, revision):
+    routes = []
+    for key, window in sorted(windows.items()):
+        step = {k: v for k, v in window.items() if k not in ("proof", "edges")}
+        routes.append(
+            {
+                "id": key,
+                "steps": [{"op": "reaction_eligibility", **step}],
+                "proof": window["proof"],
+                "edges": window["edges"],
+            }
+        )
+    units = {
+        i: graph.evidence[i]
+        for row in routes
+        for ids in row["proof"].values()
+        for i in ids
+    }
+    body = {
+        "schema_version": "rules_formal_artifact_v2",
+        "rule_id": "reaction_eligibility",
+        "rule_version": str(meta["revision"]),
+        "ruleset_id": meta["ruleset"],
+        "decision": {"routes": routes},
+        "evidence": {"graph": meta, "units": units},
+        "compiler": {"id": "rulesingestion.reaction", "revision": revision},
+        "review": meta["review"],
+    }
+    return {**body, "canonical_sha256": digest(canonical(body))}

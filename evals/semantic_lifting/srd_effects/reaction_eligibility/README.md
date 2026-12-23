@@ -7,11 +7,11 @@ archive and M32 from ../next_attack/README.md. Run from RulesIngestion.
     PYTHONHASHSEED=17 python -m scripts.reaction_eligibility ARCHIVE FRESH_FILE
 
 The gate checks frozen input hashes before construction. Keep the output
-local. The windows object is the eligibility program. Canonical SHA-256
-74efafd5c02be81b432f74b36f9b25336fa4a80b455c253527b2f88b5ffa1b95
+local. The windows object is the eligibility program. Artifact pin
+922ecada40441bcbceae171a4d9a9e74de8780f50fbf6f2ed05613e32d6756cd
 on graph 1e9d15d8d04e94fba26449d5605f78a8c01887c8f479a17e3a57042f0a02fbda.
-Receipt d2c7d85440038dfd6dab4b75 covered 339 opaque roots, 81 entry
-omissions, two opaque windows and 50 negative checks. All 339 route
+Receipts d6b2250a9f94ef13953d2ec0 and c28ae80829030769a2b4688a matched byte for byte and covered 339 opaque roots, 81 entry
+omissions, two opaque windows and 60 negative checks. All 339 route
 hashes match revision 33 (37 constructions). Zero new complete spells.
 
 Pilot e94aadcd12feca9df923e910 passed 48 negatives but matched two exact
@@ -30,3 +30,9 @@ does not tell us who caused damage. Falling is an event before landing.
 Shield and Counterspell require an interruptible originating operation.
 Keep the production bundle pinned until effects, payment and event
 ownership can be verified together.
+
+The 50-control intermediate run d2c7d85440038dfd6dab4b75 preceded the
+formal evidence envelope. Review exposed Python bool/integer equality.
+Ten additional controls reject those substitutions. The first full proof
+alias test rejected tuples that retained the original IDs. Emit edge lists
+and sort again after renaming so the complete proof is checked.

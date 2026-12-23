@@ -12,7 +12,7 @@ from scripts import delayed_damage_projection as prior
 from scripts import spell_projection as portfolio
 from scripts.lifecycle_build import renamed
 from scripts.projection_probe import controls, indexed
-from semantic_lifting.reaction import discover_windows, project_window
+from semantic_lifting.reaction import compile_windows, discover_windows, project_window
 from semantic_lifting.reviewed import Review, canonical, digest, require
 from semantic_lifting.srd_program import Slice
 
@@ -108,6 +108,11 @@ def exclusions(g, key, units):
         ("reaction_limit", "reset", "turn_end"),
         ("reaction_timing", "default", "before"),
         ("reaction_trigger", "any_turn", False),
+        ("reaction_trigger", "any_turn", 1),
+        ("spell_slot_expenditure", "slots_spent_on_cast", True),
+        ("spell_slot_expenditure", "requires_slot_at_least_spell_level", 1),
+        ("spell_one_slot_per_turn", "applies_to_slotless_casts", 0),
+        ("spell_one_slot_per_turn", "slot_spends_for_casting_per_turn", True),
         ("spell_one_slot_per_turn", "slot_spends_for_casting_per_turn", 2),
     ]:
         node = g.nodes[k]
@@ -157,9 +162,9 @@ def paired(paths, state):
             k: digest(canonical(next(iter(v.values())))) if v else ""
             for k, (v, _) in found.items()
         }
-        return graph, routes, discover_windows(g, units)
+        return graph, routes, discover_windows(g, units), meta
 
-    _, before, old = inventory(raw)
+    _, before, old, _ = inventory(raw)
     require(
         not old
         and digest(canonical(before))
@@ -167,7 +172,7 @@ def paired(paths, state):
         "baseline drift",
     )
     successor = portfolio.successor(raw, json.loads(paths["patch"].read_bytes()))
-    graph, routes, windows = inventory(successor, check=True)
+    graph, routes, windows, meta = inventory(successor, check=True)
     audit = {
         r["spell"] for r in csv.DictReader(paths["audit"].read_text().splitlines())
     }
@@ -182,8 +187,10 @@ def paired(paths, state):
     alt = discover_windows(indexed(other), units)
     require(alt.keys() == {names[k] for k in windows}, "window aliases")
     for key, w in windows.items():
+        expected_alias = renamed(Slice({}, [w], {}), names).edges[0]
+        expected_alias["edges"].sort()
         require(
-            {**w, "proof": None} == {**alt[names[key]], "proof": None},
+            canonical(expected_alias) == canonical(alt[names[key]]),
             "identity-dependent eligibility",
         )
 
@@ -208,7 +215,13 @@ def paired(paths, state):
         "wrong event inventory",
     )
     negatives = sum(exclusions(graph, k, units) for k in windows)
-    state.update(graph=digest(successor), routes=routes, windows=windows)
+    meta["physical_bindings"] = digest(paths["bindings"].read_bytes())
+    rev = digest((portfolio.ROOT / "semantic_lifting/reaction.py").read_bytes())
+    state.update(
+        graph=digest(successor),
+        routes=routes,
+        windows=compile_windows(graph, meta, windows, rev),
+    )
     return {
         "spells": len(routes),
         "opaque": state["opaque"],
@@ -242,7 +255,7 @@ def main():
         print(
             receipt.stem,
             state["graph"],
-            digest(canonical(state["windows"])),
+            state["windows"]["canonical_sha256"],
             json.loads(receipt.read_bytes())["measurements"],
         )
 
