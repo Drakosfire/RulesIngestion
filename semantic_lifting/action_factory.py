@@ -1,5 +1,6 @@
 """Compose existing operators. No actor facts or fixture names enter the compiler."""
 
+from semantic_lifting.consequences import distance
 from semantic_lifting.damage import Damage
 from semantic_lifting.reviewed import canonical, digest, require
 from semantic_lifting.srd_program import one
@@ -47,7 +48,30 @@ def lower(graph, key, life=None):
             r.node("creature")
             data = r.mechanics(effect)
             shape = r.links(effect, "uses_concept", "area_shape")
-            if (
+            if "glossary_cube" in links or "cube_feet" in r.node(effect):
+                require(
+                    not shape
+                    and r.concept(effect, "spell_area_shape") == "glossary_cube"
+                    and not ({"glossary_line", "sphere", "glossary_cone"} & links)
+                    and not (
+                        {
+                            "line_length_feet",
+                            "line_width_feet",
+                            "radius_feet",
+                            "cone_feet",
+                        }
+                        & data.keys()
+                    )
+                    and r.field(key, "range") == "Self",
+                    "cube shape",
+                )
+                r.node("glossary_cube")
+                spec.update(
+                    target="area_members",
+                    shape="cube",
+                    extent=distance(r.field(effect, "cube_feet")),
+                )
+            elif (
                 "glossary_line" in shape
                 or {"line_length_feet", "line_width_feet"} & data.keys()
             ):
