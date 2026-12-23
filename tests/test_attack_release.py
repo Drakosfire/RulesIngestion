@@ -182,3 +182,49 @@ def test_conflicting_optional_anchor_cannot_authorize_cast():
     }
     assert references({"name": "Test"}, 3, book)[1] == ["SRD 5.2.1 2"]
     assert references({"name": "Test"}, 5, book)[1] == ["SRD 5.2.1 2", "PHB-2024 30"]
+
+
+def test_fixed_ranged_union_requires_complete_matching_dimensions():
+    from mechanical_definitions.combat_export import save_row
+
+    node, route, book = sample()
+    node.update(
+        level=5,
+        classes=["cleric"],
+        casting_time="Action",
+        duration="Instantaneous",
+        components="V",
+        range="90 feet",
+    )
+    step = route["steps"][0]
+    step.update(
+        level=5,
+        price=1,
+        turn_limit=1,
+        op="save_damage",
+        target="area_members",
+        ability="dexterity",
+        shape="adjacent_cubes",
+        extent=15,
+        maximum_cubes=3,
+        range_feet=90,
+        concentration=False,
+        damage={
+            "scope": "simultaneous",
+            "growth": {"basis": "fixed", "base": 5},
+            "sides": 8,
+            "damage_type": "Cold",
+        },
+    )
+    row = save_row(node, route, book)
+    assert row["slots"] == [5, 6, 7, 8, 9]
+    assert row["save"]["maximum_cubes"] == 3
+    assert row["save"]["range_feet"] == 90
+    for change in (
+        {"maximum_cubes": 1},
+        {"range_feet": 60},
+        {"shape": "cube"},
+        {"radius": 10},
+    ):
+        with pytest.raises(Review):
+            save_row(node, dict(route, steps=[{**step, **change}]), book)
