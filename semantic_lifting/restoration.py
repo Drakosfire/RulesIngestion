@@ -1,6 +1,7 @@
 """Read owned healing effects alongside the frozen attack/save/lifecycle probe."""
 
 from semantic_lifting.action_factory import casting_terms
+from semantic_lifting.cleanse import lower as remove_conditions
 from semantic_lifting.damage import Damage, pool, scaling
 from semantic_lifting.reviewed import require
 from semantic_lifting.srd_program import Review
@@ -117,12 +118,16 @@ def lower(graph, key):
 def extend(graph, found):
     result = {}
     for key, (routes, holds) in found.items():
-        if not graph.links(key, "restores_hit_points"):
+        cleanse = graph.links(key, "ends_conditions")
+        if not cleanse and not graph.links(key, "restores_hit_points"):
             result[key] = (routes, holds)
             continue
         require(not routes, "competing recovery route")
         try:
-            result[key] = ({"recovery": lower(graph, key)}, holds)
+            result[key] = (
+                {"recovery": (remove_conditions if cleanse else lower)(graph, key)},
+                holds,
+            )
         except Review as exc:
             result[key] = (routes, {**holds, "recovery": str(exc)})
     return result

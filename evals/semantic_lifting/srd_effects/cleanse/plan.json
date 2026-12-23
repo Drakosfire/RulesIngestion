@@ -1,0 +1,41 @@
+{
+  "baseline": "h4-revision26-portfolio",
+  "freeze": {
+    "protocol": "898ffe6c5c7c7f7bb8ae50471ef42d02667fec4847e54f2bd402a9aacc4a48d5",
+    "patch": "a571ce561d4d4f4379a8f83b0269a56fd39604170b0fbf3333c69dd8e3dc1264",
+    "archive": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "audit": "47e924d12c6936edc9d7e73fe8b2496b588a32343506ff2bb1efb8d01ec8e67c",
+    "prior": "0393c11b85dc734c3572ae6e021bb5a8731861e058c3feddac97b7bbeb80b143",
+    "delta": "fa84858de05d9df056d7f581215b9722410a4b5c3d1eab7a1a384b1faf973e11",
+    "probe": "8eb3b08d6a270594c62f3549855df8a0b7c26e1ea94ae4e135f91f57bb05989f",
+    "ignition": "c69c25813668940154cec9b3b788713960fc17b0162eea79afbe9099278857b9",
+    "line": "5c8244426905fc2133c03c1d963dba6505c0aa82805326a33da8a59a8b934874",
+    "restore": "ae4f79f9c46f61e308bc0a5b621396b8bc4a13d6be91e7d0dc9be18651a873b1",
+    "group": "bf5734c12a4635ad92c8e9d4c79aae38cca2e0f68fae3d778e872d7ab2dfb5ac",
+    "cover": "78a950ea04f938f3709d99f0c23cd5ddaf618f09cafe20f3ce609747c0e069ec",
+    "wave": "8194d79853a5cff53cc98c76587f5168005071d78b4a435b0e23015152c19df3",
+    "fixed_area": "09a76209761dfb3c750984e8256331cddc0662ad30beabd9236891aecebb9e01",
+    "hit_duration": "29f31d3a7ea13a72d2fe390ade385bc0d865d33c8c2f1ce8f548f8a30aa5a939",
+    "save_condition": "b0e7f3be02a06c58b9d2752e21f9c277ab2f05119aeac2a9f865b6fae38d4504",
+    "condition_hit": "742134d1955897c534e846af1c5b86e487ccff831f7829f6aa614e43684abb9e",
+    "temporary": "51f86797410e60327787565397a21268956ed6e5ebfe018e18226459453a3a8f",
+    "secondary": "b2bc32639bf65f9906e37f89878d3231ca593caaa0168d35141a910d498f0ed2",
+    "lethal": "a50b13be8e95393cfaa026c76211e714eee5f3af8544845cf618fcf25e5c5167"
+  },
+  "evidence_sha256": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+  "mode": "comparison",
+  "question": "Do the native removal roles distinguish a choice of one from all matches independently of healing?",
+  "prior_work": "Revision 26 has 24 constructions. Revision 16 reads the cap and temporary pools, revisions 22 and 23 provide timed sources. The native owners already identify removable condition sets.",
+  "decision": "Qualify one recipient condition removal with optional flat HP restoration.",
+  "success": "Only Heal and Lesser Restoration gain. Preserve 24 proofs. Test opaque roles, missing links, conflicting choices and independent quantity and membership changes.",
+  "inherit": [
+    "selection"
+  ],
+  "changes": {
+    "graph": {
+      "to": "successor",
+      "why": "Bind the removal owner, condition labels, recipient and recovery policy."
+    }
+  },
+  "repeat_reason": "Confirm the same gains and exclusion controls on a fresh replay after review."
+}

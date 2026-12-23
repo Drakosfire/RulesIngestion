@@ -19,7 +19,7 @@ from semantic_lifting.save_condition import extend as add_conditions
 from semantic_lifting.temporary import extend as add_grants
 
 PINS = {
-    "attacks": "63d67a3b1a482ebc4d4357bc1a51b2a869cfa3b5996612283bb7594174f2f781",
+    "attacks": "6516d855ea395b1447e9151582768a4d3b5a458a3a7d1a409e48d3dcb806ba08",
     "subscriptions": "1aef593a0d03085dac2750ff7ae9dd92ec4f3bb7073938dc8eb1558102a77df5",
     "allocation": "741159dfd4298ac15a2e0e2c38fc9ff0074b678c464107b9ebc62c982b09fe3a",
     "life": "fc6134bb68518b64c4748c817650c0c0d8cdf6045deb33fc75037de8bf949678",
@@ -140,6 +140,14 @@ def build(archive, amendment):
         digest(raw)
         == "d526e43f88ac0612f0dab0c0564fe919cdac2e41d7e1b26166082243adbaf6e2",
         "lethal graph",
+    )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-cleanse.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "b039e7845d6593eca307592a3755eafbbb727d8ea0ab3f71482d870ebc0ad650",
+        "removal graph",
     )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = extend(indexed(graph), portfolio.discover(graph, meta))
@@ -276,6 +284,7 @@ def recovery_row(graph, route, book):
         ],
         "slots": list(range(level, 10)),
         "recovery": True,
+        **({"removal": step["removal"]} if step["op"] == "end_conditions" else {}),
         "program": digest(canonical(route)),
     }
 
@@ -505,6 +514,7 @@ def save_release(graph, found, source, book, meta):
                 "direct_save.py",
                 "multitarget.py",
                 "restoration.py",
+                "cleanse.py",
                 "save_condition.py",
                 "temporary.py",
                 "secondary.py",
