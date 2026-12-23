@@ -118,16 +118,26 @@ def checked(source, key, pin):
 def save_row(node, route, book):
     (step,) = route["steps"]
     damage = step["damage"]
-    if step["price"] or step["level"]:
-        return None
+    level = step["level"]
+    paid = level > 0
+    profiles = {"wizard": "Intelligence", "cleric": "Wisdom"}
+    classes = sorted(profiles.keys() & set(node["classes"]))
+    area = step["target"] == "area_members"
     require(
         step["op"] == "save_damage"
-        and node["level"] == 0
-        and step["target"] == "area_members"
-        and damage["scope"] == "simultaneous"
+        and level == node["level"]
+        and 0 <= level <= 9
+        and step["price"] == int(paid)
+        and (
+            not paid or (step["turn_limit"] == 1 and damage["growth"]["base"] == level)
+        )
+        and (area or step["target"] == "single")
+        and damage["scope"] == ("simultaneous" if area else "one")
         and not step["concentration"]
-        and damage["growth"]["basis"] == "character"
-        and "wizard" in node["classes"],
+        and classes
+        and damage["growth"]["basis"] == ("slot" if paid else "character")
+        and node["casting_time"] == "Action"
+        and node["duration"] == "Instantaneous",
         "unsupported save profile",
     )
     name = node["name"]
@@ -135,7 +145,7 @@ def save_row(node, route, book):
     refs = [f"SRD 5.2.1 {entry['page']}"]
     anchor = book["anchors"].get(sha256(name.lower().encode()).hexdigest())
     if anchor:
-        require(anchor["level"] == 0, "source level")
+        require(anchor["level"] == level, "source level")
         refs.append(f"PHB-2024 {anchor['page']}")
     return {
         "action": route["id"],
@@ -143,13 +153,15 @@ def save_row(node, route, book):
         "type": damage["damage_type"],
         "references": refs,
         "grants": [
-            {"caster": "wizard", "source": "Wizard", "ability": PROFILES["wizard"]}
+            {"caster": cls, "source": cls.title(), "ability": profiles[cls]}
+            for cls in classes
         ],
+        **({"slots": list(range(level, 10))} if paid else {}),
         "save": {
             "ability": step["ability"],
-            "radius": step["radius"],
-            "sides": damage["sides"],
-            "tiers": damage["growth"]["tiers"],
+            "radius": step["radius"] if area else None,
+            "components": node["components"],
+            "range": node["range"],
         },
     }
 
@@ -161,7 +173,7 @@ def save_release(graph, found, source, book):
     pins = {r["id"]: r["steps"][0]["damage"] for r in batch["decision"]["routes"]}
     keys = {key for key, (routes, _) in found.items() if "damage" in routes}
     require(keys == set(pins), "unqualified damage portfolio")
-    payload = {"multitarget": canonical(batch)}
+    payload = {"multitarget": canonical(batch), "factory": canonical(factory)}
     rows = []
     for r in factory["decision"]["routes"]:
         key = r["id"]

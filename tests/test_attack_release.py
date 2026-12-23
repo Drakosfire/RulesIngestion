@@ -63,10 +63,13 @@ def test_ambiguous_or_unsupported():
         catalog_row(node, route, book)
 
 
-def test_save_profile_uses_projected_geometry_and_holds_paid_grants():
+def test_save_profile_uses_projected_geometry_and_payment():
     from mechanical_definitions.combat_export import save_row
 
     node, route, book = sample()
+    node.update(
+        casting_time="Action", duration="Instantaneous", components="V", range="Touch"
+    )
     step = route["steps"][0]
     step.update(
         op="save_damage",
@@ -85,12 +88,19 @@ def test_save_profile_uses_projected_geometry_and_holds_paid_grants():
     assert row["save"] == {
         "ability": "dexterity",
         "radius": 9,
-        "sides": 8,
-        "tiers": [[1, 2]],
+        "components": "V",
+        "range": "Touch",
     }
     assert [g["source"] for g in row["grants"]] == ["Wizard"]
     step["price"] = 1
-    assert save_row(node, route, book) is None
+    with pytest.raises(Review, match="unsupported"):
+        save_row(node, route, book)
+    node.update(classes=["cleric"], level=3)
+    step.update(target="single", level=3, turn_limit=1)
+    step["damage"].update(scope="one", growth={"basis": "slot", "base": 3})
+    row = save_row(node, route, book)
+    assert row["slots"] == list(range(3, 10))
+    assert row["save"]["radius"] is None and row["grants"][0]["ability"] == "Wisdom"
     step.update(price=0, concentration=True)
     with pytest.raises(Review, match="unsupported"):
         save_row(node, route, book)
