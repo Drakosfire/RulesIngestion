@@ -1,0 +1,2 @@
+spell,name,level,status,control,attack_catalog,route_sha256,needs,pages,anchor_only,mixed_refs,prior_initial,prior_lifecycle,attack_hold,damage_hold,initial_hold,effect_hold,selection_hold
+spell_poison_spray,Poison Spray,0,attack,new,0,c54255add65c4168ad28b0f19612120ae1a99bff37ceabb214235bef2176648e,attack / damage / scaling,153,,,initiate_spell=initial event / wizard_prepare=initial event,blocked upstream,,spell_poison_spray deals_damage None,initial event,,
