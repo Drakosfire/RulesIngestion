@@ -40,9 +40,31 @@ def lower(graph, key, life=None):
             links = r.links(effect, "uses_concept")
             require("creature" in links, "area")
             r.node("creature")
-            if "area_effect" in op:
-                data = r.mechanics(effect)
-                shape = r.links(effect, "uses_concept", "area_shape")
+            data = r.mechanics(effect)
+            shape = r.links(effect, "uses_concept", "area_shape")
+            if (
+                "glossary_line" in shape
+                or {"line_length_feet", "line_width_feet"} & data.keys()
+            ):
+                require(
+                    shape == {"glossary_line"}
+                    and "sphere" not in links
+                    and not {"cone_feet", "radius_feet"} & data.keys(),
+                    "ambiguous line",
+                )
+                r.node("glossary_line")
+                length, width = (
+                    data.get("line_length_feet"),
+                    data.get("line_width_feet"),
+                )
+                require(
+                    all(type(x) is int and x > 0 for x in (length, width)),
+                    "line dimensions",
+                )
+                spec.update(
+                    target="area_members", shape="line", extent=length, width=width
+                )
+            elif "area_effect" in op:
                 if "sphere" in links:
                     require(not shape and "cone_feet" not in data, "ambiguous area")
                     r.node("sphere")
