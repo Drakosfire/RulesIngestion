@@ -104,11 +104,10 @@ class Damage(Route):
             require(
                 not selection
                 and not consequence
-                and scale == effect
                 and not self.g.links(effect, "uses_concept", "save_type_domain"),
                 "mixed scope",
             )
-            data, extra = mixed(self, action, effect)
+            data, extra = mixed(self, action, effect, scale)
         elif (
             self.g.links(effect, "uses_concept", "save_type_domain")
             or (
@@ -264,7 +263,7 @@ class Damage(Route):
         )
         growth = scaling(
             root.get("level"),
-            data if effect == scale else self.mechanics(scale),
+            data if effect == scale or "pools" in extra else self.mechanics(scale),
             self.mechanics(self.concept(scale, "scale_basis")),
             count,
             sides,

@@ -1,4 +1,4 @@
-"""Normalize equal pools without collapsing their defense identities."""
+"""Normalize shared pools without collapsing their defense identities."""
 
 import re
 
@@ -7,7 +7,7 @@ from semantic_lifting.reviewed import require
 from semantic_lifting.srd_program import one
 
 
-def mixed(r, action, effect):
+def mixed(r, action, effect, scale):
     root, rule, data = r.node(action), r.node(effect), r.mechanics(effect)
     fixed = "slot_damage_policy" in rule
     require(
@@ -58,6 +58,14 @@ def mixed(r, action, effect):
         for e in r.g.edges
         if e["subject"] == effect and e["predicate"] == "uses_concept"
     }
+    separate = scale != effect
+    if separate:
+        require(not fixed, "component scaling")
+        roles = (
+            roles
+            - {"ground_effect", "temporary_hail_terrain"}
+            - {k for k in roles if k and k.endswith("_damage_scaling_continuation")}
+        )
     require(
         roles
         <= {
@@ -82,8 +90,14 @@ def mixed(r, action, effect):
     domain = {row[0] for row in r.field("glossary_damage_types_table", "rows")}
     radius = distance(data.get("radius_feet"))
     objects = r.links(effect, "uses_concept", "object_damage")
-    require(r.links(action, "has_rule") == {effect} | objects, "mixed owners")
-    if fixed:
+    if not separate:
+        require(r.links(action, "has_rule") == {effect} | objects, "mixed owners")
+    if separate:
+        require(not objects, "mixed objects")
+        kinds, geometry, extra, terms = component_terms(
+            r, action, effect, scale, domain
+        )
+    elif fixed:
         require(
             data.keys()
             == {
@@ -194,3 +208,96 @@ def mixed(r, action, effect):
         **geometry,
     )
     return terms, extra
+
+
+def component_terms(r, action, effect, scale, domain):
+    ground = r.concept(effect, "ground_effect")
+    require(
+        r.links(action, "has_rule") == {effect, scale, ground}
+        and ground == r.concept(effect, "temporary_hail_terrain")
+        and r.concept(effect, "area_shape") == "glossary_cylinder"
+        and not r.links(effect, "uses_concept", "each_impact_area")
+        and not r.links(effect, "uses_concept", "scale_basis")
+        and r.concept(ground, "hail_ground") == "difficult_terrain"
+        and r.concept(ground, "movement_cost") == "glossary_difficult_terrain_examples"
+        and r.concept(ground, "expires_by_turn") == "initiative_order"
+        and r.mechanics("initiative_order")["persists_across_rounds"] is True
+        and r.concept(scale, "scale_basis") == "spell_higher_slot_level"
+        and re.fullmatch(r"[1-9][0-9]* feet", r.field(action, "range")),
+        "component owners",
+    )
+    r.node("glossary_cylinder")
+    for node in (ground, scale):
+        require(
+            r.node(node).keys() == {"id", "type", "claim", "mechanics"}, "extra rider"
+        )
+    terrain = r.mechanics(ground)
+    require(
+        terrain
+        == {
+            "ends": "end_of_casters_next_turn",
+            "substrate": "ground_in_cylinder",
+            "terrain": "Difficult Terrain",
+        },
+        "terrain scope",
+    )
+    cost = distance(
+        r.mechanics("glossary_difficult_terrain_examples")["extra_foot_per_foot"]
+    )
+    data = r.mechanics(effect)
+    growth = r.mechanics(scale)
+    base = growth.get("base_slot")
+    require(type(base) is int and base == r.field(action, "level"), "base slot")
+    pools = []
+    scaling = set()
+    for key in sorted(
+        data.keys() - {"height_feet", "radius_feet", "save", "success_divisor"}
+    ):
+        pair = re.fullmatch(r"base_([a-z]+)_d([1-9][0-9]?)", key)
+        require(pair, "component field")
+        kind, die = pair.groups()
+        name = one([t for t in domain if t.lower() == kind], "damage vocabulary")
+        step = "extra_" + key[5:] + "_per_slot"
+        increment = growth.get(step)
+        require(
+            type(increment) is int
+            and 0 <= increment <= 100
+            and type(data[key]) is int
+            and 1 <= data[key] <= 100
+            and int(die) >= 2,
+            "component terms",
+        )
+        if increment:
+            role = kind + "_damage_scaling_continuation"
+            require(r.concept(effect, role) == scale, "component continuation")
+            scaling.add(role)
+        pools.append(
+            {"type": name, "base": data[key], "sides": int(die), "increment": increment}
+        )
+    actual = {
+        edge["role"]
+        for edge in r.g.edges
+        if edge["subject"] == effect
+        and (edge.get("role") or "").endswith("_damage_scaling_continuation")
+    }
+    require(
+        len(pools) == 2
+        and len(growth) == 3
+        and actual == scaling
+        and len(scaling) == 1,
+        "growth owners",
+    )
+    # The common slot contract uses the growing pool as its primary amount.
+    pools.sort(key=lambda p: -p["increment"])
+    first = pools[0]
+    terms = {
+        "base_slot": base,
+        "base_dice": first["base"],
+        "die_sides": first["sides"],
+        "extra_dice_per_slot": first["increment"],
+        "save": data.get("save"),
+        "success_divisor": data.get("success_divisor"),
+    }
+    geometry = {"height": distance(data.get("height_feet"))}
+    extra = {"pools": pools, "terrain": {**terrain, "extra_foot_per_foot": cost}}
+    return [p["type"] for p in pools], geometry, extra, terms

@@ -19,7 +19,7 @@ from semantic_lifting.save_condition import extend as add_conditions
 from semantic_lifting.temporary import extend as add_grants
 
 PINS = {
-    "attacks": "2f855515401bee35580058a5b93c9178cab3a2663ae2ab8d35aeb6f56c24d558",
+    "attacks": "236e3b096e56e9f76e2e4f02d1106244047d79817601f4e5a728d5ad5b3eb08d",
     "subscriptions": "1aef593a0d03085dac2750ff7ae9dd92ec4f3bb7073938dc8eb1558102a77df5",
     "allocation": "741159dfd4298ac15a2e0e2c38fc9ff0074b678c464107b9ebc62c982b09fe3a",
     "life": "fc6134bb68518b64c4748c817650c0c0d8cdf6045deb33fc75037de8bf949678",
@@ -172,6 +172,14 @@ def build(archive, amendment):
         digest(raw)
         == "9049174c661d9fa5b078d6151b3a0308aa895de371791b48a3f2d7ec5ca66489",
         "mixed graph",
+    )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-component-pools.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "9e344998ce8de83dc4ae966eec532370a68aa5a46e251601e2afaffd16528d0b",
+        "component graph",
     )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = extend(indexed(graph), portfolio.discover(graph, meta))
@@ -493,6 +501,8 @@ def save_row(node, route, book):
             **{
                 key: damage[key]
                 for key in (
+                    "pools",
+                    "terrain",
                     "mixed",
                     "type_save",
                     "object_damage",
