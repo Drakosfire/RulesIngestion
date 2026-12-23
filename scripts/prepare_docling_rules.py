@@ -101,7 +101,7 @@ def main():
                                          source_unit_ids=[identity], structural_path=scope)
         citations[str(page)] = refs
 
-    manifest = build_review_manifest(packets, citations, doc.export_to_dict())
+    manifest = build_review_manifest(packets, citations, doc.texts)
     for name, value in [("packets.json", packets), ("citations.json", citations),
                         ("physical-citations.json", manifest)]:
         (out / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
