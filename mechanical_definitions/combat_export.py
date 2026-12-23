@@ -80,6 +80,14 @@ def build(archive, amendment):
         == "ec768e6d0dddfa476803c00e3f9b8c4d936f5752c71aee4ea45175be6296bdcc",
         "group graph",
     )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-cover.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "a0a502ac4160374e2ab2690fdb8caec2a0752396c78057f33e2880474949ac25",
+        "direct graph",
+    )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = extend(indexed(graph), portfolio.discover(graph, meta))
     portfolio.compare(found, {"attacks": artifact})
@@ -253,6 +261,7 @@ def save_row(node, route, book):
         ],
         **({"slots": list(range(level, 10))} if paid else {}),
         "save": {
+            **({"direct": damage["direct"]} if "direct" in damage else {}),
             "ability": step["ability"],
             **(
                 {"area_effect": damage["area_effect"]}
@@ -287,6 +296,7 @@ def save_release(graph, found, source, book, meta):
             for name in (
                 "action_factory.py",
                 "damage.py",
+                "direct_save.py",
                 "multitarget.py",
                 "restoration.py",
             )
