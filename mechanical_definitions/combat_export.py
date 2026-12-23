@@ -845,15 +845,19 @@ def export(archive, amendment, source, index, out):
     identities = [(r["name"], ref) for r in rows for ref in r["references"]]
     require(len(set(identities)) == len(identities), "ambiguous catalog")
     payload.update(save_release(graph, found, source, book, meta))
-    out.mkdir(exist_ok=False)
-    for key, raw in payload.items():
-        (out / (key + ".json")).write_bytes(raw)
-    (out / "catalog.json").write_text(
+    from mechanical_definitions.touch_export import attach, joined
+
+    payload["catalog"] = (
         json.dumps(
             {"ruleset": "srd-5.2.1", "pin": PINS["attacks"], "rows": rows}, indent=2
         )
         + "\n"
-    )
+    ).encode()
+    additions = attach(graph, found, joined(archive), payload, book, references)
+    out.mkdir(exist_ok=False)
+    for key, raw in payload.items():
+        (out / (key + ".json")).write_bytes(raw)
+    return additions
 
 
 if __name__ == "__main__":

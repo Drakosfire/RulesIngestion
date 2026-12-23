@@ -28,10 +28,12 @@ def discover(g, roots, units):
     return bounds, terms, held
 
 
-def compare(paths, state):
+def compare(paths, state, *, observe=None):
     snapshots = []
     metrics = prior.compare(paths, state, observe=lambda g, u: snapshots.append((g, u)))
     ((graph, units),) = snapshots
+    if observe is not None:
+        observe(graph, units)
     g = indexed(graph)
     roots = state["routes"]
     bounds, terms, held = discover(g, roots, units)
