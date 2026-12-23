@@ -1,0 +1,28 @@
+{
+  "baseline": "h4-revision13-portfolio",
+  "freeze": {
+    "protocol": "22eae7af74e4ae04138baa64cae73ee41f2b8656fae08666b529e832aab39f74",
+    "patch": "c69c25813668940154cec9b3b788713960fc17b0162eea79afbe9099278857b9",
+    "archive": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "audit": "47e924d12c6936edc9d7e73fe8b2496b588a32343506ff2bb1efb8d01ec8e67c",
+    "prior": "0393c11b85dc734c3572ae6e021bb5a8731861e058c3feddac97b7bbeb80b143",
+    "delta": "fa84858de05d9df056d7f581215b9722410a4b5c3d1eab7a1a384b1faf973e11",
+    "probe": "8eb3b08d6a270594c62f3549855df8a0b7c26e1ea94ae4e135f91f57bb05989f"
+  },
+  "evidence_sha256": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+  "mode": "comparison",
+  "question": "Can shared area roles recover both layouts with a single reader?",
+  "prior_work": "Revision 13 constructed eight roots and prior releases cannot project object ignition.",
+  "decision": "Qualify typed area consequences for the host and compare the two graph revisions using the same reader.",
+  "success": "Exactly two gains with distinct shapes and ignition, all other results stable, removal negatives and opaque identities pass.",
+  "inherit": [
+    "selection"
+  ],
+  "changes": {
+    "graph": {
+      "to": "successor",
+      "why": "Bind source-owned ignition, damage and shape relations."
+    }
+  },
+  "repeat_reason": "Confirm the same gains and exclusion controls on a fresh replay after review."
+}
