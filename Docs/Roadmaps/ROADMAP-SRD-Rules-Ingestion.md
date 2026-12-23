@@ -49,6 +49,31 @@ Keep warlock pact resources and unverified class grants outside this release.
 · [339-spell audit](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/spell_coverage)
 · [Latest measured graph delta](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/delayed_damage)
 
+**H4/H5 transfer check across revisions 28–33.** The six 339-root
+comparisons added 11 constructions. Every gain had a corresponding
+spell-owned Gold node edit. Each iteration also changed compilation.
+These comparisons establish support for reviewed examples. They leave
+open whether an unseen combination works with unchanged code.
+
+| Revision | Gold delta | Compiler | Newly constructed | Untouched gains |
+|---|---|---|---|---|
+| 28 | [srd-prevention](https://github.com/Drakosfire/DungeonOverMind/blob/6f9c9bc0/Docs/Plans/RulesGraph/srd-prevention.json) | [#174](https://github.com/Drakosfire/RulesIngestion/pull/174) | Chill Touch, Shocking Grasp | 0 |
+| 29 | [srd-type-save](https://github.com/Drakosfire/DungeonOverMind/blob/6f9c9bc0/Docs/Plans/RulesGraph/srd-type-save.json) | [#176](https://github.com/Drakosfire/RulesIngestion/pull/176) | Blight, Shatter | 0 |
+| 30 | [srd-mixed-save](https://github.com/Drakosfire/DungeonOverMind/blob/6f9c9bc0/Docs/Plans/RulesGraph/srd-mixed-save.json) | [#178](https://github.com/Drakosfire/RulesIngestion/pull/178) | Flame Strike, Meteor Swarm | 0 |
+| 31 | [srd-component-pools](https://github.com/Drakosfire/DungeonOverMind/blob/6f9c9bc0/Docs/Plans/RulesGraph/srd-component-pools.json) | [#180](https://github.com/Drakosfire/RulesIngestion/pull/180) | Ice Storm | 0 |
+| 32 | [srd-next-attack](https://github.com/Drakosfire/DungeonOverMind/blob/6f9c9bc0/Docs/Plans/RulesGraph/srd-next-attack.json) | [#183](https://github.com/Drakosfire/RulesIngestion/pull/183) | Guiding Bolt, Vicious Mockery | 0 |
+| 33 | [srd-delayed-damage](https://github.com/Drakosfire/DungeonOverMind/blob/6f9c9bc0/Docs/Plans/RulesGraph/srd-delayed-damage.json) | [#186](https://github.com/Drakosfire/RulesIngestion/pull/186) | Acid Arrow, Vitriolic Sphere | 0 |
+
+To reproduce, compare the before and after route maps under each
+revision below. Require equal sets of 339 IDs, unchanged prior route
+hashes and continuity between successive comparisons. List empty to
+nonempty transitions. Inspect the node IDs in the corresponding Gold
+delta for those spell owners. This historical check does not infer that
+every edit was necessary. The test for independent transfer is to freeze
+the compiler, exporter, evaluator and UI before picking a held-out
+combination. Report gains with unchanged Gold separately from gains
+requiring only Gold edits. Keep all unsupported riders visible.
+
 **Revision 33 · Delayed damage.** [Gold and selection](https://github.com/Drakosfire/DungeonOverMind/pull/339)
 → [339 comparison and reproduction instructions](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/delayed_damage)
 → [compiler](https://github.com/Drakosfire/RulesIngestion/pull/186)
