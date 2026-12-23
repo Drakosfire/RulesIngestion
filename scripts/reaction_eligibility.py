@@ -174,7 +174,7 @@ def paired(paths, state, *, observe=None):
     successor = portfolio.successor(raw, json.loads(paths["patch"].read_bytes()))
     graph, routes, windows, meta = inventory(successor, check=True)
     if observe is not None:
-        observe(graph)
+        observe(graph, units)
     audit = {
         r["spell"] for r in csv.DictReader(paths["audit"].read_text().splitlines())
     }
