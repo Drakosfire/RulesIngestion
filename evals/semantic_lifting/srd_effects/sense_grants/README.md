@@ -36,3 +36,14 @@ Release sibling digest 545448d5c0c8df49eabd54e07bf3ef92fd0d55f9bbd80f6bfcd22cb2a
 Do not select a branch by revision number alone. Gate export on its digest.
 Require explicit material consumption, willingness and GM scene inputs
 before live admission. Nothing here simulates sight lines or movement.
+
+For the release comparison use the same archive, OM and M32 with K now
+pointing to Buddy #8785. The optional final argument selects the approved
+sibling without adding the offline reaction patch. Omit it to replay #198.
+
+    python -m mechanical_definitions.combat_export "$A" "$OM/Docs/Plans/RulesGraph/srd-poison-spray.json" "$REF" "$U/spells/index.json" FRESH_DIR "$OM/Docs/Plans/RulesGraph/srd-sense-grants.json"
+    python -m scripts.check_sense_export "$K" FRESH_DIR FRESH_FILE
+
+Factory 0b8387a4c0065b41614b81c4cbe00ece834aad74473a055d2527c5a9c52874c1.
+Only factory.json and saves.json changed. No new spell identifiers in
+export or presentation code. Live admission requires separate review.
