@@ -36,6 +36,15 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+**Paid saves.** Seven of 339 audit rows have only damage, save and scaling.
+Three already project. Two need payment. Use the existing factory and
+accepted single-class printed slots. Require a funded level, confirm range
+and components, and spend once only after all saves. Circle of Death must
+halve an odd shared roll and refund on undo. Inflict Wounds must scale with
+slot level and reject a second recipient. Acid Splash remains slotless.
+Keep warlock pact resources and unverified class grants outside this release.
+
+
 [Iteration and release criteria](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#standing-h4h5-goal--deterministic-projection-of-all-srd-spells)
 · [339-spell audit](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/spell_coverage)
 · [Latest measured graph delta](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/poison_spray)
