@@ -9,7 +9,7 @@ from docling_core.types.doc import DoclingDocument
 from docling_core.transforms.serializer.html import HTMLTableSerializer
 from docling_core.transforms.serializer.markdown import MarkdownDocSerializer, MarkdownParams
 
-from docling_review_bundles import build_review_manifest
+from docling_review_bundles import SECTIONS, build_review_manifest
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -26,6 +26,7 @@ def main():
     out = args.out_dir
     out.mkdir(parents=True, exist_ok=True)
     packets, citations = [], {}
+    section = "|".join(map(re.escape, sorted(SECTIONS)))
     for page in pages:
         # Docling assigns a multi-page text item to its first page at serialization.
         # Give each serialized page only its own slice of those items.
@@ -50,7 +51,6 @@ def main():
             item.text = original
         # A leading stat-block section may belong to the final creature on the preceding page.
         stat = re.compile(r"(?s)\b(?:Tiny|Small|Medium|Large|Huge|Gargantuan)\b.{0,100}\bAC \d+.{0,100}\bHP \d+")
-        section = r"Traits|Actions|Bonus Actions|Reactions|Legendary Actions"
         carried_heading = None
         if page - 1 in doc.pages and re.match(rf"^## (?:{section})\n", text):
             previous = doc.export_to_markdown(page_no=page - 1, traverse_pictures=True)
@@ -87,10 +87,10 @@ def main():
         for number, line in enumerate(text.splitlines(), 1):
             if line.startswith("## "):
                 title = line[3:]
-                if re.fullmatch(section, title) and owner:
+                if title in SECTIONS and owner:
                     scope = [owner, title]
                 else:
-                    owner = title if not re.fullmatch(section, title) else None
+                    owner = None if title in SECTIONS else title
                     scope = [title]
             if line.strip():
                 identity = f"native:{page}:{number}:{digest[:12]}"
