@@ -181,7 +181,7 @@ def lower(graph, key, life=None):
     return {"id": key, "steps": [spec], "proof": r.proof, "edges": sorted(r.edges)}
 
 
-def compile_factory(graph, meta, batch, life, rev, *, recoveries=()):
+def compile_factory(graph, meta, batch, life, rev, *, recoveries=(), conditions=()):
     routes = []
     for route in batch["decision"]["routes"]:
         row = lower(graph, route["id"])
@@ -197,16 +197,19 @@ def compile_factory(graph, meta, batch, life, rev, *, recoveries=()):
     row = lower(graph, life["rule_id"], life["decision"]["lifecycle"])
     row["steps"][0]["program"] = life["canonical_sha256"]
     routes.append(row)
-    for recovery in recoveries:
-        (step,) = recovery["steps"]
-        require(
-            step["op"] == "restore_hp"
-            and all(r["id"] != recovery["id"] for r in routes),
-            "ambiguous recovery",
-        )
-        routes.append(
-            {**recovery, "steps": [{**step, "program": digest(canonical(recovery))}]}
-        )
+    for operation, group in (
+        ("restore_hp", recoveries),
+        ("save_condition", conditions),
+    ):
+        for item in group:
+            (step,) = item["steps"]
+            require(
+                step["op"] == operation and all(r["id"] != item["id"] for r in routes),
+                "ambiguous factory operation",
+            )
+            routes.append(
+                {**item, "steps": [{**step, "program": digest(canonical(item))}]}
+            )
     units = {
         i: graph.evidence[i]
         for row in routes

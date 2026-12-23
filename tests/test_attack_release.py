@@ -251,3 +251,40 @@ def test_timed_attack_includes_range_components_and_hit_terms():
     for field in ["range", "components", "duration", "casting_time"]:
         with pytest.raises(Review):
             catalog_row({k: v for k, v in node.items() if k != field}, route, book)
+
+
+def test_condition_metadata_requires_supported_grant_and_no_damage():
+    from mechanical_definitions.combat_export import condition_row
+
+    node = {
+        "name": "Opaque",
+        "classes": ["wizard"],
+        "level": 2,
+        "range": "Self",
+        "components": "V",
+    }
+    step = {
+        "op": "save_condition",
+        "level": 2,
+        "range": "Self",
+        "components": "V",
+        "ability": "Wisdom",
+        "target": "simultaneous",
+        "cone_feet": 30,
+        "on_failure": {"name": "Veil"},
+    }
+    route = {"id": "opaque", "steps": [step]}
+    book = {"spells": [{"name": "Opaque", "page": 10}], "anchors": {}}
+    row = condition_row(node, route, book)
+    assert row["slots"] == list(range(2, 10)) and "type" not in row
+    assert row["save"]["ability"] == "wisdom" and row["save"]["extent"] == 30
+    with pytest.raises(Review):
+        condition_row({**node, "classes": ["bard"]}, route, book)
+    for change in (
+        {"level": 3},
+        {"damage": {}},
+        {"on_failure": None},
+        {"target": "single"},
+    ):
+        with pytest.raises(Review):
+            condition_row(node, {**route, "steps": [{**step, **change}]}, book)
