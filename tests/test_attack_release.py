@@ -139,3 +139,32 @@ def test_save_profile_uses_projected_geometry_and_payment():
     step.update(price=0, concentration=True)
     with pytest.raises(Review, match="unsupported"):
         save_row(node, route, book)
+
+
+def test_recovery_grant_requires_supported_class_ability():
+    from mechanical_definitions.combat_export import recovery_row
+    from semantic_lifting.srd_program import Slice
+
+    node, route, book = sample()
+    node.update(classes=["cleric"], level=1)
+    route["steps"] = [{"op": "restore_hp", "level": 1}]
+    provider = {"mechanics": {"ability": "Wisdom"}}
+    graph = Slice(
+        {"root": node, "cleric_spell_ability": provider},
+        [
+            {
+                "subject": "cleric_spell_ability",
+                "predicate": "supported_by",
+                "object": "unit",
+            }
+        ],
+        {"unit": {}},
+    )
+    row = recovery_row(graph, route, book)
+    assert row["slots"] == list(range(1, 10)) and row["grants"] == [
+        {"caster": "cleric", "source": "Cleric", "ability": "Wisdom"}
+    ]
+    assert row["recovery"] and "save" not in row
+    graph.evidence.clear()
+    with pytest.raises(Review):
+        recovery_row(graph, route, book)

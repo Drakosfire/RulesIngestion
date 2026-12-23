@@ -8,10 +8,12 @@ from mechanical_definitions.spell_index import pinned, sha256
 from scripts import spell_projection as portfolio
 from scripts.lifecycle_build import revision
 from scripts.poison_projection import successor
+from scripts.projection_probe import indexed
 from semantic_lifting.action_factory import compile_factory
 from semantic_lifting.attacks import compile_attacks
 from semantic_lifting.damage import compile_damage
 from semantic_lifting.multitarget import compile_batch
+from semantic_lifting.restoration import extend
 from semantic_lifting.reviewed import canonical, digest, require
 
 PINS = {
@@ -62,8 +64,16 @@ def build(archive, amendment):
         == "9d277f001fe5998e1805ecad2fb7c807ee0d1cd3dc8e371759bd01b508d0ab7d",
         "line graph",
     )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-restore.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "c3d4a38df4ab5e58faf1c6814db1156d658c08058eb9420bde19bd961c89c26e",
+        "recovery graph",
+    )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
-    found = portfolio.discover(graph, meta)
+    found = extend(indexed(graph), portfolio.discover(graph, meta))
     portfolio.compare(found, {"attacks": artifact})
     require(
         selected == {k for k, (routes, _) in found.items() if "attack" in routes},
@@ -139,6 +149,49 @@ def checked(source, key, pin):
     return {**art, "canonical_sha256": pin}
 
 
+def references(node, level, book):
+    name = node["name"]
+    (entry,) = [r for r in book["spells"] if r["name"] == name]
+    refs = [f"SRD 5.2.1 {entry['page']}"]
+    anchor = book["anchors"].get(sha256(name.lower().encode()).hexdigest())
+    if anchor:
+        require(anchor["level"] == level, "source level")
+        refs.append(f"PHB-2024 {anchor['page']}")
+    return name, refs
+
+
+def recovery_row(graph, route, book):
+    node = graph.nodes[route["id"]]
+    (step,) = route["steps"]
+    level = step["level"]
+    name, refs = references(node, level, book)
+    # Accepted sheet grant still required. Class list membership alone is insufficient.
+    ability = graph.nodes["cleric_spell_ability"]
+    require(
+        "cleric" in node["classes"]
+        and ability["mechanics"]["ability"] == "Wisdom"
+        and graph.links("cleric_spell_ability", "supported_by")
+        and graph.links("cleric_spell_ability", "supported_by")
+        <= graph.evidence.keys(),
+        "unsupported healing grant",
+    )
+    return {
+        "action": route["id"],
+        "name": name,
+        "references": refs,
+        "grants": [
+            {
+                "caster": "cleric",
+                "source": "Cleric",
+                "ability": ability["mechanics"]["ability"],
+            }
+        ],
+        "slots": list(range(level, 10)),
+        "recovery": True,
+        "program": digest(canonical(route)),
+    }
+
+
 def save_row(node, route, book):
     (step,) = route["steps"]
     damage = step["damage"]
@@ -164,13 +217,7 @@ def save_row(node, route, book):
         and node["duration"] == "Instantaneous",
         "unsupported save profile",
     )
-    name = node["name"]
-    (entry,) = [r for r in book["spells"] if r["name"] == name]
-    refs = [f"SRD 5.2.1 {entry['page']}"]
-    anchor = book["anchors"].get(sha256(name.lower().encode()).hexdigest())
-    if anchor:
-        require(anchor["level"] == level, "source level")
-        refs.append(f"PHB-2024 {anchor['page']}")
+    name, refs = references(node, level, book)
     if "shape" in step or "area_effect" in damage or "width" in step:
         require(
             area
@@ -230,7 +277,12 @@ def save_release(graph, found, source, book, meta):
         revision().encode()
         + b"".join(
             (portfolio.ROOT / "semantic_lifting" / name).read_bytes()
-            for name in ("action_factory.py", "damage.py", "multitarget.py")
+            for name in (
+                "action_factory.py",
+                "damage.py",
+                "multitarget.py",
+                "restoration.py",
+            )
         )
     )
     keys = sorted(k for k, (routes, _) in found.items() if "damage" in routes)
@@ -254,8 +306,17 @@ def save_release(graph, found, source, book, meta):
         rev,
     )
     (life,) = [k for k, (routes, _) in found.items() if "lifecycle" in routes]
+    recoveries = [
+        routes["recovery"] for routes, _ in found.values() if "recovery" in routes
+    ]
+    healing = [recovery_row(graph, route, book) for route in recoveries]
     factory = compile_factory(
-        graph, meta, batch, checked(source, life, previous[life]), rev
+        graph,
+        meta,
+        batch,
+        checked(source, life, previous[life]),
+        rev,
+        recoveries=recoveries,
     )
     require(
         "lost" not in portfolio.compare(found, {"factory": factory}).values(),
@@ -264,13 +325,15 @@ def save_release(graph, found, source, book, meta):
     rows = [save_row(graph.nodes[key], found[key][0]["damage"], book) for key in keys]
     for row in rows:
         row["program"] = programs[row["action"]]["canonical_sha256"]
-    identities = [(r["name"], ref) for r in rows for ref in r["references"]]
+    identities = [(r["name"], ref) for r in rows + healing for ref in r["references"]]
     require(len(set(identities)) == len(identities), "ambiguous saves")
     return {
         **{k: canonical(v) for k, v in programs.items()},
         "factory": canonical(factory),
         "multitarget": canonical(batch),
-        "saves": canonical({"pin": batch["canonical_sha256"], "rows": rows}),
+        "saves": canonical(
+            {"pin": batch["canonical_sha256"], "rows": rows, "recovery": healing}
+        ),
     }
 
 
