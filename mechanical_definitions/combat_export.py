@@ -19,7 +19,7 @@ from semantic_lifting.save_condition import extend as add_conditions
 from semantic_lifting.temporary import extend as add_grants
 
 PINS = {
-    "attacks": "0c19a5a88720d1e2cc45b55ef23373a0e3cb413e1286925b1f17e6630672d4b5",
+    "attacks": "908c4290c8af21797cd8b6544dc19c1ea9d9f28075267f6562168cfa3d6d238f",
     "subscriptions": "1aef593a0d03085dac2750ff7ae9dd92ec4f3bb7073938dc8eb1558102a77df5",
     "allocation": "741159dfd4298ac15a2e0e2c38fc9ff0074b678c464107b9ebc62c982b09fe3a",
     "life": "fc6134bb68518b64c4748c817650c0c0d8cdf6045deb33fc75037de8bf949678",
@@ -156,6 +156,14 @@ def build(archive, amendment):
         digest(raw)
         == "1ec73c725e844669f156226e394744fba3e95b6887d919fff6339ab44bdfc472",
         "prevention graph",
+    )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-type-save.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "79af176b16fe0d2c0bb604917f1184e277d0f323c0850a0e6ca877caae1f0d2d",
+        "type graph",
     )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = extend(indexed(graph), portfolio.discover(graph, meta))
@@ -474,6 +482,11 @@ def save_row(node, route, book):
                 if "consequences" in damage
                 else {}
             ),
+            **{
+                key: damage[key]
+                for key in ("type_save", "object_damage", "visible", "alternative")
+                if key in damage
+            },
             **({"on_death": damage["on_death"]} if "on_death" in damage else {}),
             **({"selection": damage["selection"]} if selected else {}),
             **({"direct": damage["direct"]} if "direct" in damage else {}),
@@ -527,6 +540,7 @@ def save_release(graph, found, source, book, meta):
                 "save_condition.py",
                 "temporary.py",
                 "secondary.py",
+                "type_save.py",
             )
         )
     )
