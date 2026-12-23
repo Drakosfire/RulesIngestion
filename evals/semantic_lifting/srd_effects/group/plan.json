@@ -1,0 +1,31 @@
+{
+  "baseline": "h4-revision16-portfolio",
+  "freeze": {
+    "protocol": "a5aabf89b0cb6df99aa489ab451ffd2f539adbc1ca0c198fa06c685375aa890a",
+    "patch": "bf5734c12a4635ad92c8e9d4c79aae38cca2e0f68fae3d778e872d7ab2dfb5ac",
+    "archive": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "audit": "47e924d12c6936edc9d7e73fe8b2496b588a32343506ff2bb1efb8d01ec8e67c",
+    "prior": "0393c11b85dc734c3572ae6e021bb5a8731861e058c3feddac97b7bbeb80b143",
+    "delta": "fa84858de05d9df056d7f581215b9722410a4b5c3d1eab7a1a384b1faf973e11",
+    "probe": "8eb3b08d6a270594c62f3549855df8a0b7c26e1ea94ae4e135f91f57bb05989f",
+    "ignition": "c69c25813668940154cec9b3b788713960fc17b0162eea79afbe9099278857b9",
+    "line": "5c8244426905fc2133c03c1d963dba6505c0aa82805326a33da8a59a8b934874",
+    "restore": "ae4f79f9c46f61e308bc0a5b621396b8bc4a13d6be91e7d0dc9be18651a873b1"
+  },
+  "evidence_sha256": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+  "mode": "comparison",
+  "question": "Do chosen recipients compose with recovery?",
+  "prior_work": "Revision 16 constructs two single recipient recovery spells.",
+  "decision": "Qualify group recovery for Rust replay.",
+  "success": "Two gains only, opaque operation transfer, prior hashes stable and role omissions blocked.",
+  "inherit": [
+    "selection"
+  ],
+  "changes": {
+    "graph": {
+      "to": "successor",
+      "why": "Bind shared recovery roles and source eligibility to existing healing owners."
+    }
+  },
+  "repeat_reason": "Confirm the same gains and exclusion controls on a fresh replay after review."
+}
