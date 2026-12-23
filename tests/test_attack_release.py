@@ -109,6 +109,24 @@ def test_save_profile_uses_projected_geometry_and_payment():
     for key in ["shape", "extent"]:
         del step[key]
     del step["damage"]["area_effect"]
+    step.update(shape="line", extent=75, width=10)
+    with pytest.raises(Review, match="line width"):
+        save_row(node, route, book)
+    del step["radius"]
+    projected = save_row(node, route, book)["save"]
+    assert (
+        projected["width"] == 10
+        and projected["extent"] == 75
+        and "area_effect" not in projected
+        and "radius" not in projected
+    )
+    for bad in (0, True, None, "10"):
+        step["width"] = bad
+        with pytest.raises(Review, match="line width"):
+            save_row(node, route, book)
+    for field in ("shape", "extent", "width"):
+        del step[field]
+    step["radius"] = 9
     step["price"] = 1
     with pytest.raises(Review, match="unsupported"):
         save_row(node, route, book)
