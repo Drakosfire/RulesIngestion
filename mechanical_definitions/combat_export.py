@@ -1,6 +1,7 @@
 """Release the reviewed graph as a whole alongside unchanged H4 dependencies."""
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -13,13 +14,14 @@ from semantic_lifting.action_factory import compile_factory
 from semantic_lifting.attacks import compile_attacks
 from semantic_lifting.damage import compile_damage
 from semantic_lifting.multitarget import compile_batch
+from semantic_lifting.physical_bindings import bind
 from semantic_lifting.restoration import extend
 from semantic_lifting.reviewed import canonical, digest, require
 from semantic_lifting.save_condition import extend as add_conditions
 from semantic_lifting.temporary import extend as add_grants
 
 PINS = {
-    "attacks": "236e3b096e56e9f76e2e4f02d1106244047d79817601f4e5a728d5ad5b3eb08d",
+    "attacks": "3bd4fd8052cac5921e016b1c0032547a13234bdcb9d23262d02b5367b36047cd",
     "subscriptions": "1aef593a0d03085dac2750ff7ae9dd92ec4f3bb7073938dc8eb1558102a77df5",
     "allocation": "741159dfd4298ac15a2e0e2c38fc9ff0074b678c464107b9ebc62c982b09fe3a",
     "life": "fc6134bb68518b64c4748c817650c0c0d8cdf6045deb33fc75037de8bf949678",
@@ -181,7 +183,21 @@ def build(archive, amendment):
         == "9e344998ce8de83dc4ae966eec532370a68aa5a46e251601e2afaffd16528d0b",
         "component graph",
     )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-next-attack.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "e817333e3d85c3a256fdc3c60c95c936569c61d916146210c65f003b6d62e22f",
+        "next attack graph",
+    )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
+    evidence = pinned(
+        patches / "srd-evidence-bindings.json",
+        "df4f5d0dcc7012127726133420d9a1759077162a0fd6f927034a8c9b1fd6eb04",
+    )
+    graph = bind(graph, meta, json.loads(evidence), Path(os.environ["M32"]))
+    meta["physical_bindings"] = digest(evidence)
     found = extend(indexed(graph), portfolio.discover(graph, meta))
     found = add_grants(indexed(graph), add_conditions(indexed(graph), found))
     selected = {key for key, (routes, _) in found.items() if "attack" in routes}
@@ -189,6 +205,8 @@ def build(archive, amendment):
     rev = digest(
         revision().encode()
         + (portfolio.ROOT / "semantic_lifting/attacks.py").read_bytes()
+        + (portfolio.ROOT / "semantic_lifting/physical_bindings.py").read_bytes()
+        + (portfolio.ROOT / "semantic_lifting/next_attack.py").read_bytes()
         + (portfolio.ROOT / "semantic_lifting/prevention.py").read_bytes()
         + (portfolio.ROOT / "semantic_lifting/save_condition.py").read_bytes()
     )
@@ -199,7 +217,52 @@ def build(archive, amendment):
     return graph, artifact, found, meta
 
 
-def catalog_row(node, route, book):
+def list_profile(graph, key):
+    """Bind list eligibility only. Actual preparation is an accepted-sheet fact."""
+    require(graph is not None, "missing grant graph")
+    node = graph.nodes[key]
+    supported = {"cleric": "Wisdom", "bard": "Charisma"}
+    require(
+        len(node["classes"]) == 1 and node["classes"][0] in supported, "class profile"
+    )
+    cls = node["classes"][0]
+    ability = supported[cls]
+    provider = cls + "_spell_ability"
+    roles = [
+        e
+        for e in graph.edges
+        if e["subject"] == key
+        and e["predicate"] == "uses_concept"
+        and (e.get("role") or "").endswith("_list_membership_preparation_not_asserted")
+    ]
+    require(
+        len(roles) == 1
+        and cls in node["classes"]
+        and cls in graph.links(key, "uses_concept"),
+        "ambiguous grant",
+    )
+    table = roles[0]["object"]
+    for source in (provider, table):
+        refs = graph.links(source, "supported_by")
+        require(refs and refs <= graph.evidence.keys(), "unsupported grant")
+    terms = graph.nodes[provider]
+    require(
+        graph.links(provider, "uses_concept") == {cls, ability.lower()}
+        and terms.get("mechanics", {}).get("ability", ability) == ability,
+        "class ability",
+    )
+    rows = graph.nodes[table]
+    tier = "cantrip" if node["level"] == 0 else f"level{node['level']}"
+    require(
+        table.startswith(f"{cls}_{tier}_list_")
+        and rows["columns"][:2] == ["Spell", "School"]
+        and sum(r[:2] == [node["name"], node["school"]] for r in rows["rows"]) == 1,
+        "spell list",
+    )
+    return {cls: ability}
+
+
+def catalog_row(node, route, book, graph=None):
     (spec,) = route["steps"]
     name = node["name"]
     (entry,) = [row for row in book["spells"] if row["name"] == name]
@@ -212,9 +275,15 @@ def catalog_row(node, route, book):
         "type": spec["kind"],
         "references": [f"SRD 5.2.1 {entry['page']}"],
     }
+    next_roll = spec.get("on_hit", {}).get("kind") == "next_attack"
+    profiles = PROFILES
+    if next_roll:
+        require(spec["price"] == 1, "next roll payment")
+        profiles = list_profile(graph, route["id"])
+        _, row["references"] = references(node, node["level"], book)
     if "on_hit" in spec:
         require(
-            node.get("duration") == "Instantaneous"
+            node.get("duration") == ("1 round" if next_roll else "Instantaneous")
             and node.get("casting_time") == "Action"
             and node.get("range")
             and node.get("components"),
@@ -231,12 +300,12 @@ def catalog_row(node, route, book):
             and spec["price"] == 1
             and spec["limit"] == 1
             and spec["growth"]["basis"] == "slot"
-            and "wizard" in node["classes"],
+            and (next_roll or "wizard" in node["classes"]),
             "unqualified pool",
         )
         # Retain the reviewed live attack slot ceiling.
-        row["slots"] = list(range(spec["level"], 4))
-        classes = ["wizard"]
+        row["slots"] = list(range(spec["level"], 10 if next_roll else 4))
+        classes = sorted(profiles) if next_roll else ["wizard"]
     else:
         require(
             spec["level"] == 0 and spec["growth"]["basis"] == "character", "cantrip"
@@ -255,7 +324,7 @@ def catalog_row(node, route, book):
             }
         )
     for cls in classes:
-        grant = {"caster": cls, "source": cls.title(), "ability": PROFILES[cls]}
+        grant = {"caster": cls, "source": cls.title(), "ability": profiles[cls]}
         if (
             not spec["price"]
             and cls == spec["source"]
@@ -386,12 +455,21 @@ def condition_row(node, route, book):
     }
 
 
-def save_row(node, route, book):
+def save_row(node, route, book, graph=None):
     (step,) = route["steps"]
     damage = step["damage"]
     level = step["level"]
     paid = level > 0
     profiles = {"wizard": "Intelligence", "cleric": "Wisdom"}
+    if "on_failure" in damage or "perception" in damage:
+        require(
+            not paid
+            and step["target"] == "single"
+            and damage.get("on_failure", {}).get("kind") == "next_attack"
+            and damage.get("perception") == "see_or_hear",
+            "save modifier",
+        )
+        profiles = list_profile(graph, route["id"])
     classes = sorted(profiles.keys() & set(node["classes"]))
     area = step["target"] == "area_members"
     selected = step["target"] == "selected_recipients"
@@ -501,6 +579,8 @@ def save_row(node, route, book):
             **{
                 key: damage[key]
                 for key in (
+                    "on_failure",
+                    "perception",
                     "pools",
                     "terrain",
                     "mixed",
@@ -566,6 +646,8 @@ def save_release(graph, found, source, book, meta):
                 "secondary.py",
                 "type_save.py",
                 "mixed_save.py",
+                "physical_bindings.py",
+                "next_attack.py",
             )
         )
     )
@@ -615,7 +697,9 @@ def save_release(graph, found, source, book, meta):
         "lost" not in portfolio.compare(found, {"factory": factory}).values(),
         "factory drift",
     )
-    rows = [save_row(graph.nodes[key], found[key][0]["damage"], book) for key in keys]
+    rows = [
+        save_row(graph.nodes[key], found[key][0]["damage"], book, graph) for key in keys
+    ]
     for row in rows:
         row["program"] = programs[row["action"]]["canonical_sha256"]
     rows.extend(condition_row(graph.nodes[r["id"]], r, book) for r in conditions)
@@ -657,7 +741,7 @@ def export(archive, amendment, source, index, out):
             raise ValueError("Unreviewed decision")
         payload[key] = raw
     rows = [
-        catalog_row(graph.nodes[r["id"]], r, book)
+        catalog_row(graph.nodes[r["id"]], r, book, graph)
         for r in artifact["decision"]["routes"]
     ]
     identities = [(r["name"], ref) for r in rows for ref in r["references"]]

@@ -51,3 +51,19 @@ important is the separate question of whose turn expires the modifier.
 Roll selection must precede consumption, including neutralized rolls
 and misses. No new runtime admission, sheet grant, cast or completeness
 claim follows from construction.
+
+## Release qualification
+
+Use M32 as above and the original H4 attack output with its Sleep
+artifact and factory pin 92b76827da52. A deployed bundle is missing
+that comparison context. From RulesIngestion run
+
+    python -m mechanical_definitions.combat_export "$A" "$Q/srd-poison-spray.json" "$REF" "$U/spells/index.json" FRESH_DIRECTORY
+
+Two exports matched byte for byte. Nine attacks and eighteen save
+entries. The eight older attack rows and all previous damage decisions
+were unchanged. Program digests include provenance and must travel with
+the batch and factory. The new grants need one class, a supported
+ability relationship and an unambiguous matching level, name and school
+in the source table. These tables use class and tier prefixes. Keep the
+accepted sheet occurrence check. Eligibility alone cannot assert preparation.

@@ -382,3 +382,56 @@ def test_secondary_choices_keep_first_identity_and_undo_bound():
         step["damage"]["selection"] = {**selection, field: value}
         with pytest.raises(Review, match="selected recipients"):
             save_row(node, route, book)
+
+
+@pytest.mark.parametrize(
+    ("cls", "ability"), [("cleric", "wisdom"), ("bard", "charisma")]
+)
+def test_accepted_list_profiles_follow_evidence(cls, ability):
+    from mechanical_definitions.combat_export import list_profile
+    from semantic_lifting.srd_program import Slice
+
+    table = f"{cls}_cantrip_list_p1"
+    provider = cls + "_spell_ability"
+    graph = Slice(
+        {
+            "root": {
+                "classes": [cls],
+                "name": "Opaque",
+                "school": "Sample",
+                "level": 0,
+            },
+            provider: {},
+            table: {"columns": ["Spell", "School"], "rows": [["Opaque", "Sample"]]},
+        },
+        [
+            {
+                "subject": "root",
+                "predicate": "uses_concept",
+                "object": table,
+                "role": "spell_list_membership_preparation_not_asserted",
+            },
+            {"subject": "root", "predicate": "uses_concept", "object": cls},
+            *[
+                {"subject": provider, "predicate": "uses_concept", "object": key}
+                for key in [cls, ability]
+            ],
+            *[
+                {"subject": key, "predicate": "supported_by", "object": "ref"}
+                for key in [provider, table]
+            ],
+        ],
+        {"ref": {}},
+    )
+    assert list_profile(graph, "root") == {cls: ability.title()}
+    for edge in graph.edges:
+        with pytest.raises(Review):
+            list_profile(
+                Slice(
+                    graph.nodes, [e for e in graph.edges if e != edge], graph.evidence
+                ),
+                "root",
+            )
+    graph.nodes[table]["rows"] *= 2
+    with pytest.raises(Review, match="spell list"):
+        list_profile(graph, "root")
