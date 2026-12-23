@@ -224,7 +224,11 @@ def lower(g, key):
         r.field(key, "kind") == "Spell" and e in r.links(key, "has_rule"), "ownership"
     )
     melee = bool(g.links(e, "uses_concept", "melee_spell_attack"))
-    if "attack_role" in r.node(e) or r.g.links(
+    if r.g.links(e, "uses_concept", "later_amount") or "growth_scope" in r.node(e):
+        from semantic_lifting.delayed_damage import lower as delayed
+
+        spec = delayed(r, key, e, attack=True)
+    elif "attack_role" in r.node(e) or r.g.links(
         e, "uses_concept", "next_attack_before_caster_turn_end"
     ):
         rider = modifier(r, key, e, hit=True)

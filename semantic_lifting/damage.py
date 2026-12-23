@@ -163,6 +163,12 @@ class Damage(Route):
     def lower(self, action):
         root = self.node(action)
         effect = self.single(action, "deals_damage")
+        if self.g.links(
+            effect, "uses_concept", "later_amount"
+        ) or "growth_scope" in self.g.nodes.get(effect, {}):
+            from semantic_lifting.delayed_damage import lower as delayed
+
+            return delayed(self, action, effect, attack=False)
         if "attack_role" in self.g.nodes.get(effect, {}) or self.g.links(
             effect, "uses_concept", "failed_save_next_attack"
         ):
