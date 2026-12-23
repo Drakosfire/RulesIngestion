@@ -19,7 +19,7 @@ from semantic_lifting.save_condition import extend as add_conditions
 from semantic_lifting.temporary import extend as add_grants
 
 PINS = {
-    "attacks": "908c4290c8af21797cd8b6544dc19c1ea9d9f28075267f6562168cfa3d6d238f",
+    "attacks": "2f855515401bee35580058a5b93c9178cab3a2663ae2ab8d35aeb6f56c24d558",
     "subscriptions": "1aef593a0d03085dac2750ff7ae9dd92ec4f3bb7073938dc8eb1558102a77df5",
     "allocation": "741159dfd4298ac15a2e0e2c38fc9ff0074b678c464107b9ebc62c982b09fe3a",
     "life": "fc6134bb68518b64c4748c817650c0c0d8cdf6045deb33fc75037de8bf949678",
@@ -164,6 +164,14 @@ def build(archive, amendment):
         digest(raw)
         == "79af176b16fe0d2c0bb604917f1184e277d0f323c0850a0e6ca877caae1f0d2d",
         "type graph",
+    )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-mixed-save.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "9049174c661d9fa5b078d6151b3a0308aa895de371791b48a3f2d7ec5ca66489",
+        "mixed graph",
     )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = extend(indexed(graph), portfolio.discover(graph, meta))
@@ -484,7 +492,13 @@ def save_row(node, route, book):
             ),
             **{
                 key: damage[key]
-                for key in ("type_save", "object_damage", "visible", "alternative")
+                for key in (
+                    "mixed",
+                    "type_save",
+                    "object_damage",
+                    "visible",
+                    "alternative",
+                )
                 if key in damage
             },
             **({"on_death": damage["on_death"]} if "on_death" in damage else {}),
@@ -541,6 +555,7 @@ def save_release(graph, found, source, book, meta):
                 "temporary.py",
                 "secondary.py",
                 "type_save.py",
+                "mixed_save.py",
             )
         )
     )

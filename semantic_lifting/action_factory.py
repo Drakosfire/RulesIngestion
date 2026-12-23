@@ -50,7 +50,9 @@ def lower(graph, key, life=None):
             r.node("creature")
             data = r.mechanics(effect)
             shape = r.links(effect, "uses_concept", "area_shape")
-            if "cone_feet" in data and "area_effect" not in op:
+            if "mixed" in op:
+                spec.update(target="area_members", radius=op["mixed"]["radius"])
+            elif "cone_feet" in data and "area_effect" not in op:
                 require(
                     shape == {"glossary_cone"}
                     and r.field(key, "range") == "Self"

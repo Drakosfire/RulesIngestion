@@ -6,6 +6,7 @@ import re
 from semantic_lifting.consequences import movement_terms
 from semantic_lifting.derive import Route
 from semantic_lifting.direct_save import direct_policy
+from semantic_lifting.mixed_save import mixed
 from semantic_lifting.reviewed import canonical, digest, require
 from semantic_lifting.secondary import selected
 from semantic_lifting.srd_program import Review
@@ -97,7 +98,18 @@ class Damage(Route):
         extra = {}
         require(root.get("kind") == "Spell", "spell")
         selection = self.links(action, "uses_concept", "target_selection")
-        if (
+        if "fraction_scope" in rule or self.g.links(
+            effect, "uses_concept", "component_domain"
+        ):
+            require(
+                not selection
+                and not consequence
+                and scale == effect
+                and not self.g.links(effect, "uses_concept", "save_type_domain"),
+                "mixed scope",
+            )
+            data, extra = mixed(self, action, effect)
+        elif (
             self.g.links(effect, "uses_concept", "save_type_domain")
             or (
                 {"automatic_failure_type", "disadvantaged_creature_types"} & data.keys()
