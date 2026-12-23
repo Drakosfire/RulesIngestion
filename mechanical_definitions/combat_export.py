@@ -16,9 +16,10 @@ from semantic_lifting.multitarget import compile_batch
 from semantic_lifting.restoration import extend
 from semantic_lifting.reviewed import canonical, digest, require
 from semantic_lifting.save_condition import extend as add_conditions
+from semantic_lifting.temporary import extend as add_grants
 
 PINS = {
-    "attacks": "0c89aa120a42d26a9121ad688847570683646af0d9d26bf702f7943fcfc447a8",
+    "attacks": "22ccc1423ee0e033db10285f2affe58d8f2d50d5fc7fe3ecf0ac94f9c711f400",
     "subscriptions": "1aef593a0d03085dac2750ff7ae9dd92ec4f3bb7073938dc8eb1558102a77df5",
     "allocation": "741159dfd4298ac15a2e0e2c38fc9ff0074b678c464107b9ebc62c982b09fe3a",
     "life": "fc6134bb68518b64c4748c817650c0c0d8cdf6045deb33fc75037de8bf949678",
@@ -116,9 +117,17 @@ def build(archive, amendment):
         == "23922e48a2bb9d1e646a303a2996c84aa04fb158c38103571b946261c44b9d80",
         "condition hit graph",
     )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-temporary.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "d88963a9ffcad7424de319d1628201ed33a3b36bb9ff5fa8b747349afb84cd1a",
+        "temporary pool graph",
+    )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = extend(indexed(graph), portfolio.discover(graph, meta))
-    found = add_conditions(indexed(graph), found)
+    found = add_grants(indexed(graph), add_conditions(indexed(graph), found))
     selected = {key for key, (routes, _) in found.items() if "attack" in routes}
     require(selected, "empty attacks")
     rev = digest(
@@ -252,6 +261,34 @@ def recovery_row(graph, route, book):
         "slots": list(range(level, 10)),
         "recovery": True,
         "program": digest(canonical(route)),
+    }
+
+
+def temporary_row(node, route, book):
+    (step,) = route["steps"]
+    level = step["level"]
+    name, refs = references(node, level, book)
+    require(
+        step["op"] == "grant_temporary_hp"
+        and step["target"] == "caster"
+        and step["range"] == node["range"] == "Self"
+        and step["casting_time"] == node["casting_time"] == "Action"
+        and step["components"] == node["components"]
+        and level == node["level"]
+        and 1 <= level <= 9
+        and "wizard" in node["classes"],
+        "unsupported temporary grant",
+    )
+    return {
+        "action": route["id"],
+        "name": name,
+        "references": refs,
+        "grants": [
+            {"caster": "wizard", "source": "Wizard", "ability": PROFILES["wizard"]}
+        ],
+        "slots": list(range(level, 10)),
+        "program": digest(canonical(route)),
+        "temporary": True,
     }
 
 
@@ -415,6 +452,7 @@ def save_release(graph, found, source, book, meta):
                 "multitarget.py",
                 "restoration.py",
                 "save_condition.py",
+                "temporary.py",
             )
         )
     )
@@ -445,6 +483,10 @@ def save_release(graph, found, source, book, meta):
     conditions = [
         routes["condition"] for routes, _ in found.values() if "condition" in routes
     ]
+    temporary = [
+        routes["temporary"] for routes, _ in found.values() if "temporary" in routes
+    ]
+    buffers = [temporary_row(graph.nodes[r["id"]], r, book) for r in temporary]
     healing = [recovery_row(graph, route, book) for route in recoveries]
     factory = compile_factory(
         graph,
@@ -453,6 +495,7 @@ def save_release(graph, found, source, book, meta):
         checked(source, life, previous[life]),
         rev,
         recoveries=recoveries,
+        temporary=temporary,
         conditions=conditions,
     )
     require(
@@ -463,14 +506,21 @@ def save_release(graph, found, source, book, meta):
     for row in rows:
         row["program"] = programs[row["action"]]["canonical_sha256"]
     rows.extend(condition_row(graph.nodes[r["id"]], r, book) for r in conditions)
-    identities = [(r["name"], ref) for r in rows + healing for ref in r["references"]]
+    identities = [
+        (r["name"], ref) for r in rows + healing + buffers for ref in r["references"]
+    ]
     require(len(set(identities)) == len(identities), "ambiguous saves")
     return {
         **{k: canonical(v) for k, v in programs.items()},
         "factory": canonical(factory),
         "multitarget": canonical(batch),
         "saves": canonical(
-            {"pin": batch["canonical_sha256"], "rows": rows, "recovery": healing}
+            {
+                "pin": batch["canonical_sha256"],
+                "rows": rows,
+                "recovery": healing,
+                "temporary": buffers,
+            }
         ),
     }
 
