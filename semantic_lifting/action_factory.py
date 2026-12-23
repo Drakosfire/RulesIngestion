@@ -170,7 +170,7 @@ def lower(graph, key, life=None):
                     radius=r.field(
                         effect,
                         "radius_feet"
-                        if "object_damage" in op
+                        if "object_damage" in op or "delayed" in op
                         else "mechanics.radius_feet",
                     ),
                 )
