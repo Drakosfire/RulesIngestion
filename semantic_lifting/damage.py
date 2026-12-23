@@ -9,6 +9,7 @@ from semantic_lifting.direct_save import direct_policy
 from semantic_lifting.reviewed import canonical, digest, require
 from semantic_lifting.secondary import selected
 from semantic_lifting.srd_program import Review
+from semantic_lifting.type_save import typed
 
 
 def positive(n):
@@ -96,7 +97,16 @@ class Damage(Route):
         extra = {}
         require(root.get("kind") == "Spell", "spell")
         selection = self.links(action, "uses_concept", "target_selection")
-        if selection:
+        if (
+            self.g.links(effect, "uses_concept", "save_type_domain")
+            or (
+                {"automatic_failure_type", "disadvantaged_creature_types"} & data.keys()
+            )
+            or "object_damage" in rule
+        ):
+            require(not selection and not consequence, "competing scope")
+            data, extra = typed(self, action, effect, scale)
+        elif selection:
             require(
                 len(selection) == 1 and scale == effect and not consequence,
                 "competing owners",

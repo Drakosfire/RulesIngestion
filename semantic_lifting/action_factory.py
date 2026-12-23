@@ -165,7 +165,12 @@ def lower(graph, key, life=None):
                 r.node("sphere")
                 spec.update(
                     target="area_members",
-                    radius=r.field(effect, "mechanics.radius_feet"),
+                    radius=r.field(
+                        effect,
+                        "radius_feet"
+                        if "object_damage" in op
+                        else "mechanics.radius_feet",
+                    ),
                 )
         else:
             spec.update(target="single")

@@ -24,6 +24,11 @@ def compile_batch(g, meta, programs, rolls, rev):
                 "steps": [
                     {
                         "op": "compose_cast",
+                        **(
+                            {"type_save": step["type_save"]}
+                            if "type_save" in step
+                            else {}
+                        ),
                         "scope": step["scope"],
                         "ability": step["ability"],
                         "damage": program["canonical_sha256"],
