@@ -61,3 +61,36 @@ def test_ambiguous_or_unsupported():
     route["steps"][0]["price"] = 2
     with pytest.raises(Review, match="pool"):
         catalog_row(node, route, book)
+
+
+def test_save_profile_uses_projected_geometry_and_holds_paid_grants():
+    from mechanical_definitions.combat_export import save_row
+
+    node, route, book = sample()
+    step = route["steps"][0]
+    step.update(
+        op="save_damage",
+        target="area_members",
+        ability="dexterity",
+        radius=9,
+        concentration=False,
+        damage={
+            "scope": "simultaneous",
+            "growth": {"basis": "character", "tiers": [[1, 2]]},
+            "sides": 8,
+            "damage_type": "Cold",
+        },
+    )
+    row = save_row(node, route, book)
+    assert row["save"] == {
+        "ability": "dexterity",
+        "radius": 9,
+        "sides": 8,
+        "tiers": [[1, 2]],
+    }
+    assert [g["source"] for g in row["grants"]] == ["Wizard"]
+    step["price"] = 1
+    assert save_row(node, route, book) is None
+    step.update(price=0, concentration=True)
+    with pytest.raises(Review, match="unsupported"):
+        save_row(node, route, book)
