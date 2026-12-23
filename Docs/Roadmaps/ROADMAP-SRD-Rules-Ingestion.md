@@ -34,6 +34,25 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 **[H4 full-graph projection](../../evals/semantic_lifting/srd_effects/projection/README.md).** Seven interactions constructed from 339 Spell nodes. All seven matched the reviewed controls. Two additional partial decisions and 330 holds. Preserve this graph-wide probe as the denominator when adding typed relationships. No live admission.
 
+### Standing H4/H5 goal · Deterministic projection of all SRD spells
+
+[Iteration and release criteria](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#standing-h4h5-goal--deterministic-projection-of-all-srd-spells)
+· [339-spell audit](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/spell_coverage)
+· [Latest measured graph delta](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/poison_spray)
+
+**Current decision.** Revision 13 constructs 8/339, with four live generated
+attacks. Full coverage remains unmeasured. The audit flags 72 roots for
+both damage and saves. Three already construct offline. Start with the
+save-damage path using Acid Splash, a slotless area cast. Prove shared dice
+and distinct save results. Circle of Death tests half damage and payment
+boundaries. Inflict Wounds rejects a second recipient. Require no change
+to existing attack outcomes. Keep unsupported grants inspectable until
+their prerequisites are qualified.
+
+Reuse the approved damage programs and batch composition. Compare the
+actual program digests and proofs with fresh discovery before admitting
+a cohort. Record any source, scaling and grant holds separately.
+
 **H5.7–H5.9 · Graph-derived attack release.** Generate the complete revision 13 attack cohort and matching catalog from Gold. Admit the reviewed bundle, then bind Wizard and Warlock Poison Spray using the accepted casting class separately from optional damage features. Keep paid attacks and manual inspection intact.
 
 **H5.4–H5.6.** The same export now includes one paid attack qualified for a Wizard at levels 2 and 3. Match the exact SRD 5.2.1 p. 159 sheet source. The pinned index lacks a verified PHB anchor for this title. Never infer a grant from the name. Spell mechanics, payment and scaling remain in the pinned program. Buddy supplies the accepted grant, current balances and turn history. See [goal](https://github.com/Drakosfire/DungeonOverMind/pull/263).
