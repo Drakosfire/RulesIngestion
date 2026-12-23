@@ -37,12 +37,31 @@ def lower(graph, key, life=None):
         op = r.lower(key)
         effect = r.single(key, "deals_damage")
         if op["scope"] == "simultaneous":
-            require({"sphere", "creature"} <= r.links(effect, "uses_concept"), "area")
-            r.node("sphere")
+            links = r.links(effect, "uses_concept")
+            require("creature" in links, "area")
             r.node("creature")
-            spec.update(
-                target="area_members", radius=r.field(effect, "mechanics.radius_feet")
-            )
+            if "area_effect" in op:
+                data = r.mechanics(effect)
+                shape = r.links(effect, "uses_concept", "area_shape")
+                if "sphere" in links:
+                    require(not shape and "cone_feet" not in data, "ambiguous area")
+                    r.node("sphere")
+                    shape_name, extent = "sphere", data.get("radius_feet")
+                else:
+                    require(
+                        shape == {"glossary_cone"} and "radius_feet" not in data, "cone"
+                    )
+                    r.node("glossary_cone")
+                    shape_name, extent = "cone", data.get("cone_feet")
+                require(type(extent) is int and extent > 0, "extent")
+                spec.update(target="area_members", shape=shape_name, extent=extent)
+            else:
+                require("sphere" in links, "area")
+                r.node("sphere")
+                spec.update(
+                    target="area_members",
+                    radius=r.field(effect, "mechanics.radius_feet"),
+                )
         else:
             spec.update(target="single")
         require(not modes, "unsupported damage duration")

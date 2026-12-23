@@ -78,13 +78,41 @@ class Damage(Route):
         root = self.node(action)
         effect = self.single(action, "deals_damage")
         scale = self.single(action, "scales_damage_by")
+        consequence = self.links(action, "uses_concept", "area_consequence")
+        require(len(consequence) <= 1, "ambiguous area consequence")
         require(
             root.get("kind") == "Spell"
-            and self.links(action, "has_rule") == {effect, scale},
+            and self.links(action, "has_rule") == {effect, scale} | consequence,
             "unsupported ownership",
         )
         rule = self.node(effect)
         data = self.mechanics(effect)
+        extra = {}
+        require(
+            rule.get("area_consequence", False) is bool(consequence),
+            "unbound area consequence",
+        )
+        if consequence:
+            (owner,) = consequence
+            node = self.node(owner)
+            flag = "ignites_flammable_not_worn_or_carried"
+            condition = self.concept(owner, "object_condition")
+            self.node(condition)
+            flags = [
+                src[flag] for src in (node, node.get("mechanics", {})) if flag in src
+            ]
+            require(
+                condition == "glossary_burning"
+                and rule.get("recipients") == "simultaneous"
+                and len(flags) == 1
+                and flags[0] is True,
+                "unsupported object consequence",
+            )
+            extra["area_effect"] = {
+                "condition": "burning",
+                "requires": ["flammable"],
+                "exclude": ["worn", "carried"],
+            }
         amount = self.mechanics(self.concept(effect, "amount"))
         require(amount == {"minimum_damage": 0}, "damage policy")
         resolution = self.concept(effect, "resolution")
@@ -143,6 +171,7 @@ class Damage(Route):
             )
             result = {"kind": "none"}
         return {
+            **extra,
             "op": "save_damage",
             "ability": ability,
             "resolution": resolution,

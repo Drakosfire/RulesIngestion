@@ -53,3 +53,56 @@ def test_tier_numeric_order_and_ownership():
         scaling(0, data, SLOT, 1, 6)
     with pytest.raises(Review):
         scaling(0, data, TIERS, 2, 6)
+
+
+@pytest.mark.parametrize("sibling", [True, False])
+def test_ignition_requires_supported_owner_and_literal_permission(sibling):
+    from semantic_lifting.damage import Damage
+    from semantic_lifting.srd_program import Slice
+
+    owner = "extra" if sibling else "effect"
+    nodes = {
+        "root": {"kind": "Spell"},
+        "effect": {
+            "recipients": "simultaneous",
+            "area_consequence": True,
+            "mechanics": {},
+        },
+        "scale": {},
+        "glossary_burning": {},
+    }
+    nodes.setdefault(owner, {})
+    edges = [
+        {"subject": k, "predicate": "supported_by", "object": "source"} for k in nodes
+    ]
+    for key in {"effect", "scale", owner}:
+        edges.append({"subject": "root", "predicate": "has_rule", "object": key})
+    edges.extend(
+        [
+            {"subject": "root", "predicate": "deals_damage", "object": "effect"},
+            {"subject": "root", "predicate": "scales_damage_by", "object": "scale"},
+            {
+                "subject": owner,
+                "predicate": "uses_concept",
+                "object": "glossary_burning",
+                "role": "object_condition",
+            },
+        ]
+    )
+    graph = Slice(nodes, edges, {"source": {}})
+    with pytest.raises(
+        Review, match="unsupported ownership" if sibling else "unbound area"
+    ):
+        Damage(graph, {}).lower("root")
+    edges.append(
+        {
+            "subject": "root",
+            "predicate": "uses_concept",
+            "object": owner,
+            "role": "area_consequence",
+        }
+    )
+    for value in [False, 1, "true"]:
+        nodes[owner]["ignites_flammable_not_worn_or_carried"] = value
+        with pytest.raises(Review, match="unsupported object"):
+            Damage(graph, {}).lower("root")
