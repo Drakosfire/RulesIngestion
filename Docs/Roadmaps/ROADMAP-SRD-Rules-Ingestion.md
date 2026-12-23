@@ -30,6 +30,8 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
+**[H4 full-graph projection](../../evals/semantic_lifting/srd_effects/projection/README.md).** Seven interactions constructed from 339 Spell nodes. All seven matched the reviewed controls. Two additional partial decisions and 330 holds. Preserve this graph-wide probe as the denominator when adding typed relationships. No live admission.
+
 **H5.4–H5.6.** The same export now includes one paid attack qualified for a Wizard at levels 2 and 3. Match the exact SRD 5.2.1 p. 159 sheet source. The pinned index lacks a verified PHB anchor for this title. Never infer a grant from the name. Spell mechanics, payment and scaling remain in the pinned program. Buddy supplies the accepted grant, current balances and turn history. See [goal](https://github.com/Drakosfire/DungeonOverMind/pull/263).
 
 **H5 live handoff.** Export the H4 cantrip cohort with `python -m mechanical_definitions.combat_export H4_OUTPUT BUDDY_SPELL_INDEX FRESH_DIRECTORY`. The two PHB references identify sheet occurrences only. The GM explicitly chooses SRD 5.2.1. Preserve all six Rust admission pins. No PHB text or actor data travels with the bundle. Retain all offline controls.
