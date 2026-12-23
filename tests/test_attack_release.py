@@ -323,3 +323,55 @@ def test_temporary_grant_requires_self_and_supported_class():
     for change in [{"classes": ["sorcerer"]}, {"range": "Touch"}, {"level": 2}]:
         with pytest.raises(Review, match="temporary grant"):
             temporary_row({**node, **change}, route, book)
+
+
+def test_secondary_choices_keep_first_identity_and_undo_bound():
+    from mechanical_definitions.combat_export import save_row
+
+    node, route, book = sample()
+    node.update(
+        level=7,
+        casting_time="Action",
+        duration="Instantaneous",
+        components="S",
+        range="90 feet",
+    )
+    selection = {
+        "first_range_feet": 90,
+        "first_visible_required": True,
+        "unique_targets": True,
+        "secondary_from_first_feet": 40,
+        "base_secondary_count": 2,
+        "extra_secondary_per_slot": 2,
+        "base_slot": 7,
+        "target_kinds": ["creature", "object"],
+    }
+    step = route["steps"][0]
+    step.update(
+        op="save_damage",
+        level=7,
+        price=1,
+        turn_limit=1,
+        target="selected_recipients",
+        ability="dexterity",
+        concentration=False,
+        damage={
+            "scope": "simultaneous",
+            "damage_type": "Cold",
+            "growth": {"basis": "fixed", "base": 7},
+            "direct": {"visible": False},
+            "selection": selection,
+        },
+    )
+    row = save_row(node, route, book)
+    assert row["save"]["selection"] == selection and row["save"]["radius"] is None
+    for field, value in [
+        ("first_range_feet", 120),
+        ("first_visible_required", False),
+        ("unique_targets", False),
+        ("extra_secondary_per_slot", 3),
+        ("base_slot", 6),
+    ]:
+        step["damage"]["selection"] = {**selection, field: value}
+        with pytest.raises(Review, match="selected recipients"):
+            save_row(node, route, book)

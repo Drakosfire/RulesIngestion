@@ -19,7 +19,7 @@ from semantic_lifting.save_condition import extend as add_conditions
 from semantic_lifting.temporary import extend as add_grants
 
 PINS = {
-    "attacks": "22ccc1423ee0e033db10285f2affe58d8f2d50d5fc7fe3ecf0ac94f9c711f400",
+    "attacks": "b3c33c0f0c32a928f2b7b83eab8686b2fef80273d2b7a7cfb8e8cf72b47311ac",
     "subscriptions": "1aef593a0d03085dac2750ff7ae9dd92ec4f3bb7073938dc8eb1558102a77df5",
     "allocation": "741159dfd4298ac15a2e0e2c38fc9ff0074b678c464107b9ebc62c982b09fe3a",
     "life": "fc6134bb68518b64c4748c817650c0c0d8cdf6045deb33fc75037de8bf949678",
@@ -124,6 +124,14 @@ def build(archive, amendment):
         digest(raw)
         == "d88963a9ffcad7424de319d1628201ed33a3b36bb9ff5fa8b747349afb84cd1a",
         "temporary pool graph",
+    )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-secondary.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "1a62df542965c1be79861e9ed1ec47a39f493cc18925b388677f2baf4b560850",
+        "secondary graph",
     )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = extend(indexed(graph), portfolio.discover(graph, meta))
@@ -336,6 +344,35 @@ def save_row(node, route, book):
     profiles = {"wizard": "Intelligence", "cleric": "Wisdom"}
     classes = sorted(profiles.keys() & set(node["classes"]))
     area = step["target"] == "area_members"
+    selected = step["target"] == "selected_recipients"
+    require(("selection" in damage) == selected, "selection mismatch")
+    if selected:
+        plan = damage["selection"]
+        require(
+            paid
+            and damage["growth"]["basis"] == "fixed"
+            and plan["base_slot"] == level
+            and plan["unique_targets"] is True
+            and plan["first_visible_required"] is True
+            and plan["target_kinds"] == ["creature", "object"]
+            and node["range"] == f"{plan['first_range_feet']} feet"
+            and damage["direct"]["visible"] is False
+            and not ({"shape", "radius", "width", "extent"} & step.keys())
+            and all(
+                type(plan[k]) is int and plan[k] > 0
+                for k in (
+                    "first_range_feet",
+                    "secondary_from_first_feet",
+                    "base_secondary_count",
+                    "extra_secondary_per_slot",
+                )
+            )
+            and 1
+            + plan["base_secondary_count"]
+            + (9 - level) * plan["extra_secondary_per_slot"]
+            <= 7,
+            "unsupported selected recipients",
+        )
     require(
         step["op"] == "save_damage"
         and level == node["level"]
@@ -344,8 +381,8 @@ def save_row(node, route, book):
         and (
             not paid or (step["turn_limit"] == 1 and damage["growth"]["base"] == level)
         )
-        and (area or step["target"] == "single")
-        and damage["scope"] == ("simultaneous" if area else "one")
+        and (area or selected or step["target"] == "single")
+        and damage["scope"] == ("simultaneous" if area or selected else "one")
         and not step["concentration"]
         and classes
         and damage["growth"]["basis"] in ({"slot", "fixed"} if paid else {"character"})
@@ -404,6 +441,7 @@ def save_row(node, route, book):
                 if "consequences" in damage
                 else {}
             ),
+            **({"selection": damage["selection"]} if selected else {}),
             **({"direct": damage["direct"]} if "direct" in damage else {}),
             "ability": step["ability"],
             **(
@@ -453,6 +491,7 @@ def save_release(graph, found, source, book, meta):
                 "restoration.py",
                 "save_condition.py",
                 "temporary.py",
+                "secondary.py",
             )
         )
     )

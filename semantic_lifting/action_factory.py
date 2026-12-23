@@ -42,7 +42,9 @@ def lower(graph, key, life=None):
     if life is None:
         op = r.lower(key)
         effect = r.single(key, "deals_damage")
-        if op["scope"] == "simultaneous":
+        if "selection" in op:
+            spec.update(target="selected_recipients")
+        elif op["scope"] == "simultaneous":
             links = r.links(effect, "uses_concept")
             require("creature" in links, "area")
             r.node("creature")
