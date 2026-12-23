@@ -4,6 +4,7 @@ import itertools
 import re
 
 from semantic_lifting.derive import Route
+from semantic_lifting.direct_save import direct_policy
 from semantic_lifting.reviewed import canonical, digest, require
 from semantic_lifting.srd_program import Review
 
@@ -113,6 +114,14 @@ class Damage(Route):
                 "requires": ["flammable"],
                 "exclude": ["worn", "carried"],
             }
+        if (
+            "damage_terms" in rule
+            or "ignored_save_cover" in data
+            or self.links(effect, "uses_concept", "cover_policy")
+        ):
+            require(rule.get("recipients") == "one" and scale == effect, "direct owner")
+            data = rule.get("damage_terms")
+            extra["direct"] = direct_policy(self, effect, data)
         amount = self.mechanics(self.concept(effect, "amount"))
         require(amount == {"minimum_damage": 0}, "damage policy")
         resolution = self.concept(effect, "resolution")
@@ -128,7 +137,7 @@ class Damage(Route):
         )
         growth = scaling(
             root.get("level"),
-            self.mechanics(scale),
+            data if "direct" in extra else self.mechanics(scale),
             self.mechanics(self.concept(scale, "scale_basis")),
             count,
             sides,
