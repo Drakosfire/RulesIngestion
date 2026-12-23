@@ -26,3 +26,28 @@ EvidenceUnit IDs support the decision. The original archive stays
 unchanged. There is no global admission of anchors. The only affected
 nodes here are the Vicious Mockery root and its effect. Their five and
 six supporting units include the original upgrade on the latter.
+
+## Construction result
+
+Set OM to DungeonOverMind 13032098, M32 to the local Stage B directory
+above. Run python -m scripts.next_attack_projection ARCHIVE NEW_FILE
+using the frozen revision 5 archive and a fresh output path. The
+preflight uses the registered protocol and bindings. Only the graph
+changes between the final paired arms.
+
+The first omission test found that a new typed scaling edge could
+mask removal of the original unqualified relationship. Require both.
+Pilot af1e04c350643c9c38d576be passed 40 exclusions. Final comparison
+51c42639a3108469cc457db4 applied the same evidence join to both arms,
+added omissions of individual evidence units and competing role tests
+and passed 50 exclusions. PYTHONHASHSEED=17 produced the same map
+69504ef375b89e14bec0a185a72cf3885d2256d132ae6d34079e43b43cf02751.
+339 roots, 339 aliases and 76 rejected entry omissions. All 33 previous
+proofs retained. Only Guiding Bolt and Vicious Mockery gained. This
+yields 35 constructed, Hideous Laughter partial and 303 held.
+
+The affected entity can be either the defender or attacker. Equally
+important is the separate question of whose turn expires the modifier.
+Roll selection must precede consumption, including neutralized rolls
+and misses. No new runtime admission, sheet grant, cast or completeness
+claim follows from construction.
