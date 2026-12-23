@@ -1,6 +1,7 @@
 """Resolve typed roles only. Reuse the damage compiler's growth algebra."""
 
 from semantic_lifting.damage import Damage, positive, scaling
+from semantic_lifting.prevention import melee_hit
 from semantic_lifting.reviewed import canonical, digest, require
 from semantic_lifting.save_condition import definition
 from semantic_lifting.srd_program import one
@@ -221,7 +222,8 @@ def lower(g, key):
     require(
         r.field(key, "kind") == "Spell" and e in r.links(key, "has_rule"), "ownership"
     )
-    spec = quantities(r, e, level)
+    melee = bool(g.links(e, "uses_concept", "melee_spell_attack"))
+    spec = melee_hit(r, key, e, level) if melee else quantities(r, e, level)
     if spec.get("on_hit", {}).get("kind") == "condition":
         require(
             r.links(key, "has_rule") == {e}
@@ -231,7 +233,7 @@ def lower(g, key):
             and r.field(key, "components"),
             "attack header",
         )
-    a = r.concept(e, "ranged_spell_attack")
+    a = r.concept(e, "melee_spell_attack" if melee else "ranged_spell_attack")
     r.node(r.concept(a, "applicable_structure"))
     start = r.concept(a, "procedure")
     mods = r.single(start, "precedes")

@@ -19,7 +19,7 @@ from semantic_lifting.save_condition import extend as add_conditions
 from semantic_lifting.temporary import extend as add_grants
 
 PINS = {
-    "attacks": "6516d855ea395b1447e9151582768a4d3b5a458a3a7d1a409e48d3dcb806ba08",
+    "attacks": "0c19a5a88720d1e2cc45b55ef23373a0e3cb413e1286925b1f17e6630672d4b5",
     "subscriptions": "1aef593a0d03085dac2750ff7ae9dd92ec4f3bb7073938dc8eb1558102a77df5",
     "allocation": "741159dfd4298ac15a2e0e2c38fc9ff0074b678c464107b9ebc62c982b09fe3a",
     "life": "fc6134bb68518b64c4748c817650c0c0d8cdf6045deb33fc75037de8bf949678",
@@ -149,6 +149,14 @@ def build(archive, amendment):
         == "b039e7845d6593eca307592a3755eafbbb727d8ea0ab3f71482d870ebc0ad650",
         "removal graph",
     )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-prevention.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "1ec73c725e844669f156226e394744fba3e95b6887d919fff6339ab44bdfc472",
+        "prevention graph",
+    )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = extend(indexed(graph), portfolio.discover(graph, meta))
     found = add_grants(indexed(graph), add_conditions(indexed(graph), found))
@@ -157,6 +165,7 @@ def build(archive, amendment):
     rev = digest(
         revision().encode()
         + (portfolio.ROOT / "semantic_lifting/attacks.py").read_bytes()
+        + (portfolio.ROOT / "semantic_lifting/prevention.py").read_bytes()
         + (portfolio.ROOT / "semantic_lifting/save_condition.py").read_bytes()
     )
     artifact = compile_attacks(graph, meta, selected, PINS["interactions"], rev)
