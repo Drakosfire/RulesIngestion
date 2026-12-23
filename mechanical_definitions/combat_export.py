@@ -34,7 +34,7 @@ GRAPH = "e519d271547e16e368078b45a364dfc89dd7d1ecb329e0a01880a1afae7ee96f"
 PROFILES = {"wizard": "Intelligence", "warlock": "Charisma"}
 
 
-def build(archive, amendment):
+def native(archive, amendment):
     patches = amendment.parent
     raw = archive.read_bytes()
     for name in portfolio.PATCHES:
@@ -199,6 +199,15 @@ def build(archive, amendment):
         == "97dcfed7371a591b34cd22ce98e5f5cf37afb22762d18172441c4722a7530149",
         "delayed damage graph",
     )
+    return raw
+
+
+def build(archive, amendment):
+    return project_base(native(archive, amendment), amendment)
+
+
+def project_base(raw, amendment):
+    patches = amendment.parent
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     evidence = pinned(
         patches / "srd-evidence-bindings.json",
@@ -820,8 +829,9 @@ def save_release(graph, found, source, book, meta):
     }
 
 
-def export(archive, amendment, source, index, out):
-    graph, artifact, found, meta = build(archive, amendment)
+def export(archive, amendment, source, index, out, enriched=None):
+    raw_graph = native(archive, amendment)
+    graph, artifact, found, meta = project_base(raw_graph, amendment)
     book = json.loads(
         pinned(
             index, "6886e124325e3769e1070b0c417bc69568b107d829c92b5332e8b97a2484db07"
@@ -854,6 +864,13 @@ def export(archive, amendment, source, index, out):
         + "\n"
     ).encode()
     additions = attach(graph, found, joined(archive), payload, book, references)
+    if enriched is not None:
+        from mechanical_definitions.sense_export import append_grants
+
+        additions.update(append_grants(
+            raw_graph, enriched, found, joined(archive),
+            payload, book, references,
+        ))
     out.mkdir(exist_ok=False)
     for key, raw in payload.items():
         (out / (key + ".json")).write_bytes(raw)
