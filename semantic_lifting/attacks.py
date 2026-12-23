@@ -5,7 +5,90 @@ from semantic_lifting.reviewed import canonical, digest, require
 from semantic_lifting.srd_program import one
 
 
+def hit_rider(r, e, terms):
+    """Consume the fields owned by the hit rule. Never infer a rider from damage."""
+    roles = {
+        "temporary_speed_reduction": "movement_speed_source",
+        "temporary_speed_change_context": "glossary_speed_change_special",
+        "expires_by_turn": "initiative_order",
+        "hit_recipient": "creature",
+    }
+    trigger = r.node(e).get("speed_trigger")
+    linked = any(r.g.links(e, "uses_concept", role) for role in roles)
+    if (
+        trigger is None
+        and not linked
+        and not ({"speed_reduction_feet", "ends"} & terms.keys())
+    ):
+        return {}
+    require(trigger == "hit", "unsupported trigger")
+    for role, concept in roles.items():
+        require(r.concept(e, role) == concept, role)
+        r.node(concept)
+    require(
+        terms.pop("ends", None) == "start_of_casters_next_turn",
+        "unsupported turn boundary",
+    )
+    return {
+        "on_hit": {
+            "kind": "reduce_speed",
+            "feet": positive(terms.pop("speed_reduction_feet", None)),
+            "include_special": True,
+            "expires": "source_next_start",
+        }
+    }
+
+
+def inline_cantrip(r, e, level):
+    """Read a single owner's native dice table independently of its other effects."""
+    terms = dict(r.mechanics(e))
+    extra = hit_rider(r, e, terms)
+    require(
+        level == 0
+        and type(level) is int
+        and positive(r.field(e, "attack_count")) == 1
+        and set(terms) == {"damage_type", "dice_by_level", "die_sides"}
+        and not any(
+            r.links(e, "uses_concept", role)
+            for role in (
+                "separate_beam_attacks",
+                "one_per_ray",
+                "cantrip_damage_scaling",
+            )
+        ),
+        "ambiguous inline attack",
+    )
+    require(
+        isinstance(terms["damage_type"], str)
+        and terms["damage_type"].strip()
+        and positive(terms["die_sides"]) >= 2,
+        "damage",
+    )
+    tiers = terms["dice_by_level"]
+    require(isinstance(tiers, dict) and "1" in tiers, "attack tiers")
+    growth = scaling(
+        0,
+        {"dice_at_minimum_character_level": tiers},
+        r.mechanics(r.concept(e, "character_level_scaling")),
+        tiers["1"],
+        terms["die_sides"],
+    )
+    return {
+        "count": 1,
+        "dice": tiers["1"],
+        "kind": terms["damage_type"],
+        "sides": terms["die_sides"],
+        "growth": growth,
+        "scale": "dice",
+        **extra,
+    }
+
+
 def quantities(r, e, level):
+    if r.g.links(
+        e, "uses_concept", "character_level_scaling"
+    ) or "speed_trigger" in r.node(e):
+        return inline_cantrip(r, e, level)
     role = one(
         [
             k

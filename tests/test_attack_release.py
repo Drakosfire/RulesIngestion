@@ -228,3 +228,26 @@ def test_fixed_ranged_union_requires_complete_matching_dimensions():
     ):
         with pytest.raises(Review):
             save_row(node, dict(route, steps=[{**step, **change}]), book)
+
+
+def test_timed_attack_includes_range_components_and_hit_terms():
+    node, route, book = sample()
+    terms = {
+        "kind": "reduce_speed",
+        "feet": 15,
+        "expires": "source_next_start",
+        "include_special": True,
+    }
+    route["steps"][0]["on_hit"] = terms
+    node.update(
+        casting_time="Action", duration="Instantaneous", range="90 feet", components="S"
+    )
+    result = catalog_row(node, route, book)
+    assert (result["range"], result["components"], result["on_hit"]) == (
+        "90 feet",
+        "S",
+        terms,
+    )
+    for field in ["range", "components", "duration", "casting_time"]:
+        with pytest.raises(Review):
+            catalog_row({k: v for k, v in node.items() if k != field}, route, book)
