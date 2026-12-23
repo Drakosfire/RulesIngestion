@@ -1,6 +1,7 @@
 """Resolve typed roles only. Reuse the damage compiler's growth algebra."""
 
-from semantic_lifting.damage import Damage, positive, scaling
+from semantic_lifting.damage import Damage, pool, positive, scaling
+from semantic_lifting.next_attack import modifier
 from semantic_lifting.prevention import melee_hit
 from semantic_lifting.reviewed import canonical, digest, require
 from semantic_lifting.save_condition import definition
@@ -223,7 +224,53 @@ def lower(g, key):
         r.field(key, "kind") == "Spell" and e in r.links(key, "has_rule"), "ownership"
     )
     melee = bool(g.links(e, "uses_concept", "melee_spell_attack"))
-    spec = melee_hit(r, key, e, level) if melee else quantities(r, e, level)
+    if "attack_role" in r.node(e) or r.g.links(
+        e, "uses_concept", "next_attack_before_caster_turn_end"
+    ):
+        rider = modifier(r, key, e, hit=True)
+        data = r.mechanics(e)
+        count, sides = pool(data)
+        require(
+            not melee
+            and positive(r.field(e, "attack_count")) == 1
+            and r.node(e).keys()
+            == {
+                "id",
+                "claim",
+                "type",
+                "mechanics",
+                "attack_count",
+                "trigger",
+                "attack_role",
+            }
+            and data.keys()
+            == {
+                f"base_d{sides}",
+                "base_slot",
+                "damage_type",
+                "deadline",
+                f"extra_d{sides}_per_slot",
+                "next_attack",
+                "range_feet",
+            }
+            and data["damage_type"]
+            in [row[0] for row in r.field("glossary_damage_types_table", "rows")],
+            "hit terms",
+        )
+        growth = scaling(
+            level, data, r.mechanics(r.concept(e, "slot_scaling")), count, sides
+        )
+        spec = {
+            "count": 1,
+            "dice": count,
+            "sides": sides,
+            "kind": data["damage_type"],
+            "growth": growth,
+            "scale": "dice",
+            "on_hit": rider,
+        }
+    else:
+        spec = melee_hit(r, key, e, level) if melee else quantities(r, e, level)
     if spec.get("on_hit", {}).get("kind") == "condition":
         require(
             r.links(key, "has_rule") == {e}

@@ -7,6 +7,7 @@ from semantic_lifting.consequences import movement_terms
 from semantic_lifting.derive import Route
 from semantic_lifting.direct_save import direct_policy
 from semantic_lifting.mixed_save import mixed
+from semantic_lifting.next_attack import modifier
 from semantic_lifting.reviewed import canonical, digest, require
 from semantic_lifting.secondary import selected
 from semantic_lifting.srd_program import Review
@@ -87,9 +88,85 @@ class Damage(Route):
         require(isinstance(value, dict), "missing mechanics")
         return value
 
+    def failed_roll(self, action, effect):
+        rule = self.node(effect)
+        rider = modifier(self, action, effect, hit=False)
+        level = self.field(action, "level")
+        continuations = [
+            edge["role"]
+            for edge in self.g.edges
+            if edge["subject"] == action
+            and edge["predicate"] == "uses_concept"
+            and (edge.get("role") or "").endswith("_effect_continuation")
+        ]
+        require(
+            rule.keys()
+            == {
+                "id",
+                "claim",
+                "type",
+                "attack_role",
+                "trigger",
+                "damage_type",
+                "die",
+                "dice_by_level",
+                "perception",
+                "deadline",
+                "successful_save",
+                "range_feet",
+            }
+            and level == 0
+            and rule["successful_save"] == "none"
+            and rule["damage_type"]
+            in [row[0] for row in self.field("glossary_damage_types_table", "rows")]
+            and not self.links(action, "scales_damage_by")
+            and len(continuations) == 1
+            and self.concept(action, continuations[0]) == effect,
+            "failed save terms",
+        )
+        ability = self.concept(effect, "save_ability")
+        require(
+            self.g.nodes.get(ability, {}).get("kind") == "Ability"
+            and ability in {"wisdom", "constitution", "dexterity"},
+            "ability",
+        )
+        self.node("saving_throw")
+        table = rule["dice_by_level"]
+        require(
+            isinstance(table, dict) and set(table) == {"1", "5", "11", "17"},
+            "cantrip bands",
+        )
+        count = positive(table["1"])
+        die = positive(rule["die"])
+        require(die >= 2, "die")
+        growth = scaling(
+            level,
+            {"dice_at_minimum_character_level": table},
+            self.mechanics(self.concept(effect, "character_level_scaling")),
+            count,
+            die,
+        )
+        return {
+            "op": "save_damage",
+            "ability": ability,
+            "resolution": "saving_throw",
+            "damage_type": rule["damage_type"],
+            "base": count,
+            "sides": die,
+            "growth": growth,
+            "scope": "one",
+            "success": {"kind": "none"},
+            "on_failure": rider,
+            "perception": rule["perception"],
+        }
+
     def lower(self, action):
         root = self.node(action)
         effect = self.single(action, "deals_damage")
+        if "attack_role" in self.g.nodes.get(effect, {}) or self.g.links(
+            effect, "uses_concept", "failed_save_next_attack"
+        ):
+            return self.failed_roll(action, effect)
         scale = self.single(action, "scales_damage_by")
         consequence = self.links(action, "uses_concept", "area_consequence")
         require(len(consequence) <= 1, "ambiguous area consequence")
