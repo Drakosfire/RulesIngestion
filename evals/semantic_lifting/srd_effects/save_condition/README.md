@@ -24,3 +24,13 @@ not prove other condition policies, repeated saves or mixed damage.
 For Combat, use a save without a damage packet. Consume the slot once.
 Require independent immunity and outcome per recipient. Follow the
 registered downstream attack and expiration checks before live credit.
+
+Release from this same graph with python -m mechanical_definitions.combat_export
+ARCHIVE PATH_TO_srd-poison-spray.json ORIGINAL_H4_ATTACK_OUTPUT BUDDY_SPELL_INDEX
+FRESH_DIRECTORY. The original factory pin is required as the comparison control.
+The tenth save entry has a condition payload and no damage type. Its grant is
+restricted to the existing Wizard profile. Verify both release hashes together.
+Six previous program addresses change because they include graph and compiler
+provenance. Compare their decisions and verify the references independently.
+Two identical exports retained all nine damage decisions and prior attack
+and recovery entries. A release artifact alone does not establish execution.

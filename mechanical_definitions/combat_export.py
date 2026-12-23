@@ -15,9 +15,10 @@ from semantic_lifting.damage import compile_damage
 from semantic_lifting.multitarget import compile_batch
 from semantic_lifting.restoration import extend
 from semantic_lifting.reviewed import canonical, digest, require
+from semantic_lifting.save_condition import extend as add_conditions
 
 PINS = {
-    "attacks": "0f7793debcb755552e9abecbb191a85d0d929b28ef79b1216d6dc4556eaa62fd",
+    "attacks": "73c714e2a42c27df12eb5504a5597ddabfca61b5cb0c48e945ec6bb39514f73d",
     "subscriptions": "1aef593a0d03085dac2750ff7ae9dd92ec4f3bb7073938dc8eb1558102a77df5",
     "allocation": "741159dfd4298ac15a2e0e2c38fc9ff0074b678c464107b9ebc62c982b09fe3a",
     "life": "fc6134bb68518b64c4748c817650c0c0d8cdf6045deb33fc75037de8bf949678",
@@ -99,8 +100,17 @@ def build(archive, amendment):
         == "b6b3f60ac7f5b03d33272bfd6c491bb699859a3b45ee7fa8732b0cdc12f95556",
         "hit duration graph",
     )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-save-condition.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "dc7ed6babafef9a21e709005165f70f434baaf24cb3f72aee76d96c344d6de12",
+        "condition graph",
+    )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = extend(indexed(graph), portfolio.discover(graph, meta))
+    found = add_conditions(indexed(graph), found)
     selected = {key for key, (routes, _) in found.items() if "attack" in routes}
     require(selected, "empty attacks")
     rev = digest(
@@ -234,6 +244,42 @@ def recovery_row(graph, route, book):
     }
 
 
+def condition_row(node, route, book):
+    (step,) = route["steps"]
+    level = step["level"]
+    name, refs = references(node, level, book)
+    require(
+        step["op"] == "save_condition"
+        and step["target"] == "simultaneous"
+        and step["range"] == node["range"] == "Self"
+        and step["components"] == node["components"]
+        and level == node["level"]
+        and 1 <= level <= 9
+        and "wizard" in node["classes"]
+        and step["on_failure"]
+        and "damage" not in step,
+        "unsupported condition grant",
+    )
+    return {
+        "action": route["id"],
+        "name": name,
+        "references": refs,
+        "grants": [
+            {"caster": "wizard", "source": "Wizard", "ability": PROFILES["wizard"]}
+        ],
+        "slots": list(range(level, 10)),
+        "program": digest(canonical(route)),
+        "save": {
+            "shape": "cone",
+            "extent": step["cone_feet"],
+            "ability": step["ability"].lower(),
+            "range": step["range"],
+            "components": step["components"],
+            "on_failure": step["on_failure"],
+        },
+    }
+
+
 def save_row(node, route, book):
     (step,) = route["steps"]
     damage = step["damage"]
@@ -357,6 +403,7 @@ def save_release(graph, found, source, book, meta):
                 "direct_save.py",
                 "multitarget.py",
                 "restoration.py",
+                "save_condition.py",
             )
         )
     )
@@ -384,6 +431,9 @@ def save_release(graph, found, source, book, meta):
     recoveries = [
         routes["recovery"] for routes, _ in found.values() if "recovery" in routes
     ]
+    conditions = [
+        routes["condition"] for routes, _ in found.values() if "condition" in routes
+    ]
     healing = [recovery_row(graph, route, book) for route in recoveries]
     factory = compile_factory(
         graph,
@@ -392,6 +442,7 @@ def save_release(graph, found, source, book, meta):
         checked(source, life, previous[life]),
         rev,
         recoveries=recoveries,
+        conditions=conditions,
     )
     require(
         "lost" not in portfolio.compare(found, {"factory": factory}).values(),
@@ -400,6 +451,7 @@ def save_release(graph, found, source, book, meta):
     rows = [save_row(graph.nodes[key], found[key][0]["damage"], book) for key in keys]
     for row in rows:
         row["program"] = programs[row["action"]]["canonical_sha256"]
+    rows.extend(condition_row(graph.nodes[r["id"]], r, book) for r in conditions)
     identities = [(r["name"], ref) for r in rows + healing for ref in r["references"]]
     require(len(set(identities)) == len(identities), "ambiguous saves")
     return {
