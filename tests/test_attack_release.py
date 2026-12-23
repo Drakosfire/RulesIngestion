@@ -435,3 +435,103 @@ def test_accepted_list_profiles_follow_evidence(cls, ability):
     graph.nodes[table]["rows"] *= 2
     with pytest.raises(Review, match="spell list"):
         list_profile(graph, "root")
+
+
+@pytest.mark.parametrize("attack", [True, False])
+def test_later_damage_requires_reciprocal_wizard_identity_and_separate_pool(attack):
+    from mechanical_definitions.combat_export import save_row
+    from semantic_lifting.srd_program import Slice
+
+    node, route, book = sample()
+    node.update(
+        level=2,
+        school="Opaque school",
+        classes=["wizard"],
+        range="90 feet",
+        duration="Instantaneous",
+        casting_time="Action",
+        components="S",
+    )
+    table = "wizard_level2_spell_list"
+    nodes = {
+        "root": node,
+        table: {"columns": ["Spell", "School"], "rows": [["Opaque", "Opaque school"]]},
+        "wizard_ability": {
+            "ability": "INT",
+            "feature_scope": "wizard_spellcasting",
+            "ability_kind": "fixed",
+        },
+    }
+    edges = [
+        {"subject": s, "predicate": p, "role": r, "object": o}
+        for s, p, r, o in [
+            ("root", "uses_concept", "listed_in_not_prepared", table),
+            (
+                table,
+                "uses_concept",
+                "listed_spell_identity_not_grant_or_preparation",
+                "root",
+            ),
+            ("wizard_ability", "uses_concept", "source", "wizard"),
+            ("root", "uses_concept", "source", "wizard"),
+            (table, "supported_by", "evidence", "list"),
+            ("wizard_ability", "supported_by", "evidence", "ability"),
+        ]
+    ]
+    graph = Slice(nodes, edges, {"ability": {}, "list": {}})
+    growth = {"basis": "slot", "base": 2, "increment": 1}
+    later = {
+        "base": 3,
+        "sides": 6,
+        "growth": growth if attack else {"basis": "fixed", "base": 2},
+        "damage_type": "Force",
+        "when": "end_target_next_turn",
+        "trigger": "hit" if attack else "failed_save",
+    }
+    half = {"kind": "floor", "divisor": 2}
+    step = route["steps"][0]
+    step.update(level=2, price=1)
+    if attack:
+        later["critical"] = "ask_damage_dice_scope"
+        step.update(limit=1, growth=growth, sides=6, miss=half, delayed=later)
+    else:
+        step.update(
+            op="save_damage",
+            target="area_members",
+            turn_limit=1,
+            concentration=False,
+            radius=10,
+            ability="dexterity",
+            damage={
+                "damage_type": "Force",
+                "growth": growth,
+                "scope": "simultaneous",
+                "sides": 6,
+                "success": half,
+                "delayed": later,
+            },
+        )
+
+    def emit(g=graph):
+        return (catalog_row if attack else save_row)(node, route, book, g)
+
+    row = emit()
+    assert row["slots"] == list(range(2, 10))
+    assert row.get("save", row)["delayed"] == later
+    for i in range(len(edges)):
+        with pytest.raises(Review):
+            emit(Slice(nodes, edges[:i] + edges[i + 1 :], graph.evidence))
+    for change in [
+        {"base": False},
+        {"damage_type": "Acid"},
+        {"when": "end_caster_next_turn"},
+        {"growth": {}},
+    ]:
+        original = later.copy()
+        later.update(change)
+        with pytest.raises(Review):
+            emit()
+        later.update(original)
+    nodes[table]["rows"] *= 2
+    with pytest.raises(Review):
+        emit()
