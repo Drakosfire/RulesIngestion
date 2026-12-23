@@ -1,4 +1,4 @@
-"""Release the reviewed H5 cantrip subset alongside unchanged H4 pins."""
+"""Release the reviewed H5 attack cohort alongside unchanged H4 pins."""
 
 import json
 import sys
@@ -40,9 +40,32 @@ def export(source, index, out):
     rows = []
     for route in json.loads(payload["attacks"])["decision"]["routes"]:
         spec = route["steps"][0]
-        if spec["level"] or spec["price"]:
-            continue
         name = route["id"].removeprefix("spell_").replace("_", " ").title()
+        if spec["price"]:
+            # Host qualification is intentionally narrower than graph scaling.
+            (entry,) = [row for row in book["spells"] if row["name"] == name]
+            if (
+                spec["level"] != 2
+                or spec["price"] != 1
+                or spec["limit"] != 1
+                or spec["growth"]["basis"] != "slot"
+                or entry["page"] != 159
+                or entry["text"].splitlines()[0]
+                != "Level 2 Evocation (Sorcerer, Wizard)"
+            ):
+                raise ValueError("Review the paid attack and grant")
+            rows.append(
+                dict(
+                    action=route["id"],
+                    name=name,
+                    type=spec["kind"],
+                    reference=f"SRD 5.2.1 {entry['page']}",
+                    source="wizard",
+                    ability="Intelligence",
+                    slots=[2, 3],
+                )
+            )
+            continue
         anchor = book["anchors"][sha256(name.lower().encode()).hexdigest()]
         if anchor["level"] != 0 or not any(s["name"] == name for s in book["spells"]):
             raise ValueError("Ambiguous source")
@@ -57,7 +80,7 @@ def export(source, index, out):
                 "source": spec["source"],
             }
         )
-    if len(rows) != 2:
+    if len(rows) != 3:
         raise ValueError("Release cohort changed")
     out.mkdir(exist_ok=False)
     for key, raw in payload.items():
