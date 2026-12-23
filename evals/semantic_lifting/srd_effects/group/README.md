@@ -13,3 +13,8 @@ The permission to choose recipients does not describe what must be visible.
 Preserve origin sight independently of recipient sight. Growth is one die
 per extra slot here versus two for the single-recipient controls.
 Roll distribution remains a table ruling outside the graph.
+
+The optional PHB index maps both mass spells to level 5 on page 296.
+Mass Healing Word is level 3 in SRD. Omit an optional mismatched alias
+instead of authorizing a cross-source cast. The PHB index still needs
+separate source review. Use the exact SRD references for qualification.

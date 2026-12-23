@@ -168,3 +168,17 @@ def test_recovery_grant_requires_supported_class_ability():
     graph.evidence.clear()
     with pytest.raises(Review):
         recovery_row(graph, route, book)
+
+
+def test_conflicting_optional_anchor_cannot_authorize_cast():
+    from hashlib import sha256
+
+    from mechanical_definitions.combat_export import references
+
+    anchor = {"page": 30, "level": 5}
+    book = {
+        "spells": [{"name": "Test", "page": 2}],
+        "anchors": {sha256(b"test").hexdigest(): anchor},
+    }
+    assert references({"name": "Test"}, 3, book)[1] == ["SRD 5.2.1 2"]
+    assert references({"name": "Test"}, 5, book)[1] == ["SRD 5.2.1 2", "PHB-2024 30"]
