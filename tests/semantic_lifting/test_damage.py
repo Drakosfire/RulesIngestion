@@ -106,3 +106,16 @@ def test_ignition_requires_supported_owner_and_literal_permission(sibling):
         nodes[owner]["ignites_flammable_not_worn_or_carried"] = value
         with pytest.raises(Review, match="unsupported object"):
             Damage(graph, {}).lower("root")
+
+
+def test_fixed_damage_requires_explicit_policy_and_unambiguous_slot_terms():
+    assert scaling(7, {}, SLOT, 7, 10, fixed=True) == {"basis": "fixed", "base": 7}
+    with pytest.raises(Review):
+        scaling(7, {}, SLOT, 7, 10)
+    for conflict in (
+        {"base_slot": 7},
+        {"extra_d10_per_slot": 1},
+        {"dice_at_minimum_character_level": {}},
+    ):
+        with pytest.raises(Review):
+            scaling(7, conflict, SLOT, 7, 10, fixed=True)
