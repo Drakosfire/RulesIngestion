@@ -121,7 +121,7 @@ def exclusions(g, key, units):
     return n
 
 
-def paired(paths, state):
+def paired(paths, state, *, observe=None):
     raw = paths["archive"].read_bytes()
     root = paths["patch"].parent
     for name in portfolio.PATCHES:
@@ -173,6 +173,8 @@ def paired(paths, state):
     )
     successor = portfolio.successor(raw, json.loads(paths["patch"].read_bytes()))
     graph, routes, windows, meta = inventory(successor, check=True)
+    if observe is not None:
+        observe(graph)
     audit = {
         r["spell"] for r in csv.DictReader(paths["audit"].read_text().splitlines())
     }
