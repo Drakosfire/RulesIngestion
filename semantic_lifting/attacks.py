@@ -2,6 +2,7 @@
 
 from semantic_lifting.damage import Damage, positive, scaling
 from semantic_lifting.reviewed import canonical, digest, require
+from semantic_lifting.save_condition import definition
 from semantic_lifting.srd_program import one
 
 
@@ -84,7 +85,60 @@ def inline_cantrip(r, e, level):
     }
 
 
+def paid_hit(r, e, level):
+    data = r.mechanics(e)
+    require(
+        r.node(e).keys() <= {"id", "type", "claim", "attack_count", "mechanics"}
+        and positive(r.field(e, "attack_count")) == 1
+        and data.keys()
+        == {
+            "base_slot",
+            "damage_dice_per_hit",
+            "die_sides",
+            "damage_type",
+            "extra_dice_per_slot",
+            "until",
+        }
+        and type(level) is int
+        and level > 0
+        and data["until"] == "end_caster_next_turn"
+        and isinstance(data["damage_type"], str)
+        and data["damage_type"].strip(),
+        "single hit terms",
+    )
+    for role, expected in [
+        ("hit_recipient", "creature"),
+        ("expires_by_turn", "initiative_order"),
+    ]:
+        require(r.concept(e, role) == expected, role)
+        r.node(expected)
+    condition = r.concept(e, "on_hit_condition")
+    name = r.field(condition, "label")
+    require(
+        r.field(condition, "kind") == "Condition"
+        and isinstance(name, str)
+        and name.strip(),
+        "condition label",
+    )
+    term = definition(r, condition, name, data["until"])
+    require(term.get("prevents_condition") is True, "missing immunity")
+    dice = positive(data["damage_dice_per_hit"])
+    sides = positive(data["die_sides"])
+    growth = scaling(level, data, r.mechanics(r.concept(e, "scale_basis")), dice, sides)
+    return {
+        "count": 1,
+        "dice": dice,
+        "kind": data["damage_type"],
+        "sides": sides,
+        "growth": growth,
+        "scale": "dice",
+        "on_hit": {"kind": "condition", **term},
+    }
+
+
 def quantities(r, e, level):
+    if r.g.links(e, "uses_concept", "on_hit_condition"):
+        return paid_hit(r, e, level)
     if r.g.links(
         e, "uses_concept", "character_level_scaling"
     ) or "speed_trigger" in r.node(e):
@@ -168,6 +222,15 @@ def lower(g, key):
         r.field(key, "kind") == "Spell" and e in r.links(key, "has_rule"), "ownership"
     )
     spec = quantities(r, e, level)
+    if spec.get("on_hit", {}).get("kind") == "condition":
+        require(
+            r.links(key, "has_rule") == {e}
+            and r.field(key, "duration") == "Instantaneous"
+            and r.field(key, "casting_time") == "Action"
+            and r.field(key, "range")
+            and r.field(key, "components"),
+            "attack header",
+        )
     a = r.concept(e, "ranged_spell_attack")
     r.node(r.concept(a, "applicable_structure"))
     start = r.concept(a, "procedure")

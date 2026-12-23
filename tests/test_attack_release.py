@@ -54,10 +54,17 @@ def test_ambiguous_or_unsupported():
     book["spells"] *= 2
     with pytest.raises(ValueError):
         catalog_row(node, route, book)
-    route["steps"][0].update(level=2, price=1, limit=1, growth={"basis": "slot"})
+    route["steps"][0].update(
+        level=2, price=1, limit=1, growth={"basis": "slot", "base": 2}
+    )
     node.update(level=2, classes=["wizard"])
     book["spells"].pop()
     assert catalog_row(node, route, book)["slots"] == [2, 3]
+    route["steps"][0]["level"] = node["level"] = 1
+    with pytest.raises(Review, match="pool"):
+        catalog_row(node, route, book)
+    route["steps"][0]["growth"]["base"] = 1
+    assert catalog_row(node, route, book)["slots"] == [1, 2, 3]
     route["steps"][0]["price"] = 2
     with pytest.raises(Review, match="pool"):
         catalog_row(node, route, book)
