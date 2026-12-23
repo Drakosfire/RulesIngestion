@@ -21,7 +21,7 @@ from semantic_lifting.save_condition import extend as add_conditions
 from semantic_lifting.temporary import extend as add_grants
 
 PINS = {
-    "attacks": "3bd4fd8052cac5921e016b1c0032547a13234bdcb9d23262d02b5367b36047cd",
+    "attacks": "7afdb4b785ef13e7cd9b1c903b7ce289f3d3d58afc9da744307f0cb96ec1a59a",
     "subscriptions": "1aef593a0d03085dac2750ff7ae9dd92ec4f3bb7073938dc8eb1558102a77df5",
     "allocation": "741159dfd4298ac15a2e0e2c38fc9ff0074b678c464107b9ebc62c982b09fe3a",
     "life": "fc6134bb68518b64c4748c817650c0c0d8cdf6045deb33fc75037de8bf949678",
@@ -191,6 +191,14 @@ def build(archive, amendment):
         == "e817333e3d85c3a256fdc3c60c95c936569c61d916146210c65f003b6d62e22f",
         "next attack graph",
     )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-delayed-damage.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "97dcfed7371a591b34cd22ce98e5f5cf37afb22762d18172441c4722a7530149",
+        "delayed damage graph",
+    )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     evidence = pinned(
         patches / "srd-evidence-bindings.json",
@@ -207,6 +215,7 @@ def build(archive, amendment):
         + (portfolio.ROOT / "semantic_lifting/attacks.py").read_bytes()
         + (portfolio.ROOT / "semantic_lifting/physical_bindings.py").read_bytes()
         + (portfolio.ROOT / "semantic_lifting/next_attack.py").read_bytes()
+        + (portfolio.ROOT / "semantic_lifting/delayed_damage.py").read_bytes()
         + (portfolio.ROOT / "semantic_lifting/prevention.py").read_bytes()
         + (portfolio.ROOT / "semantic_lifting/save_condition.py").read_bytes()
     )
@@ -262,6 +271,77 @@ def list_profile(graph, key):
     return {cls: ability}
 
 
+def delayed_profile(graph, key, op, *, attack):
+    """Limit release to the established paid Wizard profile with reciprocal identity."""
+    require(graph is not None, "missing eligibility")
+    node = graph.nodes[key]
+    delayed = op["delayed"]
+    level = node["level"]
+    kind = op.get("kind") if attack else op.get("damage_type")
+    require(
+        1 <= level <= 9
+        and node.get("duration") == "Instantaneous"
+        and node.get("range")
+        and node.get("components")
+        and delayed.get("trigger") == ("hit" if attack else "failed_save")
+        and delayed.get("when") == "end_target_next_turn"
+        and delayed.get("damage_type") == kind
+        and delayed.get("sides") == op["sides"]
+        and type(delayed.get("base")) is int
+        and delayed["base"] > 0
+        and delayed.get("growth")
+        == (op["growth"] if attack else {"basis": "fixed", "base": level})
+        and (
+            delayed.get("critical") == "ask_damage_dice_scope"
+            if attack
+            else "critical" not in delayed
+        )
+        and op.get("miss" if attack else "success") == {"kind": "floor", "divisor": 2}
+        and not {
+            "on_hit",
+            "on_failure",
+            "mixed",
+            "terrain",
+            "selection",
+            "direct",
+            "area_effect",
+            "consequences",
+            "on_death",
+        }
+        & op.keys(),
+        "incomplete delayed event",
+    )
+    tables = graph.links(key, "uses_concept", "listed_in_not_prepared")
+    prefix = f"wizard_level{level}_spell_list"
+    candidates = [t for t in tables if t == prefix or t.startswith(prefix + "_p")]
+    require(
+        len(candidates) == 1
+        and "wizard" in node["classes"]
+        and "wizard" in graph.links(key, "uses_concept"),
+        "wizard list",
+    )
+    table = candidates[0]
+    for source in (table, "wizard_ability"):
+        refs = graph.links(source, "supported_by")
+        require(refs and refs <= graph.evidence.keys(), "grant evidence")
+    ability = graph.nodes["wizard_ability"]
+    rows = graph.nodes[table]
+    require(
+        graph.links("wizard_ability", "uses_concept", "source") == {"wizard"}
+        and ability.get("feature_scope") == "wizard_spellcasting"
+        and ability.get("ability_kind") == "fixed"
+        and ability.get("ability") == "INT"
+        and rows["columns"][:2] == ["Spell", "School"]
+        and sum(r[:2] == [node["name"], node["school"]] for r in rows["rows"]) == 1
+        and key
+        in graph.links(
+            table, "uses_concept", "listed_spell_identity_not_grant_or_preparation"
+        ),
+        "unverified wizard grant",
+    )
+    return {"wizard": PROFILES["wizard"]}
+
+
 def catalog_row(node, route, book, graph=None):
     (spec,) = route["steps"]
     name = node["name"]
@@ -277,6 +357,16 @@ def catalog_row(node, route, book, graph=None):
     }
     next_roll = spec.get("on_hit", {}).get("kind") == "next_attack"
     profiles = PROFILES
+    later = "delayed" in spec
+    if later:
+        profiles = delayed_profile(graph, route["id"], spec, attack=True)
+        _, row["references"] = references(node, node["level"], book)
+        row.update(
+            delayed=spec["delayed"],
+            miss=spec["miss"],
+            range=node["range"],
+            components=node["components"],
+        )
     if next_roll:
         require(spec["price"] == 1, "next roll payment")
         profiles = list_profile(graph, route["id"])
@@ -304,7 +394,7 @@ def catalog_row(node, route, book, graph=None):
             "unqualified pool",
         )
         # Retain the reviewed live attack slot ceiling.
-        row["slots"] = list(range(spec["level"], 10 if next_roll else 4))
+        row["slots"] = list(range(spec["level"], 10 if next_roll or later else 4))
         classes = sorted(profiles) if next_roll else ["wizard"]
     else:
         require(
@@ -461,6 +551,12 @@ def save_row(node, route, book, graph=None):
     level = step["level"]
     paid = level > 0
     profiles = {"wizard": "Intelligence", "cleric": "Wisdom"}
+    if "delayed" in damage:
+        require(
+            paid and step.get("target") == "area_members" and step.get("radius"),
+            "delayed area",
+        )
+        profiles = delayed_profile(graph, route["id"], damage, attack=False)
     if "on_failure" in damage or "perception" in damage:
         require(
             not paid
@@ -581,6 +677,7 @@ def save_row(node, route, book, graph=None):
                 for key in (
                     "on_failure",
                     "perception",
+                    "delayed",
                     "pools",
                     "terrain",
                     "mixed",
@@ -648,6 +745,7 @@ def save_release(graph, found, source, book, meta):
                 "mixed_save.py",
                 "physical_bindings.py",
                 "next_attack.py",
+                "delayed_damage.py",
             )
         )
     )

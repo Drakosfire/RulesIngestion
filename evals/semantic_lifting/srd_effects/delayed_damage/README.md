@@ -30,3 +30,24 @@ deals half the initial amount only. The attack grows both pools. The
 area save grows only its shared initial pool. A critical hit leaves the
 scope of later dice as an explicit GM decision. Recheck defenses and
 concentration on settlement and preserve independent recipient clocks.
+
+## Candidate release
+
+Use the original H4 output (including Sleep), the pinned Buddy spell
+index, the same M32 directory and a fresh destination each time.
+
+    python -m mechanical_definitions.combat_export "$A" "$Q/srd-poison-spray.json" "$REF" "$U/spells/index.json" FRESH_DIRECTORY
+
+Two exports matched byte for byte. Attack pin 7afdb4b785ef, factory
+3bf1dcaad147, multi-target 8cdb9c756471. All nine old attack steps and
+all prior save decisions matched revision 32. The 14 changed factory
+and 14 changed batch references match their corresponding old and new
+damage program hashes. Export and ship as one consistent set.
+
+The candidate has 10 attacks and 19 saves. Both new paid routes use
+the established Wizard profile. Check level-specific table membership,
+reciprocal spell identity, name, school and the fixed casting ability.
+A second class list without reciprocal identity does not qualify here.
+The user still needs a matching accepted occurrence and available slot.
+Do not infer preparation from list membership. Do not activate until
+the worker and Combat can handle the later event independently.
