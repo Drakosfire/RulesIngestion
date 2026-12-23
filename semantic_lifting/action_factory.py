@@ -5,8 +5,7 @@ from semantic_lifting.reviewed import canonical, digest, require
 from semantic_lifting.srd_program import one
 
 
-def lower(graph, key, life=None):
-    r = Damage(graph, {})
+def casting_terms(r, key):
     require(r.field(key, "kind") == "Spell", "not a spell")
     level = r.field(key, "level")
     require(type(level) is int and 0 <= level <= 9, "level")
@@ -33,6 +32,12 @@ def lower(graph, key, life=None):
         "turn_limit": cap,
         "concentration": "concentration" in modes,
     }
+    return spec, modes
+
+
+def lower(graph, key, life=None):
+    r = Damage(graph, {})
+    spec, modes = casting_terms(r, key)
     if life is None:
         op = r.lower(key)
         effect = r.single(key, "deals_damage")
