@@ -47,7 +47,7 @@ Keep warlock pact resources and unverified class grants outside this release.
 
 [Iteration and release criteria](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#standing-h4h5-goal--deterministic-projection-of-all-srd-spells)
 · [339-spell audit](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/spell_coverage)
-· [Latest measured graph delta](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/delayed_damage)
+· [Latest measured graph delta](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/reaction_eligibility)
 
 **H4/H5 frozen baseline after revision 33.** The registered replay
 `5169eaf3501b50865c03ce97` reproduced the revision 33 map byte for byte.
@@ -126,6 +126,39 @@ every edit was necessary. The test for independent transfer is to freeze
 the compiler, exporter, evaluator and UI before picking a held-out
 combination. Report gains with unchanged Gold separately from gains
 requiring only Gold edits. Keep all unsupported riders visible.
+
+**Revision 34 · Reaction eligibility only.** [Gold and registration](https://github.com/Drakosfire/DungeonOverMind/pull/343)
+→ [compiler and comparison](https://github.com/Drakosfire/RulesIngestion/pull/191)
+→ [action factory controls](https://github.com/Drakosfire/RulesEngine/pull/43).
+[Reproduction](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/reaction_eligibility).
+This is the latest offline check. Revision 33 remains the deployed release.
+
+Both paired replays retained every route hash. Of 339 spells, 37
+constructed, Hideous Laughter partial, 301 held. Zero new constructions,
+zero untouched gains, 36 generated live catalog entries. Full simulation
+remains unmeasured. Two manually enriched roots now project eligibility
+for an event, not a complete cast. No new inference or spell registration.
+
+The first compiler matched two exact role combinations. Replace those
+checks with validation of participants available on the event. Keep the
+expected combinations in scoring. Strict policy types and renaming the
+full proof caught two more failure modes. Both examples were known in
+advance. The same frozen Rust evaluator applied both, including self
+fall without a separate sight check, damage source and recipient, stale
+event, duplicate and Back holds. The slot allowance belongs to the current
+turn. Reaction availability resets at the reacting actor's next start.
+
+For H5 use the trusted cast proposal before Buddy's cast_commit.change
+sums allocation.taken into last_cast.damage. Bind attempt.actor to each
+recipient and each distinct occurrence. A hit can deal zero damage and
+temporary HP can absorb positive damage. Neither an aggregate nor a
+manual HP delta establishes the event. A delayed event ID is not a
+creature ID. Resolve its original source explicitly. Preserve the active
+actor. Bind eligibility, resource spending and Undo to the same saved
+revision. Keep GM event declaration undecided. Shield and Counterspell
+require changes to the originating operation. Never authorize either
+from an after-event receipt. No live reaction control or resource spend.
+
 
 **Revision 33 · Delayed damage.** [Gold and selection](https://github.com/Drakosfire/DungeonOverMind/pull/339)
 → [339 comparison and reproduction instructions](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/delayed_damage)
