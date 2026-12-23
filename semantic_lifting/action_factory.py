@@ -217,14 +217,14 @@ def compile_factory(
     row["steps"][0]["program"] = life["canonical_sha256"]
     routes.append(row)
     for operation, group in (
-        ("restore_hp", recoveries),
-        ("grant_temporary_hp", temporary),
-        ("save_condition", conditions),
+        (("restore_hp", "end_conditions"), recoveries),
+        (("grant_temporary_hp",), temporary),
+        (("save_condition",), conditions),
     ):
         for item in group:
             (step,) = item["steps"]
             require(
-                step["op"] == operation and all(r["id"] != item["id"] for r in routes),
+                step["op"] in operation and all(r["id"] != item["id"] for r in routes),
                 "ambiguous factory operation",
             )
             routes.append(
