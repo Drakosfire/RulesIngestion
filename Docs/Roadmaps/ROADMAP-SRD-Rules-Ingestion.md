@@ -127,6 +127,21 @@ the compiler, exporter, evaluator and UI before picking a held-out
 combination. Report gains with unchanged Gold separately from gains
 requiring only Gold edits. Keep all unsupported riders visible.
 
+**H5 · Immediate cast damage receipts.** Buddy [reader](https://github.com/Drakosfire/DungeonMindBuddy/pull/8768)
+then [writer](https://github.com/Drakosfire/DungeonMindBuddy/pull/8771)
+[deployed](https://github.com/Drakosfire/DungeonMindBuddy/actions/runs/51386088880).
+The latest cast retains each positive damage allocation in order. Use
+the trusted caster and target IDs and occurrence index. Aggregating by
+target loses repeated hits. HP changes alone miss temporary HP absorption.
+In disposable live Combat, Vitriolic Sphere showed 10 absorbed by temporary
+HP and 5 after a successful save. Both amounts survived reload on Undo
+cast. Undo restored both pools. The original actor and HP were restored.
+
+No new spell or reaction execution. Delayed damage and manual edits stay
+outside this receipt. It cannot establish visibility, range or an open
+reaction window. Track gains from untouched Gold separately from examples
+edited with the compiler. Shared execution alone cannot prove discovery.
+
 **Revision 34 · Reaction eligibility only.** [Gold and registration](https://github.com/Drakosfire/DungeonOverMind/pull/343)
 → [compiler and comparison](https://github.com/Drakosfire/RulesIngestion/pull/191)
 → [action factory controls](https://github.com/Drakosfire/RulesEngine/pull/43).
