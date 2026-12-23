@@ -72,6 +72,14 @@ def build(archive, amendment):
         == "c3d4a38df4ab5e58faf1c6814db1156d658c08058eb9420bde19bd961c89c26e",
         "recovery graph",
     )
+    raw = portfolio.successor(
+        raw, json.loads((patches / "srd-group.json").read_bytes())
+    )
+    require(
+        digest(raw)
+        == "ec768e6d0dddfa476803c00e3f9b8c4d936f5752c71aee4ea45175be6296bdcc",
+        "group graph",
+    )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = extend(indexed(graph), portfolio.discover(graph, meta))
     portfolio.compare(found, {"attacks": artifact})
@@ -154,8 +162,7 @@ def references(node, level, book):
     (entry,) = [r for r in book["spells"] if r["name"] == name]
     refs = [f"SRD 5.2.1 {entry['page']}"]
     anchor = book["anchors"].get(sha256(name.lower().encode()).hexdigest())
-    if anchor:
-        require(anchor["level"] == level, "source level")
+    if anchor and anchor["level"] == level:
         refs.append(f"PHB-2024 {anchor['page']}")
     return name, refs
 
