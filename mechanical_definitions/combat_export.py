@@ -88,6 +88,12 @@ def build(archive, amendment):
         == "a0a502ac4160374e2ab2690fdb8caec2a0752396c78057f33e2880474949ac25",
         "direct graph",
     )
+    raw = portfolio.successor(raw, json.loads((patches / "srd-wave.json").read_bytes()))
+    require(
+        digest(raw)
+        == "754dc33f1d4b81fb983d3561af64b74a298a778e6a6727ac7c9dcec6f3093fe3",
+        "cube graph",
+    )
     graph, meta = portfolio.project(raw, portfolio.descriptor(raw))
     found = extend(indexed(graph), portfolio.discover(graph, meta))
     portfolio.compare(found, {"attacks": artifact})
@@ -236,7 +242,7 @@ def save_row(node, route, book):
     if "shape" in step or "area_effect" in damage or "width" in step:
         require(
             area
-            and step.get("shape") in {"sphere", "cone", "line"}
+            and step.get("shape") in {"sphere", "cone", "line", "cube"}
             and type(step.get("extent")) is int
             and step["extent"] > 0,
             "missing shape",
@@ -261,6 +267,11 @@ def save_row(node, route, book):
         ],
         **({"slots": list(range(level, 10))} if paid else {}),
         "save": {
+            **(
+                {"consequences": damage["consequences"]}
+                if "consequences" in damage
+                else {}
+            ),
             **({"direct": damage["direct"]} if "direct" in damage else {}),
             "ability": step["ability"],
             **(
@@ -296,6 +307,7 @@ def save_release(graph, found, source, book, meta):
             for name in (
                 "action_factory.py",
                 "damage.py",
+                "consequences.py",
                 "direct_save.py",
                 "multitarget.py",
                 "restoration.py",
