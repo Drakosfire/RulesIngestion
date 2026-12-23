@@ -99,6 +99,13 @@ def test_save_profile_uses_projected_geometry_and_payment():
         "range": "Touch",
     }
     assert [g["source"] for g in row["grants"]] == ["Wizard"]
+    term = {"kind": "frozen_statue", "until": "thawed"}
+    step["damage"]["on_death"] = term
+    assert save_row(node, route, book)["save"]["on_death"] == term
+    step["damage"]["on_death"] = {**term, "until": "next_turn"}
+    with pytest.raises(Review, match="death outcome"):
+        save_row(node, route, book)
+    del step["damage"]["on_death"]
     step["damage"]["area_effect"] = {
         "condition": "burning",
         "requires": ["flammable"],
