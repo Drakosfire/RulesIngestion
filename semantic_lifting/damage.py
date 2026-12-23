@@ -29,7 +29,7 @@ def pool(fields):
     return flat[0]
 
 
-def scaling(level, fields, policy, count, sides):
+def scaling(level, fields, policy, count, sides, *, fixed=False):
     require(type(level) is int and 0 <= level <= 9, "spell level")
     table = fields.get("dice_at_minimum_character_level")
     increments = [k for k in fields if k.startswith("extra_")]
@@ -40,6 +40,9 @@ def scaling(level, fields, policy, count, sides):
             and table is None,
             "slot policy",
         )
+        if fixed:
+            require(not increments and "base_slot" not in fields, "conflicting growth")
+            return {"basis": "fixed", "base": level}
         require(
             positive(fields.get("base_slot")) == level
             and len(increments) == 1
@@ -138,6 +141,16 @@ class Damage(Route):
         ability = self.concept(effect, "save_ability")
         label = self.node(ability).get("ability_label")
         require(label and data.get("save") == label, "ability conflict")
+        fixed = "slot_damage_policy" in rule
+        if fixed:
+            require(
+                rule["slot_damage_policy"] == "fixed"
+                and effect == scale
+                and root.get("level")
+                and "base_dice" not in data,
+                "fixed slot policy",
+            )
+            data = {**data, "base_dice": positive(data.get("dice"))}
         count, sides = pool(data)
         kinds = [data[k] for k in ("damage_type", "type") if k in data]
         require(
@@ -150,6 +163,7 @@ class Damage(Route):
             self.mechanics(self.concept(scale, "scale_basis")),
             count,
             sides,
+            fixed=fixed,
         )
         scope = rule.get("recipients")
         if scope == "simultaneous":

@@ -48,7 +48,44 @@ def lower(graph, key, life=None):
             r.node("creature")
             data = r.mechanics(effect)
             shape = r.links(effect, "uses_concept", "area_shape")
-            if "glossary_cube" in links or "cube_feet" in r.node(effect):
+            if "maximum_cubes" in data or r.links(
+                effect, "uses_concept", "contiguous_cube_area"
+            ):
+                require(
+                    not shape
+                    and r.concept(effect, "contiguous_cube_area") == "glossary_cube"
+                    and not r.links(effect, "uses_concept", "spell_area_shape")
+                    and not ({"glossary_line", "sphere", "glossary_cone"} & links)
+                    and data.get("requires_adjacent_cube_for_each") is True
+                    and set(data)
+                    == {
+                        "cube_feet",
+                        "maximum_cubes",
+                        "range_feet",
+                        "damage_type",
+                        "dice",
+                        "die_sides",
+                        "save",
+                        "success_divisor",
+                        "requires_adjacent_cube_for_each",
+                    },
+                    "linked cube shape",
+                )
+                r.node("glossary_cube")
+                reach = distance(data["range_feet"])
+                limit = distance(data["maximum_cubes"])
+                require(
+                    limit >= 2 and r.field(key, "range") == f"{reach} feet",
+                    "linked cube range",
+                )
+                spec.update(
+                    target="area_members",
+                    shape="adjacent_cubes",
+                    extent=distance(data["cube_feet"]),
+                    maximum_cubes=limit,
+                    range_feet=reach,
+                )
+            elif "glossary_cube" in links or "cube_feet" in r.node(effect):
                 require(
                     not shape
                     and r.concept(effect, "spell_area_shape") == "glossary_cube"
