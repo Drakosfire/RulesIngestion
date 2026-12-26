@@ -1,0 +1,36 @@
+animal_friendship|Save and maintained condition|Reconcile the damage-ending page anchor, restrict type and break on harm from a specified side.
+beacon_of_hope|Timed grant|Select save categories and maximize later healing from any source.
+blindness_deafness|Save and target lifetime|Bind a condition choice and recurring end saves without concentration, including extra targets.
+blur|Incoming roll modifier|Use the caster as recipient and exclude two perception modes without imposing the Invisible bundle.
+calm_emotions|Save and timed suppression|Choose condition suppression or attitude change and track witnesses and restoration.
+charm_monster|Save and maintained condition|Repair mixed spell references, bind combat advantage and friendship, end on harm and notify on expiry.
+charm_person|Save and maintained condition|Restrict to Humanoids, resolve combat advantage and tie friendship and awareness to release.
+disintegrate|Save damage and zero HP|Add a flat component, alternative object path and post-damage disintegration with revival restrictions.
+dispel_evil_and_good|Maintained grant and save|Bind self defense to two alternative later actions and their termination.
+divine_smite|Hit and additional damage|Schedule a bonus action after a hit with a type-dependent extra die.
+faerie_fire|Save and incoming modifier|Select affected creatures and objects, add light and suppress concealment conditionally.
+fire_shield|Resistance and damage event|Choose paired resistance and retaliation, emit light and filter melee hits by reach.
+foresight|Timed advantage|Support extended casting, scope all D20 tests separately from incoming attacks and end on recast.
+freedom_of_movement|Movement and condition defenses|Grant linked swimming speed, ignore terrain and spend movement to escape.
+heroism|Temporary HP grant|Renew on each recipient start using an ability modifier and maintain fear immunity.
+holy_aura|Save and attack modifiers|Track aura membership, filter melee attackers by type and save against blindness.
+hypnotic_pattern|Save and maintained condition|Chain charm to incapacitation and speed, with damage and aid breaks per target.
+invisibility|Same Invisible glossary grant|Add attack, damage and cast breaks plus additional recipients. Do not silently use the greater version.
+mass_heal|Restoration and cleanse|Allocate one shared healing budget across visible recipients and cleanse healed actors.
+phantasmal_killer|Save and half damage|Add penalties on failure and repeat saves and damage with different later outcomes.
+power_word_heal|Restoration and cleanse|Restore to maximum, remove several conditions and offer a reaction to stand.
+power_word_kill|Life and damage|Branch on HP to direct death or non-save damage. Intercepting death cannot cause it.
+power_word_stun|Condition and retry|Branch on HP between recurring stun saves and a temporary speed ceiling.
+prayer_of_healing|Restoration|Require continuous eligibility during casting and join rest benefits and a per-actor reuse lock.
+protection_from_energy|Resistance in allocation|Bind a user-selected type to persistent resistance on the recipient.
+protection_from_evil_and_good|Scoped roll defense|Check source type, block possession and specific conditions and distinguish existing effects.
+protection_from_poison|Cleanse and resistance|End Poisoned, then grant resistance and scoped advantage against poison.
+regenerate|Life recovery|Combine initial dice and flat healing with turn-start healing and delayed regrowth.
+searing_smite|Hit damage and save|Authorize on hit and repeat damage before the start-turn save.
+shield|AC addition and interrupt|Suspend an incoming attack, re-evaluate its result and cover the missile exception.
+shining_smite|Hit and maintained modifier|Attach post-hit radiant damage, light, incoming advantage and concealment suppression.
+stoneskin|Resistance in allocation|Grant three damage resistances to a willing actor with a consumed component.
+sunburst|Area save and half damage|Join blindness retries and darkness removal to initial burst outcomes.
+vampiric_touch|Attack and recovery|Feed melee damage into healing and allow later attack activations.
+warding_bond|AC and allocation|Maintain linked defenses, forward damage to another actor and monitor distance and termination.
+weird|Area save and half damage|Carry fear and a distinct later damage pool through independent repeat saves.

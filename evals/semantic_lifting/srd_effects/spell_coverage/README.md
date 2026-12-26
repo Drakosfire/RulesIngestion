@@ -1,8 +1,12 @@
 # SRD 5.2.1 · mechanical coverage
 
+**Latest H4** · [51 constructed, 1 partial, 287 held](results/composition.csv) · [Frozen transfer findings](COMPOSITION.md)
+
+## Historical inputs
+
 [Mechanical closure review](CLOSURE.md) · [All 292 held decisions](results/closure.csv)
 
-**After Shield of Faith and Barkskin** · [Current catalog](results/current.csv) ·
+**After Shield of Faith and Barkskin** · [AC baseline catalog](results/current.csv) ·
 [Mechanic reach](results/mechanics.csv) · [Paired experiment](../gold_only/README.md)
 
 Read current.csv by stable spell ID. Pages, focus, judgment, codes and
