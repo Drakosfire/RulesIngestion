@@ -36,12 +36,33 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
-#### Next · Persistent roll modifiers
+#### Persistent roll modifiers · H4 proven, H5 production pending
 
-**Planned H4/H5 proof · Bless and Bane.** A cast should change later
-attacks and saving throws without asking the GM to classify it again.
-Keep the baseline at 339 roots, 40 constructed, Hideous Laughter partial,
-298 held and 39 live definitions until measured again.
+**Measured audit** · Two complete replays of 339 roots retained all 40
+previous constructions. Bless and Bane bring construction to 42 (+2),
+Hideous Laughter stays partial (1), and 296 remain held (−2). The last
+verified live count stays 39 (+0). The two additional catalog rows
+are candidates pending production and signed-in verification.
+
+[Gold](https://github.com/Drakosfire/DungeonOverMind/pull/432) owns
+recipient activation on the cast. Adding it to the modifier would change
+ten existing attack proofs. Keep the general material policy with the
+price evidence. [Replay and reproduce](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/roll_grants)
+with 41 rejection checks, opaque IDs and both header layouts.
+[Export](https://github.com/Drakosfire/RulesIngestion/pull/210) retains all
+30 prior factory routes and reaches the current limit of 32.
+
+[RulesEngine](https://github.com/Drakosfire/RulesEngine/pull/51) uses
+the same operation for both signs. Resolve each acquisition save before
+installing the grant. Exclude replaced concentration. Rank copies per
+recipient without deleting the suppressed cast. Opposing dice both roll.
+[Combat tests](https://github.com/Drakosfire/DungeonMindBuddy/pull/9351)
+exercise the accepted Cleric occurrence, paid transaction, later attacks,
+Acid Splash and concentration saves, reload, Undo and refunds.
+Staged incapacitation lives outside the ordinary conditions list. Check
+both before payment. No new inference or automatic spatial checks.
+
+**Original selection and verification criteria**
 
 **Reproduce the ranking.** Join the [audit](../../evals/semantic_lifting/srd_effects/spell_coverage/results/spells.csv)
 by spell ID to the [sight release](../../evals/semantic_lifting/srd_effects/sense_grants)
