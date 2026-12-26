@@ -1,0 +1,157 @@
+C life|spare_the_dying|Apply stabilization directly to a living zero-HP target outside death saves
+C damage|ice_knife|Finish hit or miss before resolving an independent cold burst around the target
+C damage|hellish_rebuke|Bind triggering damage to reaction payment and a return save against its source
+C ac|shield|Interrupt hit resolution and recheck AC with the bonus through the next turn, including the missile exception
+C condition|blindness_deafness|Select a condition and retry without concentration or paralysis consequences
+C condition|greater_invisibility|Sustain Invisible on a touched creature with concentration rather than a fixed short rider
+C condition|invisibility|End invisibility on the recipient's qualifying action independently
+C condition|hypnotic_pattern|Link charm and incapacitation with damage and help break events
+C condition|animal_friendship charm_person charm_monster|Bind charm to caster and break on qualifying harm
+C condition|power_word_stun|Gate stun on HP and branch to the speed fallback before recurring saves
+E condition|banishment|Link incapacitation to temporary removal and conditional return
+C mitigation|protection_from_energy|Choose a damage type at cast and supply persistent resistance to allocation
+C mitigation|stoneskin|Grant multiple physical resistances under concentration with a consumed component
+C mitigation|protection_from_poison|Combine a cleanse with timed defenses against poison
+C mitigation|fire_shield|Couple resistance to a qualifying melee-hit retaliation
+C mitigation|warding_bond|Route mitigated damage to a second actor and maintain linked defenses
+C life|power_word_kill|Choose direct death or damage by current HP
+C life|death_ward|Intercept the first lethal transition or instant death and consume protection
+C life|disintegrate|Branch after damage on zero HP and distinguish object destruction
+C healing|mass_heal|Distribute a shared healing pool and cleanse each recipient
+C healing|power_word_heal|Restore to maximum and cleanse with an optional stand
+C healing|beacon_of_hope|Maximize later healing and scope advantage to specified saves
+C healing|vampiric_touch|Feed actual damage into healing and expose a repeatable attack
+C healing|regenerate|Schedule repeated recovery after initial healing and account for limb restoration
+C healing|prayer_of_healing|Join healing to rest benefits with recipient reuse limits
+C healing|heroism|Refresh temporary HP on turns while maintaining fear immunity
+E damage|mind_spike|Carry failed-save tracking forward after the initial damage
+C damage|sunburst|Combine burst damage with recurring blindness and dispel qualifying darkness
+C damage|phantasmal_killer weird|Schedule repeat damage with the ongoing mental effect and retry outcome
+C damage|divine_smite|Trigger extra typed damage on a qualifying hit with a creature-type rider
+C damage|searing_smite|Trigger on hit then attach periodic fire damage and saves
+C damage|shining_smite|Tie the hit to sustained reveal and incoming advantage
+C roll|faerie_fire|Bind incoming advantage and reveal to failed saves and visibility
+C roll|blur|Gate incoming disadvantage on attacker senses
+C roll|foresight|Persist opposing roll modifiers across different recipients and roll scopes
+C roll|holy_aura|Maintain scoped defenses with conditional retaliation on hits
+C condition|freedom_of_movement|Prevent selected restrictions and allow escape using movement
+C condition|protection_from_evil_and_good|Scope condition defenses and attack disadvantage to specific sources
+C condition|calm_emotions|Choose temporary suppression or attitude change and restore suppressed conditions
+E condition|fear|Require forced behavior and qualify retries by sight
+C condition|dispel_evil_and_good|Bind ongoing defenses to a later choice of terminating actions
+E condition|divine_word|Select consequences by HP and apply planar exceptions
+E roll|guidance enhance_ability|Select ability or skill at cast and modify matching checks
+E roll|pass_without_trace|Supply Stealth bonus and suppress tracking
+E roll|glibness|Floor Charisma check rolls and control magical truth detection
+E roll|enthrall|Apply Perception penalties to checks involving other creatures
+E roll|resistance|Reduce selected damage once per turn with a resettable budget
+E roll|bestow_curse|Select a curse behavior with distinct trigger and duration rules
+E roll|hex hunters_mark|Transfer a mark between actors and listen for qualifying attacks by the caster
+E ac|mage_armor|Replace base AC using Dexterity and terminate on armor changes
+E ac|haste|Grant a restricted extra action then suppress activity on termination
+E speed|fly|Add flight as a movement mode with airborne expiry consequences
+E speed|spider_climb|Derive climbing speed from walking speed and allow hands-free surface traversal
+E speed|jump|Spend movement on a turn-limited special jump
+E speed|expeditious_retreat|Grant a recurring bonus-action Dash
+E speed|water_walk|Allow liquid traversal with forced surfacing
+E speed|water_breathing|Grant underwater respiration to the selected recipients
+E speed|feather_fall|Interrupt falling and replace descent and landing consequences
+E speed|dissonant_whispers|Consume the target reaction for constrained movement after failure
+E speed|gust_of_wind|Repeat directional pushes and apply movement costs
+E speed|levitate telekinesis|Maintain controlled movement with distinct creature and object rules
+E speed|misty_step dimension_door word_of_recall teleportation_circle tree_stride transport_via_plants teleport|Resolve destination and relocate eligible travelers
+E speed|blink etherealness plane_shift astral_projection|Track planar transitions and return or destination constraints
+E speed|time_stop|Insert extra turns with early termination triggers
+E damage|magic_missile|Allocate auto-hit darts and resolve simultaneous damage
+E damage|chromatic_orb|Branch on matching damage dice and track distinct jump targets
+E damage|sorcerous_burst|Recur on maximum dice with a caster-dependent cap
+E damage|starry_wisp|Suppress invisibility and emit light after a hit
+E damage|produce_flame|Hold illumination and make repeated hurl actions available
+E damage|shillelagh true_strike magic_weapon|Override weapon attack or damage parameters on the affected weapon
+E damage|divine_favor|Attach bonus damage to subsequent weapon hits
+E damage|ensnaring_strike|Consume a hit trigger and maintain restraint with escape and periodic damage
+E damage|flame_blade|Grant a reusable melee spell weapon action
+E damage|dragons_breath call_lightning sunbeam|Grant later repeatable area attacks with fresh targets
+E damage|delayed_blast_fireball|Accumulate damage dice while detonation is deferred
+E damage|freezing_sphere|Support delayed detonation of a created projectile
+E damage|harm aid heroes_feast|Change maximum HP alongside other HP or defense effects
+E damage|mirror_image|Track expendable duplicates and redirect attacks
+E damage|sanctuary|Gate hostile targeting and permit redirection or lost action
+E damage|counterspell|Interrupt another cast and settle cancellation and resource consequences
+E damage|heat_metal|Track heated object contact and repeated activation
+E damage|prismatic_spray|Roll per recipient and dispatch distinct or repeated ray consequences
+E condition|command suggestion mass_suggestion geas|Represent imposed instructions and enforce their limits
+E condition|dominate_beast dominate_person dominate_monster|Grant control over another actor and reopen saves on damage
+E condition|compulsion|Force movement choices with a movement-linked retry
+E condition|confusion|Roll a new behavior and constrain each affected turn
+E condition|slow|Restrict actions and attacks and apply multiple stat penalties
+E condition|irresistible_dance|Constrain activity and make an action-based retry available
+E condition|ray_of_enfeeblement|Apply Strength-related penalties and reduce qualifying damage until the recipient saves
+E condition|contagion flesh_to_stone|Accumulate competing success and failure counts through multiple stages
+E condition|befuddlement|Restrict mental actions with a long calendar retry
+E condition|antipathy_sympathy|Trigger compelled behavior and retries by proximity
+E condition|eyebite|Reapply a chosen condition on subsequent actions with target history
+E condition|imprisonment|Choose a confinement mode and custom release condition
+E condition|modify_memory|Rewrite a bounded memory and govern later restoration
+E condition|mind_blank|Maintain scoped immunity to mental effects and information gathering
+E condition|sequester|Suspend a subject until a defined release trigger
+E healing|remove_curse greater_restoration|Identify and remove a curse or other non-condition affliction
+E healing|goodberry|Create countable consumables with delayed healing
+E life|revivify raise_dead resurrection reincarnate true_resurrection clone|Restore a dead actor under time, body and identity constraints
+E life|gentle_repose|Suspend the resurrection deadline for remains
+E life|magic_jar|Transfer control between bodies and settle death on separation
+U sense|see_invisibility|Check whether existing sense projection can represent self-only sight across planes
+U sense|identify|Determine which item properties are available to reveal
+U sense|nondetection|Determine how to filter divination attempts by protected subject
+U condition|dispel_magic|Determine effect-level provenance and eligible termination checks
+E zone|entangle web black_tentacles|Track terrain membership and allow restraint escape attempts
+E zone|grease sleet_storm|Trigger falls or saves on occupancy events within difficult terrain
+E zone|spike_growth|Charge damage by distance traveled within terrain
+E zone|flaming_sphere moonbeam cloudkill incendiary_cloud tsunami|Move an ongoing area and resolve exposure over time
+E zone|conjure_animals conjure_woodland_beings spirit_guardians|Track caster-relative exposure and limit repeated damage
+E zone|conjure_minor_elementals|Filter attack riders by area membership and modify terrain
+E zone|conjure_elemental|Trigger damage and restraint on crossing or occupancy
+E zone|conjure_fey|Move a manifestation and repeat attacks on activation
+E zone|conjure_celestial|Apply a choice of healing or damage on area events
+E zone|wall_of_fire blade_barrier wall_of_ice wall_of_thorns insect_plague|Persist damaging boundaries and settle crossing or occupancy damage
+E zone|guardian_of_faith|Trigger proximity damage against a finite shared budget
+E zone|stinking_cloud zone_of_truth|Maintain per-occupant saves and restrictions
+E zone|aura_of_life|Apply defenses and recovery by current aura membership
+E zone|fog_cloud darkness|Maintain visibility obstruction within an area
+E zone|silence|Block sound and verbal casting within an area
+E zone|magic_circle antilife_shell resilient_sphere forcecage wall_of_force wall_of_stone wind_wall tiny_hut private_sanctum forbiddance|Filter crossings or interactions across an ongoing boundary
+E zone|globe_of_invulnerability antimagic_field|Filter or suppress magic by location and source
+E zone|reverse_gravity|Displace occupants vertically and resolve collisions or falls
+E zone|hallow guards_and_wards symbol glyph_of_warding|Bind selected effects to persistent locations and triggers
+E zone|prismatic_wall storm_of_vengeance|Sequence distinct effects by layer or elapsed round
+E zone|maze|Isolate a creature in a separate space with an escape action
+E actor|find_familiar find_steed faithful_hound phantom_steed giant_insect summon_dragon|Create and manage a dependent creature with its own behavior
+E actor|animate_dead create_undead animate_objects|Convert eligible subjects into controlled actors with command rules
+E actor|arcane_hand spiritual_weapon arcane_sword|Maintain a summoned attacker with subsequent activation
+E actor|finger_of_death|Create a controlled actor on a qualifying death
+E actor|planar_binding planar_ally|Bind another entity to service with duration or negotiated terms
+E actor|simulacrum|Copy a creature with constrained resources
+E actor|alter_self enlarge_reduce gaseous_form wind_walk meld_into_stone|Apply form-specific overrides and restore original capabilities
+E actor|polymorph true_polymorph animal_shapes shapechange|Replace actor statistics with form-specific durability and reversion
+E actor|awaken|Change a subject's mental statistics and relationship to the caster
+E actor|unseen_servant mage_hand floating_disk|Maintain a movable utility entity with carrying restrictions
+E actor|contingency|Store a second spell and release it on a condition
+E actor|rope_trick demiplane magnificent_mansion gate|Create or connect spaces and track entry and departure
+E actor|instant_summons secret_chest|Track a persistent object link and recall across locations
+W sense|detect_evil_and_good detect_magic detect_poison_and_disease find_traps|Discover matching nearby entities or hazards using hidden world facts
+W sense|locate_animals_or_plants locate_creature locate_object find_the_path|Query world locations and report direction or route
+W sense|arcane_eye clairvoyance scrying|Supply observations from a remote sensor
+W sense|arcanists_magic_aura|Override facts reported to detection effects
+W sense|detect_thoughts|Select and reveal private mental information
+W sense|dancing_lights light continual_flame daylight|Project illumination from a persistent source into the scene
+W sense|minor_illusion disguise_self silent_image major_image illusory_script phantasmal_force hallucinatory_terrain mislead seeming programmed_illusion mirage_arcane project_image|Maintain a perceived representation distinct from the underlying world
+W world|druidcraft elementalism prestidigitation thaumaturgy|Resolve a selected minor environmental or sensory change
+W world|mending fabricate creation stone_shape|Create, repair or reshape material objects
+W world|arcane_lock knock|Change the secured state of an object
+W world|create_or_destroy_water purify_food_and_drink create_food_and_water|Change provision quantities or quality
+W world|plant_growth control_water passwall move_earth earthquake control_weather|Modify terrain or environmental state
+W world|alarm magic_mouth|Monitor an environmental trigger and deliver a signal
+W world|message sending animal_messenger telepathic_bond dream|Deliver communication subject to recipient and channel constraints
+W world|comprehend_languages tongues speak_with_animals speak_with_dead speak_with_plants|Provide communication or knowledge from an otherwise unavailable source
+W world|augury divination commune commune_with_nature contact_other_plane legend_lore|Supply an answer from setting knowledge or future contingencies
+W world|wish|Adjudicate the requested outcome or delegate a copied spell
