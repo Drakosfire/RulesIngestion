@@ -3,6 +3,7 @@
 import re
 
 from semantic_lifting.action_factory import casting_terms
+from semantic_lifting.grant_clauses import clauses
 from semantic_lifting.damage import Damage, positive
 from semantic_lifting.elapsed_speed import duration
 from semantic_lifting.reaction import project_window
@@ -39,9 +40,6 @@ def lifetime(r, key, root, units):
 
 def contribution(r, owner, roles, attrs, concepts):
     """Qualify the granted condition independently of its lifetime."""
-    consume(roles, "recipient maintains")
-    consume(attrs, "condition ends")
-    require(attrs["ends"] == "spell_end", "unknown release")
     rule = roles["maintains"]
     semantics = r.field(rule, "semantics")
     consume(
@@ -265,6 +263,7 @@ def lower(g, key, units):
         if "transition" in roles:
             steps.append(transition(r, roles, attrs, concepts))
         elif "maintains" in roles:
+            spec.update(clauses(r, key, owner, roles, attrs))
             steps.append(contribution(r, owner, roles, attrs, concepts))
         elif "before" in roles:
             steps.append(intercept(roles, attrs))
