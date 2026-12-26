@@ -1,6 +1,6 @@
 # SRD 5.2.1 · mechanical coverage
 
-**After Bless and Bane** · [Current catalog](results/current.csv) ·
+**After Hold Monster and Hold Person** · [Current catalog](results/current.csv) ·
 [Mechanic reach](results/mechanics.csv) · [Paired experiment](../gold_only/README.md)
 
 Read current.csv by stable spell ID. Pages, focus, judgment, codes and
@@ -21,12 +21,12 @@ interaction or detection. Do not sum rows or treat counts as unlocks.
 
 ### Choosing the next proof
 
-* **Turn-end saves** touch 12 of 23 repeated-save candidates. Begin with
-  Hold Monster and Hold Person. Test two targets, initial failure,
-  paralysis consequences, success clearing only one, failure retaining
-  the other and concentration loss releasing the rest. Reject ineligible
-  targets. Distinguish the three damage-triggered domination spells.
-  Blindness/Deafness adds a choice. Contagion adds counters.
+* **Turn-end saves** remain on 10 of 21 repeated-save holds. Both
+  paralysis roots transferred into the constructed set. The original
+  296-row needs ledger and diagnostic probes are historical. The current
+  table omits those tags on promoted roots. Blindness/Deafness still
+  needs a choice and condition consequences without concentration.
+  Contagion adds counters. Damage-triggered saves need another trigger.
 * **AC** offers a smaller proof. Shield of Faith is the only isolated
   additive candidate of four. Barkskin imposes a floor. Mage Armor
   replaces a base formula and can end when equipment changes. Test
@@ -35,13 +35,13 @@ interaction or detection. Do not sum rows or treat counts as unlocks.
   another label. Keep geometry outside the current scope. A supplied
   crossing event could later test entry independently of positioning.
 
-To refresh, follow the paired experiment, create an empty output
-directory and run the command below. The scorer checks all three input
+To refresh, follow the paired experiment and [recipient transfer](../recipient/README.md), create an empty output
+directory and run the command below. The scorer checks all four input
 hashes. For a future baseline review the changed IDs and evidence, revise
 the needs ledger and input pins, regenerate both companion tables and
 review the diff. Keep the original audit immutable.
 
-    python -m scripts.hold_catalog "$FIRST" "$G/paired-17" "$OUT"
+    python -m scripts.hold_catalog "$FIRST" "$G/paired-17" "$T/final-17" "$OUT"
 
 
 [Findings and next proof](FINDINGS.md) · [339-spell matrix](results/spells.csv) · [Marginal counts](results/sequence.csv)

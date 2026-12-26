@@ -1,6 +1,6 @@
 mechanic,reach,single_tag,other_tags,examples,companions
 zone,32,0,32,,enter=13 move=4 choice=3 activation=2 barrier=2
-repeat-save,23,0,23,,end-save=12 command=6 action-limit=4 damage-save=3 choice=2
+repeat-save,21,0,21,,end-save=10 command=6 action-limit=4 damage-save=3 choice=2
 enter,19,0,19,,zone=13 terrain=4 barrier=3 escape=3 move=2
 activation,18,0,18,,illusion=3 summon=3 area-repeat=2 zone=2 blind=1
 summon,18,0,18,,command=6 activation=3 bond=2 copy=1 death-trigger=1
@@ -15,12 +15,12 @@ illusion,13,1,12,Hallucinatory Terrain,activation=3 check=3 invisible=1 language
 object,13,1,12,Knock,light=2 activation=1 barrier=1 check=1 disadvantage=1
 terrain,13,1,12,Passwall,enter=4 escape=2 zone=2 choice=1 communication=1
 break,12,0,12,,charm=4 command=2 type=2 ac-add=1 ac-formula=1
-end-save,12,0,12,,repeat-save=12 paralysis=2 stages=2 tick=2 action-limit=1
 plane,12,2,10,Magnificent Mansion / Demiplane,move=2 escape=1 form=1 incapacity=1 object=1
 teleport,11,2,9,Misty Step / Word of Recall,zone=2 activation=1 barrier=1 object=1 passenger=1
 tick,11,0,11,,end-save=2 move=2 on-hit=2 repeat-save=2 disadvantage=1
 trigger,11,0,11,,store=2 zone=2 choice=1 command=1 communication=1
-type,11,0,11,,break=2 charm=2 immunity=2 zone=2 barrier=1
+end-save,10,0,10,,repeat-save=10 stages=2 tick=2 action-limit=1 choice=1
+type,10,0,10,,break=2 charm=2 immunity=2 zone=2 barrier=1
 communication,9,5,4,Message / Speak with Animals / Sending / Speak with Dead,command=1 dream=1 terrain=1 trigger=1
 immunity,9,0,9,,type=2 zone=2 cleanse=1 detection=1 disadvantage=1
 escape,8,0,8,,enter=3 terrain=2 zone=2 choice=1 immunity=1
@@ -63,7 +63,6 @@ curse,2,0,2,,cleanse=2 choice=1
 duration,2,0,2,,corpse=1 summon=1
 incapacity,2,0,2,,break=1 charm=1 plane=1
 maximize,2,0,2,,advantage=1 cleanse=1 stand=1
-paralysis,2,0,2,,end-save=2 repeat-save=2 type=1
 penalty,2,0,2,,revive=2
 recovery,2,0,2,,resist=1 tick=1 zone=1
 retaliate,2,0,2,,advantage=1 resist=1
