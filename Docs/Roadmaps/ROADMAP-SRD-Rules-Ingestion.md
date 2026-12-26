@@ -36,6 +36,46 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+#### Next · Persistent roll modifiers
+
+**Planned H4/H5 proof · Bless and Bane.** A cast should change later
+attacks and saving throws without asking the GM to classify it again.
+Keep the baseline at 339 roots, 40 constructed, Hideous Laughter partial,
+298 held and 39 live definitions until measured again.
+
+**Reproduce the ranking.** Join the [audit](../../evals/semantic_lifting/srd_effects/spell_coverage/results/spells.csv)
+by spell ID to the [sight release](../../evals/semantic_lifting/srd_effects/sense_grants)
+factory and attack routes. Exclude their 40 distinct roots and the
+partial Hideous Laughter. Count each code once per held root. For the
+shortlist require blank judgment, neither M nor Z, and at most three
+codes. This is a triage heuristic. Bane is a deliberate transfer test
+outside the three-code cutoff.
+
+| Family | Held | Shortlist |
+| --- | ---: | ---: |
+| Concentration | 131 | 20 |
+| Triggers | 122 | 10 |
+| Saves | 110 | 5 |
+| Permissions | 100 | 8 |
+| Scaling | 90 | 10 |
+| Damage | 83 | 7 |
+| Modifiers | 72 | 23 |
+
+These sets overlap. None forecasts complete spells unlocked.
+
+**H4** · Reuse [target scaling](../../evals/semantic_lifting/srd_effects/target_scaling)
+and [saving throw interactions](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/Plans/RulesGraph/srd-interactions.md).
+Both spells start at three targets and add one per higher slot.
+Compile recipient scope, acquisition branch, signed d4, attack and
+save eligibility, duration and concentration from owned evidence.
+Bless adds. Bane subtracts only for recipients who failed the initial
+Charisma save. Never match on title or infer a missing role.
+
+Test missing and conflicting evidence, renamed IDs, independent saves,
+overlapping instances, suppression and restoration. Rerun all 339 with
+the same compiler before and after enrichment. Preserve the existing 40,
+report exact route changes and score H5 admission separately.
+
 #### Actor applicability · delivery goal
 
 **Delivery evidence** · Seven additional actor/action pairs verified on
