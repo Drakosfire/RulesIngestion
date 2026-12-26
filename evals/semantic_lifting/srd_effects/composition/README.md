@@ -59,3 +59,52 @@ ordered events. No initiative scheduler, H5 catalog or live admission.
 The compiler still supports a bounded vocabulary. Freeze before measuring
 the 36 remaining candidates. Missing evidence and unrepresented riders
 must remain visible, even when a simpler operation can be constructed.
+
+## Frozen transfer · 0 of 36
+
+[Full audit and contracts](../spell_coverage/COMPOSITION.md) ·
+[Per-root outcomes](../spell_coverage/results/composition.csv)
+
+The new mechanism is a source-bound compiler plus controls-only evaluator.
+It is not a general spell interpreter. Both seeds stopped before any
+candidate replay. No proposed candidate relationship was promoted to Gold.
+
+### Frozen inputs
+
+Use the above controls at RulesIngestion e7862fc plus the committed
+scripts/composition_transfer.py, paired with RulesEngine 4420385 and
+DungeonOverMind 9067b240 (#459). Set RE to the RulesEngine checkout.
+The transfer compiler digest includes every Python source under
+semantic_lifting, scripts/*.py and mechanical_definitions/*.py. Do not
+run from a dirty tree. Use the exact controls binary from the original
+build (offline Cargo 1.100.1 debug profile, controls feature) and pinned
+BB policy files. A rebuilt binary with a different digest needs new
+admission. Do not silently update transfer.json. The qualification output
+and binary remain private. Rebuild the control output as above.
+
+    export CONTROL_OUTPUT="$OUT/check-17"
+    python -m scripts.composition_transfer "$A" "$BASE"
+    for seed in 17 71; do
+      PYTHONHASHSEED=$seed python -m scripts.composition_transfer "$A" "$BASE" \
+        evals/semantic_lifting/srd_effects/composition/treatment.json "$OUT/t-$seed"
+    done
+    cmp "$OUT/t-17" "$OUT/t-71"
+
+The treatment is a research fixture. Each property attaches to the native
+owner by ID and inherits its evidence. The recipient slot denotes a bound
+subject, including a supplied area member. It does not prove the selector
+can be built. Bind the trigger source only where supported. Attempt the
+closest available save, grant, transition or attack relationship. Where
+there is no compatible role for the principal effect, add only the
+recipient. Keep the original mechanics and secondary rules intact.
+An attempted relationship is not an approved interpretation. In particular,
+the transition to healing_cap tests whether the transition slot can reach
+recovery. It is not authority to heal. The test changes relationships, not
+underlying mechanical fields, rule splitting or source repair.
+
+The scoring protocol was frozen in #459. Only the graph intervention is
+variable. An unexpected successful compilation is retained as a proposal,
+requiring independent cases and replay before counting. The two measured
+outputs contain none. No external calls, inference, runtime write or
+release. The baseline for comparison is pre-intervention on the same
+frozen composition path, not the first rejection on an unrelated route.

@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "archive": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+  "semantics": {
+    "spell_animal_friendship_effect_partial": {
+      "recipient": "selected",
+      "maintains": "glossary_charmed_effect"
+    },
+    "spell_animal_friendship_damage_end": {
+      "recipient": "selected"
+    },
+    "spell_animal_friendship_upcast": {
+      "recipient": "selected"
+    },
+    "spell_beacon_of_hope_effect": {
+      "recipient": "selected",
+      "maintains": "advantage"
+    },
+    "spell_blindness_deafness_effect": {
+      "recipient": "selected",
+      "save_recipients": "target",
+      "success": "none"
+    },
+    "spell_blindness_deafness_upcast": {
+      "recipient": "selected"
+    },
+    "spell_blur_effect": {
+      "recipient": "selected",
+      "maintains": "disadvantage"
+    },
+    "spell_calm_emotions_options": {
+      "recipient": "selected"
+    },
+    "spell_calm_emotions_target": {
+      "recipient": "selected",
+      "save_recipients": "target",
+      "success": "none"
+    },
+    "spell_charm_monster_effect": {
+      "recipient": "selected",
+      "maintains": "glossary_charmed_effect"
+    },
+    "spell_charm_monster_upcast": {
+      "recipient": "selected"
+    },
+    "spell_charm_person_effect": {
+      "recipient": "selected",
+      "maintains": "glossary_charmed_effect"
+    },
+    "spell_charm_person_upcast": {
+      "recipient": "selected"
+    },
+    "spell_disintegrate_creature": {
+      "recipient": "selected",
+      "save_recipients": "target",
+      "success": "none"
+    },
+    "spell_disintegrate_object": {
+      "recipient": "selected"
+    },
+    "spell_disintegrate_target": {
+      "recipient": "selected"
+    },
+    "spell_disintegrate_upcast": {
+      "recipient": "selected"
+    },
+    "spell_dispel_evil_and_good_break": {
+      "recipient": "selected"
+    },
+    "spell_dispel_evil_and_good_dismissal": {
+      "recipient": "selected",
+      "save_recipients": "target",
+      "success": "none"
+    },
+    "spell_dispel_evil_and_good_ward": {
+      "recipient": "selected"
+    },
+    "spell_divine_smite_damage": {
+      "recipient": "selected"
+    },
+    "spell_faerie_fire_attack": {
+      "recipient": "selected",
+      "maintains": "advantage"
+    },
+    "spell_faerie_fire_outline": {
+      "recipient": "selected",
+      "save_recipients": "target",
+      "success": "none"
+    },
+    "spell_fire_shield_choice": {
+      "recipient": "selected",
+      "maintains": "damage_resistance"
+    },
+    "spell_fire_shield_light": {
+      "recipient": "selected"
+    },
+    "spell_fire_shield_retaliation": {
+      "recipient": "event_source"
+    },
+    "spell_foresight_effect": {
+      "recipient": "selected",
+      "maintains": "advantage"
+    },
+    "spell_freedom_of_movement_effect": {
+      "recipient": "selected"
+    },
+    "spell_freedom_of_movement_escape": {
+      "recipient": "selected"
+    },
+    "spell_freedom_of_movement_upcast": {
+      "recipient": "selected"
+    },
+    "spell_heroism_effect": {
+      "recipient": "selected",
+      "maintains": "temporary_hit_points"
+    },
+    "spell_holy_aura_effect": {
+      "recipient": "selected",
+      "maintains": "advantage"
+    },
+    "spell_hypnotic_pattern_effect": {
+      "recipient": "selected",
+      "maintains": "glossary_charmed_effect"
+    },
+    "spell_hypnotic_pattern_end": {
+      "recipient": "selected"
+    },
+    "spell_invisibility_effect": {
+      "recipient": "selected",
+      "maintains": "glossary_invisible_effect"
+    },
+    "spell_mass_heal_effect": {
+      "recipient": "selected",
+      "transition": "healing_cap"
+    },
+    "spell_phantasmal_killer_effect": {
+      "recipient": "selected",
+      "save_recipients": "target",
+      "success": "divide"
+    },
+    "spell_phantasmal_killer_upcast": {
+      "recipient": "selected"
+    },
+    "spell_power_word_heal_effect": {
+      "recipient": "selected",
+      "transition": "healing_cap"
+    },
+    "spell_power_word_kill_effect": {
+      "recipient": "selected"
+    },
+    "spell_power_word_stun_effect": {
+      "recipient": "selected",
+      "maintains": "glossary_stunned_effect"
+    },
+    "spell_prayer_of_healing_effect": {
+      "recipient": "selected",
+      "transition": "healing_cap"
+    },
+    "spell_protection_from_energy_effect": {
+      "recipient": "selected",
+      "maintains": "damage_resistance"
+    },
+    "spell_protection_from_evil_and_good_effect": {
+      "recipient": "selected",
+      "maintains": "disadvantage"
+    },
+    "spell_protection_from_poison_effect": {
+      "recipient": "selected",
+      "maintains": "damage_resistance"
+    },
+    "spell_regenerate_effect": {
+      "recipient": "selected",
+      "transition": "healing_cap"
+    },
+    "spell_searing_smite_effect": {
+      "recipient": "selected",
+      "save_recipients": "target",
+      "success": "none"
+    },
+    "spell_shield_effect": {
+      "recipient": "selected",
+      "maintains": "armor_class"
+    },
+    "spell_shining_smite_effect": {
+      "recipient": "selected",
+      "maintains": "advantage"
+    },
+    "spell_stoneskin_effect": {
+      "recipient": "selected",
+      "maintains": "damage_resistance"
+    },
+    "spell_sunburst_effect": {
+      "recipient": "selected",
+      "save_recipients": "target",
+      "success": "divide"
+    },
+    "spell_vampiric_touch_effect": {
+      "recipient": "selected",
+      "attack": "melee",
+      "natural": [
+        "attack_natural_1",
+        "attack_natural_20"
+      ]
+    },
+    "spell_warding_bond_effect": {
+      "recipient": "selected",
+      "maintains": "damage_resistance"
+    },
+    "spell_warding_bond_end": {
+      "recipient": "selected"
+    },
+    "spell_weird_effect": {
+      "recipient": "selected",
+      "save_recipients": "target",
+      "success": "divide"
+    }
+  }
+}
