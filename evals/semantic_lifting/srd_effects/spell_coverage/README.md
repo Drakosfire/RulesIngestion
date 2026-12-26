@@ -1,5 +1,49 @@
 # SRD 5.2.1 · mechanical coverage
 
+**After Bless and Bane** · [Current catalog](results/current.csv) ·
+[Mechanic reach](results/mechanics.csv) · [Paired experiment](../gold_only/README.md)
+
+Read current.csv by stable spell ID. Pages, focus, judgment, codes and
+duration come from the original review below. The ten probe columns are
+first rejections for that route, including irrelevant routes. A blank
+paired field means untested. Conflict records which prior role destination
+was retained. Constructed means an offline program exists.
+
+[Planning needs](../gold_only/needs.txt) names the principal missing
+behaviors to investigate for each hold. These editorial labels are
+neither complete prerequisites nor instructions to the compiler.
+Count each root once per label. Reach overlaps. Single tag counts roots
+with just that label. Other tags counts roots that also need investigation
+elsewhere. Companions shows up to five frequent co-occurrences. Nested
+labels such as repeat-save and end-save describe one trigger at two
+resolutions. A single tag can still describe a large system like world
+interaction or detection. Do not sum rows or treat counts as unlocks.
+
+### Choosing the next proof
+
+* **Turn-end saves** touch 12 of 23 repeated-save candidates. Begin with
+  Hold Monster and Hold Person. Test two targets, initial failure,
+  paralysis consequences, success clearing only one, failure retaining
+  the other and concentration loss releasing the rest. Reject ineligible
+  targets. Distinguish the three damage-triggered domination spells.
+  Blindness/Deafness adds a choice. Contagion adds counters.
+* **AC** offers a smaller proof. Shield of Faith is the only isolated
+  additive candidate of four. Barkskin imposes a floor. Mage Armor
+  replaces a base formula and can end when equipment changes. Test
+  removal and recomputation before stacking them.
+* **Zones** touch 32, including 13 with entry behavior. Every one has
+  another label. Keep geometry outside the current scope. A supplied
+  crossing event could later test entry independently of positioning.
+
+To refresh, follow the paired experiment, create an empty output
+directory and run the command below. The scorer checks all three input
+hashes. For a future baseline review the changed IDs and evidence, revise
+the needs ledger and input pins, regenerate both companion tables and
+review the diff. Keep the original audit immutable.
+
+    python -m scripts.hold_catalog "$FIRST" "$G/paired-17" "$OUT"
+
+
 [Findings and next proof](FINDINGS.md) · [339-spell matrix](results/spells.csv) · [Marginal counts](results/sequence.csv)
 
 **Goal within H4.** Account for every reviewed spell identity once. Identify its effect dependencies, source and representation risks, the first real compiler hold, the boundary of Rust support and the next reusable proof. A successful audit must reproduce its tables, preserve the difference between overlap and incremental coverage, and leave gameplay unchanged.

@@ -1,0 +1,128 @@
+mechanic,reach,single_tag,other_tags,examples,companions
+zone,32,0,32,,enter=13 move=4 choice=3 activation=2 barrier=2
+repeat-save,23,0,23,,end-save=12 command=6 action-limit=4 damage-save=3 choice=2
+enter,19,0,19,,zone=13 terrain=4 barrier=3 escape=3 move=2
+activation,18,0,18,,illusion=3 summon=3 area-repeat=2 zone=2 blind=1
+summon,18,0,18,,command=6 activation=3 bond=2 copy=1 death-trigger=1
+command,17,1,16,Command,repeat-save=6 summon=6 damage-save=3 break=2 communication=1
+choice,16,0,16,,world=3 zone=3 repeat-save=2 activation=1 break=1
+move,16,0,16,,zone=4 enter=2 plane=2 tick=2 activation=1
+detection,14,8,6,Detect Evil and Good / Detect Magic / Detect Poison and Disease / Find Traps,save-gate=2 activation=1 choice=1 immunity=1 move=1
+world,14,10,4,Druidcraft / Elementalism / Thaumaturgy / Create or Destroy Water,choice=3 object=1
+barrier,13,1,12,Wall of Force,enter=3 zone=2 area-repeat=1 level=1 move=1
+form,13,0,13,,pool=4 flight=2 advantage=1 charm=1 choice=1
+illusion,13,1,12,Hallucinatory Terrain,activation=3 check=3 invisible=1 language=1 redirect=1
+object,13,1,12,Knock,light=2 activation=1 barrier=1 check=1 disadvantage=1
+terrain,13,1,12,Passwall,enter=4 escape=2 zone=2 choice=1 communication=1
+break,12,0,12,,charm=4 command=2 type=2 ac-add=1 ac-formula=1
+end-save,12,0,12,,repeat-save=12 paralysis=2 stages=2 tick=2 action-limit=1
+plane,12,2,10,Magnificent Mansion / Demiplane,move=2 escape=1 form=1 incapacity=1 object=1
+teleport,11,2,9,Misty Step / Word of Recall,zone=2 activation=1 barrier=1 object=1 passenger=1
+tick,11,0,11,,end-save=2 move=2 on-hit=2 repeat-save=2 disadvantage=1
+trigger,11,0,11,,store=2 zone=2 choice=1 command=1 communication=1
+type,11,0,11,,break=2 charm=2 immunity=2 zone=2 barrier=1
+communication,9,5,4,Message / Speak with Animals / Sending / Speak with Dead,command=1 dream=1 terrain=1 trigger=1
+immunity,9,0,9,,type=2 zone=2 cleanse=1 detection=1 disadvantage=1
+escape,8,0,8,,enter=3 terrain=2 zone=2 choice=1 immunity=1
+on-hit,8,0,8,,tick=2 transfer=2 advantage=1 disadvantage=1 escape=1
+advantage,7,0,7,,disadvantage=1 form=1 maximize=1 on-hit=1 retaliate=1
+pool,7,0,7,,form=4 cleanse=1 consumable=1 trigger=1 zone=1
+weapon,7,0,7,,substitute=2 activation=1 advantage=1 end-save=1 enhancement=1
+charm,6,0,6,,break=4 type=2 form=1 incapacity=1 memory=1
+check,6,0,6,,illusion=3 dispel=1 move=1 object=1
+cleanse,6,0,6,,curse=2 choice=1 immunity=1 maximize=1 pool=1
+disadvantage,6,0,6,,advantage=1 break=1 exception=1 immunity=1 object=1
+divination,6,5,1,Augury / Divination / Commune / Commune with Nature,save-gate=1
+light,6,0,6,,object=2 activation=1 dispel=1 move=1 reveal=1
+resist,6,0,6,,ac-add=1 cleanse=1 consumable=1 immunity=1 recovery=1
+revive,6,1,5,Revivify,penalty=2 cleanse=1 form=1 trigger=1
+save-gate,6,0,6,,detection=2 divination=1 plane=1 redirect=1 tracking=1
+dispel,5,0,5,,check=1 end-save=1 immunity=1 light=1 obscure=1
+reaction,5,1,4,Hellish Rebuke,ac-add=1 fall=1 interrupt=1 move=1
+stages,5,0,5,,end-save=2 repeat-save=2 barrier=1 random=1 zone=1
+ac-add,4,1,3,Shield of Faith,action-grant=1 break=1 reaction=1 redirect=1 resist=1
+action-limit,4,0,4,,repeat-save=4 action-save=1 calendar-save=1 end-save=1 start-save=1
+area-repeat,4,0,4,,activation=2 action-grant=1 barrier=1 blind=1
+invisible,4,1,3,Greater Invisibility,break=1 illusion=1 trigger=1
+reveal,4,0,4,,advantage=1 light=1 on-hit=1 plane=1
+action-grant,3,1,2,Expeditious Retreat,ac-add=1 area-repeat=1 break=1
+damage-save,3,0,3,,command=3 repeat-save=3
+flight,3,1,2,Fly,form=2
+language,3,2,1,Comprehend Languages / Tongues,illusion=1
+max-hp,3,0,3,,current-hp=1 feast=1 floor=1 immunity=1
+obscure,3,1,2,Fog Cloud,dispel=1 enter=1 zone=1
+random,3,0,3,,end-save=1 repeat-save=1 stages=1 teleport=1
+redirect,3,0,3,,ac-add=1 illusion=1 resist=1 save-gate=1
+speech,3,0,3,,zone=2 entry-start-save=1 immunity=1 repeat-save=1 skill-floor=1
+store,3,0,3,,trigger=2 object=1
+threshold,3,0,3,,death=1 end-save=1 plane=1 repeat-save=1 speed=1
+tracking,3,1,2,Find the Path,save-gate=1 skill-flat=1
+bond,2,0,2,,summon=2
+consumable,2,0,2,,pool=1 resist=1
+curse,2,0,2,,cleanse=2 choice=1
+duration,2,0,2,,corpse=1 summon=1
+incapacity,2,0,2,,break=1 charm=1 plane=1
+maximize,2,0,2,,advantage=1 cleanse=1 stand=1
+paralysis,2,0,2,,end-save=2 repeat-save=2 type=1
+penalty,2,0,2,,revive=2
+recovery,2,0,2,,resist=1 tick=1 zone=1
+retaliate,2,0,2,,advantage=1 resist=1
+speed,2,0,2,,end-save=1 enter=1 repeat-save=1 threshold=1 zone=1
+start-save,2,0,2,,repeat-save=2 action-limit=1 choice=1 zone=1
+substitute,2,0,2,,weapon=2
+suppress,2,0,2,,choice=1 zone=1
+transfer,2,0,2,,on-hit=2 advantage=1 disadvantage=1
+turn,2,0,2,,jump=1 reduction=1
+ac-floor,1,1,0,Barkskin,
+ac-formula,1,0,1,,break=1
+action-save,1,0,1,,action-limit=1 repeat-save=1
+attack-save,1,1,0,Ice Knife,
+auto-hit,1,0,1,,split=1
+blind,1,0,1,,activation=1 area-repeat=1
+bounce,1,0,1,,type=1
+breathe,1,1,0,Water Breathing,
+calendar-save,1,0,1,,action-limit=1 repeat-save=1
+climb,1,1,0,Spider Climb,
+copy,1,0,1,,summon=1
+corpse,1,0,1,,duration=1
+current-hp,1,0,1,,max-hp=1
+death,1,0,1,,threshold=1
+death-intercept,1,1,0,Death Ward,
+death-trigger,1,0,1,,summon=1
+delayed,1,0,1,,growth=1
+disintegrate,1,0,1,,object=1
+distance-save,1,0,1,,command=1 repeat-save=1
+drain,1,0,1,,activation=1
+dream,1,0,1,,communication=1
+enhancement,1,0,1,,weapon=1
+entry-start-save,1,0,1,,repeat-save=1 speech=1 zone=1
+exception,1,0,1,,disadvantage=1
+exploding,1,0,1,,type=1
+extra-turn,1,0,1,,break=1
+fall,1,0,1,,reaction=1
+feast,1,0,1,,immunity=1 max-hp=1
+floor,1,0,1,,max-hp=1
+growth,1,0,1,,delayed=1
+healing,1,0,1,,rest=1
+identify,1,1,0,Identify,
+interrupt,1,0,1,,reaction=1
+jump,1,0,1,,turn=1
+level,1,0,1,,barrier=1
+memory,1,0,1,,charm=1
+movement-save,1,0,1,,command=1 repeat-save=1
+negotiation,1,0,1,,summon=1
+passenger,1,0,1,,teleport=1
+possession,1,1,0,Magic Jar,
+reduction,1,0,1,,turn=1
+repair,1,1,0,Mending,
+rest,1,0,1,,healing=1
+sight-save,1,0,1,,command=1 repeat-save=1
+skill,1,0,1,,advantage=1
+skill-die,1,1,0,Guidance,
+skill-flat,1,0,1,,tracking=1
+skill-floor,1,0,1,,speech=1
+split,1,0,1,,auto-hit=1
+stabilize,1,1,0,Spare the Dying,
+stand,1,0,1,,cleanse=1 maximize=1
+surface,1,0,1,,move=1
+temp-refresh,1,0,1,,immunity=1
