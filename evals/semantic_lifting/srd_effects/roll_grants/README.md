@@ -37,3 +37,14 @@ grants and roll types require independent qualification.
 
 The price alone cannot establish consumption. Include the general material
 rule on page 105 in the proof and reject missing policy evidence.
+
+### Release replay
+
+    python -m mechanical_definitions.roll_export "$A" "$OM/Docs/Plans/RulesGraph" "$SIGHT" "$U/spells/index.json" "$OUT"
+
+Use an absent output directory. Compare the first 30 decision routes to
+the parent, then hash each audit route as canonical JSON and compare to
+the corresponding catalog program. Run with both seeds above. The two
+outputs must match byte for byte. The separate catalog preserves earlier
+permission pins. This reaches 32 factory routes. Review the worker limit
+before adding more. An exported route alone confers no actor permission.
