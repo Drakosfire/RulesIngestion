@@ -18,3 +18,31 @@ Hold Monster spans two pages. Retain both physical locators and verify
 them against the joined header, title and first sentence before using
 the header for duration. Membership only establishes a Wizard list entry.
 A live caster still needs an accepted occurrence and authorized slots.
+
+## Frozen transfer and catalog
+
+Keep the compiler at 7287963. Switch OM to 56a1e738 after the control.
+Use the same inputs above, with RECIPIENT_CONTROL pointing to control-17.
+
+    export RECIPIENT_CONTROL="$T/control-17"
+    PYTHONHASHSEED=17 python -m scripts.recipient_transfer "$A" "$T/final-17"
+    PYTHONHASHSEED=71 python -m scripts.recipient_transfer "$A" "$T/final-71"
+    cmp "$T/final-17" "$T/final-71"
+    mkdir "$T/patches"
+    cp "$F"/*.json "$T/patches/"
+    cp "$F/srd-recipient-transfer.json" "$T/patches/srd-recipient.json"
+    python -m mechanical_definitions.recipient_export "$A" "$T/patches" "$BB" "$U/spells/index.json" "$T/final-17" "$T/final"
+
+Receipts 51dd6549239c6eaf1e0859db and 2306720711a2b73c89cef896
+retain the 42 originals and the control hash. Hold Person adds one
+program with a Humanoid constraint. Both runs report two opaque retries
+and six rejections. The 339 roots split into 44 constructed, one partial
+and 294 held. The transfer changes only the graph and release data,
+including the digest trusted by the engine. The first graph patch
+duplicated a Wizard list edge. Program equality missed it. The release
+export caught it. Check both gates before promoting any future root.
+
+A successful retry releases only its recipient. Resolve modifiers from
+current state and keep the original DC. Concentration loss removes all
+remaining obligations. Never derive eligibility from the combat side.
+The GM supplies creature type and spatial facts where required.
