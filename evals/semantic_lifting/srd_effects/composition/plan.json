@@ -1,0 +1,27 @@
+{
+  "baseline": "h4-derived-ac-46",
+  "evidence_sha256": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+  "freeze": {
+    "archive": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "baseline": "0b21b3df52f305cdb6bfb7dcc80ac0f35814fa248a9b5c5b148e15d4d3e4a48e",
+    "inventory": "bb5263f4714e3d2d8f4c06a6539b85c1b1811aad81c00d52bcf60aac8023db45",
+    "cohort": "3406136372139b073430fa6ae19377cd0c3e8d248c62b7b6c4082e8d71ee6eba",
+    "protocol": "43ea6d93bd411aa9af4aad22f143bbf87aa0996eee6e6880ed78fea172fa811c",
+    "reaction": "5c19d82986382bfe9bfddafaedc5227bf41bd935f6965721f2d5b0966032e3d8"
+  },
+  "inherit": [
+    "portfolio"
+  ],
+  "changes": {
+    "composition": {
+      "to": "controls",
+      "why": "Qualify the combined offline compiler and evaluator before isolated transfer."
+    }
+  },
+  "mode": "ablation",
+  "question": "Can existing operations compose across five controls?",
+  "prior_work": "Precision L unchanged. AC 8d833ca3645f3155235662a1 preserves 46. Closure review identifies 41 leads, only four earlier paired edits.",
+  "decision": "Freeze after all control replays and register a separate graph-only comparison.",
+  "success": "Five full controls with opaque identity, negative checks, 339 identities and unchanged prior hashes.",
+  "repeat_reason": "Check determinism under two hash seeds and preserve corrections separately."
+}
