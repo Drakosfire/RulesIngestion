@@ -1,5 +1,7 @@
 # SRD 5.2.1 · mechanical coverage
 
+[Mechanical closure review](CLOSURE.md) · [All 292 held decisions](results/closure.csv)
+
 **After Shield of Faith and Barkskin** · [Current catalog](results/current.csv) ·
 [Mechanic reach](results/mechanics.csv) · [Paired experiment](../gold_only/README.md)
 
