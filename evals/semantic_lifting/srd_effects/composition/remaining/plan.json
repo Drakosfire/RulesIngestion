@@ -1,0 +1,39 @@
+{
+  "baseline": "h4-shared-six",
+  "evidence_sha256": "7b746a58b02ffed4e342f6518b41299cb3dda09fffb73d18e990a44a95099c95",
+  "freeze": {
+    "revision": "7b746a58b02ffed4e342f6518b41299cb3dda09fffb73d18e990a44a95099c95",
+    "baseline": "fdbf4d1d58351e51f8c1c88dedffa95a41273d02f017a87b61a8476ff7e92a16",
+    "protocol": "cc741c75b57554b8efd7af9532dc5766e50d3847a6928cee28c8b2e1802d29ae",
+    "runtime": "af23dc3eca468c8c219b6d8d63aaba4b2f769e92eac80d9207edc34455fee87e",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "implementation": "70d6fd96e55d90cd91dd90d6b4daff69655e68d152e82fe244404e522c7b40fb",
+    "archive": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "proof": "0718c348ba2527dd14e298bb525d34bf993e855dc5998f05d7309e2f19585224",
+    "protocol35": "85308af44410a1018d5a07ee30957fdd73fc4a4b105db87b2b957451631338b6",
+    "grant": "1b937245589feaf0ec21a48543e64a4a318f9565df2e0f992fddbccde55b59e1",
+    "roles": "1ad07ea828fc30bb0d830debb034f408ccf999bfbf93bc49657b1851f99df05c",
+    "driver": "ef40a81b6e6cb5727dddf9f854b16d249cc78b53717c49e9a8e864e017b8c299",
+    "additions": "1acbb4c326add2e97cb8ae0d5357e374bd5d30ab8f64b5070b350c9dd5705ea6",
+    "inventory": "146febe3c0e058b9abd0c2811658f59ceda742f6b36a14d87ad9d2a287fb2d40",
+    "citations": "664c32c05342ea156f21c9b94c5137d591bd987de332fef49f7d999bd2db8e25",
+    "review": "2db85a82ff7b114d1782722db6bcd75eaae33c5ae0d34cb2f79b3025b7a5d586"
+  },
+  "inherit": [
+    "execution"
+  ],
+  "changes": {
+    "comparison": {
+      "to": "three-arms",
+      "why": "Measure the earlier roles and the new source-backed diagnostic separately against shared Gold."
+    }
+  },
+  "mode": "ablation",
+  "question": "Which of 35 held identities qualify with a frozen compiler and what obligations remain?",
+  "prior_work": "Prior 0/36. The known Invisibility transfer d49e8641852e4d5ecd48d8e1 proved expiry, scaling and release after compiler changes. Precision L stays fixed.",
+  "decision": "No automatic promotion. Rank missing capabilities independently of first stops. A proposal requires review and full replay before scoring.",
+  "success": "All 339 roots, 35 candidates and 54 owners across three arms. Six controls, 63 replays, 21 omissions, preserved citations, opaque equivalence and deterministic output. Zero gains valid.",
+  "repeat_reason": "Two hash seeds with independent receipts. Preserve blocked runs and any diagnostic correction."
+}
