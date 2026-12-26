@@ -36,6 +36,31 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+**H4/H5 · Sight verified in standard Combat.** Of 339 SRD roots, 40
+construct (38 retained and two new), one is partial and 298 remain held.
+The live generated catalog contains 39 actions across 10 attacks, 19
+saves, six recovery, one temporary HP and three timed grants. Count
+admission separately from complete automation.
+
+[Paired replay](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/sense_grants)
+used one compiler. Both spells already linked to a sense. Darkvision
+worked first. Adding the willing recipient, range, consumed material and
+Truesight consequences to Gold unlocked True Seeing. The 65 negative
+checks and retained programs held. Both examples were known in advance.
+
+After [activation](https://github.com/Drakosfire/DungeonMindBuddy/actions/runs/51407758768),
+signed-in disposable casts survived reload with a slot receipt each.
+Darkvision (8 hours) changed light interpretation at 150 feet and stopped
+at 151. True Seeing (1 hour) required confirmation of 25+ GP material,
+reported all six consequences at 120 feet and stopped at 121. Undo removed
+each grant and restored the level 2 and 6 pools to 3/3 and 1/1.
+
+The GM supplies distance, willingness, reach and material use. The sight
+query explains automatic visual illusion saves. Roll interception,
+inventory reconciliation and cross-encounter time remain outside this
+proof. Durations were inspected without waiting for expiry.
+
+
 **Paid saves at revision 13.** Seven of 339 audit rows have only damage, save and scaling.
 Three already project. Two need payment. Use the existing factory and
 accepted single-class printed slots. Require a funded level, confirm range
@@ -47,7 +72,7 @@ Keep warlock pact resources and unverified class grants outside this release.
 
 [Iteration and release criteria](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#standing-h4h5-goal--deterministic-projection-of-all-srd-spells)
 · [339-spell audit](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/spell_coverage)
-· [Latest measured graph delta](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/reaction_eligibility)
+· [Latest measured graph delta](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/sense_grants)
 
 **H4/H5 frozen baseline after revision 33.** The registered replay
 `5169eaf3501b50865c03ce97` reproduced the revision 33 map byte for byte.
