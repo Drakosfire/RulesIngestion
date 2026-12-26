@@ -1,0 +1,28 @@
+{
+  "baseline": "h4-composition-51",
+  "evidence_sha256": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+  "freeze": {
+    "archive": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "baseline": "fdbf4d1d58351e51f8c1c88dedffa95a41273d02f017a87b61a8476ff7e92a16",
+    "reaction": "5c19d82986382bfe9bfddafaedc5227bf41bd935f6965721f2d5b0966032e3d8",
+    "overlay": "c409fe3a50868d21293759e8f93669dce8aa2e7e936ef316bebd6f27a18776d6",
+    "protocol": "cc741c75b57554b8efd7af9532dc5766e50d3847a6928cee28c8b2e1802d29ae",
+    "world": "21fee0492e4d7abdcf2f54e67ca73fb4c8c0a3c4170b486e2fc82799f907712e",
+    "runtime": "c9735f5dd41799eacb6500cd36ebfff1c33361e99b7851c7c504f426565bac16"
+  },
+  "inherit": [
+    "controls"
+  ],
+  "changes": {
+    "representation": {
+      "to": "shared",
+      "why": "Replace the native reader with an isolated reopened revision."
+    }
+  },
+  "mode": "ablation",
+  "question": "Can a single contract preserve both domain fixtures and H4 proof?",
+  "prior_work": "Control 070adc6bc40c8a9443d0f0b4 passed. 0/36 transferred. Occupancy serialized a literal. Precision L unchanged.",
+  "decision": "Require exact parity before evaluating clause composition.",
+  "success": "All native records and qualified edges retained, same five artifacts and 42 replays. Block incomplete input.",
+  "repeat_reason": "Two hash seeds and separately recorded corrections."
+}
