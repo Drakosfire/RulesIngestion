@@ -1,0 +1,327 @@
+{
+  "fields": {
+    "animal_friendship": {
+      "effect_partial": {
+        "base_targets": 1
+      }
+    },
+    "charm_person": {
+      "effect": {
+        "base_targets": 1,
+        "requires_visible": true
+      }
+    },
+    "divine_smite": {
+      "damage": {
+        "base_slot": 1,
+        "damage_type": "Radiant",
+        "extra_d8_per_slot": 1
+      }
+    },
+    "faerie_fire": {
+      "outline": {
+        "base_slot": 1,
+        "objects_automatic": true
+      }
+    },
+    "heroism": {
+      "effect": {
+        "base_targets": 1,
+        "extra_targets_per_slot": 1,
+        "requires_willing": true,
+        "temporary_hp_source": "caster_spellcasting_ability_modifier"
+      }
+    },
+    "protection_from_evil_and_good": {
+      "effect": {
+        "requires_willing": true,
+        "requires_touch": true,
+        "consumed_gp_minimum": 25
+      }
+    },
+    "searing_smite": {
+      "effect": {
+        "save": "Constitution",
+        "base_d6": 1,
+        "extra_d6_per_slot": 1
+      }
+    },
+    "shield": {
+      "effect": {
+        "recipient": "caster"
+      }
+    },
+    "blindness_deafness": {
+      "effect": {
+        "range_feet": 120,
+        "base_slot": 2
+      }
+    },
+    "blur": {
+      "effect": {
+        "recipient": "caster",
+        "ends": "spell_end"
+      }
+    },
+    "calm_emotions": {
+      "target": {
+        "base_slot": 2,
+        "choice_per_recipient": true
+      }
+    },
+    "prayer_of_healing": {
+      "effect": {
+        "range_feet": 30,
+        "continuous_range": true
+      }
+    },
+    "protection_from_poison": {
+      "effect": {
+        "conditions_ended": [
+          "Poisoned"
+        ],
+        "resistance": [
+          "Poison"
+        ],
+        "save_advantage": [
+          "avoid_poisoned",
+          "end_poisoned"
+        ]
+      }
+    },
+    "shining_smite": {
+      "effect": {
+        "base_slot": 2,
+        "base_radiant_d6": 2,
+        "extra_radiant_d6_per_slot": 1,
+        "bright_feet": 5,
+        "blocks_invisible_benefits": true,
+        "attack_modifier": "Advantage"
+      }
+    },
+    "warding_bond": {
+      "effect": {
+        "requires_willing": true,
+        "resistance": "all",
+        "forward_damage_taken": true
+      },
+      "end": {
+        "end_events": [
+          "caster_zero_hp",
+          "beyond_60_feet",
+          "recast_on_either"
+        ]
+      }
+    },
+    "beacon_of_hope": {
+      "effect": {
+        "recipients": "any_number"
+      }
+    },
+    "hypnotic_pattern": {
+      "effect": {
+        "visible_pattern_required": true,
+        "failed_condition": "Charmed",
+        "while_charmed": [
+          "Incapacitated",
+          "speed_zero"
+        ]
+      }
+    },
+    "protection_from_energy": {
+      "effect": {
+        "requires_touch": true,
+        "requires_willing": true,
+        "choose_one_resistance": [
+          "Acid",
+          "Cold",
+          "Fire",
+          "Lightning",
+          "Thunder"
+        ]
+      }
+    },
+    "vampiric_touch": {
+      "effect": {
+        "damage_type": "Necrotic",
+        "base_d6": 3,
+        "extra_d6_per_slot": 1
+      }
+    },
+    "charm_monster": {
+      "effect": {
+        "base_targets": 1,
+        "requires_visible": true
+      }
+    },
+    "fire_shield": {
+      "retaliation": {
+        "trigger": "melee_attack_roll_hit"
+      }
+    },
+    "freedom_of_movement": {
+      "effect": {
+        "base_targets": 1,
+        "requires_willing": true
+      }
+    },
+    "phantasmal_killer": {
+      "effect": {
+        "range_feet": 120,
+        "base_slot": 4,
+        "save": "Wisdom",
+        "base_d10": 4,
+        "extra_d10_per_slot": 1
+      }
+    },
+    "stoneskin": {
+      "effect": {
+        "requires_willing": true,
+        "requires_touch": true,
+        "resistance": [
+          "Bludgeoning",
+          "Piercing",
+          "Slashing"
+        ],
+        "consumed_gp_minimum": 100
+      }
+    },
+    "dispel_evil_and_good": {
+      "ward": {
+        "recipient": "caster"
+      }
+    },
+    "disintegrate": {
+      "creature": {
+        "range_feet": 60,
+        "base_slot": 6,
+        "base_d6": 10,
+        "extra_d6_per_slot": 3
+      }
+    },
+    "regenerate": {
+      "effect": {
+        "base_d8": 4,
+        "flat_healing": 15,
+        "turn_start_healing": 1,
+        "regrowth_minutes": 2
+      }
+    },
+    "holy_aura": {
+      "effect": {
+        "trigger": "melee_attack_roll_hit",
+        "material_gp_minimum": 1000
+      }
+    },
+    "power_word_stun": {
+      "effect": {
+        "range_feet": 60,
+        "requires_visible": true,
+        "condition": "Stunned"
+      }
+    },
+    "sunburst": {
+      "effect": {
+        "range_feet": 150,
+        "base_slot": 8,
+        "save": "Constitution",
+        "damage_type": "Radiant",
+        "radius_feet": 60,
+        "dispels_spell_darkness": true
+      }
+    },
+    "foresight": {
+      "effect": {
+        "requires_touch": true,
+        "requires_willing": true
+      }
+    },
+    "mass_heal": {
+      "effect": {
+        "requires_visibility": true,
+        "conditions_ended": [
+          "Blinded",
+          "Deafened",
+          "Poisoned"
+        ]
+      }
+    },
+    "power_word_heal": {
+      "effect": {
+        "range_feet": 60,
+        "requires_visibility": true,
+        "restore_to_maximum": true
+      }
+    },
+    "power_word_kill": {
+      "effect": {
+        "range_feet": 60,
+        "requires_visibility": true,
+        "base_d12": 12
+      }
+    },
+    "weird": {
+      "effect": {
+        "range_feet": 120,
+        "base_slot": 9,
+        "save": "Wisdom",
+        "damage_type": "Psychic",
+        "success_divisor": 2,
+        "radius_feet": 30,
+        "repeat_d10": 5,
+        "failed_condition": "Frightened"
+      }
+    }
+  },
+  "joins": {
+    "pdf:8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87:107:c1f522139161e590c23e8e0f1c1b17bad6dad450da0995b46ae8a97f4c1a1c8d": {
+      "owner": "spell_animal_friendship_effect_partial",
+      "unit": "ee92f43e6e45b0a94563d5d6c9e0d2449b2ebf9ed1bf11f7a6cf171ef97364b7",
+      "start": 0,
+      "stop": 26,
+      "title": null
+    },
+    "pdf:8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87:107:1ad03486cebc3bdbfbe23b0cdd9761e885f157afedf7ce8fa3ad455ca8321a5f": {
+      "owner": "spell_animal_friendship_damage_end",
+      "unit": "ee92f43e6e45b0a94563d5d6c9e0d2449b2ebf9ed1bf11f7a6cf171ef97364b7",
+      "start": 19,
+      "stop": 28,
+      "title": null
+    },
+    "pdf:8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87:108:c8dddbff160f588f87e2eca80ae4e229c757f701bf41f86b85cf55dcaa3b93c4": {
+      "owner": "spell_animal_friendship_damage_end",
+      "unit": "ee92f43e6e45b0a94563d5d6c9e0d2449b2ebf9ed1bf11f7a6cf171ef97364b7",
+      "start": 28,
+      "stop": 41,
+      "title": null
+    },
+    "pdf:8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87:161:4107275de3f81d02c684ceb2b22c3f877f6b72b4595eef43f17e6329c823b61d": {
+      "owner": "spell_shield_effect",
+      "unit": "b9c8bfa0c62a060f71faeb9e44ac530d6cdf5f637172550c447b947dea8f998c",
+      "start": 0,
+      "stop": 19,
+      "title": null
+    },
+    "pdf:8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87:162:44ffa2f7967005d9a3f1f187b538d68f0fa71904970bfeeab26b681e0bc152eb": {
+      "owner": "spell_shield_effect",
+      "unit": "b9c8bfa0c62a060f71faeb9e44ac530d6cdf5f637172550c447b947dea8f998c",
+      "start": 19,
+      "stop": 35,
+      "title": null
+    },
+    "pdf:8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87:114:5100dc76f0f60b95e0a88ca1075f762ad641a0e4a15654b29370a1e6667df854": {
+      "owner": "spell_charm_monster",
+      "unit": "7d8673a27a34f6939d536ee86a8794289078d3a927f27ee2e2c2ed94480f4f16",
+      "start": 0,
+      "stop": 22,
+      "title": "1ba1eaef36e42670ec37c8c53b71407b496f0f991bff243961690b458fcb64af"
+    },
+    "pdf:8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87:115:08968f4e2793aacd4898d30faa36a0b76f138193ffc98608f635bf8ba190f74d": {
+      "owner": "spell_charm_monster_effect",
+      "unit": "7d8673a27a34f6939d536ee86a8794289078d3a927f27ee2e2c2ed94480f4f16",
+      "start": 12,
+      "stop": 78,
+      "title": null
+    }
+  }
+}
