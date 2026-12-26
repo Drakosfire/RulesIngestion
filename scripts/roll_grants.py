@@ -31,6 +31,26 @@ def negatives(g, key, units):
             return
         raise AssertionError("invalid roll grant accepted")
 
+    material = "spell_component_material"
+    nodes = dict(g.nodes)
+    nodes[material] = dict(
+        nodes[material],
+        mechanics=dict(
+            nodes[material]["mechanics"], consumed_only_if_description_says=False
+        ),
+    )
+    reject(Slice(nodes, g.edges, g.evidence))
+    reject(
+        Slice(
+            g.nodes,
+            [
+                e
+                for e in g.edges
+                if not (e["subject"] == key and e["object"] == material)
+            ],
+            g.evidence,
+        )
+    )
     rules = g.links(key, "has_rule")
     for edge in g.edges:
         if edge["object"] in rules and edge.get("role") in (

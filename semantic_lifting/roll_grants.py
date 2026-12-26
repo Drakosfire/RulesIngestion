@@ -133,6 +133,12 @@ def lower(graph, key, units):
         t for t in texts if t.startswith(tuple(h.split(":")[0] + ":" for h in header))
     )
     require(parts in [sorted(header), [" ".join(header)]], "header")
+    component = "spell_component_material"
+    require(
+        component in r.links(key, "uses_concept")
+        and r.field(component, "mechanics.consumed_only_if_description_says") is True,
+        "material policy",
+    )
     material = root.get("material_requirement")
     components = root["components"]
     require(
@@ -161,7 +167,7 @@ def lower(graph, key, units):
     require(
         not modes and canonical([spec["price"], spec["turn_limit"]]) == b"[1,1]", "cost"
     )
-    for node in [key, owner, scale]:
+    for node in [key, owner, scale, component]:
         for ref in r.proof[node]:
             require(
                 ref in units
