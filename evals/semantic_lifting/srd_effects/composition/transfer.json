@@ -1,0 +1,38 @@
+{
+  "baseline": "h4-composition-51",
+  "evidence_sha256": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+  "freeze": {
+    "archive": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "baseline": "0b21b3df52f305cdb6bfb7dcc80ac0f35814fa248a9b5c5b148e15d4d3e4a48e",
+    "inventory": "bb5263f4714e3d2d8f4c06a6539b85c1b1811aad81c00d52bcf60aac8023db45",
+    "cohort": "3406136372139b073430fa6ae19377cd0c3e8d248c62b7b6c4082e8d71ee6eba",
+    "protocol": "43ea6d93bd411aa9af4aad22f143bbf87aa0996eee6e6880ed78fea172fa811c",
+    "reaction": "5c19d82986382bfe9bfddafaedc5227bf41bd935f6965721f2d5b0966032e3d8",
+    "controls": "c409fe3a50868d21293759e8f93669dce8aa2e7e936ef316bebd6f27a18776d6",
+    "contract": "c781b707691884fdd5cf4df9405ca291c40f181723c17ac31dd5fd721303b756",
+    "runner": "2f9d37fe56a6567a3f0afc1e5f7729753289b47094c73e9882b30d5a7e7f672b",
+    "program_set": "fdbf4d1d58351e51f8c1c88dedffa95a41273d02f017a87b61a8476ff7e92a16",
+    "binary": "c9735f5dd41799eacb6500cd36ebfff1c33361e99b7851c7c504f426565bac16",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "compiler": "9f1c0ed44d7472b3541010e44b3ddf772f4ecd931224d1401169e675c4c00331",
+    "rust": "6a6ea92f23a319bec62e1b79afa86ff172ac3a0d04454ee11beb475b6d19e632"
+  },
+  "inherit": [
+    "portfolio",
+    "composition"
+  ],
+  "changes": {
+    "relationships": {
+      "to": "candidates",
+      "why": "Test only owner relationships over the native transfer population."
+    }
+  },
+  "mode": "comparison",
+  "question": "How many of the 36 reserved spell identities transfer through relationships alone?",
+  "prior_work": "Precision L unchanged. Full prior replay c4324c66c2cded1a587e251d matches AC. Control runs 070adc6bc40c8a9443d0f0b4 and 39381ccf8eaf9195c5a35e4e qualify five and 34 negatives.",
+  "decision": "Use the preregistered bands only after full replay. Document first blockers and hold proposals pending verification.",
+  "success": "All 36 attempted with no regression across 339 roots, no changes to frozen code, no partial credit.",
+  "repeat_reason": "Independent hash seeds and corrections recorded separately."
+}
