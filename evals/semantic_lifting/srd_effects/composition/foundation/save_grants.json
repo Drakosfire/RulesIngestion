@@ -1,0 +1,31 @@
+{
+  "baseline": "h4-six-grants",
+  "evidence_sha256": "7b746a58b02ffed4e342f6518b41299cb3dda09fffb73d18e990a44a95099c95",
+  "freeze": {
+    "revision": "7b746a58b02ffed4e342f6518b41299cb3dda09fffb73d18e990a44a95099c95",
+    "baseline": "fdbf4d1d58351e51f8c1c88dedffa95a41273d02f017a87b61a8476ff7e92a16",
+    "protocol": "9c5f501483a98b45185c51f8eb59d2db8ea1e219dd1f8f2059436047f733821a",
+    "runtime": "f53bef4687e8da533bdad52e057dd56da1c8ac263538dda60144bbad0b438607",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "implementation": "c7e1e5957cdc09696d48af2676ddcb9709f86ca5f53b05c76312052df939c6fc",
+    "prior": "1b937245589feaf0ec21a48543e64a4a318f9565df2e0f992fddbccde55b59e1",
+    "sight": "b0e7f3be02a06c58b9d2752e21f9c277ab2f05119aeac2a9f865b6fae38d4504",
+    "delta": "0d762ab2103b02ab69abf212c0974860c2d4bc866b9e16d6e075e794dce2af11",
+    "reference": "0718c348ba2527dd14e298bb525d34bf993e855dc5998f05d7309e2f19585224"
+  },
+  "mode": "ablation",
+  "question": "Does joining save, sensory and growth providers yield a payable grant?",
+  "prior_work": "The frozen 35 recovered target counts alone. The Invisibility receipt established six controls.",
+  "decision": "Qualify only the tested offline combination. Keep live admission separate.",
+  "success": "Hold without bindings. Preserve all six artifacts and 63 checks per arm. Require typed choice, retry, lifetime, opaque and omission controls.",
+  "inherit": [],
+  "changes": {
+    "bindings": {
+      "to": "0d762ab2103b02ab69abf212c0974860c2d4bc866b9e16d6e075e794dce2af11",
+      "why": "Bind choices and restore two reviewed definitions together."
+    }
+  },
+  "repeat_reason": "Two hash seeds. Retain failed construction receipts."
+}

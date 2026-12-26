@@ -36,13 +36,18 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
-#### H4 · Save-triggered ongoing conditions · in progress
+#### H4 · Save-triggered ongoing conditions · offline proof complete
 
-[Goal and acceptance](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-save-grants.md)
+[Goal](https://github.com/Drakosfire/DungeonOverMind/blob/414e2e1e/Research/preflight/srd-save-grants.md)
+· [Findings and replay](https://github.com/Drakosfire/RulesIngestion/blob/main/evals/semantic_lifting/srd_effects/composition/foundation/save_grants.md)
 
-Use Blindness/Deafness to test a failed save granting a chosen condition.
-Separate the spell clock, individual retries and the shared definition.
-Freeze code for the graph comparison. H5 admission remains closed.
+Blindness/Deafness transferred with the compiler and evaluator frozen.
+One paid cast grants independent sensory conditions for up to ten rounds.
+The ruling permits a choice per target before dice. Each target retries
+at its own turn end. No concentration required. Six control artifacts
+and 63 checks survived both arms. Only one of the 35 was retested.
+H5 remains gated. Combat needs to persist the chosen definition, cast,
+recipient and original DC, and supply current facts at each boundary.
 
 #### H4 · Remaining 35 · offline review complete
 
@@ -53,9 +58,7 @@ Zero complete transfers across all three arms. Six controls kept identical
 programs and proofs. All 63 replay checks passed in each arm. The enriched
 graph increased valid target ceilings from one to six across 47 spell and slot combinations.
 All seven physical anchors matched. Eleven spells changed rejection category
-between the earlier roles and enrichment. The 35 remain held.
-
-Preserve unique providers across owners. Check the reusable ceiling separately from the action. Test save-to-effect binding against Blindness/Deafness and retain the Hold controls. H5 stays gated.
+between the earlier roles and enrichment. All 35 were held in that comparison.
 
 #### H4 · Shared semantic graph · four offline gates passed
 
