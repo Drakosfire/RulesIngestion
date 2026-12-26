@@ -36,6 +36,14 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+#### H4 · Save-triggered ongoing conditions · in progress
+
+[Goal and acceptance](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-save-grants.md)
+
+Use Blindness/Deafness to test a failed save granting a chosen condition.
+Separate the spell clock, individual retries and the shared definition.
+Freeze code for the graph comparison. H5 admission remains closed.
+
 #### H4 · Remaining 35 · offline review complete
 
 [Gate](https://github.com/Drakosfire/DungeonOverMind/blob/b2bec4d1/Research/preflight/srd-remaining.md)

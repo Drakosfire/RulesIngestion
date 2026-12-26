@@ -2,6 +2,8 @@
 
 import re
 
+from semantic_lifting import save_grant
+
 from semantic_lifting.action_factory import casting_terms
 from semantic_lifting.grant_clauses import clauses
 from semantic_lifting.damage import Damage, positive
@@ -251,6 +253,20 @@ def lower(g, key, units):
     require(distance == "Touch" or re.fullmatch("[1-9][0-9]* feet", distance), "range")
     spec["feet"] = None if distance == "Touch" else int(distance.split()[0])
     spec["components"] = root["components"]
+    if any("on_failure" in r.field(k, "semantics") for k in owners):
+        steps = [save_grant.lower(r, key, owners, spec)]
+    else:
+        steps = ordinary_steps(r, key, owners, spec, life)
+    spec["steps"] = steps
+    return dict(
+        program=spec,
+        proof=r.proof,
+        edges=sorted(r.edges),
+        sha256=digest(canonical(spec)),
+    )
+
+
+def ordinary_steps(r, key, owners, spec, life):
     terms = set()
     steps = []
     for owner in owners:
@@ -287,10 +303,4 @@ def lower(g, key, units):
         all(bool(life) == ("before" in s or s["op"] == "grant") for s in steps),
         "lifetime",
     )
-    spec["steps"] = steps
-    return dict(
-        program=spec,
-        proof=r.proof,
-        edges=sorted(r.edges),
-        sha256=digest(canonical(spec)),
-    )
+    return steps
