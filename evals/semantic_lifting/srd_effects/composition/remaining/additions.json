@@ -53,8 +53,7 @@
     },
     "blindness_deafness": {
       "effect": {
-        "range_feet": 120,
-        "base_slot": 2
+        "range_feet": 120
       }
     },
     "blur": {
@@ -168,7 +167,6 @@
     "phantasmal_killer": {
       "effect": {
         "range_feet": 120,
-        "base_slot": 4,
         "save": "Wisdom",
         "base_d10": 4,
         "extra_d10_per_slot": 1
