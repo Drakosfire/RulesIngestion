@@ -36,6 +36,14 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+#### H4 · Frozen transfer across the remaining 35
+
+[Goal and acceptance](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-remaining.md).
+Compare the shared graph, earlier roles and source-backed additions for all
+54 rule owners. Keep the compiler and RulesEngine frozen. Require six intact
+controls and complete replay before counting a transfer. Catalog every
+mechanical obligation independently of the first compiler rejection. H5 stays gated.
+
 #### H4 · Shared semantic graph · four offline gates passed
 
 [Goal](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-foundation.md)
