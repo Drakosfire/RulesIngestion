@@ -12,7 +12,7 @@ def read(name):
 def test_catalog():
     rows = read("current")
     assert Counter(r["status"] for r in rows) == dict(
-        constructed=44, partial=1, held=294
+        constructed=46, partial=1, held=292
     )
     assert len(set(r["spell"] for r in rows)) == 339
     assert sum(bool(r["paired_attack"]) for r in rows) == 4

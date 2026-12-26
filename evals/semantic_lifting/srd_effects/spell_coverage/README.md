@@ -1,6 +1,6 @@
 # SRD 5.2.1 · mechanical coverage
 
-**After Hold Monster and Hold Person** · [Current catalog](results/current.csv) ·
+**After Shield of Faith and Barkskin** · [Current catalog](results/current.csv) ·
 [Mechanic reach](results/mechanics.csv) · [Paired experiment](../gold_only/README.md)
 
 Read current.csv by stable spell ID. Pages, focus, judgment, codes and
@@ -27,21 +27,21 @@ interaction or detection. Do not sum rows or treat counts as unlocks.
   table omits those tags on promoted roots. Blindness/Deafness still
   needs a choice and condition consequences without concentration.
   Contagion adds counters. Damage-triggered saves need another trigger.
-* **AC** offers a smaller proof. Shield of Faith is the only isolated
-  additive candidate of four. Barkskin imposes a floor. Mage Armor
-  replaces a base formula and can end when equipment changes. Test
-  removal and recomputation before stacking them.
+* **AC** · Three held spells share addition. Shield needs a reaction
+  window, Warding Bond needs redirection and resistance, and Haste needs
+  action grants and cleanup. Mage Armor replaces a base formula and
+  can terminate on an equipment change. None follows from a floor.
 * **Zones** touch 32, including 13 with entry behavior. Every one has
   another label. Keep geometry outside the current scope. A supplied
   crossing event could later test entry independently of positioning.
 
-To refresh, follow the paired experiment and [recipient transfer](../recipient/README.md), create an empty output
+To refresh, follow the paired experiment and [derived AC](../derived_ac/README.md), create an empty output
 directory and run the command below. The scorer checks all four input
 hashes. For a future baseline review the changed IDs and evidence, revise
 the needs ledger and input pins, regenerate both companion tables and
 review the diff. Keep the original audit immutable.
 
-    python -m scripts.hold_catalog "$FIRST" "$G/paired-17" "$T/final-17" "$OUT"
+    python -m scripts.hold_catalog "$FIRST" "$G/paired-17" "$Q/ac-17" "$OUT"
 
 
 [Findings and next proof](FINDINGS.md) · [339-spell matrix](results/spells.csv) · [Marginal counts](results/sequence.csv)

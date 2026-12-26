@@ -24,7 +24,7 @@ def classify(source, control, probes, notes):
     if not (
         len(ids) == len(source) == 339
         and set(control["retained"]) <= ids == complete | extra | held | partial
-        and (len(complete), len(extra), len(partial), len(held)) == (42, 2, 1, 294)
+        and (len(complete), len(extra), len(partial), len(held)) == (44, 2, 1, 292)
         and len(notes) == len(dict(notes)) == 296
         and held <= set(dict(notes)) == set(probes)
     ):
@@ -82,7 +82,7 @@ def build(reference, diagnostic, transfer, dest):
             "47e924d12c6936edc9d7e73fe8b2496b588a32343506ff2bb1efb8d01ec8e67c",
             "781fd5ed5ea9489d95533fa563da6a68df6a11ee72e489f389d7526b31367f63",
             "a1e35844b6d6f1923ba51a008ce3f34cd9c9cde7bf0a583c16d08ddc7858e8e0",
-            "3044a18d89693702a0be059f2f2e526b1c9ef55c21244c809a174f12e578db98",
+            "0b21b3df52f305cdb6bfb7dcc80ac0f35814fa248a9b5c5b148e15d4d3e4a48e",
         ],
     ):
         if hashlib.sha256(file.read_bytes()).hexdigest() != expected:
