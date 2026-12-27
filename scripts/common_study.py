@@ -50,7 +50,7 @@ def main():
     paths = locations()
     sys.path.insert(0, str(Path(os.environ["OM"])))
     from Research.preflight import gate
-    from scripts.common_scan import qualify
+    from scripts.common_compile import qualify
 
     family = sys.argv[1]
     plan = DIRECTORY / (family + ".json")

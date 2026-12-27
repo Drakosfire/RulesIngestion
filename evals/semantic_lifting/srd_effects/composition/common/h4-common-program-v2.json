@@ -1,0 +1,29 @@
+{
+  "baseline": "srd-attack-links",
+  "evidence_sha256": "e78bede902d0cb4a22d17ba8cd12238d30d133d58a2d59b57a6d6eaebb645332",
+  "freeze": {
+    "revision": "2a53acc8fc726cbe9ae3b70019464b90581a302f7b1f27f4665d79d0984b921a",
+    "protocol": "f21802c64ff530a04de29ce220f67b411fca7f2fb7112f157159408e29442f38",
+    "archive": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "catalog": "5f5bc20ca26957e1872e0c787ced04612365207724661b9756a51d02d3c135af",
+    "prior": "e78bede902d0cb4a22d17ba8cd12238d30d133d58a2d59b57a6d6eaebb645332",
+    "reference": "1d3612fff16f43425626d4b801ce859c40b6f27dda6fee01507c7e44808000f0",
+    "attacks": "ad00013c80403ee82630f3ab7349195572196727ac7a7a9b49702335422450ea",
+    "folder": "bc35cb33b3504c365d7d6ffeacd450aa516cd8db711523cdab30b87db1e9bbbf",
+    "bundle": "4bb75bc03f86b660fe1c553f97d28fb8eb3ba84f7c892dfe124e10ac4aa83481",
+    "implementation": "656b8a630cf5de7a1e66a67b37f0b7d978a0fe442ca740480b2d2ff5366d1892"
+  },
+  "mode": "comparison",
+  "question": "Can the reviewed graph lower the full baseline to common typed action ports without changing identity or admitting partials?",
+  "prior_work": "Nine linked actions and one partial. Runtime supplies 46 overlapping routes. Historical composition retains additional controls.",
+  "decision": "Admit only an offline projection. No change to live Combat.",
+  "success": "Require the same 55 complete identities, one restricted component, all 339 visited and an equivalent opaque result for every executable.",
+  "inherit": [],
+  "changes": {
+    "projection": {
+      "to": "656b8a630cf5de7a1e66a67b37f0b7d978a0fe442ca740480b2d2ff5366d1892",
+      "why": "Unify independent attack, save and automatic entry terms with shared consumers and reject contradictory providers."
+    }
+  },
+  "repeat_reason": "Two hash seeds and preserved attempts. Register changed inputs separately."
+}

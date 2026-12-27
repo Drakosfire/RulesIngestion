@@ -215,7 +215,10 @@ def compile_terms(r, key, owners, spec):
     holds = []
     if "dispels_spell_darkness" in fields:
         require(fields.pop("dispels_spell_darkness") is True, "unverified dispel")
-        expected.add(("spell_darkness", "example_spell_darkness_dispelled"))
+        role = "example_spell_darkness_dispelled"
+        example = r.concept(owner, role)
+        require(r.field(example, "kind") == "Spell", "dispel reference")
+        expected.add((example, role))
         holds.append("dispel_spell_darkness")
     # A later revision qualifies the same claims for batch resolution.
     # Accept only the complete, corroborating set for each known contract.
@@ -230,7 +233,9 @@ def compile_terms(r, key, owners, spec):
             )
             expected.add(("initiative_order", "expires_by_turn"))
         elif subject["kind"] == "sphere":
-            require(dict(parts)["pool"]["divisor"] == 2, "success disagreement")
+            require(
+                dict(parts).get("pool", {}).get("divisor") == 2, "success disagreement"
+            )
             expected.update(
                 {
                     (ability.lower(), "save_ability"),
