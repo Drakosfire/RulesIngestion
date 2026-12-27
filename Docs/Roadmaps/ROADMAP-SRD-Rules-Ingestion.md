@@ -36,6 +36,14 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+#### H4 · Frozen transfer across 259 holds
+
+[Goal and controls](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-held259.md).
+Test native owners against the new assembler. Use Incendiary Cloud
+and Cloudkill to distinguish source movement and creature entry.
+Compare complete spells with diagnostic components, preserve prior
+behavior and update the same catalog. H5 stays separate.
+
 #### H4 · Generic area composition
 
 [Goal and controls](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-area-composition.md) ·
