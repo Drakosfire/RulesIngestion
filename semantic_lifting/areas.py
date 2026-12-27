@@ -399,19 +399,48 @@ def owners(r, key):
         )
         kind = roles.pop("occurrence", None)
         require(
-            kind in (None, "boundary", "continuous", "exposure"), "unknown occurrence"
+            kind in (None, "boundary", "continuous", "exposure", "movement"),
+            "unknown occurrence",
         )
         if roles == {"delivery": "sphere"}:
             require(kind == "exposure", "delivery")
         else:
             require(
                 roles == {"recipient": "area"}
-                or (kind == "boundary" and roles == {"audience": "recipient"}),
+                or (
+                    kind in ("boundary", "movement")
+                    and roles == {"audience": "recipient"}
+                ),
                 "area roles",
             )
         refs = r.links(o, "uses_concept")
         require(key in refs, "orphan")
         yield o, kind, roles, m, refs - ids - {key}
+
+
+def movement(r, owner, m):
+    require(
+        set(m) == {"event", "direction", "choice", "feet"}
+        and m["event"] == "caster_turn_start"
+        and m["direction"] == "away_from_caster"
+        and type(m["choice"]) is bool,
+        "movement instruction",
+    )
+    exposures.linked(r, owner, "range_policy", "spell_range_movable")
+    require(
+        canonical(r.mechanics("spell_range_movable"))
+        == canonical(
+            dict(description_can_override=True, later_range_restricted_by_default=False)
+        ),
+        "movable range",
+    )
+    return dict(
+        when=m["event"],
+        feet=number(m["feet"]),
+        direction=m["direction"],
+        choice=m["choice"],
+        range_at_placement_only=True,
+    )
 
 
 def assemble(r, key, level, feet):
@@ -420,10 +449,17 @@ def assemble(r, key, level, feet):
     effects = {}
     growth = {}
     deliveries = {}
+    motion = None
+    crossing = False
     # Existing save and travel ports each have at most one producer.
     save, search, travel_terms, escape = {}, {}, {}, {}
     save_refs = set()
     for o, kind, roles, m, refs in owners(r, key):
+        if kind == "movement":
+            require(motion is None, "duplicate motion")
+            motion = o
+            branch["motion"] = movement(r, o, m)
+            continue
         if "delivery" in roles:
             deliveries[o] = roles["delivery"]
         if "range_feet" in m:
@@ -490,6 +526,10 @@ def assemble(r, key, level, feet):
         "area shape or delivery",
     )
     require(deliveries.keys() <= r.links(boundary, "uses_concept"), "unlinked delivery")
+    if motion or r.links(boundary, "uses_concept", "motion_provider"):
+        require(
+            motion and r.concept(boundary, "motion_provider") == motion, "source motion"
+        )
     if save or escape:
         require(save and not save.keys() & escape.keys(), "orphan or duplicate escape")
         fields = save | escape
@@ -512,12 +552,29 @@ def assemble(r, key, level, feet):
         )
         source = r.concept(o, "growth_provider") if provider else o
         require(fixed or source in growth, "missing growth policy")
+        moving = m.pop("source_moves", None)
         step = exposures.exposure(r, o, m, growth.get(source), level, branch["passive"])
+        if "crossing" in step["when"]:
+            require(
+                motion
+                and moving is True
+                and r.concept(o, "crossing_source") == motion
+                and step.get("shared")
+                and step["once"],
+                "unbound crossing",
+            )
+            crossing = True
+        else:
+            require(
+                moving is None and not r.links(o, "uses_concept", "crossing_source"),
+                "unexpected movement",
+            )
         require("reach" not in step or branch["shape"]["kind"] == "wall", "side scope")
         identity = digest(canonical(step))
         steps = branch.setdefault("subscriptions", {})
         require(identity not in steps, "duplicate exposure")
         steps[identity] = step
+    require((motion is not None) == crossing, "missing crossing")
     for name in markers:
         term = MARKERS[name]
         require(
