@@ -111,3 +111,48 @@ The renderer verifies every report pair. Run from RulesIngestion.
 
     M=evals.semantic_lifting.srd_effects.composition.reconcile
     python -m "$M.catalog" "$Y/transfer17.gold" "$X/trial17" "$X/trial71" "$Y/transfer17" "$Y/transfer71" "$J/trial17" "$J/trial71" "$J/alias17" "$J/alias71" "$Q/control17" "$Q/control71" "$Q/transfer17" "$Q/transfer71" "$Q/transfer17.gold" "$U/trial17" "$U/trial71" "$U/motion17" "$U/motion71" "$I/control17" "$I/control71" "$I/transfer17" "$I/transfer71" "$I/transfer17.gold" "$R" | cmp - evals/semantic_lifting/srd_effects/catalog.csv
+
+## Granted action result
+
+**Two controls and three graph-only transfers.** At 1eccb567 the 339
+decisions are 89 complete, two partial, 248 held. Use compiler 73c66ca
+and RulesEngine d706302 with DungeonOverMind 1d7e6cda. Reuse the paired
+instructions with stages grant and grant-transfer after the two hit
+stages. Use the hit study at 25a74f1 and its original compiler and probe
+for the earlier pair. Keep each exact build in private storage.
+
+The existing repeat port required the caster, an attack and a Magic
+action. Preserve it for earlier programs. Independent activation costs
+now use the common source event cursor and action factory grant. The
+source owns the slot, DC, original choice and concentration. The bearer
+owns later action opportunities. The observed turn, reach, point, storm
+at creation, creatures in the shape, legal action availability, attack
+modifier and AC come from the host. No map simulation or live activation.
+
+* Dragon’s Breath issues a grant to a willing recipient without an
+  initial attack. Call Lightning pays once for an initial strike and
+  later actions. The cloud and strike have independent radius owners.
+* Spiritual Weapon has a sparse repeat flag. Its already cited owner
+  supplied creation, reach, dice and movement in the reviewed Gold
+  supplement. Hex and Hunter’s Mark use the previous hit subscription
+  together with scoped check modifiers and transfer after a drop.
+  Preserve the distinct later-turn rule for Hex.
+* A broad action and repeat screen over supported units and prior
+  obligations attempted 110 holds, including indirect dependencies.
+  The three transfers were anticipated by the vocabulary and oracles.
+  107 stayed held. Arcane Sword stopped at invalid quantity. The dice
+  helper caps a count at 100 and was incorrectly reused for a 250 GP
+  item. Retain this failed decision. Price and dice have different units.
+  Moonbeam still lacks complete area evidence for the shape-change rule.
+  Eyebite needs choice history, Heat Metal needs object contact, and
+  light-bearing actions need an emission owner as well as their actions.
+
+Across all nine linked programs the paired replay checked 41 successes,
+83 atomic refusals and 119 graph mutations in addition to the earlier
+313 cases and 278 mutations. All earlier program bytes and proofs
+matched. Eight input substitutions were rejected per arm. Zero model calls.
+
+| Stage | Seeds 17 and 71 | Seconds | Peak KiB | Report |
+|---|---|---|---|---|
+| Grant | 50f2d6198dab76c071873c88 / 7330d6e341ed4a2cff67471d | 8.05 / 7.86 | 515188 | 8174c80b |
+| Transfer | 04b6b733579b7df506759bb6 / bb556da4bf9501523d481913 | 8.82 / 8.73 | 519512 | f6a0b736 |

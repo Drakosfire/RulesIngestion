@@ -59,3 +59,33 @@ def test_action_grant_rejects_incomplete_owners():
             {},
             {},
         )
+
+
+def test_frozen_grant_transfer():
+    from pathlib import Path
+    import json
+    from evals.semantic_lifting.srd_effects.composition.linked import grant
+
+    def load(name):
+        return json.loads(Path(grant.__file__).with_name(name).read_bytes())
+
+    for k, v in load("grant-plan.json")["freeze"].items():
+        if not k.startswith("base"):
+            assert load("grant-transfer-plan.json")["freeze"][k] == v
+    receipt = load("grant-transfer-receipt.json")
+    assert set(receipt["new"]) == {
+        "spell_spiritual_weapon",
+        "spell_hex",
+        "spell_hunters_mark",
+    }
+    assert receipt["held"]["spell_arcane_sword"] == "invalid quantity"
+    assert len(receipt["held"]) == 107
+    assert {
+        "spell_" + key
+        for key in "eyebite sunbeam produce_flame moonbeam heat_metal flame_blade".split()
+    } <= receipt["held"].keys()
+    for key, cases in (grant.controls() | grant.candidates()).items():
+        if key in receipt["qualified"]:
+            proof = receipt["qualified"][key]
+            assert proof["accepted"] == sum("expect" in c for c in cases)
+            assert proof["relabeled"] == len(cases)

@@ -18,7 +18,7 @@ from semantic_lifting.srd_program import Slice
 from semantic_lifting import subscriptions
 from ..clouds import study as clouds
 from ..areas.behavior import request, read
-from . import graph, hit
+from . import graph, hit, grant
 
 gate = clouds.gate
 old = clouds.old
@@ -30,10 +30,11 @@ FAMILY = "h4-linked-v2-"
 METRICS = (
     "roots records protected opaque prior mutations settled refused attempted".split()
 )
-ORDER = ["hit", "hit-transfer"]
-MODULES = {"hit": hit}
+ORDER = ["hit", "hit-transfer", "grant", "grant-transfer"]
+MODULES = {"hit": hit, "grant": grant}
 PATTERNS = {
-    "hit": r"\b(?:hits?|hitting|on a miss|attack rolls?|attacks? with|weapon attacks?|melee attacks?|attacker)\b(?! [Pp]oints?)"
+    "grant": r"\b(?:action|bonus action|repeat(?:ed|able)?|reactivate|command|later turn|subsequent turn|each of your turns|reposition|transfer|retarget|on your turn|you can move|can use)\b",
+    "hit": r"\b(?:hits?|hitting|on a miss|attack rolls?|attacks? with|weapon attacks?|melee attacks?|attacker)\b(?! [Pp]oints?)",
 }
 
 
@@ -51,6 +52,15 @@ def cohort(g, u, phase, rows):
             for o in sorted({k} | g.links(k, "has_rule"))
             for t in sorted(g.links(o, "supported_by"))
         )
+        # Ignore the spell header itself when screening body action grants.
+        if phase == "grant":
+            text = " ".join(
+                t
+                for o in sorted({k} | g.links(k, "has_rule"))
+                for j in sorted(g.links(o, "supported_by"))
+                if (t := u.get(j, ""))
+                and not (t.startswith("Casting Time:") and len(t) < 160)
+            )
         if re.search(PATTERNS[phase], text + " " + r["prior_obligation"], re.I):
             found.add(k)
     return found
@@ -93,6 +103,10 @@ def pins(stage):
                 ]
             )
         )
+    x["grant_facts"] = gate.digest(HERE / "grant-facts.json")
+    x["grant_protocol"] = gate.digest(
+        Path(os.environ["OM"]) / "Research/preflight/srd-linked-grant.md"
+    )
     for f in sorted(HERE.glob("*.py")):
         x["linked_" + f.name] = gate.digest(f)
     if stage.endswith("-transfer"):
@@ -132,6 +146,9 @@ def regress(g, u, rows, ids, other, p):
 def behavior(p, k, row, ids, other, cases):
     spec = row["program"]
     qs = [request(k, c, spec["level"]) for c in cases]
+    for q, case in zip(qs, cases, strict=True):
+        if "modifier" in case:
+            q["grant"]["casting_modifier"] = case["modifier"]
     answers = batch(p, {k: spec}, cases=qs)
     a = ids[k]
     alt = batch(
@@ -209,7 +226,7 @@ def run(stage, out):
     if transfer:
         require(MODULES[phase].candidates().keys() <= targets, "missing candidate")
     for k in sorted(targets):
-        graph.bind(g, k, phase)
+        graph.bind(g, k, phase, gate.load(HERE / "grant-facts.json"))
     proposal = dict(domain=phase, owners=sorted(targets))
     raw = project_gold(
         g,
