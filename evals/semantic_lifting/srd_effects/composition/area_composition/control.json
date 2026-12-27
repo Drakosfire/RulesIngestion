@@ -1,0 +1,23 @@
+{
+  "spell_insect_plague_area": {
+    "sources": ["ed968164c571f518b8b508be85555ae4972f783140e828eafbb3ad15aedc531f"],
+    "role": "boundary",
+    "facts": {"shape":"sphere"},
+    "links": {"check_policy":"light_obscured_perception"}
+  },
+  "spell_insect_plague_damage": {
+    "sources": [
+      "b91cc9723dcebb945ca912afb52527d8db9f1906d9628ae4fa7dd36b85036170",
+      "cfb32c619284e871ef32062a953cdd027acdcd172f636fe6a8bacb7db9273a43"
+    ],
+    "role": "exposure",
+    "facts": {},
+    "links": {
+      "scaling":"spell_higher_slot_level",
+      "resolution":"saving_throw",
+      "amount":"damage_roll",
+      "success_policy":"save_damage_half",
+      "distribution":"save_damage_shared"
+    }
+  }
+}
