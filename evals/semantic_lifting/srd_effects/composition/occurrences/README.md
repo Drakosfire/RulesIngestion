@@ -117,7 +117,7 @@ concentration rolls across casts, calculate geometry or enable Buddy.
 
 ## Reproduce
 
-[Current catalog refresh](../area_composition/README.md#refresh-the-shared-catalog). The command below uses the historical renderer at a5b8074.
+[Current catalog refresh](../area_composition/transfer/README.md#refresh-the-shared-catalog). The command below uses the historical renderer at a5b8074.
 
 Use the [previous environment and evidence](../reconcile/README.md).
 Keep Z/transfer17 and its .gold and .compiled files, and the matched

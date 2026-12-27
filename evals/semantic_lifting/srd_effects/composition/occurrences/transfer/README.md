@@ -2,7 +2,7 @@
 
 [Single catalog](../../../catalog.csv) · [Protocol](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-held260.md) · [Wall baseline](../README.md) · [Earlier reconciliation](../../reconcile/README.md)
 
-[Current result and refresh](../../area_composition/README.md). This comparison describes the earlier state at 1154e21.
+[Current result and refresh](../../area_composition/transfer/README.md). This comparison describes the earlier state at 1154e21.
 
 **No new complete spell in the tested graphs.** Keep 77 complete,
 two partial and 260 held. No loss or promotion. Insect Plague shows why
@@ -127,7 +127,7 @@ licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Refresh the shared catalog
 
-Use the [current renderer instructions](../../area_composition/README.md#refresh-the-shared-catalog). The command below is historical at 1154e21.
+Use the [current renderer instructions](../../area_composition/transfer/README.md#refresh-the-shared-catalog). The command below is historical at 1154e21.
 
 Filter [the catalog](../../../catalog.csv) by kind spell and status held.
 Each row has a tested_assertion owner path and a without_assertion_stop

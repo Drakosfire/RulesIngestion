@@ -133,3 +133,23 @@ output directory. From RulesIngestion run
         PYTHONHASHSEED=$seed python -m "$G.motion" "$U/motion$seed"
     done
     cmp "$U/motion17" "$U/motion71"
+
+## Refresh the shared catalog
+
+Filter the [single catalog](../../../catalog.csv) to kind spell and status
+held. The baseline reader and stop stay intact. Compare these six fields
+in order. A blank means that treatment did not apply.
+
+* **area_inventory_stop** records the forced native area route on all 259.
+* **area_reconstruction_stop** records the detailed whole attempt on six.
+* **area_components** lists isolated shape decisions and continuous terms.
+* **motion_fields_stop** records the ordinary role follow-up on two clouds.
+* **crossing_stop** retains the crossing after removing movement instructions.
+* **stationary_replay** describes isolated requests after both omissions.
+  Their hashes never enter the complete program or trace columns.
+
+Keep X, Y, J and Q from [the previous refresh](../README.md) and the
+two paired U reports above. Run from the repository root.
+
+    M=evals.semantic_lifting.srd_effects.composition.reconcile
+    python -m "$M.catalog" "$Y/transfer17.gold" "$X/trial17" "$X/trial71" "$Y/transfer17" "$Y/transfer71" "$J/trial17" "$J/trial71" "$J/alias17" "$J/alias71" "$Q/control17" "$Q/control71" "$Q/transfer17" "$Q/transfer71" "$Q/transfer17.gold" "$U/trial17" "$U/trial71" "$U/motion17" "$U/motion71" | cmp - evals/semantic_lifting/srd_effects/catalog.csv

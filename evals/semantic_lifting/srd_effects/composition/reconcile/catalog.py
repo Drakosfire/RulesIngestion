@@ -19,6 +19,16 @@ HELD260 = "424feee30c628ff8ff85af3afd426f52fa3f9edb75b891f3e8834096da045a2b"
 ALIASES = "41b5659c32e33a7e7799db2e8d6558aeaae9d0ee61d3b06e94dba4484b707aa9"
 AREA_CONTROL = "fdef5b795fd646674f2a9b8766ed5e2359b3365b209567cfc441a7bb6ba60501"
 AREA_TRANSFER = "755d4ccc40813950ef785aa664c5ede812c9ed1fffb5ca105149864d57e93e49"
+HELD259 = "4f2ba82226d89b03279cd18aaebb2f7fd6d3b68eeec792f976b3b029dd12c7ef"
+MOTION = "0dcba7d88b51bbdca1888ad0a7b796d8ad9498e9f2cc6a8a1db124e8df9692d2"
+AREA_DIAGNOSTICS = [
+    "area_inventory_stop",
+    "area_reconstruction_stop",
+    "area_components",
+    "motion_fields_stop",
+    "crossing_stop",
+    "stationary_replay",
+]
 TRIAL_FIELDS = [
     "tested_assertion",
     "without_assertion_stop",
@@ -67,6 +77,7 @@ FIELDS = [
     "trace_sha256",
     "source_refs",
     *TRIAL_FIELDS,
+    *AREA_DIAGNOSTICS,
 ]
 
 
@@ -315,7 +326,57 @@ def trials(result, study, aliases):
             row["alias_stop"] = aliases[k]["after"][1]
 
 
-def render(graph, report, reviews, replay, study, aliases, areas):
+def area_trials(result, trial, motion):
+    """Record observed component limits without qualifying a partial action."""
+    held = {k for k, v in result.items() if v["status"] == "held"}
+    arms = trial["arms"]
+    inventory = arms["inventory"]["stops"]
+    detailed = arms["whole"]["stops"]
+    crossings = arms["crossing"]["stops"]
+    check(
+        len(held) == 259
+        and inventory.keys() == held
+        and len(detailed) == 6
+        and detailed.keys() == trial["components"].keys() < held
+        and len(crossings) == 2
+        and crossings.keys()
+        == motion["stops"].keys()
+        == trial["fragments"].keys()
+        < detailed.keys()
+        and not arms["stationary"]["stops"],
+        "area trial coverage",
+    )
+    for k, reason in inventory.items():
+        row = result[k]
+        row["area_inventory_stop"] = reason
+        if k in detailed:
+            observed = trial["components"][k]
+            shape = observed.get("shape")
+            row["area_reconstruction_stop"] = detailed[k]
+            row["area_components"] = joined(
+                [
+                    shape["kind"]
+                    if shape
+                    else "shape refused (" + observed["shape_stop"] + ")",
+                    *observed.get("continuous", {}),
+                ]
+            )
+        if k in crossings:
+            fragment = trial["fragments"][k]
+            check(
+                not row["program_sha256"]
+                and not row["trace_sha256"]
+                and fragment["accepted"] + fragment["refused"] == fragment["relabeled"],
+                "partial cast",
+            )
+            row.update(
+                motion_fields_stop=motion["stops"][k],
+                crossing_stop=crossings[k],
+                stationary_replay=f"diagnostic only, {fragment['accepted']} settled, {fragment['refused']} refused",
+            )
+
+
+def render(graph, report, reviews, replay, study, aliases, areas, trial, motion):
     now, old, closure, held = snapshots()
     original = read(TABLES / "spells.csv", "spell")
     nodes, extra, source = evidence(graph)
@@ -451,6 +512,7 @@ def render(graph, report, reviews, replay, study, aliases, areas):
             program_sha256=proof["program"],
             trace_sha256=proof["trace"],
         )
+    area_trials(result, trial, motion)
     result.update(extra)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
     out = io.StringIO()
@@ -485,6 +547,10 @@ def refresh(
     area_a,
     area_b,
     area_gold,
+    held_a,
+    held_b,
+    motion_a,
+    motion_b,
 ):
     report = verified(first, REPORT)
     check(report == verified(second, REPORT), "replay mismatch")
@@ -506,6 +572,8 @@ def refresh(
         paired(trial_a, trial_b, HELD260),
         paired(alias_a, alias_b, ALIASES),
         areas,
+        paired(held_a, held_b, HELD259),
+        paired(motion_a, motion_b, MOTION),
     )
 
 
