@@ -14,6 +14,7 @@ from semantic_lifting import (
     action_links,
     compose,
     contributions,
+    areas,
 )
 from semantic_lifting.lifecycle import compile_effect
 from semantic_lifting.reviewed import require, Review
@@ -77,6 +78,8 @@ def providers(graph, units):
         lower = action_links.lower if attack or delivery else compose.lower
         if not attack and not delivery and contributions.applicable(view, owners):
             lower = contributions.lower
+        if any("area_fields" in view.nodes[o].get("semantics", {}) for o in owners):
+            lower = areas.lower
         try:
             outcomes[k] = lower(view, k, units, components_only=True)
         except Review as exc:
