@@ -30,6 +30,11 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
+**[H4 · movement](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-movement.md)** Qualify Fly and Misty Step, then freeze both consumers and revisit
+all 212 holds. Keep movement grants, crossing observations, authorized
+destinations and return consequences distinct. Include removal outside
+the original 23 movement and relocation candidates.
+
 **[H4 · communication](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-communication.md)** Verified both controls. Seven transfers among 219 holds covered
 translation, a group link, long-distance delivery, a triggered signal
 and three bounded queries. Keep understanding independent of delivery.
