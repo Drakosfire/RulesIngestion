@@ -101,7 +101,7 @@ def project_gold(g, units, *, release, overlays):
         citation = predicate == "supported_by"
         value = (
             dict(kind="literal", value=obj)
-            if citation
+            if citation or predicate == "located_by"
             else dict(kind="entity_ref", entity_id=obj)
         )
         # A citation belongs to its owner. Do not infer independent edge support.

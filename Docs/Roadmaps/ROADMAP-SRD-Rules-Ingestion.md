@@ -36,6 +36,10 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+#### H4 · One executable representation · migration in progress
+
+[Goal and frozen baseline](../../evals/semantic_lifting/srd_effects/composition/common/README.md). Reopened 339 identities from one reviewed revision. Move all 55 constructed actions through independent capabilities, compare against frozen controls before retiring duplicate execution, preserve live contracts and keep the two partials explicit.
+
 #### H4 · Composable attack resolution · offline transfer verified
 
 [Replay and limitations](../../evals/semantic_lifting/srd_effects/composition/foundation/action_links.md)
