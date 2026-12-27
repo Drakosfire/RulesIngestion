@@ -1,0 +1,114 @@
+{
+  "attack_effect": {
+    "spell_chromatic_orb": "spell_chromatic_orb_effect",
+    "spell_sorcerous_burst": "spell_sorcerous_burst_effect",
+    "spell_starry_wisp": "spell_starry_wisp_effect"
+  },
+  "spell_procedure": {
+    "spell_sorcerous_burst_effect": "glossary_spell_attack",
+    "spell_starry_wisp_effect": "glossary_spell_attack"
+  },
+  "growth": [
+    "spell_mind_spike_upcast",
+    "spell_dissonant_whispers_upcast"
+  ],
+  "supplement": {
+    "spell_weird_effect": {
+      "shape_role": "spell_area_shape",
+      "audience": "recipient",
+      "success_ends": "recipient",
+      "rounding_role": "successful_save_damage_rounding_context",
+      "facts": {
+        "base_dice": 10,
+        "die_sides": 10,
+        "repeat_timing": "end_of_affected_creatures_turn"
+      }
+    },
+    "spell_hypnotic_pattern_effect": {
+      "delivery": "cube"
+    },
+    "spell_mind_spike_effect": {
+      "audience": "recipient"
+    },
+    "spell_blur_effect": {
+      "incoming": "disadvantage",
+      "lifetime": "spell_end"
+    },
+    "spell_see_invisibility_effect": {
+      "lifetime": "spell_end"
+    },
+    "spell_animal_friendship_effect_partial": {
+      "lifetime": "spell_end"
+    },
+    "spell_charm_person_effect": {
+      "lifetime": "spell_end"
+    },
+    "spell_charm_monster_effect": {
+      "lifetime": "spell_end"
+    }
+  },
+  "headers": {
+    "pdf:8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87:121:07351a6db44b6a62d32dbdc60deef89d2c94f58f8c2f4f989b11f97c6d96dbaa": {
+      "owner": "spell_dancing_lights",
+      "unit": "7058a6c08c593e0deb2dfe03a6374018812c8563fde1f2078ebf263cf65dd988",
+      "start": 0,
+      "stop": 20,
+      "title": null
+    },
+    "pdf:8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87:148:120b7d335eb8028a7a9e6020c8859648333367cfdc4157275c82d3d646725c24": {
+      "owner": "spell_message",
+      "unit": "08f294deee20a7c27561e34a93546019f64ec00a42e9bd7f84b656156728015e",
+      "start": 0,
+      "stop": 22,
+      "title": "afe31837c8e3b77e066d32ecffd7a72829d8994216b1b756bb78a03d0acfc29a"
+    },
+    "pdf:8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87:139:b85661ed7213ef6fc7a38729d00c4cc7de21e50af354810a926c4a6944b6139c": {
+      "owner": "spell_heat_metal",
+      "unit": "9c0c7db1c721e07eb1d3eab59eccbf661cfc5c4d545f13ee66f3da03fc474cfd",
+      "start": 0,
+      "stop": 23,
+      "title": null
+    },
+    "pdf:8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87:143:c89e9ba737cc1537ac2fb0d25401e3959a7ea80fb1ea725ad4313c1ac820243d": {
+      "owner": "spell_knock",
+      "unit": "9296da3048abf81f225ac7aa3fa4fe7918598b508c8036017898bf7e770714be",
+      "start": 0,
+      "stop": 17,
+      "title": "e22789c052e8066f6bc5fc5d004798b65bb6a4b3765ed7a9acfb3bc328ae04b4"
+    },
+    "pdf:8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87:150:cb8d1e6d77bad0fca763babb5b37fdb6f67174a4ec02f624769d30ef68b33918": {
+      "owner": "spell_moonbeam",
+      "unit": "555a629c9e0855969521e858dc5ecddb6085b6a0703df9a71dae70bfd86b1eb8",
+      "start": 0,
+      "stop": 24,
+      "title": "f7a6ee122c34d699951d5fa722a2ff0e93f1b2faf742069d74e354249a648ec1"
+    },
+    "pdf:8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87:173:7671e67bdfd90b4c07b5b5135f6804717c3369ddd9942d6878b94930be6b6f15": {
+      "owner": "spell_water_walk",
+      "unit": "62f6c903f87c80bd9c86a57b2e75aa455c434446dafd4f59d7e2ca1d843adc44",
+      "start": 0,
+      "stop": 17,
+      "title": "86556c7e1cbf654a66be34c1635e969dcb05a9173a0ec317ee0f1e92a9aa4b8c"
+    },
+    "pdf:8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87:152:446c4f73ab86a69a8fb98138bda866ced0e9a1be1aae1373f1880aea1ee0216b": {
+      "owner": "spell_planar_binding",
+      "unit": "3fea5ee8df70d427062691c63020c2bbb7a91b2a6ec2eab5aaee61eda14a524a",
+      "start": 0,
+      "stop": 33,
+      "title": "43f42fa3d8413c646118ff7460876316e1e505db17c7828e437bcbf74cf6746a"
+    },
+    "pdf:8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87:122:dda1e52d47f7aa1e30cf20088d8ee2c865681470dd3d29126aef6429a304f9aa": {
+      "owner": "spell_demiplane",
+      "unit": "442a17d2b8d616a58854a8aa23b621727d76c8c6825f3fb4095ba5b5c4edad37",
+      "start": 0,
+      "stop": 11,
+      "title": null
+    }
+  },
+  "header_fields": {
+    "spell_water_walk": {
+      "duration": "1 hour",
+      "components": "V, S, M (a piece of cork)"
+    }
+  }
+}

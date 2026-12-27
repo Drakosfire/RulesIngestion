@@ -36,6 +36,13 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+#### H4 · Frozen transfer across 282 held spells
+
+[Protocol](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-held.md).
+Reopen a successor Gold revision, measure all 339 identities and preserve
+every prior obligation. Keep changes in the evaluation tree. Require
+independent behavior checks for each new complete program.
+
 #### H4 · One executable representation · verified offline
 
 [Full catalog](../../evals/semantic_lifting/srd_effects/spell_coverage/results/common.csv)
