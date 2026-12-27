@@ -40,7 +40,7 @@ class Catalog(unittest.TestCase):
         )
         self.assertEqual(
             Counter(v["status"] for v in self.spells.values()),
-            dict(constructed=84, partial=2, held=253),
+            dict(constructed=89, partial=2, held=248),
         )
         self.assertEqual(
             {k for k, v in self.spells.items() if v["status"] == "partial"},
@@ -129,7 +129,7 @@ class Catalog(unittest.TestCase):
                 self.assertEqual(v["prior_obligation"], current[k]["remaining"])
                 for f in ("entry_stop", "full_stop", "clock_after", "capacity_after"):
                     self.assertEqual(v[f], prior[k][f])
-        self.assertEqual(sum(bool(v["casting_modes"]) for v in self.held.values()), 246)
+        self.assertEqual(sum(bool(v["casting_modes"]) for v in self.held.values()), 241)
 
     def test_comparison_scope(self):
         detail = {k for k, v in self.spells.items() if v["area_detail"]}

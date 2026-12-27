@@ -26,6 +26,8 @@ CLOUD_TRANSFER = "1ef54432779296e150dece5c9d4dab62edb3cb5f8a1d1491c4ee610f20e16f
 LINKED = {
     "hit": "ef4b2d152342fc085c8922b144219ae3f027428220668d11ac09aa6907c5980a",
     "hit-transfer": "1f4a2868515ce40131b60b639229220b1133dd4205d49b300272c2bce1a884da",
+    "grant": "8174c80b5dc6b145a1030fede5cf6b91b15be82ff05315391b2e0f2396086027",
+    "grant-transfer": "f6a0b736a8fc8d57aba9e117c7cebc5c65028dde2e8ad901443cf08ffceb59e6",
 }
 AREA_DIAGNOSTICS = [
     "area_inventory_stop",
