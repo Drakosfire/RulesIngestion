@@ -8,6 +8,7 @@ from semantic_lifting.action_factory import casting_terms
 from semantic_lifting.grant_clauses import clauses
 from semantic_lifting.damage import Damage, positive
 from semantic_lifting.elapsed_speed import duration
+from semantic_lifting.activation import project
 from semantic_lifting.reaction import project_window
 from semantic_lifting.reviewed import require, canonical, digest
 from semantic_lifting.srd_program import one
@@ -260,11 +261,14 @@ def lower(g, key, units, *, components_only=False):
     )
     if root["casting_time"] == "Action":
         spec["window"] = None
-    else:
+    elif "reaction_event" in root:
         window = project_window(g, key, units)
         r.proof.update(window["proof"])
         spec["window"] = window["event"]
         spec.update(timing=window["timing"], refresh=window["refresh"])
+    else:
+        project(r, key, units)
+        require(False, "unbound effect after casting terms")
     distance = root["range"]
     linked = any("delivery" in r.field(k, "semantics") for k in owners)
     if distance == "Self" and linked:
