@@ -72,14 +72,46 @@ class Catalog(unittest.TestCase):
             self.assertEqual(v["program_sha256"], proof["proofs"][k]["program"])
             self.assertEqual(v["trace_sha256"], proof["proofs"][k]["trace"])
             self.assertTrue(v["source_refs"] and v["roles"])
-        extras = [v for v in extras if v["id"] not in offers]
+        equipment = {v["name"]: v for v in extras if v["kind"] == "weapon"}
+        folder = c.HERE.parent / "equipment"
+        first = json.loads(
+            c.verified(folder / "control-receipt.json", c.EQUIPMENT_CONTROL)
+        )
+        final = json.loads(
+            c.verified(folder / "transfer-receipt.json", c.EQUIPMENT_TRANSFER)
+        )
+        self.assertEqual(len(equipment), 38)
+        self.assertEqual(len(first["trials"]), 6)
+        self.assertEqual(equipment.keys(), final["trials"].keys())
+        self.assertTrue(first["trials"].items() <= final["trials"].items())
+        plans = [
+            json.loads((folder / (stage + "-plan.json")).read_text())
+            for stage in ("control", "transfer")
+        ]
+        self.assertEqual(plans[0]["freeze"], plans[1]["freeze"])
+        self.assertEqual(plans[1]["evidence_sha256"], c.EQUIPMENT_CONTROL)
+        self.assertEqual(list(plans[1]["changes"]), ["graph"])
+        for name, row in equipment.items():
+            trial = final["trials"][name]
+            self.assertEqual(row["trace_sha256"], trial["trace"])
+            self.assertEqual(row["program_sha256"], trial["program"])
+            self.assertEqual(
+                row["status"] == "constructed", trial["selected"] == "verified"
+            )
+            self.assertEqual(
+                bool(row["remaining"]), trial["mastery"] in ("Graze", "Topple")
+            )
+        self.assertEqual(self.items["action_attack"]["status"], "partial")
+        extras = [
+            v for v in extras if v["id"] not in offers and v["reader"] != "equipment"
+        ]
         self.assertTrue(
             all(v["status"] == "unassessed" and not v["program_sha256"] for v in extras)
         )
         self.assertEqual(
             Counter(v["kind"] for v in extras),
             {
-                "action": 12,
+                "action": 11,
                 "ability": 6,
                 "action option": 101,
                 "ability evidence": 475,

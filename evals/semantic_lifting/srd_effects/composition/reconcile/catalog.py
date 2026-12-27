@@ -454,6 +454,86 @@ def offered(directory):
     return result
 
 
+EQUIPMENT_CONTROL = "208b3a23d6316764ec8a0707e1bbdacac9c7efa82e399fca859b8bd8b8099aa8"
+EQUIPMENT_TRANSFER = "e879e26ab062faedce32c1853e0024906669430837866c4e6d35fc06d531919c"
+
+
+def equipped(directory):
+    control = paired(
+        directory / "control17", directory / "control71", EQUIPMENT_CONTROL
+    )
+    final = paired(
+        directory / "transfer17", directory / "transfer71", EQUIPMENT_TRANSFER
+    )
+    check(
+        control["prior"] == final["prior"] == OFFER_TRANSFER
+        and len(control["trials"]) == 6
+        and control["trials"].items() <= final["trials"].items()
+        and len(final["trials"]) == 38,
+        "weapon drift",
+    )
+    graph = json.loads(verified(directory / "transfer17.gold", final["graph"]))["graph"]
+    verified(directory / "transfer71.gold", final["graph"])
+    nodes, _, source = evidence(graph)
+    results = {}
+    for k, node in nodes.items():
+        if (
+            not {
+                "properties",
+                "category",
+                "damage",
+                "mastery",
+                "cost",
+                "weight",
+                "name",
+            }
+            <= node.keys()
+        ):
+            continue
+        name = node["name"]
+        trial = final["trials"][name]
+        check(node["mastery"] == trial["mastery"], "wrong mastery")
+        held = trial["selected"] == "held"
+        results[k] = dict(
+            id=k,
+            name=name,
+            kind="weapon",
+            status="partial" if held else "constructed",
+            reader="equipment",
+            owner="action_attack",
+            roles=joined([node["category"], node["mastery"]]),
+            basis="base hit and availability refusal / "
+            + ("control" if name in control["trials"] else "frozen transfer")
+            + " / "
+            + node["mastery"]
+            + " / "
+            + trial["selected"],
+            related_capability="actor equipment",
+            remaining=(
+                {
+                    "Graze": "miss damage from the attack ability",
+                    "Topple": "Constitution save on hit and Prone on failure",
+                }[node["mastery"]]
+                if held
+                else ""
+            ),
+            gap_family="selected mastery" if held else "",
+            program_sha256=trial["program"],
+            trace_sha256=trial["trace"],
+            **source(k),
+        )
+    check(len(results) == 38, "equipment population")
+    attack = dict(
+        reader="equipment",
+        status="partial",
+        basis="ordinary weapon and damaging unarmed strikes",
+        remaining="Unarmed grapple and shove choices, equipment changes and unsupported masteries",
+        program_sha256=final["programs"]["action_attack"],
+        trace_sha256=final["trace"],
+    )
+    return attack, results
+
+
 def render(
     graph,
     report,
@@ -468,6 +548,7 @@ def render(
     linked,
     observed,
     offers,
+    equipment,
 ):
     now, old, closure, held = snapshots()
     original = read(TABLES / "spells.csv", "spell")
@@ -695,6 +776,10 @@ def render(
     result.update(extra)
     check(not result.keys() & offers.keys(), "competing identity")
     result.update(offers)
+    attack, weapons = equipment
+    check(not result.keys() & weapons.keys(), "duplicate equipment")
+    result["action_attack"].update(attack)
+    result.update(weapons)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
     out = io.StringIO()
     w = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
@@ -827,6 +912,7 @@ def refresh(
         linked,
         observed_modes(root(final), final, linked[final]["qualified"]),
         offered(directory.parent / "direction"),
+        equipped(directory.parent / "equipment"),
     )
 
 
