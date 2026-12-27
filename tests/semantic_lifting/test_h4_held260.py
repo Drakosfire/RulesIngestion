@@ -69,8 +69,8 @@ class Transfer(unittest.TestCase):
 
     def test_damage_basis_cannot_scale_the_sphere(self):
         facts = dict(shape="sphere", radius_feet=20, base_slot=5, extra_dice_per_slot=1)
-        with self.assertRaisesRegex(Review, "extent"):
-            areas.geometry(facts.copy(), 5)
+        with self.subTest("damage basis does not imply radius growth"):
+            self.assertEqual(areas.geometry(facts.copy(), 5)["radius"], 20)
         facts["base_slot_level"] = facts.pop("base_slot")
         self.assertEqual(
             areas.geometry(facts, 5), dict(kind="sphere", radius=20, visible=False)
