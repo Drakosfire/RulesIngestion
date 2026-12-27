@@ -16,6 +16,8 @@ def collect(r, key):
         require(key in r.links(o, "uses_concept"), "unbound owner")
         domains.add(spec.get("domain"))
         for k, v in m.items():
+            if k == "radius_feet" and spec.get("radius_role"):
+                k = spec["radius_role"] + "_" + k
             require(k not in fields, "competing " + k)
             fields[k] = v
             owners[k] = o
@@ -216,8 +218,13 @@ def lower(g, key, units, *, components_only=False):
     life = compose.lifetime(r, key, root, units)
     if life:
         spec.update(duration=life, concentration=life["concentration"])
-    require(domain == "hit", "unsupported event domain")
-    terms = hits(r, spec, root, m, owners)
+    if domain == "grant":
+        from semantic_lifting.granted import project
+
+        terms = project(r, spec, root, m, owners)
+    else:
+        require(domain == "hit", "unsupported event domain")
+        terms = hits(r, spec, root, m, owners)
     require(not m, "unbound " + ",".join(sorted(m)))
     spec["steps"] = [dict(op="linked_action", ports=dict(subscriptions=terms))]
     return dict(
