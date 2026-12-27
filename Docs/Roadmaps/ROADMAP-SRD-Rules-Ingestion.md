@@ -36,6 +36,14 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+#### H4 · Bind independently owned consequences
+
+[Goal and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-occurrences.md) ·
+[Source bindings](../../evals/semantic_lifting/srd_effects/composition/occurrences/README.md).
+Keep the occurrence, scope, distribution and frequency with their owners.
+Prove Wall of Thorns through the common program, freeze, compare Wall of
+Fire and Weird, then refresh the [single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv).
+
 #### H4 · Reconciled against frozen capabilities
 
 **[Single catalog for spells, actions and abilities](../../evals/semantic_lifting/srd_effects/catalog.csv)** ·
