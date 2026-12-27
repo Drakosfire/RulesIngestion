@@ -30,11 +30,14 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
-**[H4 · direction](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-direction.md)** Qualify two same-name actions with different sources.
-Bind nonspell costs, replace an attack, offer a recipient Reaction,
-then compose a weapon and scoped hit contributions. Freeze for
-a second source that uses a Bonus Action and grants Advantage.
-Require unchanged spell decisions and traces. Offline only.
+**[H4 · direction](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-direction.md)** Commander’s Strike passed for two separate owners.
+A fighter replaces an attack and spends a die. The statblock transfers
+through Gold alone with a Bonus Action and Advantage. The recipient
+owns the optional Reaction and strike. Keep the interrupted turn for
+once-per-turn contributions. All 339 spell decisions are unchanged.
+The two nonspell roots settled 28 cases and refused 47. Host facts
+and supported weapon profiles remain required. H5 stays separate.
+[Results and replay](../../evals/semantic_lifting/srd_effects/composition/direction/README.md)
 
 **[H4 · enclosures](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-enclosures.md)** Magic Circle and Private Sanctum qualified. Forcecage
 transferred among 175 other holds. Under the same freeze two Gold

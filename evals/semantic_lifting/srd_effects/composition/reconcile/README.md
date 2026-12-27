@@ -42,7 +42,11 @@ consumer, its entry conditions and the remaining clause on each row.
   review. **pdf_pages** follows available physical source metadata.
   **source_refs** contains Gold evidence locators. Some are page anchors.
   **owner** on a held spell is its earlier tested owner.
-* There are also 12 listed actions, six ability scores, 101 explicitly
+* [Immediate attack grants](../direction/README.md) add two qualified
+  nonspell rows with separate owners and the same label. Filter reader
+  `offers` for these proofs. Keep them outside spell coverage. The
+  refresh needs the paired direction files beside context.
+* The original inventory has 12 listed actions, six ability scores, 101 explicitly
   linked action options and 1,292 feature, trait or action evidence records.
   The latter include class level and invocation rules, species and creature
   references and mechanics with action fields. See [the selection rules](catalog.py).
