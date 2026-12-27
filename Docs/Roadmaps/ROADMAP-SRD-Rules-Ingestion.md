@@ -30,6 +30,12 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
+**[H4 · direction](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-direction.md)** Qualify two same-name actions with different sources.
+Bind nonspell costs, replace an attack, offer a recipient Reaction,
+then compose a weapon and scoped hit contributions. Freeze for
+a second source that uses a Bonus Action and grants Advantage.
+Require unchanged spell decisions and traces. Offline only.
+
 **[H4 · enclosures](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-enclosures.md)** Magic Circle and Private Sanctum qualified. Forcecage
 transferred among 175 other holds. Under the same freeze two Gold
 corrections recovered Calm Emotions and Mage Armor among 174. Across
