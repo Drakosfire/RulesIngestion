@@ -1,0 +1,6 @@
+{
+  "root": "spell_cloudkill",
+  "boundary": "spell_cloudkill_area",
+  "movement_link": "fog_movement",
+  "damage_link": "area_save_triggers_once_per_turn"
+}
