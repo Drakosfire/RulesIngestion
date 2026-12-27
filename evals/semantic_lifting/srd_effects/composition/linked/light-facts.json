@@ -1,0 +1,6 @@
+{
+  "spell_light_effect":{"exclude_other_carrier":true,"color_choice":true},
+  "spell_continual_flame_light":{"consume_gp":50,"until_dispelled":true},
+  "spell_shining_smite_effect":{"damage_type":"Radiant"},
+  "spell_produce_flame_light":{"bright_feet":20,"additional_dim_feet":20,"caster_recast_ends":true,"requires_hand":true}
+}

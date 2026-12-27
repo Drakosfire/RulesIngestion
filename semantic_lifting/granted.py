@@ -205,7 +205,15 @@ def project(r, p, root, m, o):
     )
     p["feet"] = None if distance == "Touch" else int(distance.split()[0])
     if "GP" in root["components"]:
-        gp = positive(take(m, "component_gp"))
+        # Historical claims without a priced-material relationship stay held.
+        owner = o.get("component_gp")
+        require(owner, "missing component_gp")
+        require(
+            owner and r.links(owner, "uses_concept", "price_policy"), "invalid quantity"
+        )
+        from semantic_lifting.illumination import price
+
+        gp = price(r, owner, take(m, "component_gp"))
         require(
             f"{gp}+ GP" in root["components"]
             and "consume" not in root["components"]

@@ -18,6 +18,8 @@ def collect(r, key):
         for k, v in m.items():
             if k == "radius_feet" and spec.get("radius_role"):
                 k = spec["radius_role"] + "_" + k
+            if k in {"shape", "radius_feet"} and spec.get("geometry_owner"):
+                k = spec["geometry_owner"] + "_" + k
             require(k not in fields, "competing " + k)
             fields[k] = v
             owners[k] = o
@@ -215,10 +217,23 @@ def lower(g, key, units, *, components_only=False):
     domain, m, owners = collect(r, key)
     spec, _ = casting_terms(r, key)
     spec.update(activation=activation.project(r, key, units), recipient="selected")
-    life = compose.lifetime(r, key, root, units)
+    if domain in ("light", "combined") and root["duration"] == "Until dispelled":
+        require(
+            take(m, "until_dispelled") is True
+            and "Duration: Until dispelled"
+            in " ".join(units.get(j, "") for j in r.proof[key]),
+            "permanent duration",
+        )
+        life = dict(until_dispelled=True, concentration=False)
+    else:
+        life = compose.lifetime(r, key, root, units)
     if life:
         spec.update(duration=life, concentration=life["concentration"])
-    if domain == "grant":
+    if domain in ("light", "combined"):
+        from semantic_lifting.illumination import project
+
+        terms = project(r, spec, root, m, owners)
+    elif domain == "grant":
         from semantic_lifting.granted import project
 
         terms = project(r, spec, root, m, owners)
