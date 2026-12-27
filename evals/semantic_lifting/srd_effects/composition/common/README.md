@@ -123,3 +123,43 @@ save adapter and the old conditional dispatcher. The action factory,
 resource and actor solvers, lifecycle kernel and H5 worker are required
 consumers. Restoring an old interpreter to replay an obsolete envelope
 would make new work depend on two execution contracts again.
+
+## Current entry and reproduction
+
+Start with semantic_lifting.common_program.compile_all on the reopened
+graph and verified units. It takes no action names or release inventory.
+The adjudicated probe reads the ports directly. For the snapshot solvers,
+send the entire complete program set with bind=true. Rust identifies
+the 46 applicable argument sets before the harness reads the H5 list.
+Only the comparison adapter knows about the previous release envelopes.
+Existing admission still enforces the original signatures.
+
+For the final registered check, use the current revision of this file,
+RulesEngine 6d0f99b4 and the local frozen inputs above. Use the exact
+controls builds of composition-probe, attacks and effect-replay from
+one directory. RE and OM point to the engine and research checkouts.
+Set COMPOSE_BIN to composition-probe. Preserve fixture paths under S.
+Review the hashes in h4-common-rebuild.json before running. A different
+toolchain or source tree requires its own registration.
+
+    python -m scripts.common_study h4-common-rebuild
+    for seed in 17 71; do
+        PYTHONHASHSEED=$seed python -m scripts.common_study h4-common-rebuild "$U/rebuild-$seed"
+    done
+    cmp "$U/rebuild-17" "$U/rebuild-71"
+    cmp "$U/rebuild-17.compiled" "$U/rebuild-71.compiled"
+
+The final harness reconstructs Gold from the archive, verifies the reopened
+revision, then recompiles and executes the fresh result. Both runs produced
+`053087433f00a023bdf75b09a9155e7dcaca6226d1deaae46f8b79f3256a5eb2`.
+All program and proof rows matched the previous freeze. The diagnostics
+file changed because each qualified owner is now read once. It stopped
+reporting failures for irrelevant alternative readers. The entire parity
+section still matches the pre-deletion digest.
+
+The former save, linked and attack transfer drivers are available at
+ee9f6f65. Their 18 choice, 21 linked and 17 attack omission or conflict
+checks now run here, plus two isolated consumer removals. The older
+35-candidate comparison and its dependencies remain as pinned evidence.
+Only use their historical sources and old reference binary to reproduce
+them. They cannot admit new actions.

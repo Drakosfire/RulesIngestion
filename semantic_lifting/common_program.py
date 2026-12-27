@@ -247,17 +247,17 @@ def research_terms(row):
 
 
 def compile_all(graph, units):
-    live, linked, composed, holds = providers(graph, units)
+    live, outcomes, holds = providers(graph, units)
     rows = {}
-    for key in sorted(live.keys() | linked.keys() | composed.keys()):
+    for key in sorted(live.keys() | outcomes.keys()):
         root = graph.nodes[key]
         p = {}
         proof = []
         if key in live:
             p = runtime_terms(live[key])
             proof.append(live[key])
-        if key in linked or key in composed:
-            row = linked[key] if key in linked else composed[key]
+        if key in outcomes:
+            row = outcomes[key]
             p = combine(p, research_terms(row))
             proof.append(row)
         p.update(schema=SCHEMA)

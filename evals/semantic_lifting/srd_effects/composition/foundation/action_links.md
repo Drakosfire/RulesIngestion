@@ -1,5 +1,7 @@
 # H4 · Composable attack resolution
 
+Historical freeze. Use the original revisions for these commands. [Current common execution and replay](../common/README.md).
+
 **Vampiric Touch transferred offline.** The earlier [frozen 35](../remaining/review.md#vampiric-touch)
 stopped at Self range. Here one paid cast makes a melee spell attack,
 recovers HP from the allocated damage and allows a further attack on later
@@ -11,7 +13,7 @@ spell-specific evaluator or Buddy change.
 · [Linker](../../../../../semantic_lifting/action_links.py)
 · [Rust](https://github.com/Drakosfire/RulesEngine/blob/3c52465b/src/lifecycle/subscriptions/life/composition/actions.rs)
 · [Oracle](../../../../../scripts/action_link_cases.py)
-· [Runner](../../../../../scripts/action_link_transfer.py)
+· [Runner](https://github.com/Drakosfire/RulesIngestion/blob/ee9f6f65/scripts/action_link_transfer.py)
 · [Pins](action_links.json)
 
 ## What was already there
