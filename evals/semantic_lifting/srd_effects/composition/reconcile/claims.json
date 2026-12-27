@@ -1,0 +1,18 @@
+{
+  "spell_darkness_area": {"point_shape":"sphere"},
+  "spell_darkness_dispel": {"dispel_overlapping_light":true},
+  "spell_wall_of_fire_shape":{"shape":"wall","max_ring_diameter_feet":20,"max_straight_length_feet":60,"height_feet":20,"thickness_feet":1,"opaque":true},
+  "spell_wall_of_fire_initial":{"save_ability":"Dexterity","failed_damage":"5d8 Fire","success_divisor":2},
+  "spell_wall_of_fire_later":{"one_hot_side":true,"later_damage":"5d8 Fire"},
+  "spell_insect_plague_area":{"shape":"sphere","terrain":"Difficult Terrain","obscurement":"Lightly Obscured"},
+  "spell_insect_plague_damage":{"failed_damage":"4d10 Piercing"},
+  "spell_wall_of_ice_shape":{"shape":"panels_or_dome_or_globe","failed_damage":"10d6 Cold"},
+  "spell_wall_of_ice_sections":{"section_feet":10,"destroyed_leaves_frigid_air":true},
+  "spell_wall_of_ice_frigid_air":{"passage_damage":"5d6 Cold","passage_save":"Constitution"},
+  "spell_wall_of_thorns_shape":{"shape":"wall","max_ring_diameter_feet":20,"max_straight_length_feet":60,"height_feet":10,"ring_height_feet":20,"thickness_feet":5,"opaque":true},
+  "spell_wall_of_thorns_appearance":{"failed_damage":"7d8 Piercing","save_ability":"Dexterity"},
+  "spell_wall_of_thorns_movement":{"later_damage":"7d8 Slashing","feet_per_foot":4},
+  "spell_web_area":{"shape":"cube","side_feet":20,"obscurement":"Lightly Obscured","requires_support":true},
+  "spell_web_fire":{"flammable":true,"burn_cube_feet":5,"burn_damage":"2d4 Fire"},
+  "spell_web_restraint":{"condition_on_failure":"Restrained"}
+}

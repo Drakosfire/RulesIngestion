@@ -3,7 +3,7 @@
 **Two of the 274 held-out spells settled.** Charm Monster and Stoneskin
 used the relationships already in the [earlier full treatment](../held/RESULTS.md).
 No transfer-specific fields were added. The eight development spells bring
-the total gain to ten. [Current catalog](../../spell_coverage/results/contributions.csv).
+the total gain to ten. [current catalog](../../catalog.csv).
 
 | Offline qualification | Prior | After development | After transfer |
 | --- | ---: | ---: | ---: |

@@ -1,0 +1,374 @@
+"""Refresh measured columns in the maintained catalog. Never feed reviews to the compiler."""
+
+import csv
+import io
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from hashlib import sha256
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+CATALOG = ROOT / "catalog.csv"
+TABLES = ROOT / "spell_coverage/results"
+REPORT = "bbd408c9b93cb1ac2223a492152058fb15a5d9f9923971033c51c3f2e283249b"
+GOLD = "308915b5db581858a087481e5b823442a88c8dc6aed914adb2c8f6178c3248bd"
+HISTORICAL = {
+    "closure": "3406136372139b073430fa6ae19377cd0c3e8d248c62b7b6c4082e8d71ee6eba",
+    "transfer": "f1cbbd89a885f5537109f472f4c3c96136e03b29dfb3747497726ba897bf0989",
+    "spells": "47e924d12c6936edc9d7e73fe8b2496b588a32343506ff2bb1efb8d01ec8e67c",
+}
+REVIEW = ["gap_family", "related_capability", "remaining"]
+FIELDS = [
+    "id",
+    "name",
+    "kind",
+    "status",
+    *REVIEW,
+    "basis",
+    "source_pages",
+    "pdf_pages",
+    "level",
+    "duration",
+    "codes",
+    "judgment",
+    "needs",
+    "roles",
+    "owner",
+    "casting_modes",
+    "timing_stop",
+    "reader",
+    "stop",
+    "area_binding",
+    "area_detail",
+    "entry_stop",
+    "full_stop",
+    "clock_after",
+    "capacity_after",
+    "earlier_review",
+    "prior_obligation",
+    "planning_needs",
+    "unresolved_references",
+    "program_sha256",
+    "trace_sha256",
+    "source_refs",
+]
+
+
+def check(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def verified(path, expected):
+    raw = path.read_bytes()
+    check(sha256(raw).hexdigest() == expected, path.name + " drift")
+    return raw
+
+
+def read(path, key):
+    with path.open(newline="") as f:
+        records = list(csv.DictReader(f))
+    result = {r[key]: r for r in records}
+    check(len(records) == len(result) and all(result), "duplicate or empty identity")
+    return result
+
+
+def snapshots():
+    pins = json.loads((HERE / "plan.json").read_text())["freeze"]
+    verified(TABLES / "areas.csv", pins["areas.csv"])
+    for name, pin in HISTORICAL.items():
+        verified(TABLES / (name + ".csv"), pin)
+    now, old, closure = [
+        read(TABLES / (n + ".csv"), "spell") for n in ("areas", "transfer", "closure")
+    ]
+    held = {k for k, v in now.items() if v["status"] == "held"}
+    check(
+        len(now) == 339
+        and now.keys() == old.keys()
+        and len(held) == 262
+        and held <= closure.keys(),
+        "historical coverage",
+    )
+    for k in held:
+        check(
+            old[k]["remaining"] == now[k]["remaining"]
+            and old[k]["entry_stop"]
+            and old[k]["full_stop"],
+            "missing historical probe " + k,
+        )
+    return now, old, closure, held
+
+
+def annotations():
+    return {
+        k: {f: v[f] for f in REVIEW}
+        for k, v in read(CATALOG, "id").items()
+        if v["status"] == "held"
+    }
+
+
+def joined(items):
+    return "|".join(map(str, sorted(set(items))))
+
+
+def evidence(graph):
+    """Index native IDs. A related rule is not automatically a player-facing action."""
+    nodes = defaultdict(dict)
+    roles = defaultdict(set)
+    owners = defaultdict(set)
+    refs = defaultdict(set)
+    pages = {
+        v["evidence_ref_id"]: d["payload"]["pdf_page"]
+        for v in graph["sources"]["evidence"]
+        for d in v["domain_metadata"]
+        if d["payload"].get("pdf_page")
+    }
+    edges = []
+    for a in graph["assertions"]:
+        key = a["subject_entity_id"]
+        pred = a["predicate"].removeprefix("gold:")
+        value = a["value"].get("value", a["value"].get("entity_id"))
+        data = a["metadata"]["domain_metadata"][0]["payload"]
+        if pred == "field":
+            nodes[key][".".join(data)] = value
+        elif pred == "supported_by":
+            refs[key].add(value)
+        elif pred in ("uses_concept", "has_rule"):
+            edges.append((key, pred, value, data.get("role")))
+    creatures = {
+        k
+        for k, p, v, r in edges
+        if p == "uses_concept"
+        and v == "monster"
+        and k.startswith("monster_")
+        and (k[-1].isdigit() or k.endswith("_opening"))
+    }
+    species = set(
+        "dragonborn dwarf elf gnome goliath halfling human orc tiefling".split()
+    )
+    classes = {k for k, p, v, r in edges if p == "has_rule" and r == "class_feature"}
+    for k, p, v, r in edges:
+        if p == "has_rule":
+            owners[v].add(k)
+            if r in {
+                "creature_action",
+                "class_feature",
+                "grapple_option",
+                "shove_option",
+                "damage_option",
+            }:
+                roles[v].add(r)
+        if p != "uses_concept":
+            continue
+        if k == "glossary_action_choices" and r == "listed_action":
+            roles[v].add("listed_action")
+        if k == "six_abilities" and r == "ability":
+            roles[v].add("ability_score")
+        if (
+            v in classes
+            and nodes[k].get("type") == "Rule"
+            and ("class_level" in nodes[k] or "mechanics.action" in nodes[k])
+        ):
+            owners[k].add(v)
+        if r in {"legendary_action_pool", "class_feature"}:
+            roles[k].add(r)
+            owners[k].add(v)
+        if (
+            nodes[k].get("type") == "Rule"
+            and not r
+            and (v in creatures or v in species)
+        ):
+            roles[k].add("creature_rule" if v in creatures else "species_rule")
+            owners[k].add(v)
+    for k, m in nodes.items():
+        if m.get("kind") == "Feature identity":
+            roles[k].add("feature")
+        if k.startswith(("rage_", "metamagic_")) or "minimum_class_level" in m:
+            roles[k].add("feature_rule")
+        if "class_level" in m:
+            roles[k].add("class_level")
+        if (
+            k.startswith(("invocation_", "boon_", "feat_"))
+            and k
+            not in {
+                "feat_category",
+                "feat_benefits",
+                "feat_repeatability",
+                "feat_prerequisites",
+            }
+            or k == "magic_initiate"
+        ):
+            roles[k].add("feature_rule")
+        for f in ("action", "actions", "reaction", "activation_action"):
+            if "mechanics." + f in m:
+                roles[k].add(f + "_field")
+
+    def source(k):
+        keys = refs[k]
+        return dict(
+            source_refs=joined(keys),
+            pdf_pages=joined(pages[x] for x in keys if x in pages),
+        )
+
+    inventory = {}
+    for k, tags in roles.items():
+        m = nodes[k]
+        if m.get("kind") == "Spell":
+            continue
+        if "listed_action" in tags:
+            kind = "action"
+        elif "ability_score" in tags:
+            kind = "ability"
+        elif tags & {
+            "creature_action",
+            "legendary_action_pool",
+            "grapple_option",
+            "shove_option",
+            "damage_option",
+        }:
+            kind = "action option"
+        elif tags & {
+            "feature",
+            "class_level",
+            "class_feature",
+            "species_rule",
+            "feature_rule",
+        }:
+            kind = "ability evidence"
+        else:
+            kind = "action or trait evidence"
+        name = (
+            m.get("name")
+            or m.get("label")
+            or ("Magic" if k == "magic_action" else k.replace("_", " ").title())
+        )
+        if kind == "ability" and not refs[k]:
+            owners[k].add("six_abilities")
+            refs[k].update(refs["six_abilities"])
+            tags.add("list_evidence")
+        inventory[k] = dict(
+            id=k,
+            name=name,
+            kind=kind,
+            status="unassessed",
+            basis="Gold identity or rule only",
+            roles=joined(tags),
+            owner=joined(owners[k]),
+            **source(k),
+        )
+    return nodes, inventory, source
+
+
+def render(graph, report, reviews):
+    now, old, closure, held = snapshots()
+    original = read(TABLES / "spells.csv", "spell")
+    nodes, extra, source = evidence(graph)
+    check(
+        {k for k, m in nodes.items() if m.get("kind") == "Spell"} == now.keys(),
+        "Graph spell coverage",
+    )
+    check(
+        held == reviews.keys()
+        and all(set(v) == set(REVIEW) and all(v.values()) for v in reviews.values()),
+        "incomplete reconciliation",
+    )
+    a, b = report["binding"]["stops"], report["detail"]["stops"]
+    expanded = report["detail"]["expanded"]
+    check(
+        a.keys() == b.keys()
+        and len(a) == 64
+        and a.keys() <= held
+        and len(expanded) == 6
+        and set(expanded) <= held,
+        "probe coverage",
+    )
+    check(now.keys().isdisjoint(extra), "duplicate category")
+    result = {}
+    for k, v in now.items():
+        row = {
+            f: v[f]
+            for f in (
+                "name",
+                "status",
+                "casting_modes",
+                "timing_stop",
+                "reader",
+                "stop",
+                "program_sha256",
+                "trace_sha256",
+                "remaining",
+            )
+        }
+        row.update(
+            id=k,
+            roles=joined(
+                f
+                for f in (
+                    "mechanics.action",
+                    "mechanics.actions",
+                    "mechanics.reaction",
+                    "mechanics.activation_action",
+                )
+                if f in nodes[k]
+            ),
+            kind="spell",
+            source_pages=v["pages"],
+            basis="existing offline replay",
+            **source(k),
+        )
+        if k in held:
+            row.update(
+                reviews[k],
+                basis="review + owner detail"
+                if k in expanded
+                else "review + area binding"
+                if k in a
+                else "review + prior probes",
+                area_binding=a.get(k, ""),
+                area_detail=b[k] if k in expanded else "",
+                earlier_review=closure[k]["review"],
+                planning_needs=closure[k]["planning_needs"],
+                owner=old[k]["owner"],
+                prior_obligation=v["remaining"],
+                unresolved_references=old[k]["unresolved_references"],
+            )
+        row.update(
+            {
+                f: original[k][f]
+                for f in ("level", "duration", "codes", "judgment", "needs")
+            }
+        )
+        row.update(
+            {
+                f: old[k][f]
+                for f in ("entry_stop", "full_stop", "clock_after", "capacity_after")
+            }
+        )
+        if k in held:
+            row["roles"] = joined(filter(None, [row["roles"], old[k]["scope"]]))
+        result[k] = row
+    result.update(extra)
+    check(all(r["source_refs"] for r in result.values()), "missing source reference")
+    out = io.StringIO()
+    w = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
+    w.writeheader()
+    for v in sorted(
+        result.values(),
+        key=lambda r: (r["kind"] != "spell", r["kind"], r["name"], r["id"]),
+    ):
+        w.writerow(v)
+    return out.getvalue()
+
+
+def refresh(gold, first, second):
+    report = verified(first, REPORT)
+    check(report == verified(second, REPORT), "replay mismatch")
+    return render(
+        json.loads(verified(gold, GOLD))["graph"], json.loads(report), annotations()
+    )
+
+
+if __name__ == "__main__":
+    sys.stdout.write(refresh(*map(Path, sys.argv[1:])))

@@ -166,7 +166,7 @@ them. They cannot admit new actions.
 
 ## Where to look before adding another mechanic
 
-[Current 339-root catalog](../../spell_coverage/results/common.csv).
+[current catalog](../../catalog.csv).
 Start with the failing obligation, then inspect the relationship reader,
 the common port and the consuming solver in that order. The first
 refusal can simply mean two readers know different ways to express

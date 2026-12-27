@@ -1,6 +1,12 @@
 # SRD 5.2.1 · mechanical coverage
 
-**[Current 339-row catalog](results/areas.csv)** · [Casting and area replay](../composition/areas/RESULTS.md)
+[Current spell, action and ability catalog](../catalog.csv) · [Coverage, limits and update instructions](../composition/reconcile/README.md)
+
+## Frozen research inputs
+
+Keep the tables below for reproducing past runs. Maintain current decisions only in the catalog above.
+
+**[Historical area snapshot](results/areas.csv)** · [Casting and area replay](../composition/areas/RESULTS.md)
 
 75 constructed, two partial and 262 held offline. Compare previous_stop
 with stop. The casting_modes column is independent of complete execution.
@@ -9,7 +15,7 @@ Filter cohort for four development and six transfer spells. The settled,
 refused and other_states counts apply to those ten. See remaining for
 unresolved obligations and reviewed_obligation for earlier review text.
 
-[Prior contribution catalog](results/contributions.csv) · [Contribution replay](../composition/contributions/RESULTS.md)
+[Contribution snapshot](results/contributions.csv) · [Contribution replay](../composition/contributions/RESULTS.md)
 
 65 constructed, two partial, 272 held offline. Filter cohort to separate
 the 55 protected spells, eight development spells and two transfers.
@@ -18,13 +24,13 @@ Use remaining for the obligations of held and partial roots, stop for
 the first shared reader failure and all_stops for the other diagnostics.
 Join the prior table by spell for historical clock and capacity fields.
 
-[Prior 339-row catalog](results/transfer.csv) · [Held transfer and follow-up](../composition/held/RESULTS.md)
+[Held comparison snapshot](results/transfer.csv) · [Held transfer and follow-up](../composition/held/RESULTS.md)
 
 The graph-only comparison left all 282 held. Filter the stop columns
 separately from the inherited remaining obligations. Preserve the earlier
 catalog below for execution proof and exact replay.
 
-[Common program catalog](results/common.csv) · [Compiler, parity and retirement](../composition/common/README.md)
+[Common program snapshot](results/common.csv) · [Compiler, parity and retirement](../composition/common/README.md)
 
 One Gold revision. 339 roots. All 55 previously constructed identities
 now have common programs with successful replay. Their entries are

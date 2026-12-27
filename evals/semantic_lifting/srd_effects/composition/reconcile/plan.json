@@ -1,0 +1,33 @@
+{
+  "baseline": "h4-persistent-areas-transfer",
+  "evidence_sha256": "31dabd43dd69eaa3291fe5d50c0403890098f1001179121845c54eb589fc4b16",
+  "freeze": {
+    "implementation": "8ce8f4069e05372e25089299aa61f1864e13005d832ff77e6e6775beb77456b8",
+    "engine": "af27e6fb746b81cbdafcbc9879e28058a0bb7d30ecc167dcba76ca3753d15c46",
+    "transport": "b1843385be253e8e2094a43a0c6781788d991640014ccd803b50f9c84e3683f2",
+    "bundle": "4bb75bc03f86b660fe1c553f97d28fb8eb3ba84f7c892dfe124e10ac4aa83481",
+    "harness": "8bf706e72053d225a1121b97ced00886a824d3677f6587bdf42d79fa3235b1a1",
+    "transfer17.gold": "308915b5db581858a087481e5b823442a88c8dc6aed914adb2c8f6178c3248bd",
+    "transfer17.compiled": "fa53f53d0f228d9261d79e641c7f2a6e6db9614f85ce8c6c9dc86e35ee17ea89",
+    "composition-probe": "46b75dddb71594b1cf4862ff745c353c545331e92eebef22950a1ee702cdd57f",
+    "study.py": "b4316c2c63d389546c4e9e8a0075a185d717c22e0ec2c9f26b39713ba08fa5d4",
+    "claims.json": "6fc45059e4dae585bbe1e6001da6175c8d4c3b0934a97e3e52196e2696d6304a",
+    "examples.json": "ed67f236a882e160275182e47313a9e8b8553090f274d192f1567db518c2f20c",
+    "additional.json": "ef36e421843b73f5f110aa612e8c495759a49e0eca0ced16f945cf004d915381",
+    "areas.csv": "f6e765d2e9dce7f104843a704397570c62bfddd859262c7df2dfc2bde82d6438",
+    "srd-reconcile.md": "251d96f30377b0bb587e61efac4aad33ac311991ec79597ad053a699c6b27ea3"
+  },
+  "mode": "comparison",
+  "question": "Which prior holds transfer when area owners declare their fields and six close matches receive further supported facts?",
+  "prior_work": "31dabd43 protected 65 earlier casts and qualified ten areas. All 262 holds still lacked area bindings. The two 282-root arms precede this consumer.",
+  "decision": "Only full observed behavior can promote. Stop on a novel program for independent qualification.",
+  "success": "Check all 339 roots, the same 76 prior programs, opaque identities, unchanged noncandidate failures, replay behavior and controls on two seeds.",
+  "inherit": [],
+  "changes": {
+    "graph": {
+      "to": "6fc45059e4dae585bbe1e6001da6175c8d4c3b0934a97e3e52196e2696d6304a",
+      "why": "First bind the area field inventory on existing owners, then supply reviewed area details. Keep every prior assertion."
+    }
+  },
+  "repeat_reason": "Confirm byte equality across two seeds. Preserve failed attempts."
+}
