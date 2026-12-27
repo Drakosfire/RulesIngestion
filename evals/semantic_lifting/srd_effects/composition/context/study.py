@@ -31,7 +31,7 @@ ORDER = [
     "enclosures-transfer",
     "integration",
 ]
-FAMILY = "h4-context-"
+FAMILY = "h4-context-creation-"
 METRICS = s.METRICS
 
 
@@ -71,6 +71,10 @@ def pins(stage):
     prior = reference.parent("convergence")
     for ext in ("", ".gold", ".compiled"):
         frozen["timing" + ext] = gate.digest(prior.with_suffix(ext))
+    if "entities" in phases(stage):
+        from . import physical
+
+        frozen.update(physical.pins(gate))
     if transfer(stage):
         current = phases(stage)[-1]
         before = gate.load(HERE / (current + "-plan.json"))["freeze"]
@@ -130,6 +134,11 @@ def run(stage, out):
         mod = importlib.import_module("." + phase, __package__)
         suites.update(mod.controls() | mod.candidates())
         facts.update(gate.load(HERE / (phase + ".json")))
+    templates = facts.pop("templates", {})
+    if stage == "entities":
+        from . import physical
+
+        physical.bind(g, u, templates)
     targets = unresolved if transfer(stage) else set(mod.controls())
     require(targets <= unresolved, "wrong population")
     for key in sorted(targets):
@@ -221,6 +230,11 @@ def run(stage, out):
         k: stops[k].get(subscriptions.__name__, "no independent interaction owner")
         for k in sorted(unresolved - delta)
     }
+    from .entities import renewal
+
+    renewed = renewal(p, rows, other, ids) if "entities" in phases(stage) else None
+    if "renewed" in previous:
+        require(renewed == previous["renewed"], "renewal drift")
     result = dict(
         roots=339,
         records=len(rows),
@@ -229,6 +243,7 @@ def run(stage, out):
         qualified=proofs,
         cross=cross,
         combined=combined,
+        renewed=renewed,
         mutations=mutations,
         new=sorted(delta),
         held=held,

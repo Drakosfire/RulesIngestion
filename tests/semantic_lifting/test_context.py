@@ -4,12 +4,12 @@ import json
 from pathlib import Path
 import pytest
 
-from evals.semantic_lifting.srd_effects.composition.context import predicates
+from evals.semantic_lifting.srd_effects.composition.context import predicates, entities
 from semantic_lifting.reviewed import Review
 from semantic_lifting import predicates as compiler
 
 HERE = Path(predicates.__file__).parent
-PHASES = [predicates]
+PHASES = [predicates, entities]
 
 
 def load(name):
@@ -83,3 +83,23 @@ def test_predicate_terms_are_independent():
                 dict(recipients_scope="self") | mutation,
                 {},
             )
+
+
+def test_creation_inherits_body_evidence_and_renewal():
+    receipt = load("entities-receipt")
+    assert len(receipt["renewed"]) == 64
+    assert receipt["renewed"] == load("entities-transfer-receipt")["renewed"]
+    pages = load("pages")
+    assert {x["page"] for x in pages["pages"]} == {166, 325, 326, 343}
+    assert all(len(x["locator"]) == 64 and x["units"] for x in pages["pages"])
+    assert len(load("entities")["templates"]) == 10
+    with pytest.raises(Review):
+        from semantic_lifting.entities import lower
+
+        lower(
+            None,
+            {"level": 3},
+            {"range": "10 feet", "mechanics": {"unresolved": True}},
+            {"creation": "remains"},
+            {},
+        )
