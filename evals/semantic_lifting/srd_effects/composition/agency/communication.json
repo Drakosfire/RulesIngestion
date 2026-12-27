@@ -1,0 +1,36 @@
+{
+  "spell_message_communication": {
+    "channel": "whisper"
+  },
+  "spell_speak_with_animals_effect": {
+    "channel": "speech",
+    "understanding": "species",
+    "perception_hours": 24,
+    "minimum_topics": [
+      "nearby_locations",
+      "monsters"
+    ]
+  },
+  "spell_telepathic_bond_effect": {
+    "channel": "mental",
+    "understanding": "meaning",
+    "maximum_participants": 8,
+    "willing": true,
+    "shared_plane": true,
+    "requires_language": true
+  },
+  "spell_sending_message": {
+    "channel": "mental",
+    "understanding": "meaning",
+    "requires_contact": true,
+    "recognize_if_known": true
+  },
+  "spell_augury_omen": {
+    "minimum_gp": 25,
+    "consume": false
+  },
+  "spell_divination_question": {
+    "minimum_gp": 25,
+    "consume": true
+  }
+}

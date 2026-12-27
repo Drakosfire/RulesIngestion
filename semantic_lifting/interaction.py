@@ -178,6 +178,20 @@ def project(r, p, key, root, m, fields):
     )
     from semantic_lifting import appearances
 
+    phases = r.field(sorted(owners)[0], "semantics").get("agency", []) if owners else []
+    if phases:
+        require(
+            all(r.field(o, "semantics").get("agency") == phases for o in owners),
+            "unreviewed co-owner",
+        )
+        from semantic_lifting import communication
+
+        if "communication" in phases:
+            ports = communication.lower(r, p, root, m, fields)
+            if ports:
+                return ports
+        require(False, "unbound relationships among " + ",".join(sorted(m)))
+
     roles = {r.field(o, "semantics").get("reviewed_role") for o in owners}
     if roles == {"appearance"} and appearances.applies(m):
         require(p.get("duration") and not root.get("mechanics"), "appearance header")
