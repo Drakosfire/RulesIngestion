@@ -43,23 +43,19 @@ Begin with qualifying hits, then granted actions, then illumination and
 visibility. Revisit combinations after the third transfer. Compare each
 phase against the previous complete 339-spell replay. Keep H5 separate.
 
-[Results and replay](../../evals/semantic_lifting/srd_effects/composition/linked/README.md) · **89 complete, two partial and 248 held across 339.**
+[Results and replay](../../evals/semantic_lifting/srd_effects/composition/linked/README.md) · **95 complete, two partial and 242 held across 339.**
 
-**Illumination under study.** Use Light and Continual Flame to qualify
-independent emitters, observer senses and material pricing. Preserve
-cover, suppression, dispelling and source-specific cleanup separately.
-Freeze both consumers before the light transfer and final combinations.
+**Illumination verified offline.** Light and Continual Flame distinguish
+temporary cover from ending an emitter. Four of 47 frozen candidates
+completed. Daylight and Darkness bind overlapping origins, Faerie Fire
+suppresses Invisible benefits per subject and Produce Flame grants a
+later action. Shining Smite retained an unconsumed growth field.
 
 **Granted actions verified offline.** Dragon’s Breath delegates the action.
 Call Lightning keeps the caster and fixes storm state at creation.
 Spiritual Weapon, Hex and Hunter’s Mark completed through Gold alone
 among 110 candidates. The active source pays once. Later uses spend
 actions. Arcane Sword exposed a dice validator applied to material cost.
-
-**Granted actions under study.** Separate who paid for a cast from
-who can use its action. Qualify Dragon’s Breath and Call Lightning,
-then freeze both consumers and try the related owners, including marks
-and movable sources. Keep the prior 85 records and 370 requests.
 
 **Hit subscriptions verified offline.** Divine Favor and Divine Smite
 bound later and immediate attacks. With both consumers frozen, two
