@@ -39,26 +39,26 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 #### H4 · Moving area sources and observed crossings
 
 [Goal and qualification](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-source-motion.md).
-Resolve Incendiary Cloud from the existing Gold owners, compile one
-source motion instruction and apply observed crossings. Freeze consumers,
-transfer Cloudkill and verify 339 spell decisions. Offline only.
+[Results and replay](../../evals/semantic_lifting/srd_effects/composition/clouds/README.md) · [Single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
 
-#### H4 · Frozen transfer across 259 holds
+**Verified offline. 80 complete, two partial and 257 held across 339.**
+Incendiary Cloud qualified the common motion and crossing rules.
+Cloudkill transferred through Gold alone after freezing the compiler
+and RulesEngine. Both passed 59 requests each. All 195 earlier cases
+and 79 prior program records and proofs matched. The host reports
+ordered crossing groups separately from final occupancy. Rust shares
+damage within a group and limits saves per creature per turn across
+appearance, crossing, entry and turn end. H5 admission remains separate.
+
+#### H4 · Earlier frozen transfer across 259 holds
 
 [Goal and controls](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-held259.md).
 [Verified comparison](../../evals/semantic_lifting/srd_effects/composition/area_composition/transfer/README.md) · [Single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
 
-**No complete promotions.** All 259 received a native area reader test.
-Six received detailed graph treatments. Incendiary Cloud and Cloudkill
-each passed 18 stationary diagnostic cases. Neither can move or trigger
-a save by sweeping over a stationary actor. The compiler and engine
-stayed frozen. All 79 prior records and 195 earlier cases matched.
-
-The next shared question is how to bind source movement at caster turn
-start and observe crossings. Keep one save per creature per turn across
-all triggers. Preserve direction choice on Incendiary Cloud and slot
-growth on Cloudkill. The host can supply observed crossings. Neither
-diagnostic qualifies for live Cast.
+The original 259 probes included six detailed reconstructions. Each
+cloud passed 18 stationary diagnostic cases only after dropping motion
+and crossing. Those historical results remain in the same catalog.
+The complete programs above retain both rules.
 
 #### H4 · Generic area composition
 
@@ -66,13 +66,13 @@ diagnostic qualifies for live Cast.
 [Verified results and replay](../../evals/semantic_lifting/srd_effects/composition/area_composition/README.md) ·
 [Single spell, action and ability catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
 
-**Complete offline. 78 complete, two partial and 259 held across 339.**
+**Earlier result. 78 complete, two partial and 259 held across 339.**
 One assembler binds geometry, continuous contributions and occurrence
 subscriptions to their own Gold owners. Insect Plague passed 31 requests.
 All twelve prior areas preserved behavior after graph-only owner splits
 with the compiler and engine frozen. Reuse this reader for independent
 growth, sight checks and shared save limits. Host observations are
-required. Moving sources and H5 admission remain separate.
+required. The subsequent moving area work is recorded above.
 
 #### H4 · Earlier transfer across 260 holds
 

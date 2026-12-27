@@ -111,3 +111,16 @@ Gold, programs and source evidence private.
             cmp "$I/${stage}17$ext" "$I/${stage}71$ext"
         done
     done
+
+## Refresh the shared catalog
+
+Use the [single catalog](../../catalog.csv). Filter kind to spell and
+use status for current coverage. Historical area fields describe the
+[259 probes](../area_composition/transfer/README.md#refresh-the-shared-catalog).
+The stationary fragments remain diagnostic. The current program and
+trace digests come from the complete moving casts. Only the two cloud
+rows changed among 1,750 records. Both prior and new paired reports
+are required. Run from RulesIngestion with the retained private paths.
+
+    M=evals.semantic_lifting.srd_effects.composition.reconcile
+    python -m "$M.catalog" "$Y/transfer17.gold" "$X/trial17" "$X/trial71" "$Y/transfer17" "$Y/transfer71" "$J/trial17" "$J/trial71" "$J/alias17" "$J/alias71" "$Q/control17" "$Q/control71" "$Q/transfer17" "$Q/transfer71" "$Q/transfer17.gold" "$U/trial17" "$U/trial71" "$U/motion17" "$U/motion71" "$I/control17" "$I/control71" "$I/transfer17" "$I/transfer71" "$I/transfer17.gold" | cmp - evals/semantic_lifting/srd_effects/catalog.csv

@@ -24,7 +24,7 @@ class Catalog(unittest.TestCase):
         )
         self.assertEqual(
             Counter(v["status"] for v in self.spells.values()),
-            dict(constructed=78, partial=2, held=259),
+            dict(constructed=80, partial=2, held=257),
         )
         self.assertEqual(
             {k for k, v in self.spells.items() if v["status"] == "partial"},
@@ -76,7 +76,14 @@ class Catalog(unittest.TestCase):
         areas = json.loads(
             c.verified(c.HERE.parent / "area_composition/receipt.json", c.AREA_TRANSFER)
         )
-        promoted = proof["new"] | areas["new"]
+        clouds = json.loads(
+            c.verified(c.HERE.parent / "clouds/transfer-receipt.json", c.CLOUD_TRANSFER)
+        )
+        control = json.loads(
+            c.verified(c.HERE.parent / "clouds/control-receipt.json", c.CLOUD_CONTROL)
+        )
+        self.assertTrue(control["new"].items() <= clouds["new"].items())
+        promoted = proof["new"] | areas["new"] | clouds["new"]
         self.assertEqual(held - promoted.keys(), self.held.keys())
         for k, row in promoted.items():
             current[k].update(
@@ -106,7 +113,7 @@ class Catalog(unittest.TestCase):
                 self.assertEqual(v["prior_obligation"], current[k]["remaining"])
                 for f in ("entry_stop", "full_stop", "clock_after", "capacity_after"):
                     self.assertEqual(v[f], prior[k][f])
-        self.assertEqual(sum(bool(v["casting_modes"]) for v in self.held.values()), 252)
+        self.assertEqual(sum(bool(v["casting_modes"]) for v in self.held.values()), 250)
 
     def test_comparison_scope(self):
         detail = {k for k, v in self.spells.items() if v["area_detail"]}
@@ -244,7 +251,10 @@ class Catalog(unittest.TestCase):
         historical = proposals()
         tested = {k: v for k, v in self.spells.items() if v["tested_assertion"]}
         self.assertEqual(len(tested), 260)
-        self.assertEqual(tested.keys() - self.held.keys(), {"spell_insect_plague"})
+        self.assertEqual(
+            tested.keys() - self.held.keys(),
+            {"spell_insect_plague", "spell_incendiary_cloud", "spell_cloudkill"},
+        )
         baseline = c.snapshots()[0]
         self.assertTrue(
             all(
@@ -324,15 +334,21 @@ class Catalog(unittest.TestCase):
             c.trials({}, dict(arms={}, cohort=[]), {})
 
     def test_native_area_inventory_and_movement(self):
+        tested = {k: v for k, v in self.spells.items() if v["area_inventory_stop"]}
+        self.assertEqual(len(tested), 259)
+        self.assertEqual(
+            tested.keys() - self.held.keys(),
+            {"spell_incendiary_cloud", "spell_cloudkill"},
+        )
         folder = c.HERE.parent / "area_composition/transfer"
         pins = json.loads((folder / "motion-plan.json").read_bytes())["freeze"]
         self.assertEqual(c.HELD259, pins["trial"])
         self.assertEqual(c.AREA_TRANSFER, pins["area_report"])
         self.assertEqual(
             {k for k, v in self.items.items() if any(v[f] for f in c.AREA_DIAGNOSTICS)},
-            self.held.keys(),
+            tested.keys(),
         )
-        counts = Counter(v["area_inventory_stop"] for v in self.held.values())
+        counts = Counter(v["area_inventory_stop"] for v in tested.values())
         self.assertNotIn("", counts)
         self.assertEqual(
             counts.most_common(3),
@@ -346,17 +362,18 @@ class Catalog(unittest.TestCase):
             "spell_web",
         }
         for field in ("area_components", "area_reconstruction_stop"):
-            self.assertEqual({k for k, v in self.held.items() if v[field]}, detailed)
+            self.assertEqual({k for k, v in tested.items() if v[field]}, detailed)
         for field in ("motion_fields_stop", "crossing_stop", "stationary_replay"):
-            self.assertEqual({k for k, v in self.held.items() if v[field]}, clouds)
+            self.assertEqual({k for k, v in tested.items() if v[field]}, clouds)
         for k in clouds:
-            row = self.held[k]
+            row = tested[k]
             self.assertEqual(row["area_reconstruction_stop"], "unknown occurrence")
             self.assertIn("direction", row["motion_fields_stop"])
             self.assertEqual(row["crossing_stop"], "event binding")
             self.assertEqual(
                 row["stationary_replay"], "diagnostic only, 7 settled, 11 refused"
             )
-            self.assertFalse(row["trace_sha256"] or row["program_sha256"])
-        self.assertIn("check_modifier", self.held["spell_web"]["area_components"])
-        self.assertEqual(self.held["spell_moonbeam"]["area_components"], "cylinder")
+            self.assertTrue(row["trace_sha256"] and row["program_sha256"])
+            self.assertEqual(row["basis"], "offline moving area replay")
+        self.assertIn("check_modifier", tested["spell_web"]["area_components"])
+        self.assertEqual(tested["spell_moonbeam"]["area_components"], "cylinder")

@@ -27,6 +27,8 @@ Mechanical facts adapted from the System Reference Document 5.2.1 by
 Wizards of the Coast LLC, available at [D&D Beyond](https://www.dndbeyond.com/srd),
 licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+[Current results and refresh](../../clouds/README.md#refresh-the-shared-catalog). This study records the historical comparison at 952e8ad.
+
 ## Decision
 
 **No new complete spell in the tested graphs.** Keep 78 complete, two
@@ -136,8 +138,9 @@ output directory. From RulesIngestion run
 
 ## Refresh the shared catalog
 
-Filter the [single catalog](../../../catalog.csv) to kind spell and status
-held. The baseline reader and stop stay intact. Compare these six fields
+Use the [current renderer](../../clouds/README.md#refresh-the-shared-catalog).
+The command below is historical at 952e8ad. In the [single catalog](../../../catalog.csv)
+filter by nonempty area_inventory_stop. Compare these six fields
 in order. A blank means that treatment did not apply.
 
 * **area_inventory_stop** records the forced native area route on all 259.
