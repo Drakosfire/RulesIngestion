@@ -15,7 +15,12 @@ class Catalog(unittest.TestCase):
 
         self.arms = {
             stage: json.loads(
-                c.verified(c.HERE.parent / "linked" / (stage + "-receipt.json"), pin)
+                c.verified(
+                    c.HERE.parent
+                    / ("interaction" if c.interaction_stage(stage) else "linked")
+                    / (stage + "-receipt.json"),
+                    pin,
+                )
             )
             for stage, pin in c.LINKED.items()
         }
@@ -25,6 +30,10 @@ class Catalog(unittest.TestCase):
         for stage, arm in self.arms.items():
             for k, reason in arm["held"].items():
                 if k in self.held:
+                    if c.interaction_stage(stage):
+                        if stage != next(reversed(self.arms)):
+                            continue
+                        reason = reason.split(" among ")[0]
                     self.assertIn(stage + " / " + reason, self.held[k]["basis"])
                     for name, stop in arm.get("routes", {}).get(k, {}).items():
                         self.assertIn(f"{name}={stop}", self.held[k]["basis"])
@@ -42,7 +51,7 @@ class Catalog(unittest.TestCase):
         )
         self.assertEqual(
             Counter(v["status"] for v in self.spells.values()),
-            dict(constructed=97, partial=2, held=240),
+            dict(constructed=101, partial=2, held=236),
         )
         self.assertEqual(
             {k for k, v in self.spells.items() if v["status"] == "partial"},
@@ -131,7 +140,7 @@ class Catalog(unittest.TestCase):
                 self.assertEqual(v["prior_obligation"], current[k]["remaining"])
                 for f in ("entry_stop", "full_stop", "clock_after", "capacity_after"):
                     self.assertEqual(v[f], prior[k][f])
-        self.assertEqual(sum(bool(v["casting_modes"]) for v in self.held.values()), 233)
+        self.assertEqual(sum(bool(v["casting_modes"]) for v in self.held.values()), 229)
 
     def test_comparison_scope(self):
         detail = {k for k, v in self.spells.items() if v["area_detail"]}
