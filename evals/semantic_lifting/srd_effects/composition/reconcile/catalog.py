@@ -30,6 +30,8 @@ LINKED = {
     "grant-transfer": "f6a0b736a8fc8d57aba9e117c7cebc5c65028dde2e8ad901443cf08ffceb59e6",
     "light": "deb5e991cc4eeef9564b43eebe5b80e01dcc20af4b8c8aa7a41e862f8964a10a",
     "light-transfer": "3f540b66a19d5f5bfb78fad3ad89cfcf50a5c16273032631f16787220a9b31cc",
+    "light-convergence-transfer": "ac72e6218bba2350eb771671b931005d0269bb76eb2e1daa1dfb4c629a569cba",
+    "growth": "80424101510bfa0327e4d132639368caa35a65f59e2d37be2366737fd8f91b30",
 }
 AREA_DIAGNOSTICS = [
     "area_inventory_stop",
@@ -566,6 +568,15 @@ def render(
         for k, reason in arm["held"].items():
             check(result[k]["status"] == "held" and reason, "transfer diagnostic")
             result[k]["basis"] += " | " + stage + " / " + reason
+            if "routes" in arm:
+                routes = arm["routes"][k]
+                check(
+                    set(routes) == {"hit", "grant", "light"} and all(routes.values()),
+                    "routing probes",
+                )
+                result[k]["basis"] += " | probes " + ", ".join(
+                    f"{name}={routes[name]}" for name in ("hit", "grant", "light")
+                )
         for k, proof in arm["qualified"].items():
             check(
                 proof == qualified[k]

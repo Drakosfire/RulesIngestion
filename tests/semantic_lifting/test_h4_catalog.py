@@ -26,6 +26,8 @@ class Catalog(unittest.TestCase):
             for k, reason in arm["held"].items():
                 if k in self.held:
                     self.assertIn(stage + " / " + reason, self.held[k]["basis"])
+                    for name, stop in arm.get("routes", {}).get(k, {}).items():
+                        self.assertIn(f"{name}={stop}", self.held[k]["basis"])
             for k, proof in arm["qualified"].items():
                 self.assertEqual(proof, self.qualified[k])
 
@@ -40,7 +42,7 @@ class Catalog(unittest.TestCase):
         )
         self.assertEqual(
             Counter(v["status"] for v in self.spells.values()),
-            dict(constructed=95, partial=2, held=242),
+            dict(constructed=97, partial=2, held=240),
         )
         self.assertEqual(
             {k for k, v in self.spells.items() if v["status"] == "partial"},
@@ -129,7 +131,7 @@ class Catalog(unittest.TestCase):
                 self.assertEqual(v["prior_obligation"], current[k]["remaining"])
                 for f in ("entry_stop", "full_stop", "clock_after", "capacity_after"):
                     self.assertEqual(v[f], prior[k][f])
-        self.assertEqual(sum(bool(v["casting_modes"]) for v in self.held.values()), 235)
+        self.assertEqual(sum(bool(v["casting_modes"]) for v in self.held.values()), 233)
 
     def test_comparison_scope(self):
         detail = {k for k, v in self.spells.items() if v["area_detail"]}
