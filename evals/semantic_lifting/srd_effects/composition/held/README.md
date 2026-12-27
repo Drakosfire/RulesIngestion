@@ -44,3 +44,22 @@ RulesIngestion run the following with the locked dependencies.
   integer rounds and slot vectors exercised through level nine with
   invalid-slot refusals count. Review unresolved clauses in the catalog
   separately. A refusal is specific to this encoding.
+
+## Reference isolation and damage diagnostic
+
+Use the same environment and input prefixes after the complete run.
+
+    python -m $MOD.check "$private/a"
+    PYTHONHASHSEED=17 python -m $MOD.check "$private/a" "$private/check-a"
+    PYTHONHASHSEED=71 python -m $MOD.check "$private/b" "$private/check-b"
+    cmp "$private/check-a" "$private/check-b"
+
+check.py partitions the roots stopped at incomplete ownership so no two
+in a group refer to each other. For each group it withholds just the new
+semantic annotations on the other held owners. It keeps the original
+references, every preexisting owner and the full baseline. The damage
+probe starts again from the unpartitioned treatment. Review damage.json
+against the six cited owners. The checks require reopening each revision,
+reproducing the original refusals before the intervention and retaining
+identical compiled output across all roots. Any change to a program
+requires separate review. This diagnostic only measures reader stops.

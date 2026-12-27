@@ -1,0 +1,50 @@
+{
+  "baseline": "h4-held-graph",
+  "evidence_sha256": "d144560e1aba767b8cf43ced929e883de35e37a395ff664803f7b890a41a768c",
+  "freeze": {
+    "effect": "dd6b829141a516119ffd534eec9008f2cd86f09de8f4e423765e6ecdc9192fce",
+    "providers": "d0859f74901172f6edb8853ccdc8102a061b44ab0b8d6c9a7142690bf29ec14d",
+    "programs": "f117526ea6c51ea4f0e6543c02b2b3d2154f3a2de167bc91731db4519af0e9bc",
+    "probe": "a16a3704cb4ffd899beb5dd51f64137fcde8e94d26984da946db3529a26c3a4e",
+    "worker": "86b1b54ba935ff2e19cf7b3a515c433ae17e5f14ebb2b0fa9772e34adbd858cd",
+    "revision": "2a53acc8fc726cbe9ae3b70019464b90581a302f7b1f27f4665d79d0984b921a",
+    "protocol": "f21802c64ff530a04de29ce220f67b411fca7f2fb7112f157159408e29442f38",
+    "archive": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "catalog": "5f5bc20ca26957e1872e0c787ced04612365207724661b9756a51d02d3c135af",
+    "prior": "e78bede902d0cb4a22d17ba8cd12238d30d133d58a2d59b57a6d6eaebb645332",
+    "reference": "1d3612fff16f43425626d4b801ce859c40b6f27dda6fee01507c7e44808000f0",
+    "attacks": "ad00013c80403ee82630f3ab7349195572196727ac7a7a9b49702335422450ea",
+    "folder": "bc35cb33b3504c365d7d6ffeacd450aa516cd8db711523cdab30b87db1e9bbbf",
+    "bundle": "4bb75bc03f86b660fe1c553f97d28fb8eb3ba84f7c892dfe124e10ac4aa83481",
+    "implementation": "b374f8f8e5a968e14f0642d1670ef32601a019e7f8ae00969eeb2cbc85efb534",
+    "lifecycle": "fc1430da1536d03552795fd32f3c9728c52d87f6c9e05ab656775416a53f6558",
+    "fixtures": "18da93b22ae551d9863b1d9d0c6487bf44a07f81efebc9c6cac62669b8d837f4",
+    "checksums": "9593261cd1389cd316c32433c9b33af1c58be8426b9dc3f179ef809eb934753e",
+    "engine": "1bb679e2a787fbca181b488fb76d055b67557ba1c96d4471b58ce7cc9e0b30fb",
+    "additions.json": "1acbb4c326add2e97cb8ae0d5357e374bd5d30ab8f64b5070b350c9dd5705ea6",
+    "common.csv": "a53e5925bcdec4a5190d581f22e819a4077917fc6452bf3c32d6b81576591253",
+    "closure.csv": "3406136372139b073430fa6ae19377cd0c3e8d248c62b7b6c4082e8d71ee6eba",
+    "srd-held.md": "d144e4c11d6281380217b7a8f2350e8e0221f53eee0181ff9eaeb06879523e1c",
+    "assertions.psv": "9ee7bed21ac5e84d5f1ec2fb1f1b2b5daa0bbce18eb36b58c76c2e6f55dd12e5",
+    "links.json": "dd94d82318dfe645ab20107dc54ffc2a5172f740f13df3005d2054018ce48cff",
+    "overlay.py": "9d41d9965ab56529ec5a1fb053eb4eb046a49deb297568351533ce20eeecd041",
+    "run.py": "015cbc4772d30fe8271042dc9acd16d816114e733872523a11729290438f8145",
+    "damage.json": "113cbbf6919460906d61afca0d7c159cf5308e67dbdcec214b90e82344f4bea9",
+    "check.py": "c9f7f853392f53c7664346011b8e1176598a67e70bb5933ee3667323d09911be",
+    "srd-held-check.md": "593667a984475a9ce841532e1f6b10f5df0b3cbd3b44e9fa000d267e49051ade",
+    "candidate": "7e7a31625cbb9eb3eb4a978e1ac93fbb6d46c87e3cdb60e1288578929c22b23a"
+  },
+  "mode": "ablation",
+  "question": "Which stops survive withholding unrelated semantics or adding existing typed damage links?",
+  "prior_work": "Paired 282 comparison found 31 ownership stops and six rounding or growth stops.",
+  "decision": "Diagnose the first refusal only, no promotion or inference.",
+  "success": "Reopen the comparison graph, preserve all existing programs, exercise 31 isolated owners and six typed damage proposals.",
+  "inherit": [],
+  "changes": {
+    "relationships": {
+      "to": "isolation",
+      "why": "Isolate owner interactions and qualify further links as separate diagnostics."
+    }
+  },
+  "repeat_reason": "Verify with two seeds and preserve any failed trials."
+}
