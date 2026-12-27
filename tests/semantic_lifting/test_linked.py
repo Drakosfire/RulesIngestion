@@ -89,3 +89,22 @@ def test_frozen_grant_transfer():
             proof = receipt["qualified"][key]
             assert proof["accepted"] == sum("expect" in c for c in cases)
             assert proof["relabeled"] == len(cases)
+
+
+def test_price_has_its_own_units_and_policy():
+    from semantic_lifting.illumination import price
+
+    class Rules:
+        def concept(self, owner, role):
+            assert role == "price_policy"
+            return owner
+
+        def mechanics(self, owner):
+            return {"consumed_only_if_description_says": owner == "evidence"}
+
+    assert price(Rules(), "evidence", 250) == 250
+    for value in (0, True, -1, "250"):
+        with pytest.raises(Review):
+            price(Rules(), "evidence", value)
+    with pytest.raises(Review):
+        price(Rules(), "unknown", 50)

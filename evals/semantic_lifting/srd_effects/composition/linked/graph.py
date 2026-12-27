@@ -12,7 +12,7 @@ def bind(g, key, family, facts=None):
         node = g.nodes[owner]
         fields = node.get("mechanics", {})
         meta = node.setdefault("semantics", {})
-        if family == "grant":
+        if family in {"grant", "light", "combined"}:
             patch = (facts or {}).get(owner, {})
             if patch:
                 require(
@@ -21,7 +21,10 @@ def bind(g, key, family, facts=None):
                     "unverified owner change",
                 )
                 fields.update(patch)
-            grant_roles(g, owner, fields)
+            if family == "grant":
+                grant_roles(g, owner, fields)
+            else:
+                light_roles(g, owner, fields, meta)
         meta["linked_fields"] = sorted(fields)
         meta["domain"] = family
         if family == "hit":
@@ -76,3 +79,27 @@ def grant_roles(g, owner, m):
         edge(g, owner, "uses_concept", "critical_damage", role="additional_attack_dice")
     if "later_cost" in m or "prior_target_dropped_to_hp" in m:
         edge(g, owner, "uses_concept", "bonus_action_limit", role="activation_limit")
+
+
+def light_roles(g, o, m, meta):
+    if m.get("shape") in ("Emanation", "Sphere"):
+        meta["geometry_owner"] = m["shape"].lower()
+    roles = {}
+    for names, role, target in [
+        (("bright_feet", "bright_radius_feet"), "inner_brightness", "bright_light"),
+        (("additional_dim_feet", "dim_light_feet"), "outer_brightness", "dim_light"),
+        (
+            ("blocks_invisible_benefits",),
+            "suppressed_benefits",
+            "glossary_invisible_effect",
+        ),
+        (("later_hurl",), "attack_procedure", "glossary_spell_attack"),
+        (("component_gp", "consume_gp"), "price_policy", "spell_component_material"),
+    ]:
+        if any(f in m for f in names):
+            roles[role] = target
+    if roles or "magical_darkness" in m:
+        roles["observer_sense"] = "glossary_darkvision"
+    for role, target in roles.items():
+        if not g.links(o, "uses_concept", role):
+            edge(g, o, "uses_concept", target, role=role)
