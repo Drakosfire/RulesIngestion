@@ -31,10 +31,13 @@ def apply(graph, patch):
         m = node.setdefault("mechanics", {})
         s = node["semantics"]
         require(
-            m.keys().isdisjoint(record["facts"]) and "occurrence" not in s, "overwrite"
+            m.keys().isdisjoint(record["facts"])
+            and not {"occurrence", "area_fields"} & s.keys(),
+            "overwrite",
         )
         m.update(record["facts"])
         s["occurrence"] = record["role"]
+        s["area_fields"] = sorted(m)
         for role, target in record["links"].items():
             require(
                 target in graph.nodes and not view.links(owner, "uses_concept", role),

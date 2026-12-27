@@ -16,3 +16,15 @@ belongs to the cast. Sight blocking and the fourfold cost are continuous.
 Mechanical facts adapted from the System Reference Document 5.2.1 by
 Wizards of the Coast LLC, available at [D&D Beyond](https://www.dndbeyond.com/srd),
 licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Consumer boundary
+
+Area owners with a declared occurrence keep a closed inventory of their
+mechanical fields. Each exposure consumes a trigger set, an explicit
+frequency, an amount and a local or linked growth provider. A simultaneous
+save must reference the shared distribution rule. Automatic damage must
+be explicit. The step key is the digest of the normalized consequence,
+independent of spell ID, owner spelling and edge order. Identical duplicate
+terms are ambiguous. The compiled proof retains the original source nodes
+and used links. The area still consumes one activation and one interval.
+Existing single-exposure programs retain their exact schema and hashes.

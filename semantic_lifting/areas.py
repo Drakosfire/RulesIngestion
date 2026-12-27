@@ -1,7 +1,7 @@
 """Close native area claims against their owners, triggers and shared definitions."""
 
 import re
-from semantic_lifting import activation, compose
+from semantic_lifting import activation, compose, exposures
 from semantic_lifting.action_factory import casting_terms
 from semantic_lifting.damage import Damage
 from semantic_lifting.reviewed import canonical, digest, require
@@ -306,7 +306,11 @@ def lower(g, key, units, *, components_only=False):
     r = Damage(g, {})
     spec, _ = casting_terms(r, key)
     root = r.node(key)
-    m, refs = collect(r, key)
+    bound = any(
+        "occurrence" in g.nodes[o].get("semantics", {})
+        for o in r.links(key, "has_rule")
+    )
+    m, refs = ({}, set()) if bound else collect(r, key)
     duration = compose.lifetime(r, key, root, units)
     require(
         duration
@@ -329,7 +333,22 @@ def lower(g, key, units, *, components_only=False):
         concentration=duration["concentration"],
         activation=activation.project(r, key, units),
     )
-    branch = dict(shape=geometry(m, spec["level"]), passive=passive(r, m, refs))
+    branch = (
+        exposures.bind(r, key, spec["level"], geometry)
+        if bound
+        else single_exposure(r, m, refs, spec["level"])
+    )
+    spec["steps"] = [dict(op="linked_action", ports={"area": branch})]
+    return dict(
+        program=spec,
+        proof=r.proof,
+        edges=sorted(r.edges),
+        sha256=digest(canonical(spec)),
+    )
+
+
+def single_exposure(r, m, refs, level):
+    branch = dict(shape=geometry(m, level), passive=passive(r, m, refs))
     if "save" in m or "save_ability" in m:
         branch["save"] = exposure(r, m, refs)
     if "movement_damage" in m:
@@ -353,10 +372,4 @@ def lower(g, key, units, *, components_only=False):
         not m and (branch["passive"] or "save" in branch or "travel" in branch),
         "unresolved area terms " + str(sorted(m)),
     )
-    spec["steps"] = [dict(op="linked_action", ports={"area": branch})]
-    return dict(
-        program=spec,
-        proof=r.proof,
-        edges=sorted(r.edges),
-        sha256=digest(canonical(spec)),
-    )
+    return branch
