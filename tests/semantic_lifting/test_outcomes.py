@@ -40,3 +40,25 @@ def test_exactly_one_structured_clock():
         interval(None, {}, {"duration": None})
     with pytest.raises(Review, match="grant clock"):
         interval(None, dict(boundary), fixed)
+
+
+def test_optional_consumers_require_an_explicit_decision():
+    from semantic_lifting.outcomes import scope
+
+    providers = {"grant", "retry", "pool"}
+    for audience in ("recipient", "unrestricted"):
+        for repeat in ("none", "same_formula"):
+            facts = dict(audience=audience, repeat_damage=repeat)
+            ports = dict(scope(facts, providers))
+            assert not facts
+            assert ("audience" in ports) == (audience == "recipient")
+            assert ("on_repeat_failure" in ports) == (repeat == "same_formula")
+    for terms in (
+        dict(audience="recipient"),
+        dict(repeat_damage="none"),
+        dict(audience="all", repeat_damage="none"),
+        dict(audience="unrestricted", repeat_damage="sometimes"),
+    ):
+        with pytest.raises(Review):
+            scope(terms, providers)
+    assert scope({}, {"pool"}) == []
