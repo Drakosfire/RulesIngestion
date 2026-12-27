@@ -122,3 +122,23 @@ binary, graph and binding pins. No inference, API costs or live changes.
 Mechanical facts adapted from the System Reference Document 5.2.1 by
 Wizards of the Coast LLC, available at [D&D Beyond](https://www.dndbeyond.com/srd),
 licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Refresh the shared catalog
+
+Filter [the catalog](../../../catalog.csv) by kind spell and status held.
+Each row has a tested_assertion owner path and a without_assertion_stop
+(reader / reason). Compare it to reader and stop on the restored graph.
+Use occurrence_screen for the structural filter only. single_area_stop
+records the primary flat experiment. subscription_stop records the six
+detailed treatments. alias_stop records the two isolated changes above,
+relative to single_area_stop for Insect Plague and subscription_stop for
+Cloudkill. Blank means untested in that comparison. The earlier entry,
+full, area binding and detail probes remain historical. The authored
+remaining column describes behavior beyond the measured first stop.
+
+Use the same X and Y reports described in the [wall study](../README.md).
+The existing renderer verifies every paired report and the restored Gold.
+Run from the repository root after the two comparisons above.
+
+    M=evals.semantic_lifting.srd_effects.composition.reconcile
+    python -m "$M.catalog" "$Y/transfer17.gold" "$X/trial17" "$X/trial71" "$Y/transfer17" "$Y/transfer71" "$J/trial17" "$J/trial71" "$J/alias17" "$J/alias71" | cmp - evals/semantic_lifting/srd_effects/catalog.csv
