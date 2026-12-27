@@ -27,3 +27,19 @@ Retain located_by as a literal. Treating it as an entity creates a dangling
 reference. Treating it as support would give a page pointer the same authority
 as the verified units. The release, unit content and ordered overlay digests
 survive the round trip. Repeated facts must agree including their types.
+
+## Provider audit
+
+Use #250's output as U/h4-common-gold-17.gold. The first diagnostic
+(h4-common-scan) lost the cone condition from the runtime set and both
+cone and sphere controls from the linked set. Explicit resolution,
+distribution, save type, half damage and expiry facts added by later
+revisions tripped the earlier closed relationship checks. Keep the
+closed checks and verify each corroborating role.
+
+h4-common-scan-v2 reproduced
+`d0859f74901172f6edb8853ccdc8102a061b44ab0b8d6c9a7142690bf29ec14d`.
+All 46 runtime terms matched excluding transport pins. All nine linked
+digests matched. One component remains partial. The independent readers
+also produced eleven composition claims including overlap. This is a
+diagnostic of available providers. Behavioral replay is a separate gate.

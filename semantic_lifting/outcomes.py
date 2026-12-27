@@ -217,6 +217,28 @@ def compile_terms(r, key, owners, spec):
         require(fields.pop("dispels_spell_darkness") is True, "unverified dispel")
         expected.add(("spell_darkness", "example_spell_darkness_dispelled"))
         holds.append("dispel_spell_darkness")
+    # A later revision qualifies the same claims for batch resolution.
+    # Accept only the complete, corroborating set for each known contract.
+    if r.links(owner, "uses_concept", "resolution"):
+        expected.add(("saving_throw", "resolution"))
+        if subject["kind"] == "cone":
+            require(
+                "grant" in dict(parts)
+                and dict(parts)["grant"]["clock"].get("until")
+                == "end_caster_next_turn",
+                "turn disagreement",
+            )
+            expected.add(("initiative_order", "expires_by_turn"))
+        elif subject["kind"] == "sphere":
+            require(dict(parts)["pool"]["divisor"] == 2, "success disagreement")
+            expected.update(
+                {
+                    (ability.lower(), "save_ability"),
+                    ("damage_roll", "amount"),
+                    ("save_damage_shared", "distribution"),
+                    ("save_damage_half", "success_policy"),
+                }
+            )
     r.links(owner, "uses_concept")
     links = [
         (e["object"], e.get("role"))

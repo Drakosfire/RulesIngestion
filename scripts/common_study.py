@@ -12,6 +12,7 @@ DIRECTORY = BASE / "evals/semantic_lifting/srd_effects/composition/common"
 def locations():
     p = {k: Path(os.environ[k]) for k in ("OM", "BB", "M32", "A", "OUT", "U")}
     return dict(
+        revision=p["U"] / "h4-common-gold-17.gold",
         protocol=p["OM"] / "Research/preflight/srd-common.md",
         folder=p["OM"] / "Docs/Plans/RulesGraph",
         bundle=p["BB"],
@@ -49,7 +50,7 @@ def main():
     paths = locations()
     sys.path.insert(0, str(Path(os.environ["OM"])))
     from Research.preflight import gate
-    from scripts.common_gold import qualify
+    from scripts.common_scan import qualify
 
     family = sys.argv[1]
     plan = DIRECTORY / (family + ".json")
