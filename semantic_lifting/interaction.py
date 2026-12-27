@@ -168,12 +168,19 @@ def boundary(root, p, m):
     return out
 
 
-def project(r, p, key, root, m):
+def project(r, p, key, root, m, fields):
+    from semantic_lifting import disclosure
+
     owners = r.links(key, "has_rule")
     require(
         all(r.field(o, "semantics").get("owner_count") == len(owners) for o in owners),
         "missing interaction owner",
     )
+    if all(
+        r.field(o, "semantics").get("reviewed_role") == "detection" for o in owners
+    ) and disclosure.applies(m):
+        require(not root.get("mechanics"), "unbound header")
+        return disclosure.project(r, p, key, root, m, fields)
     require(
         p.get("duration") and not root.get("mechanics"),
         "interaction duration or header",

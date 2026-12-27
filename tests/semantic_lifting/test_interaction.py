@@ -5,10 +5,10 @@ from pathlib import Path
 import pytest
 from semantic_lifting import interaction as i
 from semantic_lifting.reviewed import Review
-from evals.semantic_lifting.srd_effects.composition.interaction import wards
+from evals.semantic_lifting.srd_effects.composition.interaction import wards, detection
 
 HERE = Path(wards.__file__).parent
-PHASES = [wards]
+PHASES = [wards, detection]
 
 
 def read(folder, name):
@@ -63,3 +63,21 @@ def test_observations_are_not_instructions():
     ):
         with pytest.raises(Review):
             i.exclusions(dict(exclusions=[rule | extra]), 1)
+
+
+def test_information_disclosure_is_bounded():
+    arm = read(HERE, "detection-transfer-receipt")
+    assert arm["held"]["spell_locate_creature"] == "unresolved familiarity"
+    for group in [detection.controls(), detection.candidates()]:
+        for cases in group.values():
+            for c in cases:
+                for path, v in c.get("expect", {}).items():
+                    if path.endswith(".answer"):
+                        assert "withheld" not in str(v)
+                        assert "private" not in str(v)
+    p = detection.controls()["spell_detect_magic"][0]["expect"]
+    assert p["result.trace.0.answer"] == {"presence": True}
+    assert p["result.trace.1.answer"] == [
+        {"aura": "a", "school": "Illusion"},
+        {"aura": "b"},
+    ]

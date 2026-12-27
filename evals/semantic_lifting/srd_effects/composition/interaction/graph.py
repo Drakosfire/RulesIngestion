@@ -3,7 +3,7 @@
 from semantic_lifting.reviewed import require
 
 
-def bind(g, key, facts):
+def bind(g, key, facts, phase):
     rules = g.links(key, "has_rule")
     for o in sorted(rules):
         node = g.nodes[o]
@@ -20,4 +20,5 @@ def bind(g, key, facts):
             domain="interaction",
             linked_fields=sorted(node.get("mechanics", {})),
             owner_count=len(rules),
+            reviewed_role=phase,
         )

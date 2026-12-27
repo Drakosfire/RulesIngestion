@@ -232,7 +232,7 @@ def lower(g, key, units, *, components_only=False):
     if domain == "interaction":
         from semantic_lifting.interaction import project
 
-        terms = project(r, spec, key, root, m)
+        terms = project(r, spec, key, root, m, owners)
     elif domain in ("light", "combined"):
         from semantic_lifting.illumination import project
 
