@@ -1,0 +1,20 @@
+{
+  "spell_wall_of_thorns_shape": {
+    "sources": ["65a8295b5def6ec1010163bedfd847bd5e4a55353d2d628ebc2cddd8129a31b6"],
+    "role": "boundary",
+    "facts": {"shape":"wall","max_straight_length_feet":60,"height_feet":10,"thickness_feet":5,"max_ring_diameter_feet":20,"fixed_ring_diameter":true,"ring_height_feet":20,"variable_ring_height":true,"solid_surface":true,"blocks_sight":true},
+    "links": {}
+  },
+  "spell_wall_of_thorns_appearance": {
+    "sources": ["8a413f9cf9839767d813a4c005e0b73d29ade3bdf5fe8fe4a7341748bfaa2b49","bcc816d93f0d5d010a01d3c51a9da5d23a14983187ab33797074076d711e3ba2"],
+    "role":"exposure",
+    "facts":{"events":["initial_inside"],"base_dice":7,"die_sides":8,"damage_type":"Piercing","save_ability":"Dexterity","damage_divisor_on_success":2,"frequency":"per_event"},
+    "links":{"growth_provider":"spell_wall_of_thorns_movement","resolution":"saving_throw","amount":"damage_roll","success_policy":"save_damage_half","distribution":"save_damage_shared"}
+  },
+  "spell_wall_of_thorns_movement": {
+    "sources":["8702d83d1f99b60201e410b57051262700e235e564def19e5c3928b62a997dfe","bcc816d93f0d5d010a01d3c51a9da5d23a14983187ab33797074076d711e3ba2"],
+    "role":"exposure",
+    "facts":{"damage_type":"Slashing","save_ability":"Dexterity","frequency":"per_creature_turn","feet_per_foot":4},
+    "links":{"scaling":"spell_higher_slot_level","resolution":"saving_throw","amount":"damage_roll","success_policy":"save_damage_half"}
+  }
+}
