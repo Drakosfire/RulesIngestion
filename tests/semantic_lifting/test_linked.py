@@ -108,3 +108,28 @@ def test_price_has_its_own_units_and_policy():
             price(Rules(), "evidence", value)
     with pytest.raises(Review):
         price(Rules(), "unknown", 50)
+
+
+def test_light_transfer_includes_intersection_cases():
+    from pathlib import Path
+    import json
+    from evals.semantic_lifting.srd_effects.composition.linked import light
+
+    def load(name):
+        return json.loads(Path(light.__file__).with_name(name).read_bytes())
+
+    pins = load("light-plan.json")["freeze"]
+    assert all(
+        load("light-transfer-plan.json")["freeze"][k] == v
+        for k, v in pins.items()
+        if not k.startswith("base")
+    )
+    arm = load("light-transfer-receipt.json")
+    assert len(arm["held"]) == 43 and len(arm["new"]) == 4
+    assert {
+        "spell_" + s
+        for s in "shining_smite starry_wisp fire_shield dancing_lights moonbeam sunbeam flame_blade".split()
+    } <= arm["held"].keys()
+    for k, cases in (light.controls() | light.candidates()).items():
+        if k in arm["qualified"]:
+            assert arm["qualified"][k]["relabeled"] == len(cases)

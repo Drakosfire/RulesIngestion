@@ -18,7 +18,7 @@ from semantic_lifting.srd_program import Slice
 from semantic_lifting import subscriptions
 from ..clouds import study as clouds
 from ..areas.behavior import request, read
-from . import graph, hit, grant
+from . import graph, hit, grant, light
 
 gate = clouds.gate
 old = clouds.old
@@ -30,9 +30,18 @@ FAMILY = "h4-linked-v2-"
 METRICS = (
     "roots records protected opaque prior mutations settled refused attempted".split()
 )
-ORDER = ["hit", "hit-transfer", "grant", "grant-transfer"]
-MODULES = {"hit": hit, "grant": grant}
+ORDER = [
+    "hit",
+    "hit-transfer",
+    "grant",
+    "grant-transfer",
+    "light",
+    "light-transfer",
+    "light-convergence-transfer",
+]
+MODULES = {"hit": hit, "grant": grant, "light": light}
 PATTERNS = {
+    "light": r"\b(?:light|darkness|illuminat\w*|dim|bright|sunlight|darkvision|invisible|invisibility|obscur\w*|glow\w*|visibility|emission)\b",
     "grant": r"\b(?:action|bonus action|repeat(?:ed|able)?|reactivate|command|later turn|subsequent turn|each of your turns|reposition|transfer|retarget|on your turn|you can move|can use)\b",
     "hit": r"\b(?:hits?|hitting|on a miss|attack rolls?|attacks? with|weapon attacks?|melee attacks?|attacker)\b(?! [Pp]oints?)",
 }
@@ -107,6 +116,10 @@ def pins(stage):
     x["grant_protocol"] = gate.digest(
         Path(os.environ["OM"]) / "Research/preflight/srd-linked-grant.md"
     )
+    x["light_facts"] = gate.digest(HERE / "light-facts.json")
+    x["light_protocol"] = gate.digest(
+        Path(os.environ["OM"]) / "Research/preflight/srd-linked-light.md"
+    )
     for f in sorted(HERE.glob("*.py")):
         x["linked_" + f.name] = gate.digest(f)
     if stage.endswith("-transfer"):
@@ -149,12 +162,16 @@ def behavior(p, k, row, ids, other, cases):
     for q, case in zip(qs, cases, strict=True):
         if "modifier" in case:
             q["grant"]["casting_modifier"] = case["modifier"]
+    for q in qs:
+        for event in q["events"]:
+            if event.get("action") == "$self":
+                event["action"] = k
     answers = batch(p, {k: spec}, cases=qs)
     a = ids[k]
     alt = batch(
         p,
         {a: other[a]["program"]},
-        cases=[q | dict(action=a, grant=q["grant"] | dict(action=a)) for q in qs],
+        cases=renamed(Slice({"requests": qs}, [], {}), {k: a}).nodes["requests"],
     )
     require(canonical(answers) == canonical(alt), "identity routing")
     settled = 0
@@ -223,11 +240,24 @@ def run(stage, out):
     g, u = read_gold(base.with_suffix(".gold").read_bytes(), previous["graph"])
     controls = MODULES[phase].controls()
     targets = cohort(g, u, phase, ref["rows"]) if transfer else set(controls)
-    if transfer:
+    final = stage == "light-convergence-transfer"
+    if final:
+        # Reopen every unresolved owner, including any broad-screen misses.
+        targets = ref["stops"].keys() - ref["rows"].keys() - {"spell_hideous_laughter"}
+        require(len(targets) == 338 - len(ref["rows"]), "final coverage")
+    elif transfer:
         require(MODULES[phase].candidates().keys() <= targets, "missing candidate")
+    treatment = "combined" if final else phase
+    facts = gate.load(HERE / (phase + "-facts.json")) if phase != "hit" else {}
     for k in sorted(targets):
-        graph.bind(g, k, phase, gate.load(HERE / "grant-facts.json"))
-    proposal = dict(domain=phase, owners=sorted(targets))
+        rule_ids = g.links(k, "has_rule")
+        pending = {
+            o: v
+            for o, v in facts.items()
+            if o in rule_ids and not v.keys() <= g.nodes[o].get("mechanics", {}).keys()
+        }
+        graph.bind(g, k, treatment, pending)
+    proposal = dict(domain=treatment, owners=sorted(targets))
     raw = project_gold(
         g,
         u,

@@ -156,3 +156,39 @@ matched. Eight input substitutions were rejected per arm. Zero model calls.
 |---|---|---|---|---|
 | Grant | 50f2d6198dab76c071873c88 / 7330d6e341ed4a2cff67471d | 8.05 / 7.86 | 515188 | 8174c80b |
 | Transfer | 04b6b733579b7df506759bb6 / bb556da4bf9501523d481913 | 8.82 / 8.73 | 519512 | f6a0b736 |
+
+## Illumination result
+
+**Two controls and four graph-only transfers.** 95 complete, two
+partial and 242 held. At 81749c83 all 90 earlier program records and
+proofs matched. Use compiler bd9ab87, engine edd0ab3 and registrations
+049a9590. Run light and light-transfer after grant-transfer at 1f15f22.
+
+Light binds a colored, coverable object with a size and carrier policy.
+Continual Flame consumes its priced material once. Permanent duration
+survives the normal clock and quenching. Cover blocks an emission without
+ending the source. The body and units describe object light. The host
+reports distance from each emitter, cover, active third-party sources,
+actual overlap, observer sight and whether this point is within the
+observer's Darkvision. RulesEngine applies the supplied sense policy.
+It neither reconstructs space nor determines sight from a map.
+
+The visibility screen included 47 candidates. Daylight and Darkness
+distinguish point and object origins, magical levels and permanent dispel
+from cover. Faerie Fire checks objects and creatures independently and
+preserves underlying Invisible sources. Produce Flame combines the
+emitter with a granted action. The choices and oracle were frozen
+before transfer. An unconsumed qualified growth key still held Shining
+Smite. Keep Starry Wisp held for attack and timed emission ownership.
+These are bounded single-cast replays with observations of other sources.
+An emission sample is not a global adjudication of every visibility rule.
+
+Across the fifteen linked spells both seeds agreed on 64 positive and
+120 negative requests and 196 new graph mutations, in addition to the
+earlier 313 cases and 278 mutations. Both gates rejected eight pin
+substitutions. No model calls.
+
+| Stage | Seeds 17 and 71 | Seconds | Peak KiB | Report |
+|---|---|---|---|---|
+| Light | 7fbf224ae6bf77723aed9624 / 985490e7cc5ea106b5fdaf77 | 7.60 / 7.66 | 520168 | deb5e991 |
+| Transfer | 7dab480436c2d89135770594 / 2c265deb6e9cdeb45ac7760e | 8.11 / 8.09 | 521636 | 3f540b66 |
