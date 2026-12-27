@@ -1,0 +1,25 @@
+{
+  "spell_wall_of_force_shape": {
+    "partition": {"panels":10,"side_feet":10,"forms":["dome","globe"],"max_radius":10,"thickness_inches":0.25,"orientation":"any","support":"optional","visible":false,"displace":"choose_side"}
+  },
+  "spell_wall_of_force_barrier": {
+    "immune_damage":true,
+    "exclusions":[{"channels":["physical","ethereal"],"scope":"crossing"}]
+  },
+  "spell_tiny_hut_creation":{
+    "radius_feet":10, "movable":false, "require_fit":true, "end_on":["leave","recast"]
+  },
+  "spell_tiny_hut_interior":{
+    "atmosphere":["comfortable","dry"], "command_light":["Dim Light","Darkness"], "choose_color":true,
+    "exterior_opaque":true
+  },
+  "spell_tiny_hut_barrier":{
+    "exclusions":[{"channels":["physical"],"scope":"crossing","except":"original"},{"channels":["casting"],"scope":"crossing","limit":"level"},{"channels":["effect","detection"],"scope":"enter","limit":"level"}]
+  },
+  "spell_antilife_shell_barrier":{
+    "exclusions":[{"channels":["physical","reach"],"scope":"crossing","except":"type"}]
+  },
+  "spell_globe_of_invulnerability_barrier":{
+    "exclusions":[{"channels":["effect","detection"],"scope":"enter","limit":"level"}]
+  }
+}
