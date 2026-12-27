@@ -1,0 +1,254 @@
+{
+  "spell_summon_dragon_effect": {
+    "creation": "manifest",
+    "ally": true,
+    "requires_visible_unoccupied": true,
+    "disappear_at_zero": true,
+    "verbal": true,
+    "slot_scaling": true,
+    "minimum_focus_gp": 500
+  },
+  "spell_animate_dead_command": {
+    "channel_order": "mental",
+    "persist_until_complete": true
+  },
+  "spell_animate_dead_create": {
+    "creation": "remains"
+  },
+  "spell_mage_hand_creation": {
+    "creation": "manifest",
+    "form": "force",
+    "initial_use": true
+  },
+  "spell_floating_disk_creation": {
+    "creation": "manifest",
+    "form": "force",
+    "diameter_feet": 3,
+    "thickness_inches": 1,
+    "requires_visible_unoccupied": true,
+    "overload_drops": true
+  },
+  "spell_unseen_servant_creation": {
+    "creation": "manifest",
+    "form": "force",
+    "invisible": true,
+    "ground_unoccupied": true,
+    "size": "Medium",
+    "ac": 10,
+    "hp": 1,
+    "strength": 2,
+    "attack": false,
+    "zero_ends": true
+  },
+  "spell_unseen_servant_command": {
+    "order_cost": "Bonus Action",
+    "channel_order": "mental",
+    "move_feet": 15,
+    "task_kind": "simple_human",
+    "persist_until_complete": true
+  },
+  "templates": {
+    "draconic_spirit_summon_dragon": {
+      "body": "spirit",
+      "size": "Large",
+      "creature_type": "Dragon",
+      "affinity": "Neutral"
+    },
+    "draconic_spirit_statistics": {
+      "ac_add_slot": true,
+      "speeds": {
+        "walk": 30,
+        "fly": 60,
+        "swim": 30
+      }
+    },
+    "draconic_spirit_traits": {
+      "share_one": true,
+      "immunities": [
+        "Charmed",
+        "Frightened",
+        "Poisoned"
+      ],
+      "senses": {
+        "blindsight": 30,
+        "darkvision": 60,
+        "passive": 12
+      },
+      "languages": [
+        "Draconic"
+      ],
+      "understands_caster": true,
+      "pb_caster": true,
+      "xp": 0
+    },
+    "draconic_spirit_actions": {
+      "attack_from_caster": true,
+      "reach": 10,
+      "add_slot_damage": true,
+      "cone_feet": 30,
+      "save": "Dexterity",
+      "dc_from_caster": true,
+      "choose_breath_at_cast": true
+    },
+    "skeleton_open_325": {
+      "body": "Skeleton",
+      "size": "Medium",
+      "creature_type": "Undead",
+      "affinity": "Lawful Evil",
+      "ac": 14,
+      "hp": 13,
+      "initiative": 3,
+      "speeds": {
+        "walk": 30
+      },
+      "abilities": {
+        "Str": [
+          10,
+          0,
+          0
+        ],
+        "Dex": [
+          16,
+          3,
+          3
+        ],
+        "Con": [
+          15,
+          2,
+          2
+        ],
+        "Int": [
+          6,
+          -2,
+          -2
+        ],
+        "Wis": [
+          8,
+          -1,
+          -1
+        ],
+        "Cha": [
+          5,
+          -3,
+          -3
+        ]
+      },
+      "damage_immunity": [
+        "Poison"
+      ],
+      "vulnerability": [
+        "Bludgeoning"
+      ],
+      "immunities": [
+        "Exhaustion",
+        "Poisoned"
+      ],
+      "senses": {
+        "darkvision": 60,
+        "passive": 9
+      },
+      "languages": [
+        "Common",
+        "one_other"
+      ],
+      "speech": false,
+      "pb": 2,
+      "cr": "1/4",
+      "xp": 50,
+      "gear": [
+        "Shortbow",
+        "Shortsword"
+      ]
+    },
+    "skeleton_bow_326": {
+      "weapon": "Shortbow",
+      "attack_bonus": 5,
+      "range": 80,
+      "long": 320,
+      "damage": {
+        "amount": 6,
+        "dice": "1d6+3",
+        "type": "Piercing"
+      }
+    },
+    "skeleton_sword_326": {
+      "weapon": "Shortsword",
+      "attack_bonus": 5,
+      "range": 5,
+      "damage": {
+        "amount": 6,
+        "dice": "1d6+3",
+        "type": "Piercing"
+      }
+    },
+    "zombie_open_343": {
+      "body": "Zombie",
+      "size": "Medium",
+      "creature_type": "Undead",
+      "affinity": "Neutral Evil",
+      "ac": 8,
+      "hp": 15,
+      "initiative": -2,
+      "speeds": {
+        "walk": 20
+      },
+      "abilities": {
+        "Str": [
+          13,
+          1,
+          1
+        ],
+        "Dex": [
+          6,
+          -2,
+          -2
+        ],
+        "Con": [
+          16,
+          3,
+          3
+        ],
+        "Int": [
+          3,
+          -4,
+          -4
+        ],
+        "Wis": [
+          6,
+          -2,
+          0
+        ],
+        "Cha": [
+          5,
+          -3,
+          -3
+        ]
+      },
+      "damage_immunity": [
+        "Poison"
+      ],
+      "immunities": [
+        "Exhaustion",
+        "Poisoned"
+      ],
+      "senses": {
+        "darkvision": 60,
+        "passive": 8
+      },
+      "languages": [
+        "Common",
+        "one_other"
+      ],
+      "speech": false,
+      "pb": 2,
+      "cr": "1/4",
+      "xp": 50
+    },
+    "zombie_slam_344": {
+      "weapon": "Slam",
+      "attack_bonus": 3,
+      "range": 5
+    },
+    "zombie_fortitude_343": {}
+  }
+}

@@ -184,7 +184,13 @@ def project(r, p, key, root, m, fields):
             all(r.field(o, "semantics").get("agency") == phases for o in owners),
             "unreviewed co-owner",
         )
-        from semantic_lifting import communication, movement, control, predicates
+        from semantic_lifting import (
+            communication,
+            movement,
+            control,
+            predicates,
+            entities,
+        )
 
         combined = all(r.field(o, "semantics").get("combined") is True for o in owners)
         terms = {}
@@ -193,6 +199,7 @@ def project(r, p, key, root, m, fields):
             ("movement", movement),
             ("control", control),
             ("predicates", predicates),
+            ("entities", entities),
         ):
             if name in phases:
                 ports = reader.lower(r, p, root, m, fields) or {}
