@@ -45,6 +45,11 @@ phase against the previous complete 339-spell replay. Keep H5 separate.
 
 [Results and replay](../../evals/semantic_lifting/srd_effects/composition/linked/README.md) · **89 complete, two partial and 248 held across 339.**
 
+**Illumination under study.** Use Light and Continual Flame to qualify
+independent emitters, observer senses and material pricing. Preserve
+cover, suppression, dispelling and source-specific cleanup separately.
+Freeze both consumers before the light transfer and final combinations.
+
 **Granted actions verified offline.** Dragon’s Breath delegates the action.
 Call Lightning keeps the caster and fixes storm state at creation.
 Spiritual Weapon, Hex and Hunter’s Mark completed through Gold alone
