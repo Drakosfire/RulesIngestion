@@ -21,6 +21,8 @@ AREA_CONTROL = "fdef5b795fd646674f2a9b8766ed5e2359b3365b209567cfc441a7bb6ba60501
 AREA_TRANSFER = "755d4ccc40813950ef785aa664c5ede812c9ed1fffb5ca105149864d57e93e49"
 HELD259 = "4f2ba82226d89b03279cd18aaebb2f7fd6d3b68eeec792f976b3b029dd12c7ef"
 MOTION = "0dcba7d88b51bbdca1888ad0a7b796d8ad9498e9f2cc6a8a1db124e8df9692d2"
+CLOUD_CONTROL = "245bfa076814e8b8a095c4014b0bf744b31894b647fe4f30955fc4eeca4ed750"
+CLOUD_TRANSFER = "1ef54432779296e150dece5c9d4dab62edb3cb5f8a1d1491c4ee610f20e16f40"
 AREA_DIAGNOSTICS = [
     "area_inventory_stop",
     "area_reconstruction_stop",
@@ -376,7 +378,9 @@ def area_trials(result, trial, motion):
             )
 
 
-def render(graph, report, reviews, replay, study, aliases, areas, trial, motion):
+def render(
+    graph, report, reviews, replay, study, aliases, areas, trial, motion, clouds
+):
     now, old, closure, held = snapshots()
     original = read(TABLES / "spells.csv", "spell")
     nodes, extra, source = evidence(graph)
@@ -391,7 +395,9 @@ def render(graph, report, reviews, replay, study, aliases, areas, trial, motion)
         and set(refused) <= held - promoted.keys()
         and set(reviews) <= held
         and set(areas["new"]) <= held - promoted.keys()
-        and set(reviews) >= held - promoted.keys() - areas["new"].keys()
+        and set(clouds["new"]) <= held - promoted.keys() - areas["new"].keys()
+        and set(reviews)
+        >= held - promoted.keys() - areas["new"].keys() - clouds["new"].keys()
         and all(set(v) == set(REVIEW) and all(v.values()) for v in reviews.values()),
         "incomplete reconciliation",
     )
@@ -513,6 +519,26 @@ def render(graph, report, reviews, replay, study, aliases, areas, trial, motion)
             trace_sha256=proof["trace"],
         )
     area_trials(result, trial, motion)
+    # Preserve all 259 earlier probes, including the two stationary controls.
+    for k, proof in clouds["new"].items():
+        check(
+            result[k]["status"] == "held"
+            and proof["accepted"] == 20
+            and proof["refused"] == 39
+            and proof["relabeled"] == 59,
+            "moving area promotion",
+        )
+        result[k].update(
+            status="constructed",
+            reader="areas",
+            stop="",
+            basis="offline moving area replay",
+            gap_family="",
+            remaining="",
+            related_capability="",
+            program_sha256=proof["program"],
+            trace_sha256=proof["trace"],
+        )
     result.update(extra)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
     out = io.StringIO()
@@ -551,6 +577,11 @@ def refresh(
     held_b,
     motion_a,
     motion_b,
+    cloud_a,
+    cloud_b,
+    final_a,
+    final_b,
+    final_gold,
 ):
     report = verified(first, REPORT)
     check(report == verified(second, REPORT), "replay mismatch")
@@ -564,8 +595,19 @@ def refresh(
         control["new"] == areas["new"] and len(areas["transferred"]) == 12,
         "area transfer",
     )
+    verified(area_gold, areas["graph"])
+    initial = paired(cloud_a, cloud_b, CLOUD_CONTROL)
+    clouds = paired(final_a, final_b, CLOUD_TRANSFER)
+    check(
+        len(initial["new"]) == 1
+        and len(clouds["new"]) == 2
+        and initial["new"].items() <= clouds["new"].items()
+        and clouds["roots"] == 339
+        and clouds["records"] == 81,
+        "moving area transfer",
+    )
     return render(
-        json.loads(verified(area_gold, areas["graph"]))["graph"],
+        json.loads(verified(final_gold, clouds["graph"]))["graph"],
         json.loads(report),
         annotations(),
         latest,
@@ -574,6 +616,7 @@ def refresh(
         areas,
         paired(held_a, held_b, HELD259),
         paired(motion_a, motion_b, MOTION),
+        clouds,
     )
 
 
