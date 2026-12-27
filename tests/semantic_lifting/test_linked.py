@@ -21,3 +21,26 @@ def test_native_dice_aliases_and_remaining_obligations():
         dice(dict(base_d8=1, type="Force", damage_type="Fire"), 1)
     with pytest.raises(Review):
         dice(dict(extra_dice="1d4", base_slot=3, extra_d4_per_slot=2, type="Fire"), 1)
+
+
+def test_registered_hit_oracles():
+    from pathlib import Path
+    import json
+    from evals.semantic_lifting.srd_effects.composition.linked import hit
+
+    root = Path(hit.__file__).parent
+
+    def load(name):
+        return json.loads((root / name).read_bytes())
+
+    for name, v in load("hit-plan.json")["freeze"].items():
+        if not name.startswith("base"):
+            assert load("hit-transfer-plan.json")["freeze"][name] == v
+    receipt = load("hit-transfer-receipt.json")
+    assert set(receipt["new"]) == hit.candidates().keys()
+    assert len(receipt["held"]) == 41
+    assert set(receipt["qualified"]) == hit.candidates().keys() | hit.controls().keys()
+    for k, cases in (hit.controls() | hit.candidates()).items():
+        proof = receipt["qualified"][k]
+        assert proof["relabeled"] == len(cases)
+        assert proof["accepted"] == sum("expect" in c for c in cases)
