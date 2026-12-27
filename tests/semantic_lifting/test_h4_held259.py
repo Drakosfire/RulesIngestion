@@ -62,3 +62,35 @@ def test_cloud_oracles_distinguish_crossing_from_entry():
             if "expect" not in c
             for e in c.get("events", [])
         )
+
+
+def test_frozen_comparison_inherits_exact_reference():
+    from hashlib import sha256
+
+    def pin(p):
+        return sha256(p.read_bytes()).hexdigest()
+
+    def frozen(p):
+        return json.loads(p.read_bytes())["freeze"]
+
+    folder = graph.HERE
+    old = frozen(folder.parent / "transfer-plan.json")
+    trial = frozen(folder / "plan.json")
+    motion = frozen(folder / "motion-plan.json")
+    assert old.items() <= trial.items() <= motion.items()
+    assert motion.keys() - trial.keys() == {"trial", "motion"}
+    assert trial["area_report"] == pin(folder.parent / "receipt.json")
+    assert (
+        trial["area_gold"]
+        == json.loads((folder.parent / "receipt.json").read_bytes())["graph"]
+    )
+    assert trial["bindings"] == pin(
+        folder.parents[1] / "occurrences/transfer/bindings.json"
+    )
+    for key, file in {
+        "study": "study.py",
+        "motion": "motion.py",
+        "graph_edit": "graph.py",
+        "suite": "cases.json",
+    }.items():
+        assert motion[key] == pin(folder / file)
