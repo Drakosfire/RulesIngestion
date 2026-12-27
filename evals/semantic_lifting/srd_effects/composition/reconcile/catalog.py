@@ -28,6 +28,8 @@ LINKED = {
     "hit-transfer": "1f4a2868515ce40131b60b639229220b1133dd4205d49b300272c2bce1a884da",
     "grant": "8174c80b5dc6b145a1030fede5cf6b91b15be82ff05315391b2e0f2396086027",
     "grant-transfer": "f6a0b736a8fc8d57aba9e117c7cebc5c65028dde2e8ad901443cf08ffceb59e6",
+    "light": "deb5e991cc4eeef9564b43eebe5b80e01dcc20af4b8c8aa7a41e862f8964a10a",
+    "light-transfer": "3f540b66a19d5f5bfb78fad3ad89cfcf50a5c16273032631f16787220a9b31cc",
 }
 AREA_DIAGNOSTICS = [
     "area_inventory_stop",
