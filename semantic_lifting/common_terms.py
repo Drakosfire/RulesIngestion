@@ -13,6 +13,7 @@ from semantic_lifting import (
     roll_grants,
     action_links,
     compose,
+    contributions,
 )
 from semantic_lifting.lifecycle import compile_effect
 from semantic_lifting.reviewed import require, Review
@@ -74,6 +75,8 @@ def providers(graph, units):
             "delivery" in view.nodes[owner].get("semantics", {}) for owner in owners
         )
         lower = action_links.lower if attack or delivery else compose.lower
+        if not attack and not delivery and contributions.applicable(view, owners):
+            lower = contributions.lower
         try:
             outcomes[k] = lower(view, k, units, components_only=True)
         except Review as exc:
