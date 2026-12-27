@@ -5,6 +5,7 @@ from semantic_lifting.outcomes import ABILITIES, take
 from semantic_lifting.reviewed import canonical, require
 
 EVENTS = {
+    "area_enters_space": "crossing",
     "initial_inside": "initial",
     "first_entry_on_turn": "first_entry",
     "own_turn_ends_in_wall": "end",
@@ -83,7 +84,7 @@ def exposure(r, owner, m, growth, level, passive):
         ability = take(m, "save_ability", "save")
         require(ability in ABILITIES, "save")
         s.update(ability=ability, divisor=2)
-        if "initial" in s["when"]:
+        if {"initial", "crossing"}.intersection(s["when"]):
             linked(r, owner, "distribution", "save_damage_shared")
             require(
                 canonical(r.mechanics("save_damage_shared"))

@@ -86,5 +86,10 @@ class Transfer(unittest.TestCase):
             exposures.schedule(control["damage"][1]),
             dict(when=["end", "first_entry", "initial"], once=True),
         )
+        movement = data["spell_incendiary_cloud"]["damage"][1]
+        self.assertEqual(
+            exposures.schedule(movement.copy()),
+            dict(when=["crossing", "end", "entry", "initial"], once=True),
+        )
         with self.assertRaisesRegex(Review, "event binding"):
-            exposures.schedule(data["spell_incendiary_cloud"]["damage"][1])
+            exposures.schedule(movement | {"events": ["unsupported"]})
