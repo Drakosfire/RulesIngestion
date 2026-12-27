@@ -31,10 +31,13 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
 **[H4 · control](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-control.md)** Command and Suggestion qualified, followed by seven transfers
-among 197 holds. Three Dominate actions reuse the same command and
-reaction owners. A restraint on action choice must also gate an
-actual expenditure. Corrected a stale next-turn obligation and verified
-the earlier traces. Revisit the remaining 190 under the same freeze.
+among 197 holds. Three Dominate actions reuse one pair of command
+and reaction owners. Restrictions gate expenditure as well as choice.
+The final comparison preserved all 190 holds. Six existing programs
+passed 61 cross-family cases. Across all three families, six controls
+and 25 Gold-only transfers qualified, including Maze outside the
+original 53. The remaining 23 named holds have specific blockers
+in the catalog. Offline H4 only.
 
 **[H4 · movement](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-movement.md)** Fly and Misty Step qualified. Eleven of 210 holds transferred,
 including Maze outside the 23 starting candidates. A teleport spends
