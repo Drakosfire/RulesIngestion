@@ -184,3 +184,85 @@ class Catalog(unittest.TestCase):
         body = path.read_text()
         self.assertIn("srd_effects/catalog.csv", body)
         self.assertNotIn("spell_coverage/results/", body)
+
+    def test_frozen_assertion_scope(self):
+        from evals.semantic_lifting.srd_effects.composition.held.overlay import (
+            proposals,
+            fact,
+        )
+
+        historical = proposals()
+        self.assertEqual(len(self.held), 260)
+        self.assertTrue(
+            all(
+                not any(v[f] for f in c.TRIAL_FIELDS)
+                for key, v in self.items.items()
+                if key not in self.held
+            )
+        )
+        changes = set()
+        for k, v in self.held.items():
+            field, _ = fact(historical[k]["fact"])
+            kind = (
+                "semantics" if field in ("on_failure", "repeat_damage") else "mechanics"
+            )
+            self.assertEqual(
+                v["tested_assertion"], ".".join([historical[k]["owner"], kind, field])
+            )
+            self.assertTrue(v["without_assertion_stop"])
+            if v["without_assertion_stop"] != " / ".join([v["reader"], v["stop"]]):
+                changes.add(v["name"])
+        self.assertEqual(
+            changes,
+            {
+                "Compulsion",
+                "Contagion",
+                "Dominate Beast",
+                "Dominate Monster",
+                "Dominate Person",
+                "Web",
+                "Revivify",
+                "Rope Trick",
+                "Silent Image",
+                "Stone Shape",
+                "Transport via Plants",
+                "Starry Wisp",
+            },
+        )
+        self.assertEqual(
+            Counter(v["occurrence_screen"] for v in self.held.values()),
+            {
+                "other or additional roles": 203,
+                "single owner": 6,
+                "origin or root fields": 25,
+                "additional owner fields": 26,
+            },
+        )
+
+    def test_stops_remain_independent(self):
+        def observed(field):
+            return {v["name"]: v[field] for v in self.held.values() if v[field]}
+
+        self.assertEqual(observed("single_area_stop"), {"Insect Plague": "extent"})
+        self.assertEqual(
+            observed("subscription_stop"),
+            {
+                "Insect Plague": "wall",
+                "Cloudkill": "range",
+                "Incendiary Cloud": "wall",
+                "Wind Wall": "unknown occurrence",
+                "Web": "geometry",
+                "Wall of Ice": "unknown occurrence",
+            },
+        )
+        self.assertEqual(
+            observed("alias_stop"),
+            {"Insect Plague": "obscurement", "Cloudkill": "wall"},
+        )
+        primary = self.held["spell_insect_plague"]
+        self.assertEqual(
+            [primary[k] for k in ("stop", "area_detail")],
+            ["ambiguous owner role", "role"],
+        )
+        with self.assertRaisesRegex(ValueError, "study coverage"):
+            c.trials({}, dict(arms={}, cohort=[]), {})

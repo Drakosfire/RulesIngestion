@@ -39,9 +39,16 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 #### H4 · Transfer across 260 holds
 
 [Goal and comparison](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-held260.md).
-Keep the compiler and RulesEngine frozen. Compare the original reviewed
-facts and six deeper area treatments with Insect Plague as control.
-Retain unresolved obligations in the [single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv).
+[Verified offline](../../evals/semantic_lifting/srd_effects/composition/occurrences/transfer/README.md) ·
+[Single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
+
+All 260 holds tested. Twelve first decisions changed when reviewed facts
+were restored. Six deeper area treatments added no programs. Preserve
+77 complete, two partial and 260 held across 339. For Insect Plague,
+keep damage growth local, join shape, terrain and occurrence terms, and
+scope light obscurement to sight-based Wisdom (Perception). Independent
+component reads passed for shape, terrain and damage. The full cast
+did not compile.
 
 #### H4 · Independently owned consequences verified offline
 

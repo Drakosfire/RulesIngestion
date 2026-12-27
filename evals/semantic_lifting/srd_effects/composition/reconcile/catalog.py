@@ -15,6 +15,16 @@ TABLES = ROOT / "spell_coverage/results"
 REPORT = "bbd408c9b93cb1ac2223a492152058fb15a5d9f9923971033c51c3f2e283249b"
 GOLD = "308915b5db581858a087481e5b823442a88c8dc6aed914adb2c8f6178c3248bd"
 OCCURRENCES = "c586c1fec547f1769e7e0c52b47c2aa6f0ef632e7d3ce394bc1d1fe1eb0d296c"
+HELD260 = "424feee30c628ff8ff85af3afd426f52fa3f9edb75b891f3e8834096da045a2b"
+ALIASES = "41b5659c32e33a7e7799db2e8d6558aeaae9d0ee61d3b06e94dba4484b707aa9"
+TRIAL_FIELDS = [
+    "tested_assertion",
+    "without_assertion_stop",
+    "occurrence_screen",
+    "single_area_stop",
+    "subscription_stop",
+    "alias_stop",
+]
 HISTORICAL = {
     "closure": "3406136372139b073430fa6ae19377cd0c3e8d248c62b7b6c4082e8d71ee6eba",
     "transfer": "f1cbbd89a885f5537109f472f4c3c96136e03b29dfb3747497726ba897bf0989",
@@ -54,6 +64,7 @@ FIELDS = [
     "program_sha256",
     "trace_sha256",
     "source_refs",
+    *TRIAL_FIELDS,
 ]
 
 
@@ -262,7 +273,47 @@ def evidence(graph):
     return nodes, inventory, source
 
 
-def render(graph, report, reviews, replay):
+def trials(result, study, aliases):
+    held = {k for k, row in result.items() if row["status"] == "held"}
+    arms = study["arms"]
+    group = set(study["cohort"])
+    check(
+        len(held) == 260
+        and set(study["facts"]) == set(study["screen"]) == held
+        and len(group) == 6
+        and aliases.keys() <= group <= held,
+        "study coverage",
+    )
+    for k in held:
+        row = result[k]
+        check(
+            arms["restored"]["stops"][k] == [row["reader"], row["stop"]],
+            "changed reference " + k,
+        )
+        owner, section, field, _ = study["facts"][k]
+        row.update(
+            tested_assertion=".".join([owner, section, field]),
+            without_assertion_stop=" / ".join(arms["withdraw"]["stops"][k]),
+            occurrence_screen=study["screen"][k],
+        )
+        for arm, col in (
+            ("single", "single_area_stop"),
+            ("subscriptions", "subscription_stop"),
+        ):
+            if k in ({"spell_insect_plague"} if arm == "single" else group):
+                route, stop = arms[arm]["stops"][k]
+                check(route == "areas", "missing area result")
+                row[col] = stop
+        if k in aliases:
+            check(
+                aliases[k]["before"]
+                == ["areas", row.get("single_area_stop") or row["subscription_stop"]],
+                "alias parent",
+            )
+            row["alias_stop"] = aliases[k]["after"][1]
+
+
+def render(graph, report, reviews, replay, study, aliases):
     now, old, closure, held = snapshots()
     original = read(TABLES / "spells.csv", "spell")
     nodes, extra, source = evidence(graph)
@@ -377,6 +428,7 @@ def render(graph, report, reviews, replay):
                 basis="frozen occurrence transfer",
             )
         result[k] = row
+    trials(result, study, aliases)
     result.update(extra)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
     out = io.StringIO()
@@ -390,7 +442,15 @@ def render(graph, report, reviews, replay):
     return out.getvalue()
 
 
-def refresh(gold, first, second, transfer_a, transfer_b):
+def paired(first, second, pin):
+    raw = verified(first, pin)
+    check(raw == verified(second, pin), "trial mismatch")
+    return json.loads(raw)
+
+
+def refresh(
+    gold, first, second, transfer_a, transfer_b, trial_a, trial_b, alias_a, alias_b
+):
     report = verified(first, REPORT)
     check(report == verified(second, REPORT), "replay mismatch")
     replay = verified(transfer_a, OCCURRENCES)
@@ -401,6 +461,8 @@ def refresh(gold, first, second, transfer_a, transfer_b):
         json.loads(report),
         annotations(),
         latest,
+        paired(trial_a, trial_b, HELD260),
+        paired(alias_a, alias_b, ALIASES),
     )
 
 
