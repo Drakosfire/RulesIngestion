@@ -16,9 +16,7 @@ class Catalog(unittest.TestCase):
         self.arms = {
             stage: json.loads(
                 c.verified(
-                    c.HERE.parent
-                    / ("interaction" if c.interaction_stage(stage) else "linked")
-                    / (stage + "-receipt.json"),
+                    c.HERE.parent / c.family_folder(stage) / (stage + "-receipt.json"),
                     pin,
                 )
             )
@@ -51,7 +49,7 @@ class Catalog(unittest.TestCase):
         )
         self.assertEqual(
             Counter(v["status"] for v in self.spells.values()),
-            dict(constructed=116, partial=2, held=221),
+            dict(constructed=125, partial=2, held=212),
         )
         self.assertEqual(
             {k for k, v in self.spells.items() if v["status"] == "partial"},

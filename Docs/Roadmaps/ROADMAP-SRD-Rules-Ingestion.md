@@ -30,10 +30,10 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
-**[H4 · communication](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-communication.md)** Qualify Message and Speak with Animals, then freeze and test every hold.
-Continue with movement and behavioral control. Replay all 339 after
-each phase and at convergence. Start from 116 complete and 221 held,
-with two partial. Keep world knowledge and judgments host-owned.
+**[H4 · communication](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-communication.md)** Verified both controls. Seven transfers among 219 holds covered
+translation, a group link, long-distance delivery, a triggered signal
+and three bounded queries. Keep understanding independent of delivery.
+The host owns the answers, observations and recipient visibility.
 
 **[H4 · Poison Spray](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/poison_spray)** — Revision 13 constructed 8/339 offline. One new attack came from typed Gold relationships with the other 338 outcomes unchanged. Runtime admission remains separate.
 
@@ -72,7 +72,7 @@ Verified qualifying hits, granted actions and illumination in sequence.
 After each phase we froze the consumers, tested transfer and repeated
 the 339-spell audit. The final pass revisited every hold.
 
-[Results and replay](../../evals/semantic_lifting/srd_effects/composition/interaction/README.md) · **116 complete, two partial and 221 held across 339.**
+[Results and replay](../../evals/semantic_lifting/srd_effects/composition/agency/README.md) · **125 complete, two partial and 212 held across 339.**
 
 **Final convergence verified offline.** Revisited all 242 holds with
 the compiler and RulesEngine frozen. Arcane Sword reused a priced

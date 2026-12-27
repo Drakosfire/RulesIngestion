@@ -39,6 +39,8 @@ LINKED = {
     "illusions": "dfbb3eaae3ad027429d59b482b2d5e2e6f5114ce54987d8195874baadfe9793f",
     "illusions-transfer": "858d90b858feaa6afc6d021f4740bfbd01214a9309f9f368f7825e750581ba50",
     "convergence": "c055e6fa08d8cd1f48cb331c5c7c94b926f33cb17ec32e9eb5c710b1c516c692",
+    "communication": "d6833ac9b386756730f92666f09b795d0c134d1b07b0edd41c234a2c324933b7",
+    "communication-transfer": "10ba22fd6b93db55ec302d84b37267bf8cd9c5999c991251688aa4a2eacce73b",
 }
 AREA_DIAGNOSTICS = [
     "area_inventory_stop",
@@ -646,7 +648,16 @@ def render(
 
 
 def interaction_stage(stage):
-    return stage.split("-")[0] in {"wards", "detection", "illusions", "convergence"}
+    return family_folder(stage) != "linked"
+
+
+def family_folder(stage):
+    family = stage.split("-")[0]
+    if family in {"communication", "movement", "control", "synthesis"}:
+        return "agency"
+    if family in {"wards", "detection", "illusions", "convergence"}:
+        return "interaction"
+    return "linked"
 
 
 def paired(first, second, pin):
@@ -728,7 +739,9 @@ def refresh(
 
     def root(stage):
         return (
-            directory.parent / "interaction" if interaction_stage(stage) else directory
+            directory.parent / family_folder(stage)
+            if interaction_stage(stage)
+            else directory
         )
 
     linked = {
