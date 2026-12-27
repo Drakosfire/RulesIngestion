@@ -30,6 +30,10 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
+**[H4 · enclosures](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-enclosures.md)** Test directed crossings, exceptions, independently selected channels and
+source lifetime using Magic Circle and Private Sanctum, then freeze
+and retry 175 other holds and converge across all three families.
+
 **[H4 · entities](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-entities.md)** Summon Dragon and Animate Dead qualified, then three
 of 180 holds transferred. Verify the original statblock tables.
 The actor frame must include new recipients before turn validation.
