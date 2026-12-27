@@ -1,5 +1,7 @@
 # H4 · One save can drive independent consequences
 
+Historical freeze. Use the original revisions for these commands. [Current common execution and replay](../common/README.md).
+
 **One offline action and one creature component transferred.** The two
 candidates held before adding the bindings. In the final paired run only
 the graph changed. Phantasmal Killer settled. Sunburst resolved its
@@ -11,7 +13,7 @@ darkness. No change to Buddy, the live catalog or the 339-spell denominator.
 · [Compiler](../../../../../semantic_lifting/outcomes.py)
 · [Rust probe](https://github.com/Drakosfire/RulesEngine/tree/8780641f/src/lifecycle/subscriptions/life/composition)
 · [Oracle](../../../../../scripts/linked_cases.py)
-· [Comparison](../../../../../scripts/linked_transfer.py)
+· [Comparison](https://github.com/Drakosfire/RulesIngestion/blob/ee9f6f65/scripts/linked_transfer.py)
 · [Pins](linked.json)
 
 ## What generalized

@@ -1,5 +1,7 @@
 # H4 · Generic mechanical composition
 
+Historical freeze. Use the original revisions for these commands. [Current common execution and replay](common/README.md).
+
 Use DungeonOverMind #455 and #456, RulesEngine #56 at 4420385 and the
 unchanged native revision 5 archive. Scope, source review and exclusions
 are in Research/preflight/srd-composition.md and Docs/Plans/RulesGraph/

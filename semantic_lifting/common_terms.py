@@ -1,7 +1,7 @@
 """Read existing mechanical providers on a single graph. No catalog inputs."""
 
-from scripts.projection_probe import indexed, discover
-from scripts.linked_transfer import with_locations
+from semantic_lifting.candidates import indexed, discover
+from semantic_lifting.srd_program import Slice
 from semantic_lifting import (
     restoration,
     temporary,
@@ -16,6 +16,29 @@ from semantic_lifting import (
 )
 from semantic_lifting.lifecycle import compile_effect
 from semantic_lifting.reviewed import require, Review
+
+
+def with_locations(graph):
+    """Keep co-cited PDF locators only when every owner has verified text there."""
+    from collections import defaultdict
+    import re
+
+    pages = defaultdict(set)
+    owners = defaultdict(set)
+    for e in graph.edges:
+        if e["predicate"] != "supported_by":
+            continue
+        k = e["object"]
+        if k in graph.evidence:
+            pages[e["subject"]].add(graph.evidence[k]["pdf_page"])
+        elif k.startswith("pdf:"):
+            owners[k].add(e["subject"])
+    refs = graph.evidence.copy()
+    for locator, subjects in owners.items():
+        m = re.fullmatch(r"pdf:[0-9a-f]{64}:([1-9][0-9]*):[0-9a-f]{64}", locator)
+        if m and all(int(m[1]) in pages[k] for k in subjects):
+            refs[locator] = dict(locator=locator, pdf_page=int(m[1]))
+    return Slice(graph.nodes, graph.edges, refs)
 
 
 def providers(graph, units):
@@ -37,13 +60,27 @@ def providers(graph, units):
         claims = provider.discover(g, found, units)
         require(not claims.keys() & runtime.keys(), "ambiguous runtime consequence")
         runtime.update(claims)
-    linked = {}
-    composed = {}
+    outcomes = {}
     view = indexed(with_locations(graph))
     for k in found:
-        for target, lower in ((linked, action_links.lower), (composed, compose.lower)):
-            try:
-                target[k] = lower(view, k, units, components_only=True)
-            except Review as exc:
-                found[k][1][lower.__module__] = str(exc)
-    return runtime, linked, composed, {k: row[1] for k, row in found.items()}
+        owners = view.links(k, "has_rule")
+        qualified = any("semantics" in view.nodes[owner] for owner in owners)
+        attack = view.links(k, "uses_concept", "attack_effect")
+        if not qualified and not attack:
+            continue
+        # Delivery and attack owners share the linked entry reader. Other
+        # owners supply automatic, reaction and per-recipient choice terms.
+        delivery = any(
+            "delivery" in view.nodes[owner].get("semantics", {}) for owner in owners
+        )
+        lower = action_links.lower if attack or delivery else compose.lower
+        try:
+            outcomes[k] = lower(view, k, units, components_only=True)
+        except Review as exc:
+            # A qualified owner cannot disappear behind a simpler claim.
+            require(
+                not qualified or k not in runtime,
+                "unresolved owner " + k + ": " + str(exc),
+            )
+            found[k][1][lower.__module__] = str(exc)
+    return runtime, outcomes, {k: row[1] for k, row in found.items()}

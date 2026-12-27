@@ -1,5 +1,7 @@
 # H4 · Saving throws that grant ongoing conditions
 
+Historical freeze. Use the original revisions for these commands. [Current common execution and replay](../common/README.md).
+
 **Blindness/Deafness passed offline.** This follows the [35-candidate
 audit](../remaining/review.md#blindnessdeafness). That historical comparison
 still had zero complete transfers. Only this one of the 35 was retested.

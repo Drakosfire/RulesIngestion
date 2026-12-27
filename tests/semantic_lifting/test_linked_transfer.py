@@ -29,7 +29,7 @@ def test_registered_linked_refuses_changed_runtime(monkeypatch):
 
 
 def test_page_alone_cannot_support_a_rule():
-    from scripts.linked_transfer import with_locations
+    from semantic_lifting.common_terms import with_locations
     from semantic_lifting.srd_program import Slice
 
     loc = "pdf:" + "a" * 64 + ":5:" + "b" * 64
