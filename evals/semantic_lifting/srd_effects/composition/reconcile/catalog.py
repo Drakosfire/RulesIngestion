@@ -409,6 +409,51 @@ def area_trials(result, trial, motion):
             )
 
 
+OFFER_CONTROL = "a85bdd40a563a711bb34d4096677b2e3f94708e075746b9a14c87850db724958"
+OFFER_TRANSFER = "30d6cd8e9ed0eba5eedb63ef2346c53cd08d55ef8aa23125b94c0dc4979af1cb"
+
+
+def offered(directory):
+    first = paired(directory / "control17", directory / "control71", OFFER_CONTROL)
+    last = paired(directory / "transfer17", directory / "transfer71", OFFER_TRANSFER)
+    check(
+        first["proofs"].items() <= last["proofs"].items()
+        and set(last["proofs"]) == {first["new"], last["new"]}
+        and len(last["proofs"]) == 2,
+        "offer transfer",
+    )
+    check(
+        first["baseline"] == last["baseline"] == LINKED["integration"], "offer baseline"
+    )
+    rows = json.loads(verified(directory / "transfer17.gold", last["graph"]))["graph"]
+    verified(directory / "transfer71.gold", last["graph"])
+    nodes, _, source = evidence(rows)
+    result = {}
+    for k, r in last["proofs"].items():
+        check(
+            nodes[k]["kind"] == "Action"
+            and nodes[k]["name"] == r["name"]
+            and r["settled"] >= 10
+            and r["refused"] >= 12,
+            "unqualified offer",
+        )
+        result[k] = dict(
+            id=k,
+            name=r["name"],
+            kind=r["kind"],
+            status="constructed",
+            basis="offline immediate strike / "
+            + ("control" if k == first["new"] else "frozen transfer"),
+            roles=joined(nodes[k]["roles"]),
+            owner=joined(r["sources"]),
+            reader="offers",
+            program_sha256=r["program"],
+            trace_sha256=r["trace"],
+            **source(k),
+        )
+    return result
+
+
 def render(
     graph,
     report,
@@ -422,6 +467,7 @@ def render(
     clouds,
     linked,
     observed,
+    offers,
 ):
     now, old, closure, held = snapshots()
     original = read(TABLES / "spells.csv", "spell")
@@ -647,6 +693,8 @@ def render(
                     )
                 done.add(k)
     result.update(extra)
+    check(not result.keys() & offers.keys(), "competing identity")
+    result.update(offers)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
     out = io.StringIO()
     w = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
@@ -778,6 +826,7 @@ def refresh(
         clouds,
         linked,
         observed_modes(root(final), final, linked[final]["qualified"]),
+        offered(directory.parent / "direction"),
     )
 
 

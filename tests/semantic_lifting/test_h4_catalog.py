@@ -57,6 +57,22 @@ class Catalog(unittest.TestCase):
         )
         self.assertIn("mechanics.action", self.spells["spell_divine_smite"]["roles"])
         extras = [v for k, v in self.items.items() if k not in self.spells]
+        proof = json.loads(
+            c.verified(
+                c.HERE.parent / "direction/transfer-receipt.json", c.OFFER_TRANSFER
+            )
+        )
+        offers = {v["id"]: v for v in extras if v["reader"] == "offers"}
+        self.assertEqual(offers.keys(), proof["proofs"].keys())
+        self.assertEqual(len(offers), 2)
+        self.assertEqual(len({v["name"] for v in offers.values()}), 1)
+        self.assertEqual(len({v["program_sha256"] for v in offers.values()}), 2)
+        for k, v in offers.items():
+            self.assertEqual(v["status"], "constructed")
+            self.assertEqual(v["program_sha256"], proof["proofs"][k]["program"])
+            self.assertEqual(v["trace_sha256"], proof["proofs"][k]["trace"])
+            self.assertTrue(v["source_refs"] and v["roles"])
+        extras = [v for v in extras if v["id"] not in offers]
         self.assertTrue(
             all(v["status"] == "unassessed" and not v["program_sha256"] for v in extras)
         )
