@@ -38,9 +38,10 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 #### H4 · Composable combat mechanics
 
-**[H4 · illusions](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-interaction-illusions.md)** Bind discovery to observer and source with Minor Illusion and Silent
-Image. Test all holds, then separately test the saved split-header
-evidence and competing observations under the same freeze.
+**[H4 · illusions](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-interaction-illusions.md)** Minor Illusion and Silent Image passed. Disguise Self, Hallucinatory
+Terrain and Major Image transferred among 225 remaining spells.
+Discovery belongs to each observer and source. Arcanist’s Magic Aura
+still requires its split header at this comparison.
 
 **[H4 · detection](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-interaction-detection.md)** Detect Magic and Locate Object passed. Seven of 234 other spells
 transferred using existing evidence and frozen consumers. The host
@@ -58,7 +59,7 @@ Verified qualifying hits, granted actions and illumination in sequence.
 After each phase we froze the consumers, tested transfer and repeated
 the 339-spell audit. The final pass revisited every hold.
 
-[Results and replay](../../evals/semantic_lifting/srd_effects/composition/interaction/README.md) · **110 complete, two partial and 227 held across 339.**
+[Results and replay](../../evals/semantic_lifting/srd_effects/composition/interaction/README.md) · **115 complete, two partial and 222 held across 339.**
 
 **Final convergence verified offline.** Revisited all 242 holds with
 the compiler and RulesEngine frozen. Arcane Sword reused a priced

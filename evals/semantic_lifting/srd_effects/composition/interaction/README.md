@@ -164,3 +164,6 @@ the revised fixtures. Keep semantic roles independent from replay labels.
 
 Both seeds reproduced all three artifact types, 695 cases and 686
 mutation refusals. The split header remains unsupported in this pair.
+
+Replay the appearance pair at RulesIngestion 654444c, RulesEngine
+e00d78f and DungeonOverMind a24ea8d7.
