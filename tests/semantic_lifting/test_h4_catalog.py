@@ -24,7 +24,7 @@ class Catalog(unittest.TestCase):
         )
         self.assertEqual(
             Counter(v["status"] for v in self.spells.values()),
-            dict(constructed=75, partial=2, held=262),
+            dict(constructed=77, partial=2, held=260),
         )
         self.assertEqual(
             {k for k, v in self.spells.items() if v["status"] == "partial"},
@@ -59,7 +59,31 @@ class Catalog(unittest.TestCase):
     def test_history_and_status(self):
         current, prior, closure, held = c.snapshots()
         self.assertEqual(current.keys(), self.spells.keys())
-        self.assertEqual(held, self.held.keys())
+        proof = json.loads(
+            c.verified(c.HERE.parent / "occurrences/receipt.json", c.OCCURRENCES)
+        )
+        self.assertEqual(
+            set(proof["new"]), {"spell_wall_of_fire", "spell_wall_of_thorns"}
+        )
+        self.assertEqual(
+            proof["held"],
+            {
+                "spell_weird": {
+                    "semantic_lifting.action_links": "incomplete sense policy"
+                }
+            },
+        )
+        self.assertEqual(held - proof["new"].keys(), self.held.keys())
+        for k, row in proof["new"].items():
+            current[k].update(
+                status="constructed",
+                stop="",
+                reader="areas",
+                program_sha256=row["program"],
+                trace_sha256=row["trace"],
+            )
+            self.assertFalse(any(self.spells[k][f] for f in c.REVIEW))
+        current["spell_weird"]["stop"] = "incomplete sense policy"
         for k, v in self.spells.items():
             for f in (
                 "status",
@@ -68,18 +92,20 @@ class Catalog(unittest.TestCase):
                 "stop",
                 "casting_modes",
                 "timing_stop",
+                "reader",
             ):
                 self.assertEqual(current[k][f], v[f], (k, f))
-            if k in held:
+            if k in self.held:
                 self.assertTrue(all(v[f].strip() for f in c.REVIEW))
+            if k in held:
                 self.assertEqual(v["earlier_review"], closure[k]["review"])
                 self.assertEqual(v["prior_obligation"], current[k]["remaining"])
                 for f in ("entry_stop", "full_stop", "clock_after", "capacity_after"):
                     self.assertEqual(v[f], prior[k][f])
-        self.assertEqual(sum(bool(v["casting_modes"]) for v in self.held.values()), 255)
+        self.assertEqual(sum(bool(v["casting_modes"]) for v in self.held.values()), 253)
 
     def test_comparison_scope(self):
-        detail = {k for k, v in self.held.items() if v["area_detail"]}
+        detail = {k for k, v in self.spells.items() if v["area_detail"]}
         self.assertEqual(
             detail,
             {
@@ -94,11 +120,11 @@ class Catalog(unittest.TestCase):
                 )
             },
         )
-        self.assertEqual(sum(bool(v["area_binding"]) for v in self.held.values()), 64)
+        self.assertEqual(sum(bool(v["area_binding"]) for v in self.spells.values()), 64)
         self.assertEqual(
             sum(
                 v["area_binding"] != v["area_detail"]
-                for k, v in self.held.items()
+                for k, v in self.spells.items()
                 if k in detail
             ),
             3,
@@ -106,6 +132,44 @@ class Catalog(unittest.TestCase):
         self.assertFalse(
             any(v["area_detail"] and not v["area_binding"] for v in self.items.values())
         )
+
+    def test_frozen_transfer(self):
+        folder = c.HERE.parent / "occurrences"
+        before, after = [
+            json.loads((folder / (name + ".json")).read_text())["freeze"]
+            for name in ("proof", "transfer")
+        ]
+        self.assertEqual({k: after[k] for k in before}, before)
+        self.assertEqual(
+            set(after) - before.keys(),
+            {"proof17", "additional-cases.json", "more.json"},
+        )
+        for name in (
+            "thorns.json",
+            "controls.json",
+            "study.py",
+            "overlay.py",
+            "more.json",
+            "additional-cases.json",
+        ):
+            c.verified(folder / name, after[name])
+        receipt = json.loads(c.verified(folder / "receipt.json", c.OCCURRENCES))
+        self.assertEqual(
+            (receipt["roots"], receipt["programs"], receipt["negative_graph"]),
+            (339, 78, 62),
+        )
+        for name in ("controls.json", "additional-cases.json"):
+            for key, suite in json.loads((folder / name).read_text()).items():
+                if key in receipt["held"]:
+                    self.assertTrue(suite["obligations"])
+                    self.assertFalse(self.spells[key]["program_sha256"])
+                    continue
+                row = receipt["new"][key]
+                self.assertEqual(len(suite["cases"]), row["relabeled"])
+                self.assertEqual(
+                    sum(bool(x.get("expect")) for x in suite["cases"]), row["accepted"]
+                )
+                self.assertEqual(row["relabeled"], row["accepted"] + row["refused"])
 
     def test_reject_drift(self):
         plan = json.loads((c.HERE / "plan.json").read_text())

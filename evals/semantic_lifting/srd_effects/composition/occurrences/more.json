@@ -1,0 +1,36 @@
+{
+  "owners": {
+    "spell_wall_of_fire_shape": {
+      "sources":["52ea42149d78d9ec10907b44bf5238f19fcd75e6aea7da9c5a3806576cb6617e"],
+      "role":"boundary",
+      "facts":{"shape":"wall","max_straight_length_feet":60,"height_feet":20,"thickness_feet":1,"max_ring_diameter_feet":20,"fixed_ring_diameter":false,"ring_height_feet":20,"variable_ring_height":false,"solid_surface":true,"blocks_sight":true},
+      "links":{}
+    },
+    "spell_wall_of_fire_initial": {
+      "sources":["c5314da86ddaac1a9f6550f0b325e60018770b39287473943046e91f7eab9b15"],
+      "role":"exposure",
+      "facts":{"events":["initial_inside"],"base_dice":5,"die_sides":8,"damage_type":"Fire","save_ability":"Dexterity","damage_divisor_on_success":2,"frequency":"per_event"},
+      "links":{"growth_provider":"spell_wall_of_fire_later","resolution":"saving_throw","amount":"damage_roll","success_policy":"save_damage_half","distribution":"save_damage_shared"}
+    },
+    "spell_wall_of_fire_later": {
+      "sources":["6ea4f80be7a77c1c1f17270732fdb6722e40acbaa4afb2ed7b68c6d6697de244","0c277fa337746ed1f4aa8e43258219be6cc8be2c24f3fa222ca1ad79225e35bd"],
+      "role":"exposure",
+      "facts":{"events":["first_entry_on_turn","own_turn_ends_in_wall"],"automatic":true,"choose_side":true,"damage_type":"Fire","frequency":"per_event"},
+      "links":{"scaling":"spell_higher_slot_level","amount":"damage_roll"}
+    }
+  },
+  "qualifiers": [
+    {
+      "node":"spell_weird_effect",
+      "sources":["24a0843c0af97c4dac703e3f6f220f400fb0cb09a784eadb05e1ba7f2d6e9488","ee850efd6fed49a33328217dba534323e267f3c4213930485fd2861e0518b87c"],
+      "fields":{"semantics.rounding_role":{"before":"successful_save_damage_rounding_context","after":"initial_save_rounding_context"}},
+      "links":{"initial_save_rounding_context":"fraction_round_down","distribution":"save_damage_shared","amount":"damage_roll","resolution":"saving_throw","save_ability":"wisdom","success_policy":"save_damage_half"}
+    },
+    {
+      "node":"glossary_frightened",
+      "sources":["e7c1b97c51d4678b165390aedff56b11a4b94ebe49462725ad46fe06a84f2e72"],
+      "fields":{"condition_label":{"before":null,"after":"Frightened"}},
+      "links":{"condition_definition":"glossary_frightened_effect"}
+    }
+  ]
+}

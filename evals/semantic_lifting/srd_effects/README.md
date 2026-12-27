@@ -1,6 +1,6 @@
 # SL3 · Start here for the SRD Sleep chain
 
-[Current spell, action and ability catalog](catalog.csv) · [Coverage, limits and update instructions](composition/reconcile/README.md)
+[Current spell, action and ability catalog](catalog.csv) · [Coverage and refresh](composition/occurrences/README.md) · [Catalog fields](composition/reconcile/README.md#read-the-catalog)
 
 [Current Rust lifecycle evidence](#rust-lifecycle-qualification)
 

@@ -54,3 +54,99 @@ turn end, then took 21 at the next end. The same elapsed tick can contain
 multiple turns. A slot-nine ring tested both ten-die pools, sight,
 movement, zero HP and removal. The complete inputs and expected fields
 are in controls.json. No case reads the catalog.
+
+## Frozen transfer and full audit
+
+**77 complete offline, two partial, 260 held across 339 SRD 5.2.1 spells.**
+Use the [single catalog](../../catalog.csv) for current coverage, including
+actions and abilities. These findings describe this experiment. Two
+complete spells were added to the prior 75. Of the 78 program records,
+Sunburst still has a restricted program. Hideous Laughter is the second
+partial and still lacks target binding.
+
+[Transfer facts](more.json) · [Independent cases](additional-cases.json) ·
+[Exact freeze](transfer.json) · [Receipt](receipt.json)
+
+After the control, only the graph assertions and new observations varied.
+Wall of Fire (p. 172) uses its existing shape, initial and later owners.
+The initial Dexterity saves share one 5d8 Fire roll. A 15-point roll
+costs 15 or seven HP. Later, the first entry on a turn and ending the
+creature's own turn inside each dealt 15 with no save. Re-entry alone
+did nothing. Treat the two phrasings of ending inside as one occurrence.
+Unlike Thorns, the text has no later once-per-turn save limit. For an
+outside turn end, the chosen side at ten feet triggered damage. Eleven
+feet and the cold side did not. The ring example used slot five for
+both pools. Five settled and fifteen invalid requests held atomically,
+including a spurious save. No handoff to a spell-specific evaluator.
+
+Weird (p. 174) remained held. The graph already distinguishes an initial
+10d10 Psychic pool from a 5d10 retry. Qualifying initial rounding and
+linking the condition definition moved the first refusal from
+**rounding role** to **incomplete sense policy** on both identities.
+The [grant reader](../../../../../semantic_lifting/save_grant.py)
+checks sight or hearing loss there. Frightened instead requires a
+fear source, disadvantage on checks and attacks while it is in sight,
+and a restriction on willing approach. It is not a sensory loss.
+The [outcome linker](../../../../../semantic_lifting/outcomes.py)
+also only links a retry to the same pool or none. That second limit
+is from code inspection, not a second runtime measurement. Preserve
+the caster's choices within the sphere, recipient-specific success,
+lifetime and immunity. The sphere selects targets once. It cannot
+stand in for a continuing area that triggers on entry. No Weird
+request was scored as a success or sent to Rust.
+
+The [runner](study.py) recompiles all 339 roots with ordinary and opaque
+IDs. It checks all 76 original records byte for byte, preserves unrelated
+first stops, exercises ten earlier areas and timing, and checks unchanged
+Thorns traces. Older unaffected families retain their prior evidence by
+program equality. There were 62 rejected field mutations across the two
+walls in addition to 121 earlier area mutations. The two seeds returned
+the same graph, compiled file and report. Receipts 234e4833df63f19e520673c9
+and aabb4b43972fdf9cc0954c48, report SHA-256
+c586c1fec547f1769e7e0c52b47c2aa6f0ef632e7d3ce394bc1d1fe1eb0d296c.
+An altered engine digest failed both preflights.
+
+These were selected controls. Automatic damage and side distance were
+anticipated in development. This shows reuse through new graph facts
+on one other wall. It gives no estimate for the remaining 260. The host
+supplies legal membership, turns, elapsed rounds, physical crossings,
+distance, saves and dice. Sight is a crossing query and movement is
+priced inside the wall. Concentration termination is an observed event
+or source loss. This isolated replay does not orchestrate follow-up
+concentration rolls across casts, calculate geometry or enable Buddy.
+
+## Reproduce
+
+Use the [previous environment and evidence](../reconcile/README.md).
+Keep Z/transfer17 and its .gold and .compiled files, and the matched
+reconciliation reports X/trial17 and X/trial71. Export OM, RE, BB, T,
+P, Z, X and a fresh private output directory Y. Set DUNGEON_RESEARCH_ROOT
+to OM. Use the registered binary at Y/target/debug/composition-probe
+(RulesEngine cad05b9, cargo build --locked --features controls --bin
+composition-probe with CARGO_TARGET_DIR set to Y/target). Both the actual
+binary hash and source pins must match. A different build needs a new
+reviewed registration. Run from RulesIngestion with the registered
+[control](proof.json) and transfer plans and DungeonOverMind 801897e8.
+
+    M=evals.semantic_lifting.srd_effects.composition.reconcile
+    N=evals.semantic_lifting.srd_effects.composition.occurrences
+    for stage in proof transfer
+    do
+        python -m "$N.study" "$stage"
+        for seed in 17 71
+        do
+            PYTHONHASHSEED=$seed python -m "$N.study" "$stage" "$Y/$stage$seed"
+        done
+        for ext in '' .gold .compiled
+        do
+            cmp "$Y/${stage}17$ext" "$Y/${stage}71$ext"
+        done
+    done
+    python -m "$M.catalog" "$Y/transfer17.gold" "$X/trial17" "$X/trial71" "$Y/transfer17" "$Y/transfer71" | cmp - evals/semantic_lifting/srd_effects/catalog.csv
+
+The [same renderer](../reconcile/catalog.py) binds both paired reports
+and verifies the latest Gold digest. Only three rows changed. Historical
+binding and detail columns retain the previous probes. Use status, reader,
+stop, remaining and evidence hashes for the current decision. The public
+catalog checks in tests/semantic_lifting/test_h4_catalog.py require no
+private materials.

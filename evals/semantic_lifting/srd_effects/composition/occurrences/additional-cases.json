@@ -1,0 +1,51 @@
+{
+  "spell_wall_of_fire": {
+    "bindings": {
+      "INIT_STEP": {
+        "when": [
+          "initial"
+        ],
+        "kind": "Fire",
+        "once": false
+      },
+      "LATER_STEP": {
+        "when": [
+          "end",
+          "first_entry"
+        ],
+        "kind": "Fire",
+        "once": false
+      }
+    },
+    "cases": [
+      {"selected":[{"actor":"a","full":true,"answers":{"INIT_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false}}}},{"actor":"b","full":true,"answers":{"INIT_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[14],"advantage":false,"disadvantage":false}}}}],"input":{"shared":{"INIT_STEP":[3,3,3,3,3]}},"expect":{"result.shape.height":20,"result.initial.a.steps.INIT_STEP.raw":15,"result.initial.b.steps.INIT_STEP.raw":15,"result.initial.a.steps.INIT_STEP.passed":false,"result.initial.b.steps.INIT_STEP.passed":true,"result.actors.a.state.hp":45,"result.actors.b.state.hp":53,"result.until":10},"origin":{"layout":"line","solid":true,"extent":60,"side":"left"}},
+      {"events":[{"kind":"enter","full":true,"turn":1,"owner":"a","answers":{"LATER_STEP":{"damage":[3,3,3,3,3]}}},{"kind":"exit","turn":1,"owner":"a"},{"kind":"enter","full":true,"turn":1,"owner":"a"},{"kind":"turn_end","turn":1,"owner":"a","answers":{"LATER_STEP":{"damage":[3,3,3,3,3]}}}],"expect":{"result.trace.0.steps.LATER_STEP.raw":15,"result.trace.2.steps":{},"result.trace.3.steps.LATER_STEP.raw":15,"result.actors.a.state.hp":30},"origin":{"layout":"line","solid":true,"extent":60,"side":"left"}},
+      {"events":[{"kind":"turn_end","turn":1,"owner":"a","side":"left","distance":10,"answers":{"LATER_STEP":{"damage":[3,3,3,3,3]}}},{"kind":"turn_end","turn":2,"owner":"a","side":"left","distance":11},{"kind":"turn_end","turn":3,"owner":"a","side":"right","distance":1}],"expect":{"result.trace.0.steps.LATER_STEP.damage.amount":15,"result.trace.1.steps":{},"result.trace.2.steps":{},"result.actors.a.state.hp":45},"origin":{"layout":"line","solid":true,"extent":60,"side":"left"}},
+      {"selected":[{"actor":"a","full":true,"answers":{"INIT_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[18],"advantage":false,"disadvantage":false}}}}],"input":{"shared":{"INIT_STEP":[3,3,3,3,3,3]}},"slot":5,"origin":{"layout":"ring","solid":true,"extent":12,"side":"outside"},"events":[{"kind":"sight","crosses":true},{"kind":"exit"},{"kind":"turn_end","turn":1,"owner":"a","side":"outside","distance":8,"answers":{"LATER_STEP":{"damage":[3,3,3,3,3,3]}}},{"kind":"concentration_end","actor":"c","cast":"z","turn":2},{"kind":"sight","crosses":true,"turn":2},{"kind":"turn_end","turn":3,"owner":"a"}],"expect":{"result.initial.a.steps.INIT_STEP.raw":18,"result.shape.extent":12,"result.shape.side":"outside","result.trace.0.effect.blocked":true,"result.trace.2.steps.LATER_STEP.raw":18,"result.actors.a.state.hp":33,"result.trace.4.effect.blocked":false,"result.active":false,"result.trace.5.steps":{}}},
+      {"events":[{"kind":"turn_end","turn":1,"owner":"a","tick":10}],"expect":{"result.active":false,"result.trace.0.steps":{}},"origin":{"layout":"line","solid":true,"extent":60,"side":"left"}},
+      {"events":[{"kind":"enter","full":true,"answers":{"LATER_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[14],"advantage":false,"disadvantage":false},"damage":[3,3,3,3,3]}}}],"origin":{"layout":"line","solid":true,"extent":60,"side":"left"}},
+      {"events":[{"kind":"turn_end","turn":1,"owner":"a","side":"left","distance":10}],"origin":{"layout":"line","solid":true,"extent":60,"side":"left"}},
+      {"events":[{"kind":"turn_end","turn":1,"owner":"a"}],"origin":{"layout":"line","solid":true,"extent":60,"side":"left"}},
+      {"events":[{"kind":"turn_end","turn":1,"owner":"a","side":"right","distance":3,"answers":{"LATER_STEP":{"damage":[3,3,3,3,3]}}}],"origin":{"layout":"line","solid":true,"extent":60,"side":"left"}},
+      {"events":[{"kind":"turn_end","turn":1,"owner":"a","side":"left","distance":11,"answers":{"LATER_STEP":{"damage":[3,3,3,3,3]}}}],"origin":{"layout":"line","solid":true,"extent":60,"side":"left"}},
+      {"origin":{"layout":"line","solid":true,"extent":60,"side":"inside"}},
+      {"origin":{"layout":"ring","solid":true,"extent":10,"side":"left"}},
+      {"origin":{"layout":"line","solid":true,"extent":61,"side":"left"}},
+      {"origin":{"layout":"line","solid":false,"extent":60,"side":"left"}},
+      {"selected":[{"actor":"a","full":true,"answers":{"INIT_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false}}}}],"input":{"shared":{"INIT_STEP":[3,3,3,3,3,3]}},"origin":{"layout":"line","solid":true,"extent":60,"side":"left"}},
+      {"events":[{"kind":"enter","full":true,"answers":{"LATER_STEP":{"damage":[3,3,3,3]}}}],"origin":{"layout":"line","solid":true,"extent":60,"side":"left"}},
+      {"events":[{"kind":"enter","full":true,"answers":{"LATER_STEP":{"damage":[3,3,3,3,3]}}},{"kind":"exit"},{"kind":"enter","full":true,"answers":{"LATER_STEP":{"damage":[3,3,3,3,3]}}}],"origin":{"layout":"line","solid":true,"extent":60,"side":"left"}},
+      {"events":[{"kind":"enter","full":true,"answers":{"LATER_STEP":{"damage":[3,3,3,3,3]}}},{"kind":"turn_end","turn":1,"owner":"a"}],"origin":{"layout":"line","solid":true,"extent":60,"side":"left"}},
+      {"events":[{"kind":"enter","full":true,"answers":{"LATER_STEP":{"damage":[3,3,3,3,3]}}}],"slot":3,"origin":{"layout":"line","solid":true,"extent":60,"side":"left"}},
+      {"events":[{"kind":"turn_end","turn":1,"owner":"a","side":"inside","distance":10}],"origin":{"layout":"line","solid":true,"extent":60,"side":"left"}}
+    ]
+  },
+  "spell_weird": {
+    "obligations": [
+      "Chosen creatures in a sphere, independent Wisdom saves and shared 10d10 Psychic, half only on success",
+      "Frightened relative to this source on failure, including sight and willing approach restrictions",
+      "End of each affected turn while frightened, 5d10 Psychic on a failed save, local release on success",
+      "End all dependent grants and retries on concentration loss or expiry"
+    ]
+  }
+}
