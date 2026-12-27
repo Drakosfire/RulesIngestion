@@ -38,6 +38,7 @@ LINKED = {
     "detection-transfer": "ef7af6c8c948c9df37d0030ef2fdc8fbe1d71069fd010cb0910b5ba2ed33130e",
     "illusions": "dfbb3eaae3ad027429d59b482b2d5e2e6f5114ce54987d8195874baadfe9793f",
     "illusions-transfer": "858d90b858feaa6afc6d021f4740bfbd01214a9309f9f368f7825e750581ba50",
+    "convergence": "c055e6fa08d8cd1f48cb331c5c7c94b926f33cb17ec32e9eb5c710b1c516c692",
 }
 AREA_DIAGNOSTICS = [
     "area_inventory_stop",
@@ -395,7 +396,18 @@ def area_trials(result, trial, motion):
 
 
 def render(
-    graph, report, reviews, replay, study, aliases, areas, trial, motion, clouds, linked
+    graph,
+    report,
+    reviews,
+    replay,
+    study,
+    aliases,
+    areas,
+    trial,
+    motion,
+    clouds,
+    linked,
+    observed,
 ):
     now, old, closure, held = snapshots()
     original = read(TABLES / "spells.csv", "spell")
@@ -609,6 +621,16 @@ def render(
                     program_sha256=proof["program"],
                     trace_sha256=proof["trace"],
                 )
+                if not result[k]["casting_modes"]:
+                    check(
+                        observed[k] and result[k]["timing_stop"],
+                        "unverified timing recovery",
+                    )
+                    result[k].update(
+                        casting_modes=observed[k],
+                        timing_stop="",
+                        unresolved_references="0",
+                    )
                 done.add(k)
     result.update(extra)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
@@ -631,6 +653,26 @@ def paired(first, second, pin):
     raw = verified(first, pin)
     check(raw == verified(second, pin), "trial mismatch")
     return json.loads(raw)
+
+
+def observed_modes(directory, final, proofs):
+    raw = (directory / (final + "17.compiled")).read_bytes()
+    check(
+        raw == (directory / (final + "71.compiled")).read_bytes(), "different programs"
+    )
+    rows = json.loads(raw)["rows"]
+    modes = {}
+    for k, proof in proofs.items():
+        spec = rows[k]["program"]
+        encoded = json.dumps(
+            spec, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode()
+        check(
+            not spec["held"] and sha256(encoded).hexdigest() == proof["program"],
+            "program proof mismatch",
+        )
+        modes[k] = joined(spec["activation"])
+    return modes
 
 
 def refresh(
@@ -708,6 +750,7 @@ def refresh(
         paired(motion_a, motion_b, MOTION),
         clouds,
         linked,
+        observed_modes(root(final), final, linked[final]["qualified"]),
     )
 
 
