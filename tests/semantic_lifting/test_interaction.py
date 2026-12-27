@@ -5,10 +5,14 @@ from pathlib import Path
 import pytest
 from semantic_lifting import interaction as i
 from semantic_lifting.reviewed import Review
-from evals.semantic_lifting.srd_effects.composition.interaction import wards, detection
+from evals.semantic_lifting.srd_effects.composition.interaction import (
+    wards,
+    detection,
+    illusions,
+)
 
 HERE = Path(wards.__file__).parent
-PHASES = [wards, detection]
+PHASES = [wards, detection, illusions]
 
 
 def read(folder, name):
@@ -81,3 +85,14 @@ def test_information_disclosure_is_bounded():
         {"aura": "a", "school": "Illusion"},
         {"aura": "b"},
     ]
+
+
+def test_study_is_scoped_to_observer_and_source():
+    seq = illusions.controls()["spell_silent_image"][0]
+    assert seq["events"][2]["actor"] == seq["events"][3]["actor"]
+    assert seq["events"][3]["actor"] != seq["events"][4]["actor"]
+    assert seq["expect"]["result.trace.3"] == {"view": "stone", "through": True}
+    assert seq["expect"]["result.trace.4"] == {"view": "door"}
+    assert read(HERE, "illusions-transfer-receipt")["held"][
+        "spell_arcanists_magic_aura"
+    ].startswith("unsupported")

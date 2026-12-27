@@ -1,0 +1,11 @@
+{
+  "spell_minor_illusion_sound":{"volume":["whisper","scream"]},
+  "spell_minor_illusion_general":{"dc_source":"spell_save_dc"},
+  "spell_silent_image_creation":{"maximum_side_feet":15,"channels":["sight"],"depictions":["object","creature","phenomenon"],"move_action":"Magic","alter_during_movement":true},
+  "spell_silent_image_discovery":{"dc_source":"spell_save_dc","discerned_image":"see_through"},
+  "spell_disguise_self_appearance":{"same_limbs":true,"height_change_feet":1,"includes_belongings":true},
+  "spell_hallucinatory_terrain_touch":{"obvious_touch_reveals":true,"dc_source":"spell_save_dc"},
+  "spell_major_image_creation":{"channels":["sight","sound","smell","temperature"],"depictions":["object","creature","phenomenon"],"visible_placement":true},
+  "spell_major_image_control":{"alter_during_movement":true},
+  "spell_major_image_disbelief":{"dc_source":"spell_save_dc"}
+}
