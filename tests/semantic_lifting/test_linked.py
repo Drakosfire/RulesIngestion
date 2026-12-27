@@ -44,3 +44,18 @@ def test_registered_hit_oracles():
         proof = receipt["qualified"][k]
         assert proof["relabeled"] == len(cases)
         assert proof["accepted"] == sum("expect" in c for c in cases)
+
+
+def test_action_grant_rejects_incomplete_owners():
+    from semantic_lifting.granted import project
+
+    with pytest.raises(Review, match="grant lifetime"):
+        project(None, {}, {}, {}, {})
+    with pytest.raises(Review, match="grant operation"):
+        project(
+            None,
+            {"duration": {"rounds": 10}, "concentration": True},
+            {"range": "60 feet", "components": "V"},
+            {},
+            {},
+        )

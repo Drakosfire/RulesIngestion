@@ -1,0 +1,14 @@
+{
+  "spell_spiritual_weapon_attack": {
+    "attack":"melee_spell_attack","attack_distance_feet":5,"adds_modifier":true,
+    "type":"Force","base_d8":1,"base_slot":2,"extra_d8_per_slot":1,
+    "later_cost":"Bonus Action","move_feet":20,"optional_initial":true,
+    "creature_required":true
+  },
+  "spell_call_lightning_cloud":{"above_caster":true,"visible_origin":true},
+  "spell_call_lightning_strike":{"on_creation":true},
+  "spell_arcane_sword_create":{"component_gp":250,"on_creation":true},
+  "spell_hex_effect":{"ability_choice":true,"visible_creature":true},
+  "spell_hunters_mark_effect":{"visible_creature":true},
+  "spell_hunters_mark_transfer":{"visible_replacement":true}
+}

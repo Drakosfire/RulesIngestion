@@ -4,7 +4,7 @@ from semantic_lifting.reviewed import require
 from ..area_composition.transfer.graph import edge
 
 
-def bind(g, key, family):
+def bind(g, key, family, facts=None):
     owners = g.links(key, "has_rule")
     if not owners:
         return
@@ -12,6 +12,16 @@ def bind(g, key, family):
         node = g.nodes[owner]
         fields = node.get("mechanics", {})
         meta = node.setdefault("semantics", {})
+        if family == "grant":
+            patch = (facts or {}).get(owner, {})
+            if patch:
+                require(
+                    g.links(owner, "supported_by") & g.evidence.keys()
+                    and not fields.keys() & patch.keys(),
+                    "unverified owner change",
+                )
+                fields.update(patch)
+            grant_roles(g, owner, fields)
         meta["linked_fields"] = sorted(fields)
         meta["domain"] = family
         if family == "hit":
@@ -46,3 +56,23 @@ def bind(g, key, family):
                 edge(
                     g, owner, "uses_concept", "saving_throw", role="release_on_success"
                 )
+
+
+def grant_roles(g, owner, m):
+    # A point inside an origin has its own radius. Preserve the native units.
+    if "radius_feet" in m and "height_feet" in m:
+        g.nodes[owner]["semantics"]["radius_role"] = "origin"
+    if "radius_feet" in m and "repeat_strike" in m:
+        g.nodes[owner]["semantics"]["radius_role"] = "impact"
+    if m.get("repeat_attack") and not g.links(
+        owner, "uses_concept", "melee_spell_attack"
+    ):
+        edge(
+            g, owner, "uses_concept", "glossary_spell_attack", role="melee_spell_attack"
+        )
+    if "hit_damage" in m and not g.links(
+        owner, "uses_concept", "additional_attack_dice"
+    ):
+        edge(g, owner, "uses_concept", "critical_damage", role="additional_attack_dice")
+    if "later_cost" in m or "prior_target_dropped_to_hp" in m:
+        edge(g, owner, "uses_concept", "bonus_action_limit", role="activation_limit")
