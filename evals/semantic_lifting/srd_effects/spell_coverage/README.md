@@ -1,6 +1,25 @@
 # SRD 5.2.1 · mechanical coverage
 
-**Latest H4** · [51 constructed, 1 partial, 287 held](results/composition.csv) · [Frozen transfer findings](COMPOSITION.md)
+**Latest cumulative H4** · [55 constructed, 2 partial, 282 held](results/actions.csv) · [Attack transfer](../composition/foundation/action_links.md)
+
+The cumulative column combines historical proofs and subsequent offline
+results. It adds Invisibility, Blindness/Deafness, Phantasmal Killer and
+Vampiric Touch since the composition snapshot. Sunburst joins Hideous
+Laughter as partial. Only Vampiric Touch was newly qualified by the attack
+comparison. No H5 changes.
+
+Read linked_action separately. The new representation covers nine full
+creature programs and one partial component. Outside means the new path
+has no qualified entry. The remaining column retains [closure](results/closure.csv)
+and [35-candidate](../composition/remaining/catalog.csv) requirements and
+updates [all ten remaining attack-coded holds](attack-gaps.psv). Those are
+reviewed gaps. The first compiler refusal alone cannot establish them.
+
+Rebuild from either private report without rescoring, from this directory.
+
+    python refresh_actions.py "$OUT/attack17" | cmp - results/actions.csv
+
+**Earlier H4** · [51 constructed, 1 partial, 287 held](results/composition.csv) · [Frozen transfer findings](COMPOSITION.md)
 
 ## Historical inputs
 

@@ -36,6 +36,22 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+#### H4 · Composable attack resolution · offline transfer verified
+
+[Replay and limitations](../../evals/semantic_lifting/srd_effects/composition/foundation/action_links.md)
+· [Cumulative catalog](../../evals/semantic_lifting/srd_effects/spell_coverage/README.md)
+· [Remaining attack gaps](../../evals/semantic_lifting/srd_effects/spell_coverage/attack-gaps.psv)
+
+Attack hits and failed saves share consequence handling. An independent
+save branch survives a missed attack. With the compiler and Rust frozen,
+Vampiric Touch transferred through graph facts alone, including recovery
+from allocated damage and later Magic actions. Five attack controls and
+the earlier save results survived. Nine full creature programs and one
+component use this representation. Cumulative H4 across paths is 55
+constructed, two partial and 282 held. There is no H5 admission change.
+Ten attack-coded holds still require additional behavior. Preserve
+the live adapters until parity includes permissions, modifiers and timing.
+
 #### H4 · Linked save outcomes · bounded offline proof complete
 
 [Results and reproduction](../../evals/semantic_lifting/srd_effects/composition/foundation/linked.md)
