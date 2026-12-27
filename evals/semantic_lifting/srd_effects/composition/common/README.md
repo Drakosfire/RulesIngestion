@@ -64,3 +64,30 @@ an attack. Healing and removal are independent consumers.
 Conflicting providers stop construction. Existing provider proof travels
 beside the executable program. The comparison loads the prior catalog
 only after projection. Execution parity is a separate decision.
+
+## Existing actor solvers and staged effects
+
+Use the controls binaries from RulesEngine #61. S/h4/lifecycle/done-sleep
+provides the admitted base artifact, 14 encounters and expected traces.
+The comparison replaces the executable attributes inside the original
+signed envelopes and requires identical canonical input to every solver.
+The bundle contributes proof, authorization and pins. It does not supply
+any step operands. Rehydrate all eighteen damage definitions as well.
+The real worker reads the result from an isolated temporary directory.
+
+Run h4-common-worker-v6. Paired calls use the same request within each
+test including encounter revisions and IDs. Across seeds compare the
+stable proposal counts and hashes. Disposable request logs can contain
+different fixture IDs. No real World, deployment or network is involved.
+Both runs produced
+`538249c594a6a843ee3ff13bc08604a3982646216ec92724e1dfcc9b2b64f304`.
+202 Buddy tests passed and 1,715 responses matched per run. 45 actions
+reached proposals under their own identities. The remaining route
+reproduced all fourteen historical stage traces exactly. Count a
+proposal only for its own cast, never an effect name in a snapshot.
+
+Attempts 1–3 exposed missing pytest, source directory and sibling
+checksum files in the isolated harness. Four verified all worker
+responses. Five mistakenly counted later damage settlement as a new
+cast and failed when looking for its grant. Six excludes later
+settlements from cast counts while still comparing their responses.
