@@ -229,7 +229,11 @@ def lower(g, key, units, *, components_only=False):
         life = compose.lifetime(r, key, root, units)
     if life:
         spec.update(duration=life, concentration=life["concentration"])
-    if domain in ("light", "combined"):
+    if domain == "interaction":
+        from semantic_lifting.interaction import project
+
+        terms = project(r, spec, key, root, m)
+    elif domain in ("light", "combined"):
         from semantic_lifting.illumination import project
 
         terms = project(r, spec, root, m, owners)

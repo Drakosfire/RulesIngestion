@@ -1,0 +1,65 @@
+"""Offline review of the public proof chain, independent of the private source."""
+
+import json
+from pathlib import Path
+import pytest
+from semantic_lifting import interaction as i
+from semantic_lifting.reviewed import Review
+from evals.semantic_lifting.srd_effects.composition.interaction import wards
+
+HERE = Path(wards.__file__).parent
+PHASES = [wards]
+
+
+def read(folder, name):
+    return json.loads((folder / (name + ".json")).read_bytes())
+
+
+def test_verified_programs_and_denominators():
+    prev = read(HERE.parent / "linked", "growth-receipt")
+    for mod in PHASES:
+        stage = mod.__name__.split(".")[-1]
+        frozen = read(HERE, stage + "-plan")["freeze"]
+        for name, examples in [
+            (stage, mod.controls()),
+            (stage + "-transfer", mod.candidates()),
+        ]:
+            arm = read(HERE, name + "-receipt")
+            after = read(HERE, name + "-plan")["freeze"]
+            assert {
+                k for k in frozen.keys() | after.keys() if frozen.get(k) != after.get(k)
+            } <= {"base", "base.gold", "base.compiled"}
+            assert prev["qualified"].items() <= arm["qualified"].items()
+            assert prev["held"].keys() == arm["held"].keys() | set(arm["new"])
+            assert arm["roots"] == arm["records"] + len(arm["held"]) + 1 == 339
+            assert arm["attempted"] == (
+                len(prev["held"]) if name != stage else len(examples)
+            )
+            assert set(arm["new"]) == examples.keys()
+            for key, cases in examples.items():
+                proof = arm["qualified"][key]
+                assert proof["accepted"] == sum("expect" in c for c in cases)
+                assert proof["refused"] >= 5
+                assert (
+                    proof["accepted"] + proof["refused"]
+                    == proof["relabeled"]
+                    == len(cases)
+                )
+            prev = arm
+
+
+def test_observations_are_not_instructions():
+    assert i.extent({"range": "120 feet"}) == 120
+    for bad in ("0 feet", "-1 feet", "200 yards"):
+        with pytest.raises(Review):
+            i.extent({"range": bad})
+    rule = dict(channels=["casting"], scope="enter")
+    for extra in (
+        dict(channels=["unknown"]),
+        dict(scope="both"),
+        dict(execute=True),
+        dict(limit="level"),
+        dict(except_original=True),
+    ):
+        with pytest.raises(Review):
+            i.exclusions(dict(exclusions=[rule | extra]), 1)
