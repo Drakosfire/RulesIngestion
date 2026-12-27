@@ -1,6 +1,12 @@
 # SRD 5.2.1 · mechanical coverage
 
-**[Current H4 catalog](results/common.csv)** · [Compiler, parity and retirement](../composition/common/README.md)
+**[Current 339-row catalog](results/transfer.csv)** · [Held transfer and follow-up](../composition/held/RESULTS.md)
+
+The graph-only comparison left all 282 held. Filter the stop columns
+separately from the inherited remaining obligations. Preserve the earlier
+catalog below for execution proof and exact replay.
+
+[Common program catalog](results/common.csv) · [Compiler, parity and retirement](../composition/common/README.md)
 
 One Gold revision. 339 roots. All 55 previously constructed identities
 now have common programs with successful replay. Their entries are

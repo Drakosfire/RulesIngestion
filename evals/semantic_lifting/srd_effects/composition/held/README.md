@@ -1,6 +1,6 @@
 # H4 · Graph-only comparison after common execution
 
-[Goal and admission](https://github.com/Drakosfire/DungeonOverMind/blob/07cea6c5/Research/preflight/srd-held.md)
+[Results](RESULTS.md) · [Goal and admission](https://github.com/Drakosfire/DungeonOverMind/blob/07cea6c5/Research/preflight/srd-held.md)
 · [Prior replay](../common/README.md)
 · [Earlier assertions](../remaining/additions.json)
 
