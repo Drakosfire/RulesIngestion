@@ -91,3 +91,35 @@ checksum files in the isolated harness. Four verified all worker
 responses. Five mistakenly counted later damage settlement as a new
 cast and failed when looking for its grant. Six excludes later
 settlements from cast counts while still comparing their responses.
+
+## Adjudicated parity and deletion
+
+Supply U/h4-common-scan-v2-17 and U/h4-common-program-v4-17 from the
+stages above. Use RulesEngine 6d0f99b4 with controls and the reference
+3c52465 binaries. Run h4-common-bind-all with each seed. Compare the
+canonical reports, excluding the private worker request logs.
+
+We froze the adjudicated comparison before deletion (h4-common-offline),
+repeated after deletion (h4-common-retire), then passed all complete
+programs to Rust before reading the released inventory (h4-common-bind-all).
+All six reports match
+`e20b5c4e824a67b6f0a508e888439db9cb06a04a880e61c5cebe833b48bf4698`.
+The program comparison covers 15 complete identities. Six have independent
+actor evidence too. The 197 requests include 79 settlements, 109 holds,
+seven component responses without spend, one reaction prompt and one
+decline. Two synthetic recombinations add zero coverage.
+
+Compare all returned receipt fields for each historical interface. Check
+program pins locally and compare their meaning across revisions. Each
+reaction receives its own new context before acceptance. Keep stale
+contexts stale. Earlier area and reaction inputs supplied adjudicated
+totals. Preserve them and reconstruct only the earlier ordered trace
+from actual hit, save and allocation receipts. The linked attack cases
+independently verify the richer trace, repeated hits, recovery from
+damage taken and later activation without a second spend.
+
+The retired paths were the sequential action interpreter, the duplicate
+save adapter and the old conditional dispatcher. The action factory,
+resource and actor solvers, lifecycle kernel and H5 worker are required
+consumers. Restoring an old interpreter to replay an obsolete envelope
+would make new work depend on two execution contracts again.

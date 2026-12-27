@@ -14,6 +14,7 @@ def locations():
     return dict(
         lifecycle=Path(os.environ["S"]) / "h4/lifecycle/done-sleep",
         effect=Path(os.environ["COMPOSE_BIN"]).with_name("effect-replay"),
+        providers=p["U"] / "h4-common-scan-v2-17",
         programs=p["U"] / "h4-common-program-v4-17",
         probe=Path(os.environ["COMPOSE_BIN"]),
         worker=Path(os.environ["COMPOSE_BIN"]).with_name("attacks"),
@@ -67,7 +68,7 @@ def main():
     paths = locations()
     sys.path.insert(0, str(Path(os.environ["OM"])))
     from Research.preflight import gate
-    from scripts.common_replay import qualify
+    from scripts.common_parity import qualify
 
     family = sys.argv[1]
     plan = DIRECTORY / (family + ".json")
