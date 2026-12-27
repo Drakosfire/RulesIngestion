@@ -111,6 +111,22 @@ def link(parts):
     return dict(sorted(ports.items()))
 
 
+def scope(roles, providers):
+    """An omitted fact is not evidence of absence at a consumer boundary."""
+    parts = []
+    if "grant" in providers:
+        audience = take(roles, "audience")
+        require(audience in ("recipient", "unrestricted"), "audience scope")
+        if audience == "recipient":
+            parts.append(("audience", audience))
+    if {"retry", "pool"} <= providers:
+        repeat = take(roles, "repeat_damage")
+        require(repeat in ("none", "same_formula"), "unknown pool")
+        if repeat == "same_formula":
+            parts.append(("on_repeat_failure", "pool"))
+    return parts
+
+
 def compile_terms(r, key, owners, spec):
     require(
         spec["level"] > 0 and spec["window"] is None and "mechanics" not in r.node(key),
@@ -187,9 +203,6 @@ def compile_terms(r, key, owners, spec):
         parts.append(("grant", dict(definition=term, clock=interval(r, fields, spec))))
     else:
         require(spec["duration"] is None, "unused lifetime")
-    if "audience" in roles:
-        require(roles.pop("audience") == "recipient", "audience scope")
-        parts.append(("audience", "recipient"))
     if "repeat_timing" in fields:
         require(
             fields.pop("repeat_timing") == "end_of_affected_creatures_turn",
@@ -198,9 +211,7 @@ def compile_terms(r, key, owners, spec):
         release = take(roles, "success_ends")
         require(release in ("recipient", "cast"), "release scope")
         parts.append(("retry", dict(event="turn_end", success=release)))
-    if "repeat_damage" in roles:
-        require(roles.pop("repeat_damage") == "same_formula", "unknown pool")
-        parts.append(("on_repeat_failure", "pool"))
+    parts.extend(scope(roles, {name for name, _ in parts}))
     holds = []
     if "dispels_spell_darkness" in fields:
         require(fields.pop("dispels_spell_darkness") is True, "unverified dispel")
