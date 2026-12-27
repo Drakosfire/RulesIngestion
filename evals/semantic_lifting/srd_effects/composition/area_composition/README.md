@@ -58,3 +58,70 @@ required a wall even for a sphere. Both have been removed. Stable
 subscription keys derive from the consequence and timing. The existing
 save/grant and travel ports still support their own input contracts.
 The host supplies observations of range, membership and perception.
+
+## Frozen transfer
+
+The [only input change](transfer.json) moves existing fields onto their
+own supported Rule under the same spell. Eleven move continuous terms.
+Zone of Truth moves its boundary. The new owners inherit the original
+source and context. The reader has to consume each owner, keep all
+prior evidence and edges, and reproduce exact program bytes. In the
+[paired transfer](transfer-plan.json) Fog Cloud kept radius growth,
+Blade Barrier kept fixed damage with cover and terrain, Sleet Storm
+kept a cylinder with its saves and both walls kept distinct occurrences.
+The [receipt](receipt.json) lists all twelve. All 164 prior cases and
+31 new requests matched under both ordinary and opaque root identities.
+221 graph mutations were refused. Substituting another probe hash failed
+preflight. No inference, paid calls or live actions.
+
+The first transfer attempt 7a3c9369d7d1927d99c18130 stopped on proof
+comparison. Loaded edges were JSON arrays and in-memory edges were
+tuples. We normalized the representation, retained every edge check,
+registered a new pair and ran both arms again. Control Gold, compiled
+rows and report matched the first pair byte for byte. Both arms use
+compiler a44429c5, Rust dfa0f789, binary a7134ba6 and runner ce2225af.
+The transfer differs only in the graph treatment and control reference.
+
+| Arm | Receipts for seeds 17 and 71 | Seconds | Peak KiB | Gold | Report |
+|---|---|---|---|---|---|
+| Control | d7d71e946d38fdd25a254049 / c9fb748f430e6b569da49a63 | 7.83 / 7.62 | 512608 | 33342d0f | fdef5b79 |
+| Transfer | 7d95edea49b92b26f033152a / af0d45e7fb9b7e234b2b0ce2 | 7.65 / 8.05 | 513864 | 91631888 | 755d4ccc |
+
+**Coverage gained one spell.** 78 complete, two partial and 259 held
+across 339. Of 79 program records, one is restricted Sunburst.
+Hideous Laughter still lacks binding. The twelve transfers demonstrate
+independence of ownership on already executable spells. They add zero
+to coverage. Unrelated behavior is protected here by byte parity.
+Moving sources, separate lifetimes per section, multiple casts and
+automatic spatial decisions remain outside the comparison. Reuse this
+owner test before proposing further area readers. A new shape, movement
+rule or clock still needs its own evidence and execution test.
+
+## Reproduce privately
+
+Use the [earlier environment](../occurrences/README.md) with its retained
+Y/transfer17 report, Gold, compiled rows and reference binary. Export
+OM, RE, BB, T, P, Z, X, Y, DUNGEON_RESEARCH_ROOT and a new private
+directory Q. Use RulesIngestion compiler 9684c83 with this study,
+RulesEngine 44be392 and the matching DungeonOverMind preflight records.
+Keep the actual binary and source pins. A different build requires a
+new registration. Run the build in RulesEngine, the rest in RulesIngestion.
+
+    CARGO_TARGET_DIR="$Q/target" cargo build --locked --offline --features controls --bin composition-probe
+
+    K=evals.semantic_lifting.srd_effects.composition.area_composition
+    for stage in control transfer
+    do
+        python -m "$K.study" "$stage"
+        for seed in 17 71
+        do
+            PYTHONHASHSEED=$seed python -m "$K.study" "$stage" "$Q/$stage$seed"
+        done
+        for ext in '' .gold .compiled
+        do
+            cmp "$Q/${stage}17$ext" "$Q/${stage}71$ext"
+        done
+    done
+
+Only aggregate results and fixtures belong in the repository. Gold,
+source text, compiled rows and detailed observations stay private.
