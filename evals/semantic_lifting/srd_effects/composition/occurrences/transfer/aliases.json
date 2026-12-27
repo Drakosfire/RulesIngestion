@@ -1,0 +1,48 @@
+{
+  "baseline": "h4-held260",
+  "evidence_sha256": "424feee30c628ff8ff85af3afd426f52fa3f9edb75b891f3e8834096da045a2b",
+  "freeze": {
+    "compiler": "66784569aac35c7bb50c3e66fdac8db92715604fcb8083478c6af99bbf636978",
+    "engine": "0b863560ce342176aba1bb5b60b70c635bbb46758bb22a06f5926c3eab7ee516",
+    "harness": "6901b3a42c9fab608829d4ba1081c809247820bb6177d46df68b7ff5be9581b8",
+    "bundle": "4bb75bc03f86b660fe1c553f97d28fb8eb3ba84f7c892dfe124e10ac4aa83481",
+    "transfer17": "31dabd43dd69eaa3291fe5d50c0403890098f1001179121845c54eb589fc4b16",
+    "transfer17.gold": "308915b5db581858a087481e5b823442a88c8dc6aed914adb2c8f6178c3248bd",
+    "transfer17.compiled": "fa53f53d0f228d9261d79e641c7f2a6e6db9614f85ce8c6c9dc86e35ee17ea89",
+    "composition-probe": "3444fcfdfd1ee6582992d5867b181d5260d06a9500ad50a4009061b4dd62eb86",
+    "study.py": "9424c915fbe66edec515b37e847dad68ac32aa7a0eb43f079d39981bd5269ee4",
+    "overlay.py": "08e7d9c5abc99b7ead469d7ceaf842ba7bf010d148d7037eb9b5ee15ff1b2707",
+    "thorns.json": "d712485abb895ad9ca6a150944a2f88461305efb95bf1cce9fb386efd0d99c1c",
+    "controls.json": "61b197c0745aae09932ae588dd6b02d1e5e60c7f6c3928ddd3074b49620418ff",
+    "examples.json": "ed67f236a882e160275182e47313a9e8b8553090f274d192f1567db518c2f20c",
+    "additional.json": "ef36e421843b73f5f110aa612e8c495759a49e0eca0ced16f945cf004d915381",
+    "srd-occurrences.md": "4e20abcbae062b88cd6879ae575f0f16b8abf1abbf74bafe8674263bdf09513b",
+    "more.json": "98d8e6ca1fa5584986721423d8ded6bc5a0bf3b1c6e25c85e5e0299cf8a73c34",
+    "additional-cases.json": "c450477b83af6a28df696b7104b75873bc7899e2319fc13fc838a37492338389",
+    "proof17": "3924c2bfc2aa9c2cf7730f9d07dd5dfa08b858b26fe1054e53e719d15d0ef9b4",
+    "reference": "c586c1fec547f1769e7e0c52b47c2aa6f0ef632e7d3ce394bc1d1fe1eb0d296c",
+    "gold": "6746fadf50efe576795c9b4973228888a91dc6868043e86d48b571ce45f7dc6b",
+    "compiled": "d5ddeeaa65a25c7e6c976cfdfef1118bfe66da58f7dddaad969b0f1428f8beac",
+    "occurrence_receipt": "c586c1fec547f1769e7e0c52b47c2aa6f0ef632e7d3ce394bc1d1fe1eb0d296c",
+    "proposal": "9ee7bed21ac5e84d5f1ec2fb1f1b2b5daa0bbce18eb36b58c76c2e6f55dd12e5",
+    "proposal_reader": "9d41d9965ab56529ec5a1fb053eb4eb046a49deb297568351533ce20eeecd041",
+    "protocol": "4525637a83df8ab401cdf8588455295da77cff51b6040aa57fc89cc1806422bf",
+    "experiment": "a24c6fa98b2fee9f54abad1cda077ebb2232736d94fd8d243e9379aadb417221",
+    "bindings": "4233f9bfbca901fab61bb8c6769b1449c6d8fc73ce58209ab6411c8b67e3e856",
+    "transform": "203c67858c6b980ffde4412d49c0caf25055df324d2db74e7f6b24b1418f2a8e",
+    "alias_runner": "4ecb76bba113eacc654a021724670ddb135a3a946109d40bdbdcd256cda18f51"
+  },
+  "mode": "ablation",
+  "question": "Do damage slot naming and duplicate header range hide later area obligations?",
+  "prior_work": "424feee3 measured extent for the flat Insect Plague and range for Cloudkill. Both have owners with colliding fields.",
+  "decision": "Diagnose first stops only. No promotion from aliases.",
+  "success": "Reopen both exact parent graphs, change one field per graph and protect unrelated stops, 78 records, identity parity and prior replay.",
+  "inherit": [],
+  "changes": {
+    "graph": {
+      "to": "4ecb76bba113eacc654a021724670ddb135a3a946109d40bdbdcd256cda18f51",
+      "why": "Keep the slot level under the damage spelling and keep the existing header as the only range authority respectively."
+    }
+  },
+  "repeat_reason": "Compare byte equality for seeds 17 and 71."
+}

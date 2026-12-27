@@ -1,0 +1,32 @@
+{
+  "spell_insect_plague": {
+    "area": ["boundary", {"shape":"sphere","terrain":"Difficult Terrain","obscurement":"Lightly Obscured"}],
+    "damage": ["exposure", {"events":["initial_inside","first_entry_on_turn","own_turn_ends_in_wall"],"frequency":"per_creature_turn","save_ability":"Constitution","damage_divisor_on_success":2,"base_slot_level":5,"dice_per_extra_level":1}]
+  },
+  "spell_cloudkill": {
+    "area": ["boundary", {"shape":"sphere","obscurement":"Heavily Obscured","strong_wind_disperses":true}],
+    "movement": ["movement", {}],
+    "save": ["exposure", {"save_ability":"Constitution","damage_divisor_on_success":2,"base_dice":5,"die_sides":8,"damage_type":"Poison","frequency":"per_creature_turn"}],
+    "upcast": ["growth", {"base_slot_level":5,"dice_per_extra_level":1}]
+  },
+  "spell_incendiary_cloud": {
+    "area": ["boundary", {"shape":"sphere","obscurement":"Heavily Obscured"}],
+    "movement": ["movement", {"direction_chosen":true}],
+    "damage": ["exposure", {"save_ability":"Dexterity","damage_divisor_on_success":2,"base_dice":10,"frequency":"per_creature_turn","events":["initial_inside","area_enters_space","enters","own_turn_ends_in_wall"]}]
+  },
+  "spell_wall_of_ice": {
+    "shape": ["boundary", {"shape":"panels_or_dome_or_globe","solid_surface":true,"thickness_feet":1,"maximum_radius_feet":10,"panels":10,"contiguous":true,"panel_side_feet":10,"damage_type":"Cold","events":["initial_inside"],"frequency":"per_event","damage_divisor_on_success":2}],
+    "sections": ["sections", {"section_feet":10,"damage_immunities":["Cold","Poison","Psychic"],"vulnerability":"Fire","destroyed_leaves_frigid_air":true}],
+    "frigid_air": ["exposure", {"damage_type":"Cold","events":["first_passage_through_breach"],"frequency":"per_creature_turn","damage_divisor_on_success":2}],
+    "upcast": ["growth", {}]
+  },
+  "spell_wind_wall": {
+    "shape": ["boundary", {"shape":"continuous_ground_path","max_length_feet":50,"height_feet":15,"thickness_feet":1,"events":["initial_inside"],"save_ability":"Strength","damage_divisor_on_success":2,"frequency":"per_event","base_dice":4,"die_sides":8,"damage_type":"Bludgeoning"}],
+    "barrier": ["barrier", {"bars_gases":true,"bars_small_flying_objects":true,"lifts_loose_light_material":true,"ordinary_projectiles_miss":true,"siege_exception":true}]
+  },
+  "spell_web": {
+    "area": ["boundary", {"shape":"cube","side_feet":20,"obscurement":"Lightly Obscured","requires_support":true,"unsupported_ends":"start_of_caster_next_turn","layer_depth_feet":5}],
+    "fire": ["exposure", {"flammable":true,"burn_cube_feet":5,"burn_rounds":1,"base_dice":2,"die_sides":4,"damage_type":"Fire","automatic":true,"events":["starts_turn_in_burning_section"],"frequency":"per_event"}],
+    "restraint": ["exposure", {"condition_on_failure":"Restrained","events":["first_entry_on_turn","starts_turn_inside"],"frequency":"per_event","escape":"Strength (Athletics)","escape_cost":"Action","ends_on_exit":true}]
+  }
+}
