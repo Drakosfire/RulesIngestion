@@ -74,3 +74,12 @@ program count includes restricted Sunburst. No inference or H5.
 Mechanical facts adapted from the System Reference Document 5.2.1 by
 Wizards of the Coast LLC, available at [D&D Beyond](https://www.dndbeyond.com/srd),
 licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Use RulesIngestion 4beedaa, RulesEngine 7eb7453 and DungeonOverMind
+1782a938 for the ward pair. For catalog refresh, use the
+[existing renderer](../linked/README.md#refresh-the-shared-catalog) with
+the new private interaction directory alongside linked. The renderer
+checks both reports against the public receipts and reads the last Gold
+projection. The newest interaction stop is in basis. Intermediate
+receipts retain the full field lists. Consult remaining for the
+independent source obligations.

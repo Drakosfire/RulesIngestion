@@ -32,6 +32,8 @@ LINKED = {
     "light-transfer": "3f540b66a19d5f5bfb78fad3ad89cfcf50a5c16273032631f16787220a9b31cc",
     "light-convergence-transfer": "ac72e6218bba2350eb771671b931005d0269bb76eb2e1daa1dfb4c629a569cba",
     "growth": "80424101510bfa0327e4d132639368caa35a65f59e2d37be2366737fd8f91b30",
+    "wards": "c741c03750282bfcf0fbe30d128f5d6fcf3722a0a77080114d6c089548615552",
+    "wards-transfer": "57c8a2d912736188b5b10e4bbcf296f931128bab0c918503c0c2978314e2ca2f",
 }
 AREA_DIAGNOSTICS = [
     "area_inventory_stop",
@@ -567,6 +569,12 @@ def render(
         )
         for k, reason in arm["held"].items():
             check(result[k]["status"] == "held" and reason, "transfer diagnostic")
+            if interaction_stage(stage):
+                # Carry forward the latest stop only. Full intermediate stops
+                # are retained in the digest-checked public phase receipts.
+                if stage != next(reversed(linked)):
+                    continue
+                reason = reason.split(" among ")[0]
             result[k]["basis"] += " | " + stage + " / " + reason
             if "routes" in arm:
                 routes = arm["routes"][k]
@@ -609,6 +617,10 @@ def render(
     ):
         w.writerow(v)
     return out.getvalue()
+
+
+def interaction_stage(stage):
+    return stage.split("-")[0] in {"wards", "detection", "illusions", "convergence"}
 
 
 def paired(first, second, pin):
@@ -667,13 +679,19 @@ def refresh(
         "moving area transfer",
     )
     verified(final_gold, clouds["graph"])
+
+    def root(stage):
+        return (
+            directory.parent / "interaction" if interaction_stage(stage) else directory
+        )
+
     linked = {
-        stage: paired(directory / (stage + "17"), directory / (stage + "71"), pin)
+        stage: paired(root(stage) / (stage + "17"), root(stage) / (stage + "71"), pin)
         for stage, pin in LINKED.items()
     }
     final = list(linked)[-1]
     return render(
-        json.loads(verified(directory / (final + "17.gold"), linked[final]["graph"]))[
+        json.loads(verified(root(final) / (final + "17.gold"), linked[final]["graph"]))[
             "graph"
         ],
         json.loads(report),

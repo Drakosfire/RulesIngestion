@@ -38,17 +38,18 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 #### H4 · Composable combat mechanics
 
-**[H4 · wards](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-interaction-wards.md)** Study permission before a crossing separately from effects after it.
-Use Wall of Force and Tiny Hut, then freeze and test every hold.
-Detection and observer-specific illusions follow in order. Preserve
-97 complete, two partial and 240 held until verified.
+**[H4 · wards](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-interaction-wards.md)** Verified Wall of Force and Tiny Hut. Two of 238 remaining spells
+transferred under frozen consumers. Antilife Shell distinguishes intent
+from a forced crossing. Globe of Invulnerability permits targeting but
+excludes the lower-level consequence. Preserve the difference when
+checking what a detection effect may disclose.
 
 [Goal and registration](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-linked-effects.md).
 Verified qualifying hits, granted actions and illumination in sequence.
 After each phase we froze the consumers, tested transfer and repeated
 the 339-spell audit. The final pass revisited every hold.
 
-[Results and replay](../../evals/semantic_lifting/srd_effects/composition/linked/README.md) · **97 complete, two partial and 240 held across 339.**
+[Results and replay](../../evals/semantic_lifting/srd_effects/composition/interaction/README.md) · **101 complete, two partial and 236 held across 339.**
 
 **Final convergence verified offline.** Revisited all 242 holds with
 the compiler and RulesEngine frozen. Arcane Sword reused a priced
