@@ -36,6 +36,8 @@ LINKED = {
     "wards-transfer": "57c8a2d912736188b5b10e4bbcf296f931128bab0c918503c0c2978314e2ca2f",
     "detection": "4f85403d16ce6474fa0464db4eaa9c84a3c02becf50f69636218c66778a29121",
     "detection-transfer": "ef7af6c8c948c9df37d0030ef2fdc8fbe1d71069fd010cb0910b5ba2ed33130e",
+    "illusions": "dfbb3eaae3ad027429d59b482b2d5e2e6f5114ce54987d8195874baadfe9793f",
+    "illusions-transfer": "858d90b858feaa6afc6d021f4740bfbd01214a9309f9f368f7825e750581ba50",
 }
 AREA_DIAGNOSTICS = [
     "area_inventory_stop",
