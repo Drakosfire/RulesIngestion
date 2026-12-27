@@ -1,6 +1,6 @@
 # H4 · Composable combat mechanics
 
-[Goal and decision gates](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-linked-effects.md) · [Single catalog](../../catalog.csv) · [Baseline](../clouds/README.md)
+[Final convergence](#final-convergence) · [Goal and decision gates](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-linked-effects.md) · [Single catalog](../../catalog.csv) · [Baseline](../clouds/README.md)
 
 ## Hit discovery
 
@@ -192,3 +192,88 @@ substitutions. No model calls.
 |---|---|---|---|---|
 | Light | 7fbf224ae6bf77723aed9624 / 985490e7cc5ea106b5fdaf77 | 7.60 / 7.66 | 520168 | deb5e991 |
 | Transfer | 7dab480436c2d89135770594 / 2c265deb6e9cdeb45ac7760e | 8.11 / 8.09 | 521636 | 3f540b66 |
+
+## Final convergence
+
+**97 complete, two partial and 240 held across 339.** We added six
+controls and eleven spells through Gold changes with frozen consumers.
+The starting audit had 80 complete. Of the 98 executable records, the
+restricted Sunburst program remains partial. Hideous Laughter still
+lacks a complete binding. Neither contributes to the gain.
+
+| Frozen comparison | Screened | Newly complete |
+|---|---:|---|
+| Hit | 43 | Searing Smite, Ensnaring Strike |
+| Grant | 110 | Spiritual Weapon, Hex, Hunter’s Mark |
+| Light | 47 | Darkness, Daylight, Faerie Fire, Produce Flame |
+| Material policy | 242 | Arcane Sword |
+| Typed growth | 241 | Shining Smite |
+
+Screens overlap. The first three use broad evidence and obligation
+matches, including adjacent rules. The last two revisit every hold,
+including cases outside those screens. Each comparison compiled all 339
+roots. We measured transfer against the shared executable representation
+and the existing Rust probe. The fixtures and vocabulary anticipated
+these cases. The results establish bounded transfer, not performance on
+unseen families or admission to live Combat.
+
+* A priced material is an eligibility fact. Arcane Sword retained the
+  250 GP requirement without consuming the component or treating its price
+  as a die count. The same cast supports the initial attack and the later
+  action with movement. Check ownership before adding another action type.
+* Shining Smite already had the hit, critical dice, release, illumination
+  and restoration relationships. The growth term repeated the damage
+  type. Only rename a growth field if the same owner supplies a matching
+  base die and damage type and has no competing destination. The sole
+  edit was extra_radiant_d6_per_slot to extra_d6_per_slot. Preserve the
+  value, source and type. The frozen cases exercise upcasting, critical
+  damage, suppression and restoration of the independent Invisible source.
+* The first growth run (4601ad82a49d44b9d585b60c, 5.56 s) stopped when
+  in-memory tuples compared unequal to arrays read back from JSON. We
+  registered the corrected comparison and reran both seeds. Compare
+  canonical serialized records, including proofs. Keep the engine fixed.
+* The 723 extra checks isolate each of the three readers on the 241
+  remaining inputs. They report the earliest refusal in each route.
+  They do not simulate 723 casts or prove that a single reported fix
+  would complete a spell. Read the maintained catalog's remaining field
+  alongside those diagnostics. A missing observation, choice, cost,
+  lifetime or consequence keeps the whole action held.
+
+Both seeds reproduced identical Gold, compiled records and reports.
+All 81 original records and proofs survived. The linked suites retained
+71 positive cases, 134 atomic refusals and 219 rejected mutations.
+Together with the prior 313 cases and 278 mutations that is 518 cases
+and 497 mutation checks per seed. Ordinary and opaque identities agreed.
+Each stage refused eight pin substitutions. The host supplies ordered
+events, actors, resources and spatial observations. No inference calls,
+map reconstruction or H5 changes were part of these comparisons.
+
+| Stage | Seeds 17 and 71 | Seconds | Peak KiB | Graph | Report |
+|---|---|---|---:|---|---|
+| Material | 82f026294be7b01efc4ede35 / b1127f6d6291a5026a9d6ea4 | 8.06 / 8.55 | 525464 | 46bdce76 | ac72e621 |
+| Growth | bf456643b30e10375a6119bf / e1d7e8a1c2d87f203b01d830 | 7.89 / 7.74 | 524688 | 468ed4ba | 80424101 |
+
+### Reproduce the final pair
+
+Use the [private replay instructions](#replay-privately) in order.
+The three comparison revisions are recorded below. Keep each output
+for the next stage. Use the final registrations at 5222fe0f and the
+unchanged light probe for convergence. Run the same loop once with
+stage light-convergence-transfer. Then run the Gold edit and compare
+the paired outputs before refreshing the catalog.
+
+| Phase | RulesIngestion | RulesEngine | DungeonOverMind |
+|---|---|---|---|
+| Hit | 25a74f1 | 7939bb8 | ac9fa7d5 |
+| Grant | 1f15f22 | d706302 | 1d7e6cda |
+| Light | a75369e | edd0ab3 | 049a9590 |
+
+    python -m "$A.convergence.growth"
+    for seed in 17 71
+    do
+        PYTHONHASHSEED=$seed python -m "$A.convergence.growth" "$R/growth$seed"
+    done
+    for ext in '' .gold .compiled
+    do
+        cmp "$R/growth17$ext" "$R/growth71$ext"
+    done

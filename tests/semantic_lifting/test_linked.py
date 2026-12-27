@@ -133,3 +133,33 @@ def test_light_transfer_includes_intersection_cases():
     for k, cases in (light.controls() | light.candidates()).items():
         if k in arm["qualified"]:
             assert arm["qualified"][k]["relabeled"] == len(cases)
+
+
+def test_final_convergence_covers_every_unresolved_identity():
+    from pathlib import Path
+    import json
+    from evals.semantic_lifting.srd_effects.composition.linked import hit
+
+    def read(name):
+        return json.loads(Path(hit.__file__).with_name(name + ".json").read_bytes())
+
+    first = read("light-convergence-transfer-receipt")
+    last = read("growth-receipt")
+    assert len(first["held"]) == 241
+    assert first["new"] == ["spell_arcane_sword"]
+    assert last["new"] == ["spell_shining_smite"]
+    assert last["aliases"] == {
+        "spell_shining_smite": {"extra_radiant_d6_per_slot": "extra_d6_per_slot"}
+    }
+    assert len(last["held"]) == 240
+    assert (
+        first["held"].keys()
+        == last["routes"].keys()
+        == last["held"].keys() | set(last["new"])
+    )
+    assert all(set(x) == {"hit", "grant", "light"} for x in last["routes"].values())
+    assert len(last["qualified"]) == 17
+    for k, v in read("light-plan")["freeze"].items():
+        if not k.startswith("base"):
+            assert read("growth-plan")["freeze"][k] == v
+    assert first["qualified"].items() <= last["qualified"].items()
