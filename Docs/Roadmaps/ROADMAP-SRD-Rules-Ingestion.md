@@ -30,10 +30,10 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
-**[H4 · predicates](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-predicates.md)** Start with Slow and Foresight. Test thirteen conditional
-and roll candidates and all wider holds. Next test dependent entities,
-then compound wards. Compare each family against frozen consumers
-and finish with a combined replay. Keep release and H5 unchanged.
+**[H4 · predicates](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-predicates.md)** Slow and Foresight passed. Six additional transfers among
+188 holds included Haste outside the original thirteen. Separate incoming
+and outgoing roll context. Enforce costs and saves at the turn boundary.
+Keep the two field mismatches for the combined comparison.
 
 **[H4 · control](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-control.md)** Command and Suggestion qualified, followed by seven transfers
 among 197 holds. Three Dominate actions reuse one pair of command
@@ -91,7 +91,7 @@ Verified qualifying hits, granted actions and illumination in sequence.
 After each phase we froze the consumers, tested transfer and repeated
 the 339-spell audit. The final pass revisited every hold.
 
-[Results and replay](../../evals/semantic_lifting/srd_effects/composition/agency/README.md) · **147 complete, two partial and 190 held across 339.**
+[Results and replay](../../evals/semantic_lifting/srd_effects/composition/context/README.md) · **155 complete, two partial and 182 held across 339.**
 
 **Final convergence verified offline.** Revisited all 242 holds with
 the compiler and RulesEngine frozen. Arcane Sword reused a priced

@@ -46,6 +46,8 @@ LINKED = {
     "control": "2eedc0d8f9efdb0b842b405029cb08e17f6856653b174fc0e15d8e0f21790c4b",
     "control-transfer": "8f6908b3dc652b7e7530e0f2229f942b58963e100e6331dccb546a967f0e0249",
     "synthesis": "e7951e16500f0a3bed5c67df12494704eaeb8f16a54fbb1a6910db19949fda6b",
+    "predicates": "8d2443f53d4b9e4d7902bbb49d39f4069bd0c26ec18f45259905120011a50c94",
+    "predicates-transfer": "97642b1b1f8498924999d91d52ae9311b8bba6efa0e468dacccaa0a99da5cfd6",
 }
 AREA_DIAGNOSTICS = [
     "area_inventory_stop",
@@ -657,6 +659,8 @@ def interaction_stage(stage):
 
 
 def family_folder(stage):
+    if stage.split("-")[0] in {"predicates", "entities", "enclosures", "integration"}:
+        return "context"
     family = stage.split("-")[0]
     if family in {"communication", "movement", "control", "synthesis"}:
         return "agency"

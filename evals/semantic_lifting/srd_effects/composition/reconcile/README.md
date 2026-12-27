@@ -4,7 +4,7 @@
 [Goal and gate](https://github.com/Drakosfire/DungeonOverMind/blob/2fd69541/Research/preflight/srd-reconcile.md) ·
 [Capability owners](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/Reports/H4-capabilities.md)
 
-[Current results](../agency/README.md#final-convergence) · [Catalog refresh](../linked/README.md#refresh-the-shared-catalog). The following counts and commands describe the historical reconciliation at af94672.
+[Current results](../context/README.md) · [Catalog refresh](../linked/README.md#refresh-the-shared-catalog). The following counts and commands describe the historical reconciliation at af94672.
 
 ## Decision
 
