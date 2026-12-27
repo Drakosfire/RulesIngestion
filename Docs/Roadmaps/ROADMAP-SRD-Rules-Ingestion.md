@@ -30,6 +30,11 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
+**[H4 · communication](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-communication.md)** Qualify Message and Speak with Animals, then freeze and test every hold.
+Continue with movement and behavioral control. Replay all 339 after
+each phase and at convergence. Start from 116 complete and 221 held,
+with two partial. Keep world knowledge and judgments host-owned.
+
 **[H4 · Poison Spray](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/poison_spray)** — Revision 13 constructed 8/339 offline. One new attack came from typed Gold relationships with the other 338 outcomes unchanged. Runtime admission remains separate.
 
 **[H4 full-graph projection](../../evals/semantic_lifting/srd_effects/projection/README.md).** Seven interactions constructed from 339 Spell nodes. All seven matched the reviewed controls. Two additional partial decisions and 330 holds. Preserve this graph-wide probe as the denominator when adding typed relationships. No live admission.
