@@ -36,6 +36,18 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+#### H4 · Linked save outcomes · bounded offline proof complete
+
+[Results and reproduction](../../evals/semantic_lifting/srd_effects/composition/foundation/linked.md)
+· [Source review](https://github.com/Drakosfire/DungeonOverMind/blob/7ed459d9/Docs/Plans/RulesGraph/H4-linked-evidence.md)
+
+The same entry save can now drive independent damage and a timed grant.
+With a frozen compiler and engine, Phantasmal Killer settled and Sunburst
+resolved creature consequences only. Hold full Sunburst on spell-created
+darkness. Require explicit scope for optional consumers. Preserve the seven
+older artifacts. General composition across action types remains open.
+No live admission or change to the 339-spell audit.
+
 #### H4 · Save-triggered ongoing conditions · offline proof complete
 
 [Goal](https://github.com/Drakosfire/DungeonOverMind/blob/414e2e1e/Research/preflight/srd-save-grants.md)
