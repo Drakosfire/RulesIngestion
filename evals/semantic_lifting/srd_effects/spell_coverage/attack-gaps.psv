@@ -1,0 +1,10 @@
+produce_flame|Bonus Action starts a held light with bright and dim radii, without heat or ignition. Recasting replaces it. A later Magic action hurls at a creature or object at range. No initial strike or concentration.
+sorcerous_burst|Choose an allowed damage type. Trigger optional extra d8 rolls recursively on maximum faces, with a per-cast spellcasting modifier cap. Include object targets.
+starry_wisp|Bind a timed dim-light radius on hit to a creature or object. Suppress all benefits of Invisible without ending its sources and restore eligible benefits at the caster's next turn end.
+true_strike|Use the casting weapon and its prerequisites. Substitute spellcasting ability for attack and damage. Choose the base damage type on damage, then add separately scaling Radiant dice under the attack critical policy.
+chromatic_orb|Choose damage type, detect matching damage faces, offer a fresh attack from the prior target within leap range, enforce unique targets and slot-dependent leap and damage limits.
+flame_blade|Require a free hand and maintain a light-emitting blade. No automatic initial attack. Lose it on release and allow Bonus Action re-creation. Magic actions use melee reach, slot growth and a once-only ability bonus.
+spiritual_weapon|Maintain an independent spectral origin. Attack within its reach on creation. Later Bonus Actions can move it up to 20 feet and strike again. Retain Force dice growth and the ability modifier.
+arcane_hand|Maintain a non-occupying object with AC and HP. End on destruction. Move on creation and later Bonus Actions. Choose strike, push, grapple and crush or interpose. Bind size, saves, escape DC, movement, scaling, cover and terrain separately.
+conjure_fey|Maintain a visible-space spirit origin. Offer the initial melee strike and later Bonus Action teleport and strike. Bind scaled Psychic damage plus ability bonus and timed fear with both sources.
+arcane_sword|Maintain a spectral origin with its own reach. Strike on creation and move to a visible destination on later Bonus Actions. Re-evaluate the target from the new origin and add the ability modifier once.
