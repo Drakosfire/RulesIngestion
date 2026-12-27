@@ -8,10 +8,11 @@ from semantic_lifting.reviewed import Review
 from evals.semantic_lifting.srd_effects.composition.agency import (
     communication,
     movement,
+    control,
 )
 
 HERE = Path(communication.__file__).parent
-PHASES = [communication, movement]
+PHASES = [communication, movement, control]
 
 
 def read(stem):
@@ -75,3 +76,17 @@ def test_movement_replay():
     changes = movement.controls()["spell_fly"]
     assert any(c.get("expect", {}).get("result.trace.1.falls.a") for c in changes)
     assert any(c.get("expect", {}).get("result.trace.1.left") == 15 for c in changes)
+
+
+def test_control_revision_only_changes_one_new_trace():
+    for label in ("control", "control-transfer"):
+        old = read("initial/" + label + "-receipt")
+        current = read(label + "-receipt")
+        key = "spell_command"
+        assert old["qualified"][key]["trace"] != current["qualified"][key]["trace"]
+        current["qualified"][key]["trace"] = old["qualified"][key]["trace"]
+        assert old == current
+    assert len(current["held"]) == 190
+    assert current["held"]["spell_irresistible_dance"] == "competing movement"
+    assert current["held"]["spell_modify_memory"] == "owner inventory"
+    assert current["held"]["spell_planar_binding"].startswith("unsupported")

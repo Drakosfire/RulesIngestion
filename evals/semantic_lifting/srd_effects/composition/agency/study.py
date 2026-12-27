@@ -31,7 +31,7 @@ ORDER = [
     "control-transfer",
     "synthesis",
 ]
-FAMILY = "h4-agency-"
+FAMILY = "h4-agency-turn-"
 METRICS = s.METRICS + ["gained"]
 
 
@@ -69,6 +69,17 @@ def pins(stage):
     prior = reference.parent("convergence")
     for ext in ("", ".gold", ".compiled"):
         frozen["timing" + ext] = gate.digest(prior.with_suffix(ext))
+    if "control" in phases(stage):
+        frozen["correction"] = gate.digest(
+            Path(os.environ["OM"]) / "Research/preflight/srd-agency-turn.md"
+        )
+        for label in ("control", "control-transfer"):
+            frozen["first-" + label] = gate.digest(
+                HERE / "initial" / (label + "-receipt.json")
+            )
+        frozen["enforcement"] = gate.digest(
+            Path(os.environ["OM"]) / "Research/preflight/srd-agency-constraints.md"
+        )
     frozen["cases"] = gate.digest(HERE / "cases.py")
     if transfer(stage):
         current = phases(stage)[-1]
@@ -223,6 +234,35 @@ def run(stage, out):
         held=held,
         attempted=len(targets),
     )
+    if stage in {"control", "control-transfer"}:
+        from scripts.common_replay import batch
+        from copy import deepcopy
+
+        first = gate.load(HERE / "initial" / (stage + "-receipt.json"))
+        key = "spell_command"
+        proof = first["qualified"][key]
+        changed = deepcopy(result)
+        changed["qualified"][key]["trace"] = proof["trace"]
+        require(changed == first, "unexpected change beyond the corrected trace")
+        spec = rows[key]["program"]
+        questions = [s.request(key, c, spec["level"]) for c in suites[key]]
+        answers = batch(p, {key: spec}, cases=questions)
+        require(digest(canonical(answers)) == proofs[key]["trace"], "non-repeatable")
+        # Reverse precisely the stale pending status of the first recipient.
+        mixed = answers[5]["result"]
+        field = mixed["sources"]["z"]
+        require(
+            not mixed["active"]
+            and not field["active"]
+            and not field["effective"]
+            and field["state"]["subjects"] == {},
+            "stale command",
+        )
+        field["active"] = field["effective"] = mixed["active"] = True
+        field["state"]["subjects"] = mixed["initial"]["subjects"]
+        require(
+            digest(canonical(answers)) == proof["trace"], "unrelated behavior change"
+        )
     s.old.write(out.with_suffix(".gold"), raw)
     s.old.write(out.with_suffix(".compiled"), canonical(dict(rows=rows, stops=stops)))
     s.old.write(out, canonical(result))

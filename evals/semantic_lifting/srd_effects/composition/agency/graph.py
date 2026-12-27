@@ -13,6 +13,10 @@ def bind(g, key, facts, phases, combined):
                 g.links(owner, "supported_by") & g.evidence.keys(), "missing evidence"
             )
             require(m.setdefault(field, value) == value, "contradiction")
+        if combined:
+            node.setdefault("semantics", {}).update(
+                reviewed_role="appearance", disclose=True
+            )
         node.setdefault("semantics", {}).update(
             domain="interaction",
             owner_count=len(owners),
