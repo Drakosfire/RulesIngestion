@@ -1,0 +1,35 @@
+{
+  "baseline": "h4-linked-controls",
+  "evidence_sha256": "7b746a58b02ffed4e342f6518b41299cb3dda09fffb73d18e990a44a95099c95",
+  "freeze": {
+    "revision": "7b746a58b02ffed4e342f6518b41299cb3dda09fffb73d18e990a44a95099c95",
+    "baseline": "fdbf4d1d58351e51f8c1c88dedffa95a41273d02f017a87b61a8476ff7e92a16",
+    "protocol": "9c5f501483a98b45185c51f8eb59d2db8ea1e219dd1f8f2059436047f733821a",
+    "runtime": "ba4f7f36f3b368811b0597d533357cc958c54bf35f62b48a108172bf433be4e8",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "implementation": "e59b04ad40921b6611e36750eb8f70e727bf90d42c308f6394ef88360191461c",
+    "prior": "1b937245589feaf0ec21a48543e64a4a318f9565df2e0f992fddbccde55b59e1",
+    "sight": "b0e7f3be02a06c58b9d2752e21f9c277ab2f05119aeac2a9f865b6fae38d4504",
+    "delta": "0d762ab2103b02ab69abf212c0974860c2d4bc866b9e16d6e075e794dce2af11",
+    "reference": "0718c348ba2527dd14e298bb525d34bf993e855dc5998f05d7309e2f19585224",
+    "design": "ae674dc11383cfd41b6c18b89627eca2f6bd5c298ebad7630175fbed0e22b387",
+    "controls": "90978a1e7857ceaa94ac5c0d4ca4bc01accf572943cd03e0264d3a1a51c0480d",
+    "treatment": "e6bfb816ce061b756b9b0b73e092fa7ce54fcc6149b818a0acaef63e9d634154",
+    "engine": "4f5122fe7f5e5d9baec7903ef793f00006c4d0c6b1293e0c7d092fc1510a6bc2"
+  },
+  "mode": "ablation",
+  "question": "Can independent save consumers combine in unseen configurations using only reviewed bindings?",
+  "prior_work": "Sensory grants passed in isolation. The earlier 35-candidate audit and known controls informed the design.",
+  "decision": "Qualify the creature component separately from full actions. Keep execution offline.",
+  "success": "Preserve existing controls, reject both before binding, settle the illusion and hold full area dispel while verifying creature outcomes. Require isolation, opaque identities and two equal reports.",
+  "inherit": [],
+  "changes": {
+    "bindings": {
+      "to": "e6bfb816ce061b756b9b0b73e092fa7ce54fcc6149b818a0acaef63e9d634154",
+      "why": "Supply previously absent outcome roles and supporting source facts for the pair."
+    }
+  },
+  "repeat_reason": "Two seeds with identical inputs and preserved failure receipts."
+}
