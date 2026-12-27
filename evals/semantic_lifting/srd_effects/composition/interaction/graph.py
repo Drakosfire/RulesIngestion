@@ -41,7 +41,11 @@ def bind_header(g, units, directory, manifest):
     import json
 
     found = None
-    for record in manifest["bindings"]:
+    pair = manifest["bindings"]
+    require(
+        len(pair) == 2 and pair[0]["page"] + 1 == pair[1]["page"], "nonadjacent pages"
+    )
+    for index, record in enumerate(pair):
         stem = f"SRD_CC_v5.2.1_p{record['page'] - 1}"
         folder = directory / stem
         require(
@@ -65,14 +69,40 @@ def bind_header(g, units, directory, manifest):
         owner = refs[0]["subject"]
         require(found in (None, owner), "inconsistent subject")
         found = owner
-        for row in picked:
+        node = g.nodes[owner]
+        ordered = json.loads(data)["units"]
+        if index == 0:
             require(
-                any(
-                    x.replace("'", "’") == g.nodes[owner]["name"]
-                    for x in row["structural_path"]
+                picked == ordered[-len(picked) :]
+                and all(
+                    any(
+                        x.replace("'", "’") == node["name"]
+                        for x in row["structural_path"]
+                    )
+                    for row in picked
                 ),
-                "wrong header owner",
+                "wrong header owner or page ending",
             )
+            require(
+                normalized.endswith(
+                    "Casting Time: " + node["casting_time"] + " Range: " + node["range"]
+                ),
+                "cast header",
+            )
+        else:
+            require(
+                picked == ordered[:1] and not picked[0]["structural_path"],
+                "not continuation",
+            )
+            require(
+                normalized
+                == "Components: "
+                + node["components"]
+                + " Duration: "
+                + node["duration"],
+                "continuation",
+            )
+        for row in picked:
             uid = row["unit_id"]
             require(
                 g.evidence.setdefault(uid, verified[uid]) == verified[uid]
@@ -80,4 +110,6 @@ def bind_header(g, units, directory, manifest):
                 "changed evidence",
             )
             g.edges.append(dict(refs[0], object=uid))
+        # A PDF anchor locates a claim. Only the verified units are readable support.
+        refs[0]["predicate"] = "located_by"
     return found

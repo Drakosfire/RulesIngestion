@@ -24,7 +24,7 @@
     "previous_programs": "d5ddeeaa65a25c7e6c976cfdfef1118bfe66da58f7dddaad969b0f1428f8beac",
     "binary": "a7134ba6cd6d74cc710e6f684d6a764c8104c055d302777344cd57065fce2a18",
     "protocol": "150dd2b8396be6bacb5ee32f7af2d7d94a38f86b5f1f36be29652ceac62bc0c4",
-    "runner": "26c6fc18e1847756c378188489d8a0e8fcbf8e5f533f39d6de120f293062d2ad",
+    "runner": "0e1070c286e6bc389f7cb81936d8e3e6f06b0a395c41385d0c3b8d3c41ac56c5",
     "control": "3e50d082649339a697c57ad8c23d8fb3bd5c290ee4780737d5cb597780195d10",
     "observations": "80e2662e28c5a5b4a3c062b06ca31d3298b900e5aead80917d462d4b7d144de7",
     "area_report": "755d4ccc40813950ef785aa664c5ede812c9ed1fffb5ca105149864d57e93e49",
@@ -58,7 +58,7 @@
     "linked_light.py": "c05a44a6b1dd1f7278b88dab0db951ae548fc3a1917a48a6097b320151054b67",
     "linked_study.py": "45848896aabd6d9b0a20675c0b36781fa7eec20be633def4dcbd7744e99013f5",
     "executable": "7c8a840f10c24428efb8038b72fa22e30ea49a7399fc966d24cea1157fd79fea",
-    "edit": "7e51b2c8cda3959c578f4b2dcf13e8469ea27f92397c4eb30ad89ac28e3a9cd7",
+    "edit": "dfa621ae57b2c756d0aa561d1905e78516f9d24ead81665be7ec0e57acce3372",
     "wards": "e5874cab5b832435b3ed0117727d7cffc694b046f3004806316d9d5bf76035ef",
     "wards-suite": "5e8bb17a609628fa5bfd8403db48eea25d7b7089e4a5977f5896cb0b44720471",
     "wards-decision": "8ce8281d61b0dbd45ff36f2db3b80911e9d7ded01f6408dc9d524fbfed248302",
@@ -68,6 +68,7 @@
     "illusions": "629aa34386b6eccde12191036cf886f3fb1c47a318926244571c9974feb3d7ef",
     "illusions-suite": "69008975e3b91e85f785f42b0fce91a64dee676d7ea49aabfbe9bc7814161378",
     "illusions-decision": "a3d78039bef4d0341c9b0b78d39d035c53eb32cee7571168f63061f94fb0818c",
+    "clarification": "f0067269634d3dcec600854e79fe4a40d5030a5a6397cd58ba67a493f0011208",
     "bindings": "1efcaf85c07bd19f92990ef6e41a2a30d6d76e393d0994883fbc07c5b56f691f",
     "SRD_CC_v5.2.1_p109SRD_CC_v5.2.1_p109.png": "58d8d5463446a6c95785d5acd50216aa1fc6da5c8b17a53dc1f3e730a69f481e",
     "SRD_CC_v5.2.1_p109stageB.evidence_units.json": "e8d30738a1817c542f4b46c385c9386031ee7ec53e31ed6ce8606a1a51810a07",
@@ -82,9 +83,9 @@
   "inherit": [],
   "changes": {
     "implementation": {
-      "to": "55c0f806d1d6e3f0a05e857c943d8986da71d0e23fee69d613a99e67b1f9a8e6",
+      "to": "757c32c65fb0ce446490e7485ededdf4a29406bf55b1edd9bf694efd818c4f7d",
       "why": "Apply the registered generic interaction semantics on the existing common action."
     }
   },
-  "repeat_reason": "Two hash seeds verify reproducibility. Preserve blocked attempts and rerun only after corrections."
+  "repeat_reason": "Preserve the original consumers. Reproduce the appearance pairs before applying verified header continuation evidence. See srd-interaction-continuation.md."
 }
