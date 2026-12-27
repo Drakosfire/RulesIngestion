@@ -1,6 +1,15 @@
 # SRD 5.2.1 · mechanical coverage
 
-**[Current 339-row catalog](results/transfer.csv)** · [Held transfer and follow-up](../composition/held/RESULTS.md)
+**[Current 339-row catalog](results/contributions.csv)** · [Contribution replay](../composition/contributions/RESULTS.md)
+
+65 constructed, two partial, 272 held offline. Filter cohort to separate
+the 55 protected spells, eight development spells and two transfers.
+The new settled and refused counts apply to development and transfer cases.
+Use remaining for the obligations of held and partial roots, stop for
+the first shared reader failure and all_stops for the other diagnostics.
+Join the prior table by spell for historical clock and capacity fields.
+
+[Prior 339-row catalog](results/transfer.csv) · [Held transfer and follow-up](../composition/held/RESULTS.md)
 
 The graph-only comparison left all 282 held. Filter the stop columns
 separately from the inherited remaining obligations. Preserve the earlier

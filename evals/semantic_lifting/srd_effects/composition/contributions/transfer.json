@@ -1,0 +1,53 @@
+{
+  "baseline": "h4-contributions-verified-proof",
+  "evidence_sha256": "f8fe2fef69704accdafcb7fcafd4604b6a6b102c27d343ebd26706d9381ce8a8",
+  "freeze": {
+    "effect": "dd6b829141a516119ffd534eec9008f2cd86f09de8f4e423765e6ecdc9192fce",
+    "providers": "d0859f74901172f6edb8853ccdc8102a061b44ab0b8d6c9a7142690bf29ec14d",
+    "programs": "f117526ea6c51ea4f0e6543c02b2b3d2154f3a2de167bc91731db4519af0e9bc",
+    "probe": "a16a3704cb4ffd899beb5dd51f64137fcde8e94d26984da946db3529a26c3a4e",
+    "worker": "86b1b54ba935ff2e19cf7b3a515c433ae17e5f14ebb2b0fa9772e34adbd858cd",
+    "revision": "2a53acc8fc726cbe9ae3b70019464b90581a302f7b1f27f4665d79d0984b921a",
+    "protocol": "f21802c64ff530a04de29ce220f67b411fca7f2fb7112f157159408e29442f38",
+    "archive": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "catalog": "5f5bc20ca26957e1872e0c787ced04612365207724661b9756a51d02d3c135af",
+    "prior": "e78bede902d0cb4a22d17ba8cd12238d30d133d58a2d59b57a6d6eaebb645332",
+    "reference": "1d3612fff16f43425626d4b801ce859c40b6f27dda6fee01507c7e44808000f0",
+    "attacks": "ad00013c80403ee82630f3ab7349195572196727ac7a7a9b49702335422450ea",
+    "previous": "d144560e1aba767b8cf43ced929e883de35e37a395ff664803f7b890a41a768c",
+    "held": "7e7a31625cbb9eb3eb4a978e1ac93fbb6d46c87e3cdb60e1288578929c22b23a",
+    "original": "d6bda58ceddf9b8cc1c9d66219098aa0510e59e9eae95707b4e5dbafd901838a",
+    "behavior": "053087433f00a023bdf75b09a9155e7dcaca6226d1deaae46f8b79f3256a5eb2",
+    "diagnostic": "80a5d460c347d6083223b4135924368df32cab6ad9fb980b039c152fe1b1688e",
+    "folder": "bc35cb33b3504c365d7d6ffeacd450aa516cd8db711523cdab30b87db1e9bbbf",
+    "bundle": "4bb75bc03f86b660fe1c553f97d28fb8eb3ba84f7c892dfe124e10ac4aa83481",
+    "implementation": "720dd996f8c6f53c5aaeebcc9aa0b1d6c246ad3bb1489d98071321139fe8a055",
+    "lifecycle": "fc1430da1536d03552795fd32f3c9728c52d87f6c9e05ab656775416a53f6558",
+    "fixtures": "18da93b22ae551d9863b1d9d0c6487bf44a07f81efebc9c6cac62669b8d837f4",
+    "checksums": "9593261cd1389cd316c32433c9b33af1c58be8426b9dc3f179ef809eb934753e",
+    "engine": "1175b9f2cac1fc0c6e97482ac32d861b4e7d15963cda7393107428c12e7eac11",
+    "development.json": "1801b09e8d628eed90117c4310aa73e74ef99b11a28f199b3c56277523ca4f8d",
+    "study.py": "c4bce4bb9b50559990ffdec355c32682f2fa1c8fa432d91a62e2cca745f21301",
+    "adversarial.py": "9bb989a02d59d4fc0e65e0f0206b1e6f1cee3ba8114aa3b9062f75005466c989",
+    "transfer.csv": "f1cbbd89a885f5537109f472f4c3c96136e03b29dfb3747497726ba897bf0989",
+    "srd-contributions.md": "1c4ab34155dd6bea45023e4c3266ca88058dd739683c0fdf5cac5f3b318010a8",
+    "behavior.py": "a5052ce9eed302090bbb8aebaf3d6e8442b7d4d24e48ea525e707e75fa912598",
+    "composition-probe": "462dafe3cae94330dea30f87f23e9de866ff6e4865ebec68983bfeecf8579b86",
+    "examples.json": "c40b7f3c95a9bc744d0332f53ad02aacf7c706b5455b91fb86fbe8344b6a886c",
+    "withheld.json": "b17bf4fc555011af90a2d1ba5fba03cb49721447bf9c7116ba6e4a52c41a8f7f",
+    "final17": "f8fe2fef69704accdafcb7fcafd4604b6a6b102c27d343ebd26706d9381ce8a8"
+  },
+  "mode": "comparison",
+  "question": "How many held roots settle on the frozen engines?",
+  "prior_work": "The d144560e comparison found zero new whole programs. Isolation changed 30 of 31 ownership failures.",
+  "decision": "Keep all changes offline. Publish behavior, failures and remaining obligations.",
+  "success": "Require negative_graph, development, roots, protected, opaque, settled, accepted, refused, relabeled, ownership, held, transfers. No partial promotions or regressions.",
+  "inherit": [],
+  "changes": {
+    "graph": {
+      "to": "7e7a31625cbb9eb3eb4a978e1ac93fbb6d46c87e3cdb60e1288578929c22b23a",
+      "why": "Reopen the full treatment without consumer changes."
+    }
+  },
+  "repeat_reason": "Two seeds, retained failures and explicit repinning after corrections."
+}
