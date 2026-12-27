@@ -190,6 +190,12 @@ def project(r, p, key, root, m, fields):
             ports = communication.lower(r, p, root, m, fields)
             if ports:
                 return ports
+        if "movement" in phases:
+            from semantic_lifting import movement
+
+            ports = movement.lower(r, p, root, m, fields)
+            if ports:
+                return ports
         require(False, "unbound relationships among " + ",".join(sorted(m)))
 
     roles = {r.field(o, "semantics").get("reviewed_role") for o in owners}

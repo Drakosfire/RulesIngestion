@@ -1,0 +1,44 @@
+{
+  "spell_fly_effect": {
+    "requires_touch": true,
+    "requires_willing": true,
+    "fall_unless_prevented": true
+  },
+  "spell_jump_effect": {
+    "requires_touch": true,
+    "requires_willing": true
+  },
+  "spell_spider_climb_effect": {
+    "hands_free": true,
+    "ceilings": true
+  },
+  "spell_water_walk_effect": {
+    "base_targets": 10,
+    "requires_willing": true,
+    "falls_pass": true,
+    "heat_unchanged": true
+  },
+  "spell_water_breathing_effect": {
+    "base_targets": 10,
+    "requires_willing": true,
+    "retain_respiration": true
+  },
+  "spell_plane_shift_effect": {
+    "attuned_gp": 250,
+    "linked_hands": true,
+    "requires_willing": true,
+    "arrival_owner": "GM"
+  },
+  "spell_word_of_recall_effect": {
+    "requires_willing": true,
+    "designate_at_site": true,
+    "arrival": "nearest_unoccupied"
+  },
+  "spell_transport_via_plants_effect": {
+    "minimum_size": "Large",
+    "inanimate": true,
+    "known_endpoint": true,
+    "same_plane": true,
+    "entry_feet": 5
+  }
+}
