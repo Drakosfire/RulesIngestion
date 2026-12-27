@@ -125,3 +125,21 @@ new registration. Run the build in RulesEngine, the rest in RulesIngestion.
 
 Only aggregate results and fixtures belong in the repository. Gold,
 source text, compiled rows and detailed observations stay private.
+
+## Refresh the shared catalog
+
+Use the [single catalog](../../catalog.csv) for spells, abilities and
+actions. Filter kind spell for the 339-root denominator. The current
+status, reader, stop, program and trace columns come from the verified
+baseline plus measured deltas. The 260 old treatments, including Insect
+Plague, stay attached to their original rows. Their assertion, area and
+alias stops describe historical comparisons. Only the Insect Plague row
+changed in this refresh. All 1,411 non-spell identities are unchanged.
+
+Keep the [earlier paired reports](../occurrences/transfer/README.md) in
+X, Y and J. Use the current transfer Gold for evidence. The renderer
+checks both private control and transfer pairs against fixed digests.
+Run from the RulesIngestion root after the paired replay.
+
+    M=evals.semantic_lifting.srd_effects.composition.reconcile
+    python -m "$M.catalog" "$Y/transfer17.gold" "$X/trial17" "$X/trial71" "$Y/transfer17" "$Y/transfer71" "$J/trial17" "$J/trial71" "$J/alias17" "$J/alias71" "$Q/control17" "$Q/control71" "$Q/transfer17" "$Q/transfer71" "$Q/transfer17.gold" | cmp - evals/semantic_lifting/srd_effects/catalog.csv

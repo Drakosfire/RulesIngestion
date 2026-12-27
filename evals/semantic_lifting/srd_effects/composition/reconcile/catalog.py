@@ -17,6 +17,8 @@ GOLD = "308915b5db581858a087481e5b823442a88c8dc6aed914adb2c8f6178c3248bd"
 OCCURRENCES = "c586c1fec547f1769e7e0c52b47c2aa6f0ef632e7d3ce394bc1d1fe1eb0d296c"
 HELD260 = "424feee30c628ff8ff85af3afd426f52fa3f9edb75b891f3e8834096da045a2b"
 ALIASES = "41b5659c32e33a7e7799db2e8d6558aeaae9d0ee61d3b06e94dba4484b707aa9"
+AREA_CONTROL = "fdef5b795fd646674f2a9b8766ed5e2359b3365b209567cfc441a7bb6ba60501"
+AREA_TRANSFER = "755d4ccc40813950ef785aa664c5ede812c9ed1fffb5ca105149864d57e93e49"
 TRIAL_FIELDS = [
     "tested_assertion",
     "without_assertion_stop",
@@ -313,7 +315,7 @@ def trials(result, study, aliases):
             row["alias_stop"] = aliases[k]["after"][1]
 
 
-def render(graph, report, reviews, replay, study, aliases):
+def render(graph, report, reviews, replay, study, aliases, areas):
     now, old, closure, held = snapshots()
     original = read(TABLES / "spells.csv", "spell")
     nodes, extra, source = evidence(graph)
@@ -327,7 +329,8 @@ def render(graph, report, reviews, replay, study, aliases):
         and set(promoted) <= held
         and set(refused) <= held - promoted.keys()
         and set(reviews) <= held
-        and set(reviews) >= held - promoted.keys()
+        and set(areas["new"]) <= held - promoted.keys()
+        and set(reviews) >= held - promoted.keys() - areas["new"].keys()
         and all(set(v) == set(REVIEW) and all(v.values()) for v in reviews.values()),
         "incomplete reconciliation",
     )
@@ -429,6 +432,25 @@ def render(graph, report, reviews, replay, study, aliases):
             )
         result[k] = row
     trials(result, study, aliases)
+    # Apply the measured delta only after validating the entire historical cohort.
+    for k, proof in areas["new"].items():
+        check(
+            result[k]["status"] == "held"
+            and proof["accepted"] >= 10
+            and proof["refused"] >= 20,
+            "area promotion",
+        )
+        result[k].update(
+            status="constructed",
+            reader="areas",
+            stop="",
+            basis="offline area composition replay",
+            gap_family="",
+            remaining="",
+            related_capability="",
+            program_sha256=proof["program"],
+            trace_sha256=proof["trace"],
+        )
     result.update(extra)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
     out = io.StringIO()
@@ -449,20 +471,41 @@ def paired(first, second, pin):
 
 
 def refresh(
-    gold, first, second, transfer_a, transfer_b, trial_a, trial_b, alias_a, alias_b
+    gold,
+    first,
+    second,
+    transfer_a,
+    transfer_b,
+    trial_a,
+    trial_b,
+    alias_a,
+    alias_b,
+    control_a,
+    control_b,
+    area_a,
+    area_b,
+    area_gold,
 ):
     report = verified(first, REPORT)
     check(report == verified(second, REPORT), "replay mismatch")
     replay = verified(transfer_a, OCCURRENCES)
     check(replay == verified(transfer_b, OCCURRENCES), "transfer mismatch")
     latest = json.loads(replay)
+    verified(gold, latest["graph"])
+    control = paired(control_a, control_b, AREA_CONTROL)
+    areas = paired(area_a, area_b, AREA_TRANSFER)
+    check(
+        control["new"] == areas["new"] and len(areas["transferred"]) == 12,
+        "area transfer",
+    )
     return render(
-        json.loads(verified(gold, latest["graph"]))["graph"],
+        json.loads(verified(area_gold, areas["graph"]))["graph"],
         json.loads(report),
         annotations(),
         latest,
         paired(trial_a, trial_b, HELD260),
         paired(alias_a, alias_b, ALIASES),
+        areas,
     )
 
 
