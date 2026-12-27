@@ -43,3 +43,24 @@ All 46 runtime terms matched excluding transport pins. All nine linked
 digests matched. One component remains partial. The independent readers
 also produced eleven composition claims including overlap. This is a
 diagnostic of available providers. Behavioral replay is a separate gate.
+
+## Compiler
+
+h4-common-program-v4 with the same private inputs produced
+`f117526ea6c51ea4f0e6543c02b2b3d2154f3a2de167bc91731db4519af0e9bc`
+under seeds 17 and 71. 55 complete, Sunburst restricted, all other
+roots held. Renaming all 339 identities and labels reproduced the
+same operations for all 56 outputs. Attempt one exposed class lists
+that key by display label. The second exposed a literal identity
+check for a dispel example. Follow the role and check the referenced
+entity kind. This does not authorize executing the outstanding dispel.
+Attempt three passed. Four compares canonical bytes to catch type
+changes such as true vs 1 and reproduced three's bytes exactly.
+
+The compiler has no expected-spell input. An action has common funding,
+availability, selection and clock terms. Its ports bind attack, save or
+automatic entries to typed consequences. A dependent save can follow
+an attack. Healing and removal are independent consumers.
+Conflicting providers stop construction. Existing provider proof travels
+beside the executable program. The comparison loads the prior catalog
+only after projection. Execution parity is a separate decision.

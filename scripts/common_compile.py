@@ -45,7 +45,7 @@ def qualify(paths, out):
     ).nodes
     actual = {k: r["program"] for k, r in alt.items()}
     require(
-        expected == actual,
+        canonical(expected) == canonical(actual),
         "identity-dependent: "
         + str([k for k, v in aliases.items() if expected.get(v) != actual.get(v)]),
     )
