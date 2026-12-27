@@ -1,0 +1,15 @@
+{
+  "cohort": [
+    "spell_protection_from_poison", "spell_blur", "spell_guidance",
+    "spell_enhance_ability", "spell_protection_from_energy",
+    "spell_animal_friendship", "spell_charm_person", "spell_heroism"
+  ],
+  "fields": {
+    "spell_guidance_effect": {"mechanics.requires_willing": true},
+    "glossary_charmed": {"condition_label": "Charmed"},
+    "glossary_charmed_effect": {"mechanics.social_advantage": true, "mechanics.blocks_magical_target": true}
+  },
+  "links": [
+    {"subject":"glossary_charmed", "predicate":"uses_concept", "object":"glossary_charmed_effect", "role":"condition_definition"}
+  ]
+}
