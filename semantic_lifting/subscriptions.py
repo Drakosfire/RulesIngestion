@@ -18,6 +18,16 @@ def collect(r, key):
         for k, v in m.items():
             if k == "radius_feet" and spec.get("radius_role"):
                 k = spec["radius_role"] + "_" + k
+            if (
+                spec.get("domain") == "interaction"
+                and spec.get("reviewed_role") == "appearance"
+            ):
+                if k == "action" and "needs_destination_within_range" in m:
+                    k = "move_action"
+                if k == "requires_concentration" and "threshold_slot" in m:
+                    k = "upcast_concentration"
+                if k == "scope" and "mask_creature_type" in m:
+                    k = "mask_scope"
             if k in {"shape", "radius_feet"} and spec.get("geometry_owner"):
                 k = spec["geometry_owner"] + "_" + k
             require(k not in fields, "competing " + k)

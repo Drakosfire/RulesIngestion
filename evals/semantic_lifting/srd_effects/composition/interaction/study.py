@@ -64,6 +64,14 @@ def pins(stage):
             Path(os.environ["OM"])
             / ("Research/preflight/srd-interaction-" + name + ".md")
         )
+    if "illusions" in phases(stage):
+        frozen["bindings"] = gate.digest(HERE / "bindings.json")
+        for record in gate.load(HERE / "bindings.json")["bindings"]:
+            stem = f"SRD_CC_v5.2.1_p{record['page'] - 1}"
+            for file in (stem + ".png", "stageB.evidence_units.json"):
+                frozen[stem + file] = gate.digest(
+                    Path(os.environ["PAGES"]) / stem / file
+                )
     if transfer(stage):
         current = phases(stage)[-1]
         before = gate.load(HERE / (current + "-plan.json"))["freeze"]
@@ -161,7 +169,13 @@ def run(stage, out):
     require(targets <= unresolved, "wrong population")
     facts = gate.load(HERE / (phases(stage)[-1] + ".json"))
     for key in sorted(targets):
-        graph.bind(g, key, facts, phase)
+        graph.bind(g, key, facts, "convergence" if stage == "convergence" else phase)
+    if stage == "convergence":
+        repaired = graph.bind_header(
+            g, u, Path(os.environ["PAGES"]), gate.load(HERE / "bindings.json")
+        )
+        require(repaired in targets, "evidence outside cohort")
+        suites.update(mod.convergence())
     raw = project_gold(
         g,
         u,

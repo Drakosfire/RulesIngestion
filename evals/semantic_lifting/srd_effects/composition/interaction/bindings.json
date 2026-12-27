@@ -1,0 +1,29 @@
+{
+  "edition": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+  "bindings": [
+    {
+      "page": 110,
+      "anchor": "eeccec3536185f1f636c3434dccffb4712fb88a85e47241b26c814174935eddc",
+      "locator": "e25a36a79ae8c31cbbed5918257f3c87d89504a01d21c7bb39fcf27c79b82a0d",
+      "stage_b": "e8d30738a1817c542f4b46c385c9386031ee7ec53e31ed6ce8606a1a51810a07",
+      "fingerprint": "6690d3c6e26e1fb55768e039b05320f3facfdc56764268cd3fa1968ac5baa480",
+      "image": "58d8d5463446a6c95785d5acd50216aa1fc6da5c8b17a53dc1f3e730a69f481e",
+      "units": [
+        "45af294a1790118a4daa9f9bfb85d6e748fdcd7d68453474b7bcf136594057f7",
+        "abbc3b3458f8deca2a5b16151df10724b36e26459318a7d1ed638a6f1c42f8ad",
+        "a39c674b65788978c5dc46ed0cc660a45bac8ecc9b5f68111963f1518290679a"
+      ]
+    },
+    {
+      "page": 111,
+      "anchor": "e2660850cd700fba8a64e1d432b9f22958b6c500456d3641dff7b8dece561eb0",
+      "locator": "42e7e54300a5af865feff1a5a4c29ba2a1e5179b4009aab4e41ee77fba0ff713",
+      "stage_b": "71fdf19293c99716c7ed97ce33dfe403bb7e1b3df12f03097efbaea6c2057fff",
+      "fingerprint": "c62ba43d270b4f5969834a2e276b414375d4b9a7d3a084783036d2050b53dea5",
+      "image": "45d61c41e8ac4e25ac9932af59c0a584d6a243b0ec4b6a1080ca6ec76d20b765",
+      "units": [
+        "0fdf1d5833cb4ab6e2fdfb760cf6fb2a28f9d2d9753932c8706fbf649663ae17"
+      ]
+    }
+  ]
+}

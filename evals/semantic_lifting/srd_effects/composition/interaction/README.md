@@ -129,3 +129,38 @@ bytes and 637 requests plus 607 graph mutation refusals.
 Detection replay revisions are RulesIngestion 812d688, RulesEngine
 bccd120 and DungeonOverMind 6d39cc05. Use each phase's own study code
 when checking its pins.
+
+## Appearance result
+
+110 → 115 complete, two partial, 222 held. Minor Illusion and Silent
+Image qualified. Three of 225 transfer candidates qualified under the
+same consumers. Disguise Self separates a physical mismatch from proving
+a disguise. Hallucinatory Terrain leaves physical material alone. Major
+Image combines sensory channels, movement, observer-specific discovery
+and an upcast that removes the concentration limit. The host supplies
+sensory reach and the actual authorized view, including a possible null.
+A view is a projection to the particular observer. Do not treat the
+privileged source state as an answer or a new DungeonMind assertion.
+
+The same source can be faint to one observer and convincing to another.
+The discovery key needs both identities. Physical interaction, a paid
+Study check against the caster's DC and sensory bypass have distinct
+outcomes. A bypass does not spend an action or permanently record
+discovery. An illusion cannot introduce a damage command through a
+presentation. A channel outside its grant fails closed.
+
+Run illusions and illusions-transfer using the earlier loop, exporting
+PAGES as the saved SRD 5.2.1 Stage B page directory. Both phases pin
+the original renders, unit files and binding manifest. The final
+comparison alone applies those bindings. The first control attempt
+055dc05e30f1c6a21db417b6 stopped after 7.61 seconds. An empty slot ledger
+is lawful for a cantrip. Test loss of the action instead. Re-register
+the revised fixtures. Keep semantic roles independent from replay labels.
+
+| Arm | Receipts for 17 and 71 | Seconds | Peak KiB | Report |
+|---|---|---|---:|---|
+| Illusions | 81aa86748c50f769b2618d8b / ac7478cf8a1e9d2195fcdac9 | 8.01 / 7.94 | 535516 | dfbb3eaa |
+| Transfer | a16e31077ea6e4ecc66a98ca / 60b6d0a9e824d798104f87ba | 8.49 / 8.74 | 539460 | 858d90b8 |
+
+Both seeds reproduced all three artifact types, 695 cases and 686
+mutation refusals. The split header remains unsupported in this pair.

@@ -176,8 +176,15 @@ def project(r, p, key, root, m, fields):
         all(r.field(o, "semantics").get("owner_count") == len(owners) for o in owners),
         "missing interaction owner",
     )
-    if all(
-        r.field(o, "semantics").get("reviewed_role") == "detection" for o in owners
+    from semantic_lifting import appearances
+
+    roles = {r.field(o, "semantics").get("reviewed_role") for o in owners}
+    if roles == {"appearance"} and appearances.applies(m):
+        require(p.get("duration") and not root.get("mechanics"), "appearance header")
+        return appearances.project(r, p, root, m, fields)
+    if (
+        roles == {"detection"}
+        or all(r.field(o, "semantics").get("disclose") is True for o in owners)
     ) and disclosure.applies(m):
         require(not root.get("mechanics"), "unbound header")
         return disclosure.project(r, p, key, root, m, fields)
