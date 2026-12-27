@@ -36,9 +36,23 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
-#### H4 · One executable representation · migration in progress
+#### H4 · One executable representation · verified offline
 
-[Goal and frozen baseline](../../evals/semantic_lifting/srd_effects/composition/common/README.md). Reopened 339 identities from one reviewed revision. Move all 55 constructed actions through independent capabilities, compare against frozen controls before retiring duplicate execution, preserve live contracts and keep the two partials explicit.
+[Full catalog](../../evals/semantic_lifting/srd_effects/spell_coverage/results/common.csv)
+· [Comparison, failures and replay](../../evals/semantic_lifting/srd_effects/composition/common/README.md)
+
+One reopened Gold revision produced common programs for all 55
+previously constructed spells, up from nine. All 55 replayed with
+matching results. Rust derives the 46 compatible argument sets without
+reading the released list. Keep actor policy and persistence in their
+existing consumers. The historical step interpreters and three redundant
+runner entry points are retired. Both partials and all 282 held spells
+retain their outstanding obligations. H5 admission is unchanged.
+
+For further H4 coverage, start with the remaining obligations in the
+catalog. Extend a shared mechanical relationship or consumer only after
+checking what already executes. Rebuild the full cohort, compare all
+receipts and require an independent transfer before widening the claim.
 
 #### H4 · Composable attack resolution · offline transfer verified
 
@@ -50,8 +64,8 @@ Attack hits and failed saves share consequence handling. An independent
 save branch survives a missed attack. With the compiler and Rust frozen,
 Vampiric Touch transferred through graph facts alone, including recovery
 from allocated damage and later Magic actions. Five attack controls and
-the earlier save results survived. Nine full creature programs and one
-component use this representation. Cumulative H4 across paths is 55
+the earlier save results survived. At that freeze nine full creature programs and one
+component used the linked representation. Cumulative H4 was 55
 constructed, two partial and 282 held. There is no H5 admission change.
 Ten attack-coded holds still require additional behavior. Preserve
 the live adapters until parity includes permissions, modifiers and timing.

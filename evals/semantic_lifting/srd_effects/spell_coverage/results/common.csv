@@ -1,0 +1,340 @@
+spell,name,pages,status,previous_linked,common,entry,consumers,proposals,lifecycle,settlements,refusals,components,program_sha256,proof_sha256,binding_sha256,trace_sha256,remaining
+spell_acid_splash,Acid Splash,107,constructed,outside,complete,save,pool,6,0,0,0,0,530cf8c4df43d369e16b7d34aeae2ceaf79249b0786d4a3c2e90a70f2b1758d4,6a4c33c441ac557fc170a892659dbd1db60cd7e81e120cdb942c6d87447675eb,4539d38fc17ec695f9059df6e3123ac846cbfa883dc26a77d2ae4ed41a81876d,,
+spell_chill_touch,Chill Touch,115,constructed,outside,complete,attack,on_hit pool roll,24,0,0,0,0,71dddcdbc848d16c31d5dd12c8e137dc28a9bcccae1e439bee74810bd301413a,1ac051b176ae0bffd3da2d97c183f3472b5a383fa4f9501295a6d532028b395c,cd66f27d5b8eb4e20b1d1a8ad86764ba21ae014cbff7736eb197bc7857732831,,
+spell_dancing_lights,Dancing Lights,121 122,held,outside,outside,,,0,0,0,0,0,,,,,Project illumination from a persistent source into the scene
+spell_druidcraft,Druidcraft,126,held,outside,outside,,,0,0,0,0,0,,,,,Resolve a selected minor environmental or sensory change
+spell_eldritch_blast,Eldritch Blast,127,constructed,complete,complete,attack,pool roll,4,0,2,3,0,307d592751723fbd963f5c0a49d24ca388e7ccf6d702445baab76e1ca4069608,43551cc9f5084e63001d6a787f7d72e90231e5e68da15d0ff1d2af7088e19578,31d4acabd6646b411fadfe8a982a3820d920c569978232be195389e019f745af,671a2c3a22d4f367de0dcc0ef742a3d4693b3e25dd0a4e85c3fec9943f236e81,
+spell_elementalism,Elementalism,127,held,outside,outside,,,0,0,0,0,0,,,,,Resolve a selected minor environmental or sensory change
+spell_fire_bolt,Fire Bolt,132,constructed,complete,complete,attack,pool roll,12,0,3,6,0,9002a0d412ed6363e3c9d06c75ae47789fee8cdee3967ccc4a724015e6c38ae2,b68d153dbde06fd3777edf2164ea7067e4757a92961c60213220fe0d937b853d,7d63b1f0b915b43aa444d6feecd46f96934b2ae3e44122dda150884dcca76936,6310b03165a8d22361563c3a94de08004ea6c5f5bde5c521811ea2bef50c76b0,
+spell_guidance,Guidance,138,held,outside,outside,,,0,0,0,0,0,,,,,Select ability or skill at cast and modify matching checks
+spell_light,Light,144,held,outside,outside,,,0,0,0,0,0,,,,,Project illumination from a persistent source into the scene
+spell_mage_hand,Mage Hand,145,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a movable utility entity with carrying restrictions
+spell_mending,Mending,148,held,outside,outside,,,0,0,0,0,0,,,,,"Create, repair or reshape material objects"
+spell_message,Message,148 149,held,outside,outside,,,0,0,0,0,0,,,,,Deliver communication subject to recipient and channel constraints
+spell_minor_illusion,Minor Illusion,149,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a perceived representation distinct from the underlying world
+spell_poison_spray,Poison Spray,153,constructed,outside,complete,attack,pool roll,24,0,0,0,0,0d6f2215c80a3e9ef02e5753a2922b7c04440a7720fe9af9a8d1f6df42b787b4,36a0b27dc54df0a467031254082c2448b4af3c1e871bc46b2c3ff58a49ab918e,d8e209581554dc3c241f8df8f4f6f32db3d7978b97ae208a7c4d62e672a02c17,,
+spell_prestidigitation,Prestidigitation,154,held,outside,outside,,,0,0,0,0,0,,,,,Resolve a selected minor environmental or sensory change
+spell_produce_flame,Produce Flame,156,held,outside,outside,,,0,0,0,0,0,,,,,"Bonus Action starts a held light with bright and dim radii, without heat or ignition. Recasting replaces it. A later Magic action hurls at a creature or object at range. No initial strike or concentration."
+spell_ray_of_frost,Ray of Frost,157,constructed,outside,complete,attack,on_hit pool roll,25,0,0,0,0,68f9257a9e5fcff35e5f617352ff10271cde926e3ac0cd960109576bf1c40ebf,e33a53a43947470c6891c117cd81c9039a083a2901788a4fcb1dac76864ca5bc,39e3a70a523f0e6fab0100a924a926fabd2d685e9de18c838e0f1a08f60ef93a,,
+spell_resistance,Resistance,158,held,outside,outside,,,0,0,0,0,0,,,,,Reduce selected damage once per turn with a resettable budget
+spell_sacred_flame,Sacred Flame,159,constructed,outside,complete,save,pool,6,0,0,0,0,7236633ad578d5b5e4c8bce367f9e0ce1993289fb8dd3941ca48d4c33c0a5bb7,593d68391b6dbf639de5bef669afa82e32b84c43610957a6ce6bc66ef2a4b5ac,4533515f8056d204672d4e9a6eb3fc99bcdb131e4c6d78cc7f0b377955f4220c,,
+spell_shillelagh,Shillelagh,162,held,outside,outside,,,0,0,0,0,0,,,,,Override weapon attack or damage parameters on the affected weapon
+spell_shocking_grasp,Shocking Grasp,162,constructed,outside,complete,attack,on_hit pool roll,25,0,0,0,0,c670dc97b10b377a0debcc6f84b639442315d44ad49e14b01c88a090a539d074,fb6158f1cf5ae4c78b2cb1c31180edd3d660854c89528e3f99125ee82e379475,64516c5b19c673635b6562d01646d2cc8c6d35e635796eefe8225588c7b0152e,,
+spell_sorcerous_burst,Sorcerous Burst,163,held,outside,outside,,,0,0,0,0,0,,,,,"Choose an allowed damage type. Trigger optional extra d8 rolls recursively on maximum faces, with a per-cast spellcasting modifier cap. Include object targets."
+spell_spare_the_dying,Spare the Dying,163,constructed,outside,complete,automatic,stabilize,0,0,6,6,0,7a1a009a067079c9658e74d4826c59ad031c26dc26b3b6dfd15fb40bea01df31,63dcda1e231ddcac444dfe609183da88842d7caa4875cf67dede59038dd7a9b6,,41e8bff5be2d00709ee1c9d1299841505de1b71f37be6e5bcce949fd8ea6ae6d,
+spell_starry_wisp,Starry Wisp,165,held,outside,outside,,,0,0,0,0,0,,,,,Bind a timed dim-light radius on hit to a creature or object. Suppress all benefits of Invisible without ending its sources and restore eligible benefits at the caster's next turn end.
+spell_thaumaturgy,Thaumaturgy,169,held,outside,outside,,,0,0,0,0,0,,,,,Resolve a selected minor environmental or sensory change
+spell_true_strike,True Strike,171,held,outside,outside,,,0,0,0,0,0,,,,,"Use the casting weapon and its prerequisites. Substitute spellcasting ability for attack and damage. Choose the base damage type on damage, then add separately scaling Radiant dice under the attack critical policy."
+spell_vicious_mockery,Vicious Mockery,171 172,constructed,outside,complete,save,next pool,2,0,0,0,0,5b614ae852e8b9de7fc7b36b0f77f5d08cc6713854d708408fd9444d0eec01ed,2a5bce2944febaf786cc812690975c10b40b0045ef364d401ddd1191700981d6,3f74dda510d31ff06a048ac33ed757096defd403156fa16136cbf56a2fc13873,,
+spell_alarm,Alarm,107,held,outside,outside,,,0,0,0,0,0,,,,,Monitor an environmental trigger and deliver a signal
+spell_animal_friendship,Animal Friendship,107 108,held,outside,outside,,,0,0,0,0,0,,,,,"One visible Beast plus one per slot over 1. Failed save binds Charmed to this caster for 24 hours. Enforce charm prohibitions and social advantage. End on damage to the subject by caster or ally, not the subject dealing damage. Review multi-target release scope."
+spell_bane,Bane,112,constructed,outside,complete,save,roll,2,0,0,0,0,a0a368da784f7529a5438bfff115224a1f78b5701ffde5b37fe4306f61cd039d,fca46fa32b9910a0d136956e41ef8db1c0eb0e905ee91b9d002f429ea23f88ee,8821aee86430a08c47b4ef1ec480e650c571272d2de65a7528dfc98768c88585,,
+spell_bless,Bless,113,constructed,outside,complete,automatic,roll,1,0,0,0,0,4cae7554c81c3014e389bdbd4c303540180b9a67ca8d059d72f9d64c551c87b0,f8318fff763f40d72f558fdc1e05949f9433e6c310c4bd599d0072b85c8eea1a,aaf7ce8c89c4b7a35a47435f8b6dbd60821707185a94eda84b50283c755c5dd7,,
+spell_burning_hands,Burning Hands,114,constructed,outside,complete,save,area_effect pool,1,0,0,0,0,c89b4322488598cd8d9f99f7298f2bd621eb8de632b0e02ff3845947702c7d92,0e3f470a89aad5d96f5a4e6a1a6da7a1fe6bed4f02151719252f98f101568b37,484bf8ef69f06966b6d39b2c50d25f0b9f92c83316a14550a0d470d9e2bd206a,,
+spell_charm_person,Charm Person,115,held,outside,outside,,,0,0,0,0,0,,,,,"One visible Humanoid plus one per slot over 1. Grant save advantage if fighting the caster or allies. Failure binds Charmed and Friendly to caster. Enforce charm benefits and restrictions, break on caster-side damage, retain knowledge of charm when the spell ends."
+spell_chromatic_orb,Chromatic Orb,115,held,outside,outside,,,0,0,0,0,0,,,,,"Choose damage type, detect matching damage faces, offer a fresh attack from the prior target within leap range, enforce unique targets and slot-dependent leap and damage limits."
+spell_color_spray,Color Spray,116,constructed,complete,complete,save,grant,9,0,1,1,0,fcfe7723bf787e78144be99d814dec786ff4e561881b22a9c8a163cffc96f43b,5b1dbf84ee24a1d5cfecdfee269d41fee2034ce08e3564d93f4860d933506a15,5c4f30077cb947120413f1fb4d541c3312fc1920f15eea3f30b2f6c5a291f36b,571b5d8325767f8b913523db193c6872e1cc6eab2aa19e10f9edfddf3d0fd84e,
+spell_command,Command,116,held,outside,outside,,,0,0,0,0,0,,,,,Represent imposed instructions and enforce their limits
+spell_comprehend_languages,Comprehend Languages,117,held,outside,outside,,,0,0,0,0,0,,,,,Provide communication or knowledge from an otherwise unavailable source
+spell_create_or_destroy_water,Create or Destroy Water,121,held,outside,outside,,,0,0,0,0,0,,,,,Change provision quantities or quality
+spell_cure_wounds,Cure Wounds,121,constructed,outside,complete,automatic,restore,2,0,0,0,0,39b5b717cb36b18b622692682341e614f9dad6e37b75e8c1163b603c773aba0b,6ccf5142ba1bb084f0718011e96f36bb0c4cd4244f5289b43b74d96f203f6087,b375c09f18f35d6a535b9209e1412b49ec315a13ae89197912ec27d4180552be,,
+spell_detect_evil_and_good,Detect Evil and Good,123,held,outside,outside,,,0,0,0,0,0,,,,,Discover matching nearby entities or hazards using hidden world facts
+spell_detect_magic,Detect Magic,123,held,outside,outside,,,0,0,0,0,0,,,,,Discover matching nearby entities or hazards using hidden world facts
+spell_detect_poison_and_disease,Detect Poison and Disease,123,held,outside,outside,,,0,0,0,0,0,,,,,Discover matching nearby entities or hazards using hidden world facts
+spell_disguise_self,Disguise Self,124,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a perceived representation distinct from the underlying world
+spell_dissonant_whispers,Dissonant Whispers,124,held,outside,outside,,,0,0,0,0,0,,,,,Consume the target reaction for constrained movement after failure
+spell_divine_favor,Divine Favor,125,held,outside,outside,,,0,0,0,0,0,,,,,Attach bonus damage to subsequent weapon hits
+spell_divine_smite,Divine Smite,125,held,outside,outside,,,0,0,0,0,0,,,,,"Open Bonus Action immediately on a melee weapon or unarmed hit. Attach 2d8 Radiant to that attack plus 1d8 per slot over 1. Apply one more die against Fiends or Undead. Keep the original hit, critical context and one payment without generating another attack."
+spell_ensnaring_strike,Ensnaring Strike,128,held,outside,outside,,,0,0,0,0,0,,,,,Consume a hit trigger and maintain restraint with escape and periodic damage
+spell_entangle,Entangle,128,held,outside,outside,,,0,0,0,0,0,,,,,Track terrain membership and allow restraint escape attempts
+spell_expeditious_retreat,Expeditious Retreat,129,held,outside,outside,,,0,0,0,0,0,,,,,Grant a recurring bonus-action Dash
+spell_faerie_fire,Faerie Fire,129,held,outside,outside,,,0,0,0,0,0,,,,,Choose color in a 20-foot cube. Outline all objects and failed-save creatures. Sustain 10-foot dim light and incoming advantage only for attackers who see the target. Suppress benefits of Invisible while outlined without deleting the underlying grant. Release all clauses on expiry or concentration loss.
+spell_false_life,False Life,129,constructed,outside,complete,automatic,temporary,6,0,0,0,0,85af3eb133ac6d5866ec07bad5310feff18b9dcc3a2b3ede5049413f43595b7b,92d56c44c1512ab14588b106bf54b1e7ac4cf24401e19fb073eb03b458f1d6cc,1bc62b8829c2ddeedffff2a8826191f14058478961df2e072aac853e650c33c2,,
+spell_feather_fall,Feather Fall,130,held,outside,outside,,,0,0,0,0,0,,,,,Interrupt falling and replace descent and landing consequences
+spell_find_familiar,Find Familiar,130,held,outside,outside,,,0,0,0,0,0,,,,,Create and manage a dependent creature with its own behavior
+spell_floating_disk,Floating Disk,133,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a movable utility entity with carrying restrictions
+spell_fog_cloud,Fog Cloud,133,held,outside,outside,,,0,0,0,0,0,,,,,Maintain visibility obstruction within an area
+spell_goodberry,Goodberry,137,held,outside,outside,,,0,0,0,0,0,,,,,Create countable consumables with delayed healing
+spell_grease,Grease,137,held,outside,outside,,,0,0,0,0,0,,,,,Trigger falls or saves on occupancy events within difficult terrain
+spell_guiding_bolt,Guiding Bolt,138,constructed,complete,complete,attack,next pool roll,2,0,5,2,0,155697261ca373312973da202c362b79db950e8d15b8bb09f2b989dbe6996c87,9e9b178d455a56e4dc8636fa5ce393a90d1cb15d0e797951db066884e21dfa6c,fe43d20c41ef94c56d7ad153bdcc7b771d9942df35faf4314a6ce40e60211e57,38fc3173daec67227f3f05e30943f481b89aa6636ab536925e8c31d493f3ce4a,
+spell_healing_word,Healing Word,139,constructed,outside,complete,automatic,restore,2,0,0,0,0,55bafe4cdf5cb536923c562123b5c87d3adeb0c4e7903e5a8f4cc264635c8f15,53bddb72c10e03998c9049a53258bca47ca37e6074e881d20c828303737821d9,e24a30058b5746c4e8c01f2d07ca069b14c0a931202c74b1d38a4ce862bdc4b5,,
+spell_hellish_rebuke,Hellish Rebuke,140,constructed,outside,complete,save,pool,0,0,2,8,0,465fe9953898b18c0e5e3d73f3136c9d6a281366c4e6bd46d7d0688af4d9f5ab,5283d97e6eb6989754c9fb1517a904ff5d3f12040c946d65c9b39efdbd55d979,,056c267b88707917e5422ad059a520ecf429a6e33cdc055a50433cdd5c7f4687,
+spell_heroism,Heroism,140,held,outside,outside,,,0,0,0,0,0,,,,,One willing touched creature plus one per higher slot. At each recipient start offer temporary HP equal to the caster's spellcasting modifier. Never stack the buffer. Block Frightened for the grant lifetime. Stop refresh on release and distinguish an existing buffer from the source that offered it.
+spell_hex,Hex,140,held,outside,outside,,,0,0,0,0,0,,,,,Transfer a mark between actors and listen for qualifying attacks by the caster
+spell_hideous_laughter,Hideous Laughter,140,partial,outside,outside,,,0,0,0,0,0,,,,,Bind the factory target choice for the compiled lifecycle
+spell_hunters_mark,Hunter’s Mark,141,held,outside,outside,,,0,0,0,0,0,,,,,Transfer a mark between actors and listen for qualifying attacks by the caster
+spell_ice_knife,Ice Knife,141,constructed,complete,complete,attack save,pool,0,0,7,9,0,063c780fc6be06fd0b4f73ef22250dcef7f2d9eb621d7251f42ce4ab24838174,8bbc4383df2c56ba9a8fd66673d9fe285b963f0c9ffcc9254c1d5fec3f1bff60,,05c7aed26d6a7be1523d7234407ef0b372860c3708d1462d59f722713ffb7729,
+spell_identify,Identify,142,held,outside,outside,,,0,0,0,0,0,,,,,Determine which item properties are available to reveal
+spell_illusory_script,Illusory Script,142,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a perceived representation distinct from the underlying world
+spell_inflict_wounds,Inflict Wounds,143,constructed,outside,complete,save,pool,2,0,0,0,0,052c3c4fa294f72c92f5a78a71c4095cb559466e3ce70f110c4fd60149719d3c,554acadf88a2a829617651472009c08ff863fd61c883e852b236d8fe112af573,1a16134cd700436022ce24f02e6d894075eac1cdca08a366dc18aa19d8bcbb33,,
+spell_jump,Jump,143,held,outside,outside,,,0,0,0,0,0,,,,,Spend movement on a turn-limited special jump
+spell_longstrider,Longstrider,145,constructed,outside,complete,automatic,grant ranking,1,0,0,0,0,1077b290f6e495b2b40113bf9b2dbd5a70b0d0ac382432cb79926789571f3eba,ecfc79279132bb3829db4a19283a1837772822383ac89215a78caaa2aa61c8af,50729096e4cc98a8c11eb6180628a7d62c1ca353284c709ac629579cd7fea9f3,,
+spell_mage_armor,Mage Armor,145,held,outside,outside,,,0,0,0,0,0,,,,,Replace base AC using Dexterity and terminate on armor changes
+spell_magic_missile,Magic Missile,146,held,outside,outside,,,0,0,0,0,0,,,,,Allocate auto-hit darts and resolve simultaneous damage
+spell_protection_from_evil_and_good,Protection from Evil and Good,157,held,outside,outside,,,0,0,0,0,0,,,,,"Consume holy water worth at least 25 GP. One willing subject. Scope attack disadvantage to Aberrations, Celestials, Elementals, Fey, Fiends and Undead. Block new possession, Charmed and Frightened from those sources. Give advantage on new saves against existing effects without curing them or inventing a save."
+spell_purify_food_and_drink,Purify Food and Drink,157,held,outside,outside,,,0,0,0,0,0,,,,,Change provision quantities or quality
+spell_ray_of_sickness,Ray of Sickness,158,constructed,outside,complete,attack,on_hit pool roll,4,0,0,0,0,fc273e7c2c2711588c5016c272e7da28946dec6480a1cf45619be0501e48f420,bdf2b89ed185fcf7d6bc0297a014daf12520641bd6316adbdb41ce1ea48a73ed,f119b7cbb59a13d74bb3702a091cfbb1d55debb3c95b60e9e4d1afe59c953a3e,,
+spell_sanctuary,Sanctuary,159,held,outside,outside,,,0,0,0,0,0,,,,,Gate hostile targeting and permit redirection or lost action
+spell_searing_smite,Searing Smite,160,held,outside,outside,,,0,0,0,0,0,,,,,"Bind Bonus Action to melee weapon or unarmed hit. Add 1d6 Fire on hit and at each target start. Increase both by 1d6 per slot over 1. Deal damage before the Constitution save. Success ends the effect, failure continues within the fixed minute. No concentration dependency."
+spell_shield,Shield,161 162,held,outside,outside,,,0,0,0,0,0,,,,,Open on being hit by an attack roll or targeted by Magic Missile. Apply +5 AC to the pending hit and through the start boundary of the caster's next turn. Re-evaluate the triggering attack before committing it. Prevent Magic Missile damage during the window even without a hit roll.
+spell_shield_of_faith,Shield of Faith,162,constructed,outside,complete,automatic,derive ranking,1,0,0,0,0,59717065f8dceb55d0b9f81aaec6b8c4267ae8a7132e2ee6df17dc22850ec6d1,6840cc7fed9622c754715fb2ccc889404cfd4c91984436478febbfbb1a5ea4c4,f1cc58e68b7113ff9fa703a569621ae615680b0f23c7879415ef73c7f02048c1,,
+spell_silent_image,Silent Image,162,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a perceived representation distinct from the underlying world
+sleep,Sleep,105 106 163 187,constructed,outside,complete,save,implies initial maintenance stages stops,0,14,0,0,0,c0155a943ae048f55b4c16549294e042e54dbb816993a0f2b559dd6a98fcd5f3,9c76ace0f31b6e73983e53c408688b6c924861c920d0fbb69c43caede26b877f,8e92a6ef0bf34c2f8d6f9b340381f2caa2037858b288c9e65106c2787f4980fa,fd4ccb3da36237abca2bab1be89cc29158044a1d0528e523aa7bd726ee99e291,
+spell_speak_with_animals,Speak with Animals,164,held,outside,outside,,,0,0,0,0,0,,,,,Provide communication or knowledge from an otherwise unavailable source
+spell_thunderwave,Thunderwave,169,constructed,outside,complete,save,consequences pool,4,0,0,0,0,2b6255ecb120a5ee373a8d928a8e477847f76449251383497ff341d6e8ffaa47,fc6b34f55469495d56852b9967cc3a6e107cd2884fea5068fd0add7bd5824e16,411c07f7e502be6b683239bb6a175fbbb48892d3a25c606ed9dd6fe421604364,,
+spell_unseen_servant,Unseen Servant,171,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a movable utility entity with carrying restrictions
+spell_acid_arrow,Acid Arrow,107,constructed,outside,complete,attack,delayed miss pool roll,4,0,0,0,0,221aa0144dda98c86ed907eb39338625abce1dbb96ba42a4caf495b38f3b6e7d,d700ed969dc77844fbb0f0625977f07c74ebfe1bd2c08658febfaa31c84e578f,c2581846cc1b4b04a1642a32467ca7331c67f34f4296230e5a6c008cc9dd242a,,
+spell_aid,Aid,107,held,outside,outside,,,0,0,0,0,0,,,,,Change maximum HP alongside other HP or defense effects
+spell_alter_self,Alter Self,107,held,outside,outside,,,0,0,0,0,0,,,,,Apply form-specific overrides and restore original capabilities
+spell_animal_messenger,Animal Messenger,108,held,outside,outside,,,0,0,0,0,0,,,,,Deliver communication subject to recipient and channel constraints
+spell_arcane_lock,Arcane Lock,110,held,outside,outside,,,0,0,0,0,0,,,,,Change the secured state of an object
+spell_arcanists_magic_aura,Arcanist’s Magic Aura,110 111,held,outside,outside,,,0,0,0,0,0,,,,,Override facts reported to detection effects
+spell_augury,Augury,111,held,outside,outside,,,0,0,0,0,0,,,,,Supply an answer from setting knowledge or future contingencies
+spell_barkskin,Barkskin,112,constructed,outside,complete,automatic,derive ranking,1,0,0,0,0,3afc8d2f5e32f700dac6061273badb35fb4a22cf655c81136733180c8f447553,076545781d704b612426fcda1e706a43a2bf8f197417d7fc4fe48d378b3a972a,976a1b73689f06664febb643fa2fb643b17e91c4f0a7ffb2c4ec49c8a90013e2,,
+spell_blindness_deafness,Blindness/Deafness,113,constructed,outside,complete,save,grant retry,0,0,16,19,0,448079e94f7f201b7e6fdfbdadb441ba5785bac471e98e27907b0cb54d46249a,8b259d725457e47724c2016d07a5e786136a4726ec73119ab460377b81004e52,,20871069b10b6a1ebbfa8ce1576ecc784052b0283bbd9e1ebd00df86f606f9ff,
+spell_blur,Blur,114,held,outside,outside,,,0,0,0,0,0,,,,,Self grant. Bind only incoming attacks against caster to disadvantage until release. Bypass for attackers perceiving via Blindsight or Truesight. Do not confer concealment or outgoing advantage.
+spell_calm_emotions,Calm Emotions,114,held,outside,outside,,,0,0,0,0,0,,,,,Humanoids in a 20-foot radius. Choose per failed save between immunity with suppression of existing Charmed and Frightened or temporary indifference to chosen hostiles. Retain suppressed sources and restore only still-valid ones. End indifference on damage received or witnessing allies damaged and restore attitude on release.
+spell_continual_flame,Continual Flame,119,held,outside,outside,,,0,0,0,0,0,,,,,Project illumination from a persistent source into the scene
+spell_darkness,Darkness,122,held,outside,outside,,,0,0,0,0,0,,,,,Maintain visibility obstruction within an area
+spell_darkvision,Darkvision,122,constructed,outside,complete,automatic,grant,1,0,0,0,0,d2cefdcb5b17e260c68e72281c0f9a597788381063edfda1bd2b2a14ba43a4b1,e7c17dda8566f5ee39a4fe339ab7184f331d91d066e94d9fe5dcaa8cc2ace5ae,aac5ad45b8a5c992dcde7b8cff673c2750761ae226dbceb6bfba048415e3d6bc,,
+spell_detect_thoughts,Detect Thoughts,123,held,outside,outside,,,0,0,0,0,0,,,,,Select and reveal private mental information
+spell_dragons_breath,Dragon’s Breath,126,held,outside,outside,,,0,0,0,0,0,,,,,Grant later repeatable area attacks with fresh targets
+spell_enhance_ability,Enhance Ability,127,held,outside,outside,,,0,0,0,0,0,,,,,Select ability or skill at cast and modify matching checks
+spell_enlarge_reduce,Enlarge/Reduce,127 128,held,outside,outside,,,0,0,0,0,0,,,,,Apply form-specific overrides and restore original capabilities
+spell_enthrall,Enthrall,128,held,outside,outside,,,0,0,0,0,0,,,,,Apply Perception penalties to checks involving other creatures
+spell_find_steed,Find Steed,130,held,outside,outside,,,0,0,0,0,0,,,,,Create and manage a dependent creature with its own behavior
+spell_find_traps,Find Traps,131,held,outside,outside,,,0,0,0,0,0,,,,,Discover matching nearby entities or hazards using hidden world facts
+spell_flame_blade,Flame Blade,132,held,outside,outside,,,0,0,0,0,0,,,,,"Require a free hand and maintain a light-emitting blade. No automatic initial attack. Lose it on release and allow Bonus Action re-creation. Magic actions use melee reach, slot growth and a once-only ability bonus."
+spell_flaming_sphere,Flaming Sphere,132,held,outside,outside,,,0,0,0,0,0,,,,,Move an ongoing area and resolve exposure over time
+spell_gentle_repose,Gentle Repose,135,held,outside,outside,,,0,0,0,0,0,,,,,Suspend the resurrection deadline for remains
+spell_gust_of_wind,Gust of Wind,138,held,outside,outside,,,0,0,0,0,0,,,,,Repeat directional pushes and apply movement costs
+spell_heat_metal,Heat Metal,139 140,held,outside,outside,,,0,0,0,0,0,,,,,Track heated object contact and repeated activation
+spell_hold_person,Hold Person,141,constructed,outside,complete,save,grant retry,2,0,0,0,0,901f0c5fd5b994513a37346de2003815998cba7d72d381b257730873a0115e63,52a4643f7387353056e82e7782707fd9c24952104d97a13ed31cb0a7a69ec080,36bfea3746eaa38710593eab75d9dcae46d0555b418e9a613884a1df7ebf3e73,,
+spell_invisibility,Invisibility,143,constructed,outside,complete,automatic,grant,0,0,9,12,0,29bc764de2229f0c5eb5fad7e68f96bc03a6db767a83d1f7fe2ad0d9ad0213e2,e1a51b4a486b47b22ffc6dc127bf71411daaafab034f872361e5d8605cfbcc52,,0efdbeefc9fbd2d2130e4532437dbde063246028fafa76d4d29cb9ac225a2919,
+spell_knock,Knock,143 144,held,outside,outside,,,0,0,0,0,0,,,,,Change the secured state of an object
+spell_lesser_restoration,Lesser Restoration,144,constructed,outside,complete,automatic,remove,4,0,0,0,0,fdeee021eb50cf79a1c2cd204f4c00bad64b3798800cf3c9efcc17d407d6c064,a3ca7d87ac8da1e62482b6464dead15396fc53bce20e3dca50a1f8c5a2153f8e,f549689b75528de6bdb6f13541f00e7affaf3edec8a43a68466a2eb2bad696e9,,
+spell_levitate,Levitate,144,held,outside,outside,,,0,0,0,0,0,,,,,Maintain controlled movement with distinct creature and object rules
+spell_locate_animals_or_plants,Locate Animals or Plants,144,held,outside,outside,,,0,0,0,0,0,,,,,Query world locations and report direction or route
+spell_locate_object,Locate Object,145,held,outside,outside,,,0,0,0,0,0,,,,,Query world locations and report direction or route
+spell_magic_mouth,Magic Mouth,146,held,outside,outside,,,0,0,0,0,0,,,,,Monitor an environmental trigger and deliver a signal
+spell_magic_weapon,Magic Weapon,146 147,held,outside,outside,,,0,0,0,0,0,,,,,Override weapon attack or damage parameters on the affected weapon
+spell_mind_spike,Mind Spike,149,held,outside,outside,,,0,0,0,0,0,,,,,Carry failed-save tracking forward after the initial damage
+spell_mirror_image,Mirror Image,150,held,outside,outside,,,0,0,0,0,0,,,,,Track expendable duplicates and redirect attacks
+spell_misty_step,Misty Step,150,held,outside,outside,,,0,0,0,0,0,,,,,Resolve destination and relocate eligible travelers
+spell_moonbeam,Moonbeam,150 151,held,outside,outside,,,0,0,0,0,0,,,,,Move an ongoing area and resolve exposure over time
+spell_pass_without_trace,Pass without Trace,151,held,outside,outside,,,0,0,0,0,0,,,,,Supply Stealth bonus and suppress tracking
+spell_phantasmal_force,Phantasmal Force,151 152,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a perceived representation distinct from the underlying world
+spell_prayer_of_healing,Prayer of Healing,154,held,outside,outside,,,0,0,0,0,0,,,,,"Choose up to five who stay in range during ten minutes. Apply Short Rest benefits and 2d8 healing plus 1d8 per slot over 2. Track continuous eligibility, rest consequences and lock each beneficiary out until its Long Rest."
+spell_protection_from_poison,Protection from Poison,157,held,outside,outside,,,0,0,0,0,0,,,,,"Touch one creature. Immediately remove Poisoned, then maintain Poison resistance for an hour even if no condition was removed. Grant advantage only on saves to avoid or end Poisoned. Remove only these defenses on expiry."
+spell_ray_of_enfeeblement,Ray of Enfeeblement,157,held,outside,outside,,,0,0,0,0,0,,,,,Apply Strength-related penalties and reduce qualifying damage until the recipient saves
+spell_rope_trick,Rope Trick,159,held,outside,outside,,,0,0,0,0,0,,,,,Create or connect spaces and track entry and departure
+spell_scorching_ray,Scorching Ray,159,constructed,complete,complete,attack,pool roll,6,0,2,3,0,b739c52134f968ecf0c3487a6e2cb11f805bdb91b4d17a36199b3ed13b5ae0f6,e45a84eb596ae3df14e1b950debd05d20cf7841f14114bd4419133e04e1f0d58,97f0861648b6aba999b8091aa4772c7404352c0694b6395ebd0c5ec945d2c659,02e0d62626f82d3c184c64dc51e5e68668892db6c9680f54667a572bf9086ab2,
+spell_see_invisibility,See Invisibility,160,held,outside,outside,,,0,0,0,0,0,,,,,Check whether existing sense projection can represent self-only sight across planes
+spell_shatter,Shatter,161,constructed,outside,complete,save,object_damage pool,1,0,0,0,0,cafc0f68252adc6caab1838655f4abefda18cf5c43a35fc41b3f7931ac33eab2,6c41db0dbe70518ce3da98a123967c3b9a3b2351b52546f9b64a5e5ec8319363,381f09ec0cbe6a3727d7f72e65adcdeaa8f05eb8234754a0667a4d83e7e45489,,
+spell_shining_smite,Shining Smite,162,held,outside,outside,,,0,0,0,0,0,,,,,"After a melee weapon or unarmed hit on a creature use the Bonus Action. Add 2d6 Radiant plus 1d6 per slot over 2, then sustain bright light for 5 feet. Give incoming advantage and deny Invisible benefits for the duration. Do not apply Faerie Fire's extra sight test."
+spell_silence,Silence,162,held,outside,outside,,,0,0,0,0,0,,,,,Block sound and verbal casting within an area
+spell_spider_climb,Spider Climb,164,held,outside,outside,,,0,0,0,0,0,,,,,Derive climbing speed from walking speed and allow hands-free surface traversal
+spell_spike_growth,Spike Growth,164,held,outside,outside,,,0,0,0,0,0,,,,,Charge damage by distance traveled within terrain
+spell_spiritual_weapon,Spiritual Weapon,165,held,outside,outside,,,0,0,0,0,0,,,,,Maintain an independent spectral origin. Attack within its reach on creation. Later Bonus Actions can move it up to 20 feet and strike again. Retain Force dice growth and the ability modifier.
+spell_suggestion,Suggestion,166,held,outside,outside,,,0,0,0,0,0,,,,,Represent imposed instructions and enforce their limits
+spell_warding_bond,Warding Bond,173,held,outside,outside,,,0,0,0,0,0,,,,,"Another willing touched subject. Require both 50+ GP rings worn throughout. Within 60 feet add 1 to AC and saves and grant all resistances. Forward each damage amount taken to caster exactly once. Release on caster zero HP, separation beyond 60 feet or recasting on either linked creature."
+spell_web,Web,174,held,outside,outside,,,0,0,0,0,0,,,,,Track terrain membership and allow restraint escape attempts
+spell_zone_of_truth,Zone of Truth,175,held,outside,outside,,,0,0,0,0,0,,,,,Maintain per-occupant saves and restrictions
+spell_animate_dead,Animate Dead,108,held,outside,outside,,,0,0,0,0,0,,,,,Convert eligible subjects into controlled actors with command rules
+spell_beacon_of_hope,Beacon of Hope,112,held,outside,outside,,,0,0,0,0,0,,,,,"Choose any number in range. Grant advantage for Wisdom saves and death saves only. Maximize future healing from any source for affected targets until release, respecting HP caps."
+spell_bestow_curse,Bestow Curse,112 113,held,outside,outside,,,0,0,0,0,0,,,,,Select a curse behavior with distinct trigger and duration rules
+spell_blink,Blink,113 114,held,outside,outside,,,0,0,0,0,0,,,,,Track planar transitions and return or destination constraints
+spell_call_lightning,Call Lightning,114,held,outside,outside,,,0,0,0,0,0,,,,,Grant later repeatable area attacks with fresh targets
+spell_clairvoyance,Clairvoyance,115,held,outside,outside,,,0,0,0,0,0,,,,,Supply observations from a remote sensor
+spell_conjure_animals,Conjure Animals,117 118,held,outside,outside,,,0,0,0,0,0,,,,,Track caster-relative exposure and limit repeated damage
+spell_counterspell,Counterspell,120,held,outside,outside,,,0,0,0,0,0,,,,,Interrupt another cast and settle cancellation and resource consequences
+spell_create_food_and_water,Create Food and Water,120,held,outside,outside,,,0,0,0,0,0,,,,,Change provision quantities or quality
+spell_daylight,Daylight,122,held,outside,outside,,,0,0,0,0,0,,,,,Project illumination from a persistent source into the scene
+spell_dispel_magic,Dispel Magic,124,held,outside,outside,,,0,0,0,0,0,,,,,Determine effect-level provenance and eligible termination checks
+spell_fear,Fear,130,held,outside,outside,,,0,0,0,0,0,,,,,Require forced behavior and qualify retries by sight
+spell_fireball,Fireball,131,constructed,outside,complete,save,area_effect pool,1,0,0,0,0,3d2e48a3a4bd20d1be8f4a73f2571cfccc7b2830d93dc40e5f60a0a8b6489c15,d5b10a4128cecd046ff88e3e018b2a844105ea052f9fd82f710befaf13927d58,a6fb2b1c5e9b952493845a06c5363c4b94775e40ef4362953afa099f6bf6c10e,,
+spell_fly,Fly,133,held,outside,outside,,,0,0,0,0,0,,,,,Add flight as a movement mode with airborne expiry consequences
+spell_gaseous_form,Gaseous Form,134 135,held,outside,outside,,,0,0,0,0,0,,,,,Apply form-specific overrides and restore original capabilities
+spell_glyph_of_warding,Glyph of Warding,136 137,held,outside,outside,,,0,0,0,0,0,,,,,Bind selected effects to persistent locations and triggers
+spell_haste,Haste,139,held,outside,outside,,,0,0,0,0,0,,,,,Grant a restricted extra action then suppress activity on termination
+spell_hypnotic_pattern,Hypnotic Pattern,141,held,outside,outside,,,0,0,0,0,0,,,,,"Momentary 30-foot cube. Only viewers save. Failed save binds Charmed, with Incapacitated and Speed 0 only while Charmed. Apply dependent condition consequences, including concentration loss. End only this recipient on any damage received or another actor's shake action."
+spell_lightning_bolt,Lightning Bolt,144,constructed,outside,complete,save,pool,2,0,0,0,0,9142d787d4546e4db4185e82ebc53d10a5edb1e410c161a2a157f14dd4dc310e,06147f5bac1d52010ed2db3605add5f3aef0fc30d6f1f6fbbd3a226caca834ef,6c8c420b7608f09c2646de94cb6667b0c67860e26b54af0bcbf3f1cf889d80ee,,
+spell_magic_circle,Magic Circle,145 146,held,outside,outside,,,0,0,0,0,0,,,,,Filter crossings or interactions across an ongoing boundary
+spell_major_image,Major Image,147,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a perceived representation distinct from the underlying world
+spell_mass_healing_word,Mass Healing Word,148,constructed,outside,complete,automatic,restore,2,0,0,0,0,7c635bcc2fa34c1751e14e060dd86ad329054a5c30dbcf741dd24e0e9fd0c4b3,a07edffc5b8a685a429f31b66c704b6be5c6945f453b33d6add8fd3c49530e19,d13087658157007e9430be984ce3107ac9be87d555b6168a5a32877c78e34206,,
+spell_meld_into_stone,Meld into Stone,148,held,outside,outside,,,0,0,0,0,0,,,,,Apply form-specific overrides and restore original capabilities
+spell_nondetection,Nondetection,151,held,outside,outside,,,0,0,0,0,0,,,,,Determine how to filter divination attempts by protected subject
+spell_phantom_steed,Phantom Steed,152,held,outside,outside,,,0,0,0,0,0,,,,,Create and manage a dependent creature with its own behavior
+spell_plant_growth,Plant Growth,153,held,outside,outside,,,0,0,0,0,0,,,,,Modify terrain or environmental state
+spell_protection_from_energy,Protection from Energy,157,held,outside,outside,,,0,0,0,0,0,,,,,"One willing creature. Select exactly one of Acid, Cold, Fire, Lightning or Thunder at cast. Publish the chosen resistance into subsequent damage calculations. Remove only that source on expiry or concentration loss."
+spell_remove_curse,Remove Curse,158,held,outside,outside,,,0,0,0,0,0,,,,,Identify and remove a curse or other non-condition affliction
+spell_revivify,Revivify,159,held,outside,outside,,,0,0,0,0,0,,,,,"Restore a dead actor under time, body and identity constraints"
+spell_sending,Sending,161,held,outside,outside,,,0,0,0,0,0,,,,,Deliver communication subject to recipient and channel constraints
+spell_sleet_storm,Sleet Storm,163,held,outside,outside,,,0,0,0,0,0,,,,,Trigger falls or saves on occupancy events within difficult terrain
+spell_slow,Slow,163,held,outside,outside,,,0,0,0,0,0,,,,,Restrict actions and attacks and apply multiple stat penalties
+spell_speak_with_dead,Speak with Dead,164,held,outside,outside,,,0,0,0,0,0,,,,,Provide communication or knowledge from an otherwise unavailable source
+spell_speak_with_plants,Speak with Plants,164,held,outside,outside,,,0,0,0,0,0,,,,,Provide communication or knowledge from an otherwise unavailable source
+spell_spirit_guardians,Spirit Guardians,164 165,held,outside,outside,,,0,0,0,0,0,,,,,Track caster-relative exposure and limit repeated damage
+spell_stinking_cloud,Stinking Cloud,165,held,outside,outside,,,0,0,0,0,0,,,,,Maintain per-occupant saves and restrictions
+spell_tiny_hut,Tiny Hut,169,held,outside,outside,,,0,0,0,0,0,,,,,Filter crossings or interactions across an ongoing boundary
+spell_tongues,Tongues,169 170,held,outside,outside,,,0,0,0,0,0,,,,,Provide communication or knowledge from an otherwise unavailable source
+spell_vampiric_touch,Vampiric Touch,171,constructed,complete,complete,attack,pool recover repeat,0,0,11,14,0,0226690d868198309912b4554f126794dcb94af6c8e238cc1b8c4fa56089cf2e,2286ad619a5848ca6dfe350a337ac9ef89460656c31b69281c7a86758d50d4a4,,7041ffc4d2f66fe553c102e9de3f14c49ad2eb0560b3e4dd93ae5087fc14154d,
+spell_water_breathing,Water Breathing,173,held,outside,outside,,,0,0,0,0,0,,,,,Grant underwater respiration to the selected recipients
+spell_water_walk,Water Walk,173 174,held,outside,outside,,,0,0,0,0,0,,,,,Allow liquid traversal with forced surfacing
+spell_wind_wall,Wind Wall,174,held,outside,outside,,,0,0,0,0,0,,,,,Filter crossings or interactions across an ongoing boundary
+spell_arcane_eye,Arcane Eye,110,held,outside,outside,,,0,0,0,0,0,,,,,Supply observations from a remote sensor
+spell_aura_of_life,Aura of Life,111,held,outside,outside,,,0,0,0,0,0,,,,,Apply defenses and recovery by current aura membership
+spell_banishment,Banishment,112,held,outside,outside,,,0,0,0,0,0,,,,,Link incapacitation to temporary removal and conditional return
+spell_black_tentacles,Black Tentacles,113,held,outside,outside,,,0,0,0,0,0,,,,,Track terrain membership and allow restraint escape attempts
+spell_blight,Blight,113,constructed,outside,complete,save,pool,1,0,0,0,0,6c259ec0ddfb792827da07805aaf10781e4a0bef4be92dea51d5fc4529b2c50c,676b74fa121b5265080f1aad3db73ee4b13b2be66b126487e1c4c93018c21fb4,fcfe51bcaa87f6c4556ebb2a2a785e1f7ab873636a61928358cb365cab3d958d,,
+spell_charm_monster,Charm Monster,114 115,held,outside,outside,,,0,0,0,0,0,,,,,One visible creature plus one per slot over 4. Advantage if fighting caster or allies. Failure binds Charmed and Friendly to caster without a Humanoid restriction. Enforce charm consequences and end on caster-side damage. Retain awareness of the charm at spell end.
+spell_compulsion,Compulsion,117,held,outside,outside,,,0,0,0,0,0,,,,,Force movement choices with a movement-linked retry
+spell_confusion,Confusion,117,held,outside,outside,,,0,0,0,0,0,,,,,Roll a new behavior and constrain each affected turn
+spell_conjure_minor_elementals,Conjure Minor Elementals,118,held,outside,outside,,,0,0,0,0,0,,,,,Filter attack riders by area membership and modify terrain
+spell_conjure_woodland_beings,Conjure Woodland Beings,118 119,held,outside,outside,,,0,0,0,0,0,,,,,Track caster-relative exposure and limit repeated damage
+spell_control_water,Control Water,119 120,held,outside,outside,,,0,0,0,0,0,,,,,Modify terrain or environmental state
+spell_death_ward,Death Ward,122,constructed,outside,complete,automatic,intercept,0,0,3,1,0,eba73015427a08bd976b24211cb651bf6c6c666f35336fa9939b1ed3dbbb4028,af60d0ea9e292c868198a056768c5a4c30431753dd2dc2ca1d5b70d67ec01db5,,e6162f5b5ae336581e61952d9ced54ad8f5944737e730267edbebd6d199bc0b2,
+spell_dimension_door,Dimension Door,123 124,held,outside,outside,,,0,0,0,0,0,,,,,Resolve destination and relocate eligible travelers
+spell_divination,Divination,125,held,outside,outside,,,0,0,0,0,0,,,,,Supply an answer from setting knowledge or future contingencies
+spell_dominate_beast,Dominate Beast,125,held,outside,outside,,,0,0,0,0,0,,,,,Grant control over another actor and reopen saves on damage
+spell_fabricate,Fabricate,129,held,outside,outside,,,0,0,0,0,0,,,,,"Create, repair or reshape material objects"
+spell_faithful_hound,Faithful Hound,129,held,outside,outside,,,0,0,0,0,0,,,,,Create and manage a dependent creature with its own behavior
+spell_fire_shield,Fire Shield,132,held,outside,outside,,,0,0,0,0,0,,,,,Choose warm for Cold resistance and Fire retaliation or chill for Fire resistance and Cold retaliation. Emit 10 feet bright and 10 additional dim light. Every melee attack roll hit against caster from within 5 feet triggers 2d8 against the attacker in the paired type. Release together.
+spell_freedom_of_movement,Freedom of Movement,134,held,outside,outside,,,0,0,0,0,0,,,,,"One willing touch plus one per slot over 4. Ignore Difficult Terrain. Give Swim Speed equal to current Speed. Prevent magical Speed reduction, Paralyzed and Restrained. Keep nonmagical effects distinct. Allow spending 5 feet of movement to escape nonmagical restraints including grapple automatically."
+spell_giant_insect,Giant Insect,135 136,held,outside,outside,,,0,0,0,0,0,,,,,Create and manage a dependent creature with its own behavior
+spell_greater_invisibility,Greater Invisibility,137,constructed,outside,complete,automatic,grant,0,0,3,2,0,09263ada1a5efb9147dcb60634c80a0380cd7d6c8386478c538021da46de4f41,e0008685d73406d63d15e7fa34b025babacc83599714ecd2d0b7d88aa5652217,,72a106e573982cab608524e4b6d385ba70088ccf96c791accc8511b9a27d2afd,
+spell_guardian_of_faith,Guardian of Faith,137,held,outside,outside,,,0,0,0,0,0,,,,,Trigger proximity damage against a finite shared budget
+spell_hallucinatory_terrain,Hallucinatory Terrain,139,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a perceived representation distinct from the underlying world
+spell_ice_storm,Ice Storm,141 142,constructed,outside,complete,save,pool terrain,3,0,0,0,0,3c40525850d22d9253f6b9c33e3d3fa208097cd7be3ded12d00a374efb47f107,55396c3629d58ffd5c53bace208154f7ef4d870427b5a1b702533cb72b883a50,f4d85977f88c96a89e187bb42393f1d49080abfd14cd9756452ed155e367c4ca,,
+spell_locate_creature,Locate Creature,145,held,outside,outside,,,0,0,0,0,0,,,,,Query world locations and report direction or route
+spell_phantasmal_killer,Phantasmal Killer,152,constructed,complete,complete,save,audience grant on_repeat_failure pool retry,0,0,7,8,0,79629834114f27300f66e9f89d41dd87ece5311a418b327f5e71c5edce4a4fe9,4f2431acbb744c0cee3a0da6adf8d3ebee55493a175185995fcad64a85a77957,,fb130fb1e6085c5bf949f769e80a50c33f74f2da31a493ad286f5767bfa552b2,
+spell_polymorph,Polymorph,153 154,held,outside,outside,,,0,0,0,0,0,,,,,Replace actor statistics with form-specific durability and reversion
+spell_private_sanctum,Private Sanctum,156,held,outside,outside,,,0,0,0,0,0,,,,,Filter crossings or interactions across an ongoing boundary
+spell_resilient_sphere,Resilient Sphere,158,held,outside,outside,,,0,0,0,0,0,,,,,Filter crossings or interactions across an ongoing boundary
+spell_secret_chest,Secret Chest,160,held,outside,outside,,,0,0,0,0,0,,,,,Track a persistent object link and recall across locations
+spell_stone_shape,Stone Shape,165,held,outside,outside,,,0,0,0,0,0,,,,,"Create, repair or reshape material objects"
+spell_stoneskin,Stoneskin,165,held,outside,outside,,,0,0,0,0,0,,,,,"Consume diamond dust worth at least 100 GP. One willing creature gains Bludgeoning, Piercing and Slashing resistance together. Install and withdraw the three defenses under one source. Preserve overlapping resistance without multiplying it."
+spell_vitriolic_sphere,Vitriolic Sphere,172,constructed,outside,complete,save,delayed pool,2,0,0,0,0,db0e50fb3cf44f7f6833de925d5823f0226f7b3a8ae139ec9ae39e4b75a7caf3,fed38fe0078a19e8638e15a50d4bcef0a4c25858326a682fa03f8b214d3598f3,4d18abeca2ae6614689c310d2c18b2c29c0005a34bc8b9d4bc0e668686559a78,,
+spell_wall_of_fire,Wall of Fire,172,held,outside,outside,,,0,0,0,0,0,,,,,Persist damaging boundaries and settle crossing or occupancy damage
+spell_animate_objects,Animate Objects,108 109,held,outside,outside,,,0,0,0,0,0,,,,,Convert eligible subjects into controlled actors with command rules
+spell_antilife_shell,Antilife Shell,109,held,outside,outside,,,0,0,0,0,0,,,,,Filter crossings or interactions across an ongoing boundary
+spell_arcane_hand,Arcane Hand,110,held,outside,outside,,,0,0,0,0,0,,,,,"Maintain a non-occupying object with AC and HP. End on destruction. Move on creation and later Bonus Actions. Choose strike, push, grapple and crush or interpose. Bind size, saves, escape DC, movement, scaling, cover and terrain separately."
+spell_awaken,Awaken,111 112,held,outside,outside,,,0,0,0,0,0,,,,,Change a subject's mental statistics and relationship to the caster
+spell_cloudkill,Cloudkill,116,held,outside,outside,,,0,0,0,0,0,,,,,Move an ongoing area and resolve exposure over time
+spell_commune,Commune,116,held,outside,outside,,,0,0,0,0,0,,,,,Supply an answer from setting knowledge or future contingencies
+spell_commune_with_nature,Commune with Nature,116 117,held,outside,outside,,,0,0,0,0,0,,,,,Supply an answer from setting knowledge or future contingencies
+spell_cone_of_cold,Cone of Cold,117,constructed,outside,complete,save,on_death pool,1,0,0,0,0,e008180e2aa0f8c257c92d2c03c61d858aad207684e0533a19896a7521ad15aa,6decedf3e177ca0ee3a792bd205a86e912c539e79bfdb6aa6439059ff4711332,8c622626dfe0a410838e07306c362749814f286e1ecc314631d225f414a25fd9,,
+spell_conjure_elemental,Conjure Elemental,118,held,outside,outside,,,0,0,0,0,0,,,,,Trigger damage and restraint on crossing or occupancy
+spell_contact_other_plane,Contact Other Plane,119,held,outside,outside,,,0,0,0,0,0,,,,,Supply an answer from setting knowledge or future contingencies
+spell_contagion,Contagion,119,held,outside,outside,,,0,0,0,0,0,,,,,Accumulate competing success and failure counts through multiple stages
+spell_creation,Creation,121,held,outside,outside,,,0,0,0,0,0,,,,,"Create, repair or reshape material objects"
+spell_dispel_evil_and_good,Dispel Evil and Good,124,held,outside,outside,,,0,0,0,0,0,,,,,"Protect caster from Celestial, Elemental, Fey, Fiend and Undead attacks with disadvantage. End early with either Magic action. Touch removes possession, Charmed and Frightened from those types. Alternatively dismiss a visible eligible creature within 5 feet on failed save only if away from home. Resolve home plane including Feywild for Fey and Shadowfell for Undead."
+spell_dominate_person,Dominate Person,126,held,outside,outside,,,0,0,0,0,0,,,,,Grant control over another actor and reopen saves on damage
+spell_dream,Dream,126,held,outside,outside,,,0,0,0,0,0,,,,,Deliver communication subject to recipient and channel constraints
+spell_flame_strike,Flame Strike,132,constructed,outside,complete,save,pool,1,0,0,0,0,69a14d87be94d332dea01df29591f5c665ba761a4ee3bfd694271dc8b90cc843,a9e4f46a7d61197bcec215520dbac5d5c196751015bd3a20bec41bf57c1a5434,07dfa99df86992489f42cb79d6fb048f4872215d11f3d96144a2ac8ab839f341,,
+spell_geas,Geas,135,held,outside,outside,,,0,0,0,0,0,,,,,Represent imposed instructions and enforce their limits
+spell_greater_restoration,Greater Restoration,137,held,outside,outside,,,0,0,0,0,0,,,,,Identify and remove a curse or other non-condition affliction
+spell_hallow,Hallow,138 139,held,outside,outside,,,0,0,0,0,0,,,,,Bind selected effects to persistent locations and triggers
+spell_hold_monster,Hold Monster,140 141,constructed,outside,complete,save,grant retry,2,0,0,0,0,c41bf952fa81dd6dd44a2c905c9864791da6614d96fa2980cb70f0c607fd926e,9821ccc59cf443cb6b87128fd11ae6b6586058b67d5d93a636ba131831266e52,618142b558e36ffd90a56a6563fbd1e951444c93c2398c58297428cc23950553,,
+spell_insect_plague,Insect Plague,143,held,outside,outside,,,0,0,0,0,0,,,,,Persist damaging boundaries and settle crossing or occupancy damage
+spell_legend_lore,Legend Lore,144,held,outside,outside,,,0,0,0,0,0,,,,,Supply an answer from setting knowledge or future contingencies
+spell_mass_cure_wounds,Mass Cure Wounds,147,constructed,outside,complete,automatic,restore,1,0,0,0,0,6e0bb5860df2c6a751fa6c2cd2e664fb050f43f71f66c4af35515be589d7dac2,47cb95a0c23141106076d8970d2c136f37a5de3802c118c71b50c0732a853723,12b4bbb472ca0bae9ffec682c540ac0f075cb59b271f1f2c3e2007b2b73be9d6,,
+spell_mislead,Mislead,150,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a perceived representation distinct from the underlying world
+spell_modify_memory,Modify Memory,150,held,outside,outside,,,0,0,0,0,0,,,,,Rewrite a bounded memory and govern later restoration
+spell_passwall,Passwall,151,held,outside,outside,,,0,0,0,0,0,,,,,Modify terrain or environmental state
+spell_planar_binding,Planar Binding,152 153,held,outside,outside,,,0,0,0,0,0,,,,,Bind another entity to service with duration or negotiated terms
+spell_raise_dead,Raise Dead,157,held,outside,outside,,,0,0,0,0,0,,,,,"Restore a dead actor under time, body and identity constraints"
+spell_reincarnate,Reincarnate,158,held,outside,outside,,,0,0,0,0,0,,,,,"Restore a dead actor under time, body and identity constraints"
+spell_scrying,Scrying,160,held,outside,outside,,,0,0,0,0,0,,,,,Supply observations from a remote sensor
+spell_seeming,Seeming,160 161,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a perceived representation distinct from the underlying world
+spell_summon_dragon,Summon Dragon,166,held,outside,outside,,,0,0,0,0,0,,,,,Create and manage a dependent creature with its own behavior
+spell_telekinesis,Telekinesis,167 168,held,outside,outside,,,0,0,0,0,0,,,,,Maintain controlled movement with distinct creature and object rules
+spell_telepathic_bond,Telepathic Bond,168,held,outside,outside,,,0,0,0,0,0,,,,,Deliver communication subject to recipient and channel constraints
+spell_teleportation_circle,Teleportation Circle,168 169,held,outside,outside,,,0,0,0,0,0,,,,,Resolve destination and relocate eligible travelers
+spell_tree_stride,Tree Stride,170,held,outside,outside,,,0,0,0,0,0,,,,,Resolve destination and relocate eligible travelers
+spell_wall_of_force,Wall of Force,172,held,outside,outside,,,0,0,0,0,0,,,,,Filter crossings or interactions across an ongoing boundary
+spell_wall_of_stone,Wall of Stone,173,held,outside,outside,,,0,0,0,0,0,,,,,Filter crossings or interactions across an ongoing boundary
+spell_blade_barrier,Blade Barrier,113,held,outside,outside,,,0,0,0,0,0,,,,,Persist damaging boundaries and settle crossing or occupancy damage
+spell_chain_lightning,Chain Lightning,114,constructed,outside,complete,save,pool,1,0,0,0,0,e22c378bee5669b3c83d995579be30798f3a2b2e9d9b93b3dc2ed314401fc5ce,7e4fd805b6c935fb810e26ffdcad0ad3bb21681a688867814a9a9197bba481b9,353cc843492c502a159d33c95db8c5f82445c03c4eebcea84877f644b38a7f8f,,
+spell_circle_of_death,Circle of Death,115,constructed,complete,complete,save,pool,2,0,2,1,0,f3be3f4fad0c9a6ec6bfa27b08a3fc5f1e3c2e382368b5628adedcc31eac7c0e,9e272734da1dfb82f0c287496f5500c2b59cf474eeab1ac7df873be16075e464,25d0bf3f5deaa367d65a782e43901873b072bb6787acc69266a6e3943ac65a76,166b6fb8a70d525455b2552f42fba80eb37b4fae45cda7932378141cef415c03,
+spell_conjure_fey,Conjure Fey,118,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a visible-space spirit origin. Offer the initial melee strike and later Bonus Action teleport and strike. Bind scaled Psychic damage plus ability bonus and timed fear with both sources.
+spell_contingency,Contingency,119,held,outside,outside,,,0,0,0,0,0,,,,,Store a second spell and release it on a condition
+spell_create_undead,Create Undead,121,held,outside,outside,,,0,0,0,0,0,,,,,Convert eligible subjects into controlled actors with command rules
+spell_disintegrate,Disintegrate,124,held,outside,outside,,,0,0,0,0,0,,,,,Visible creature fails for 10d6 + 40 Force plus 3d6 per slot over 6. On reaching zero from this damage destroy creature and nonmagical worn and carried gear. Revival only by True Resurrection or Wish. Also accept nonmagical objects and magical force. Destroy Large or smaller entirely and only a 10-foot cube of Huge or larger. No creature save on that branch.
+spell_eyebite,Eyebite,129,held,outside,outside,,,0,0,0,0,0,,,,,Reapply a chosen condition on subsequent actions with target history
+spell_find_the_path,Find the Path,131,held,outside,outside,,,0,0,0,0,0,,,,,Query world locations and report direction or route
+spell_flesh_to_stone,Flesh to Stone,133,held,outside,outside,,,0,0,0,0,0,,,,,Accumulate competing success and failure counts through multiple stages
+spell_forbiddance,Forbiddance,133,held,outside,outside,,,0,0,0,0,0,,,,,Filter crossings or interactions across an ongoing boundary
+spell_freezing_sphere,Freezing Sphere,134,held,outside,outside,,,0,0,0,0,0,,,,,Support delayed detonation of a created projectile
+spell_globe_of_invulnerability,Globe of Invulnerability,136,held,outside,outside,,,0,0,0,0,0,,,,,Filter or suppress magic by location and source
+spell_guards_and_wards,Guards and Wards,137 138,held,outside,outside,,,0,0,0,0,0,,,,,Bind selected effects to persistent locations and triggers
+spell_harm,Harm,139,held,outside,outside,,,0,0,0,0,0,,,,,Change maximum HP alongside other HP or defense effects
+spell_heal,Heal,139,constructed,outside,complete,automatic,remove restore,8,0,0,0,0,1c9fec57ea7dbb8a0a2059a3111f46373347140164bfebd41efcb45f6e2819fc,c252ca0aa5b807537a3815341af9c8f033e59b3bd610668a5593fee18243031e,2807a7c253194876333c002ca4f82bf3684abbb367a3f94272c9fa66fd9c9a1c,,
+spell_heroes_feast,Heroes’ Feast,140,held,outside,outside,,,0,0,0,0,0,,,,,Change maximum HP alongside other HP or defense effects
+spell_instant_summons,Instant Summons,143,held,outside,outside,,,0,0,0,0,0,,,,,Track a persistent object link and recall across locations
+spell_irresistible_dance,Irresistible Dance,143,held,outside,outside,,,0,0,0,0,0,,,,,Constrain activity and make an action-based retry available
+spell_magic_jar,Magic Jar,146,held,outside,outside,,,0,0,0,0,0,,,,,Transfer control between bodies and settle death on separation
+spell_mass_suggestion,Mass Suggestion,148,held,outside,outside,,,0,0,0,0,0,,,,,Represent imposed instructions and enforce their limits
+spell_move_earth,Move Earth,151,held,outside,outside,,,0,0,0,0,0,,,,,Modify terrain or environmental state
+spell_planar_ally,Planar Ally,152,held,outside,outside,,,0,0,0,0,0,,,,,Bind another entity to service with duration or negotiated terms
+spell_programmed_illusion,Programmed Illusion,156,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a perceived representation distinct from the underlying world
+spell_sunbeam,Sunbeam,166,held,outside,outside,,,0,0,0,0,0,,,,,Grant later repeatable area attacks with fresh targets
+spell_transport_via_plants,Transport via Plants,170,held,outside,outside,,,0,0,0,0,0,,,,,Resolve destination and relocate eligible travelers
+spell_true_seeing,True Seeing,171,constructed,outside,complete,automatic,grant,1,0,0,0,0,4d009b74840c410fd7dcb2881feb6ec0282e2af1a6a2be6e0a1fc48eed465f80,6e2da1e258eafd420774c8a2d91f082ab6dab41859756e61e4ae8e96c271d6a2,98af8489984ccad6762573af8516b5b81200b5787a162e041ce4e31771db1925,,
+spell_wall_of_ice,Wall of Ice,172 173,held,outside,outside,,,0,0,0,0,0,,,,,Persist damaging boundaries and settle crossing or occupancy damage
+spell_wall_of_thorns,Wall of Thorns,173,held,outside,outside,,,0,0,0,0,0,,,,,Persist damaging boundaries and settle crossing or occupancy damage
+spell_wind_walk,Wind Walk,174,held,outside,outside,,,0,0,0,0,0,,,,,Apply form-specific overrides and restore original capabilities
+spell_word_of_recall,Word of Recall,175,held,outside,outside,,,0,0,0,0,0,,,,,Resolve destination and relocate eligible travelers
+spell_arcane_sword,Arcane Sword,110,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a spectral origin with its own reach. Strike on creation and move to a visible destination on later Bonus Actions. Re-evaluate the target from the new origin and add the ability modifier once.
+spell_conjure_celestial,Conjure Celestial,118,held,outside,outside,,,0,0,0,0,0,,,,,Apply a choice of healing or damage on area events
+spell_delayed_blast_fireball,Delayed Blast Fireball,122,held,outside,outside,,,0,0,0,0,0,,,,,Accumulate damage dice while detonation is deferred
+spell_divine_word,Divine Word,125,held,outside,outside,,,0,0,0,0,0,,,,,Select consequences by HP and apply planar exceptions
+spell_etherealness,Etherealness,128,held,outside,outside,,,0,0,0,0,0,,,,,Track planar transitions and return or destination constraints
+spell_finger_of_death,Finger of Death,131,held,outside,outside,,,0,0,0,0,0,,,,,Create a controlled actor on a qualifying death
+spell_fire_storm,Fire Storm,132,constructed,outside,complete,save,area_effect pool,3,0,0,0,0,e74e9ca3c19136921dddaea82be027c8ec4d224e9aff6c8eebb8e829408ef2c2,af0f53feff6ca27dda1499b2da45af31280e856afc363886ee990286e25f875c,ff3d03cdc44959f3265130fe6396ba9bca5c0ae6e3f1e1bf47d262c137ae2bc4,,
+spell_forcecage,Forcecage,134,held,outside,outside,,,0,0,0,0,0,,,,,Filter crossings or interactions across an ongoing boundary
+spell_magnificent_mansion,Magnificent Mansion,147,held,outside,outside,,,0,0,0,0,0,,,,,Create or connect spaces and track entry and departure
+spell_mirage_arcane,Mirage Arcane,149 150,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a perceived representation distinct from the underlying world
+spell_plane_shift,Plane Shift,153,held,outside,outside,,,0,0,0,0,0,,,,,Track planar transitions and return or destination constraints
+spell_prismatic_spray,Prismatic Spray,154 155,held,outside,outside,,,0,0,0,0,0,,,,,Roll per recipient and dispatch distinct or repeated ray consequences
+spell_project_image,Project Image,156 157,held,outside,outside,,,0,0,0,0,0,,,,,Maintain a perceived representation distinct from the underlying world
+spell_regenerate,Regenerate,158,held,outside,outside,,,0,0,0,0,0,,,,,Cast for a minute. Touch grants 4d8 + 15 HP now and 1 HP at each target start for an hour. Schedule severed part regrowth at two minutes independently of the healing ticks.
+spell_resurrection,Resurrection,158 159,held,outside,outside,,,0,0,0,0,0,,,,,"Restore a dead actor under time, body and identity constraints"
+spell_reverse_gravity,Reverse Gravity,159,held,outside,outside,,,0,0,0,0,0,,,,,Displace occupants vertically and resolve collisions or falls
+spell_sequester,Sequester,161,held,outside,outside,,,0,0,0,0,0,,,,,Suspend a subject until a defined release trigger
+spell_simulacrum,Simulacrum,162 163,held,outside,outside,,,0,0,0,0,0,,,,,Copy a creature with constrained resources
+spell_symbol,Symbol,167,held,outside,outside,,,0,0,0,0,0,,,,,Bind selected effects to persistent locations and triggers
+spell_teleport,Teleport,168,held,outside,outside,,,0,0,0,0,0,,,,,Resolve destination and relocate eligible travelers
+spell_animal_shapes,Animal Shapes,108,held,outside,outside,,,0,0,0,0,0,,,,,Replace actor statistics with form-specific durability and reversion
+spell_antimagic_field,Antimagic Field,109,held,outside,outside,,,0,0,0,0,0,,,,,Filter or suppress magic by location and source
+spell_antipathy_sympathy,Antipathy/Sympathy,109 110,held,outside,outside,,,0,0,0,0,0,,,,,Trigger compelled behavior and retries by proximity
+spell_befuddlement,Befuddlement,112,held,outside,outside,,,0,0,0,0,0,,,,,Restrict mental actions with a long calendar retry
+spell_clone,Clone,115 116,held,outside,outside,,,0,0,0,0,0,,,,,"Restore a dead actor under time, body and identity constraints"
+spell_control_weather,Control Weather,120,held,outside,outside,,,0,0,0,0,0,,,,,Modify terrain or environmental state
+spell_demiplane,Demiplane,122 123,held,outside,outside,,,0,0,0,0,0,,,,,Create or connect spaces and track entry and departure
+spell_dominate_monster,Dominate Monster,125 126,held,outside,outside,,,0,0,0,0,0,,,,,Grant control over another actor and reopen saves on damage
+spell_earthquake,Earthquake,127,held,outside,outside,,,0,0,0,0,0,,,,,Modify terrain or environmental state
+spell_glibness,Glibness,136,held,outside,outside,,,0,0,0,0,0,,,,,Floor Charisma check rolls and control magical truth detection
+spell_holy_aura,Holy Aura,141,held,outside,outside,,,0,0,0,0,0,,,,,"Require a 1000+ GP reliquary. Maintain chosen creatures in a 30-foot emanation. Give advantage on all saves and other attackers disadvantage against them. On a melee attack roll hit by Fiend or Undead, require attacker Constitution save or Blind it until end of its next turn. Update membership as actors move."
+spell_incendiary_cloud,Incendiary Cloud,142 143,held,outside,outside,,,0,0,0,0,0,,,,,Move an ongoing area and resolve exposure over time
+spell_maze,Maze,148,held,outside,outside,,,0,0,0,0,0,,,,,Isolate a creature in a separate space with an escape action
+spell_mind_blank,Mind Blank,149,held,outside,outside,,,0,0,0,0,0,,,,,Maintain scoped immunity to mental effects and information gathering
+spell_power_word_stun,Power Word Stun,154,held,outside,outside,,,0,0,0,0,0,,,,,"One visible creature at 150 HP or less is Stunned without an initial save. Otherwise set Speed to 0 until the caster's next turn starts. Apply Stunned consequences including incapacitation, automatic Strength and Dexterity save failure and incoming advantage. Retry Constitution at target end until success even though the cast is instantaneous."
+spell_sunburst,Sunburst,167,partial,component,component,save,grant pool retry,0,0,0,14,7,5c3904254d557b9a61d148ac26422921f2a73e7a0910154f927a205adb89f9f6,bd243113c5a300e3d1bab7d4f39b9e051322d9346f5a567c3bcc38fd09393d41,,096cf8cb7de37878f5bcf128271e75c0fd4424ac8083c78132bc89f1b490881f,Dispel spell-created darkness
+spell_tsunami,Tsunami,171,held,outside,outside,,,0,0,0,0,0,,,,,Move an ongoing area and resolve exposure over time
+spell_astral_projection,Astral Projection,111,held,outside,outside,,,0,0,0,0,0,,,,,Track planar transitions and return or destination constraints
+spell_foresight,Foresight,134,held,outside,outside,,,0,0,0,0,0,,,,,One-minute cast on a willing creature. Give advantage on all its D20 tests and other creatures disadvantage on attacks against it for eight hours. Track modifier direction separately and end the previous grant early when the same caster casts again.
+spell_gate,Gate,135,held,outside,outside,,,0,0,0,0,0,,,,,Create or connect spaces and track entry and departure
+spell_imprisonment,Imprisonment,142,held,outside,outside,,,0,0,0,0,0,,,,,Choose a confinement mode and custom release condition
+spell_mass_heal,Mass Heal,147,held,outside,outside,,,0,0,0,0,0,,,,,"Divide up to 700 HP across any number of visible creatures in range. Apply each share against its own missing HP. Enforce one shared budget. Clear Blinded, Deafened and Poisoned on healed recipients. Review zero actual recovery at full HP separately."
+spell_meteor_swarm,Meteor Swarm,149,constructed,outside,complete,save,object_damage pool,1,0,0,0,0,1ad070db6bea91d3cb56a23e6f06b2bfc9e3afb3ca1e5ae35fd80c0200d96c6b,62240b325c7028e21d2af61230f0b80eed37b858542de774c26431dbd4be8e55,293c4514872a3d84159313aad738bcc7b079dfb43c52e3ea84fe0797bf2ef6a1,,
+spell_power_word_heal,Power Word Heal,154,held,outside,outside,,,0,0,0,0,0,,,,,"One visible creature recovers to maximum. End Charmed, Frightened, Paralyzed, Poisoned and Stunned regardless of HP deficit. If Prone offer an optional Reaction to stand. Preserve Prone when declined or unavailable."
+spell_power_word_kill,Power Word Kill,154,held,outside,outside,,,0,0,0,0,0,,,,,"One visible creature at 100 HP or less dies directly. Above 100 deal 12d12 Psychic without a save. Choose from pre-event HP. Emit non-damage death through applicable wards, distinct from lethal damage."
+spell_prismatic_wall,Prismatic Wall,155,held,outside,outside,,,0,0,0,0,0,,,,,Sequence distinct effects by layer or elapsed round
+spell_shapechange,Shapechange,161,held,outside,outside,,,0,0,0,0,0,,,,,Replace actor statistics with form-specific durability and reversion
+spell_storm_of_vengeance,Storm of Vengeance,165 166,held,outside,outside,,,0,0,0,0,0,,,,,Sequence distinct effects by layer or elapsed round
+spell_time_stop,Time Stop,169,held,outside,outside,,,0,0,0,0,0,,,,,Insert extra turns with early termination triggers
+spell_true_polymorph,True Polymorph,170,held,outside,outside,,,0,0,0,0,0,,,,,Replace actor statistics with form-specific durability and reversion
+spell_true_resurrection,True Resurrection,170 171,held,outside,outside,,,0,0,0,0,0,,,,,"Restore a dead actor under time, body and identity constraints"
+spell_weird,Weird,174,held,outside,outside,,,0,0,0,0,0,,,,,"Choose creatures in a 30-foot radius. Initial failed save takes 10d10 Psychic and grants Frightened. Success takes half only. Apply fear movement and roll penalties relative to its source. At each target end repeat Wisdom save. Failure takes 5d10 Psychic, success ends only this target."
+spell_wish,Wish,175,held,outside,outside,,,0,0,0,0,0,,,,,Adjudicate the requested outcome or delegate a copied spell
