@@ -36,6 +36,12 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+#### H4 · Composable mechanical execution
+
+[Development and transfer protocol](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-contributions.md).
+Distinguish references from ownership, qualify independent contributions
+and subscriptions, then freeze both consumers for all 282 prior holds.
+
 #### H4 · Frozen transfer across 282 holds · verified offline
 
 [Findings and replay](../../evals/semantic_lifting/srd_effects/composition/held/RESULTS.md)
