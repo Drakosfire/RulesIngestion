@@ -279,4 +279,7 @@ def compile_all(graph, units):
         )
         owners = [dict(proof=t["proof"], edges=t["edges"]) for t in proof]
         rows[key] = dict(program=p, proof=owners, sha256=digest(canonical(p)))
+    from semantic_lifting import offers
+
+    offers.extend(graph, units, SCHEMA, rows, holds)
     return rows, holds
