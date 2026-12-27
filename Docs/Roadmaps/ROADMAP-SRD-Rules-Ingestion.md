@@ -30,12 +30,14 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
-**[H4 · actor equipment](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-equipment.md)** — Open. Bind accepted weapon occurrences, compile Gold properties,
-share ordinary and granted strikes, then freeze for all 38 weapons.
-Require both sheets, six mastery consequences and parity with both
-prior grants. Record base and mastery outcomes separately in the
-[single catalog](https://github.com/Drakosfire/RulesIngestion/blob/main/evals/semantic_lifting/srd_effects/catalog.csv).
-Offline only.
+**[H4 · actor equipment](https://github.com/Drakosfire/RulesIngestion/blob/b58baec/evals/semantic_lifting/srd_effects/composition/equipment/README.md)** — Verified offline.
+Both level-five sheets yielded nine weapon attacks and two damaging
+unarmed strikes. An actor chooses the weapon for Attack and for either
+immediate grant. Six controls and 32 frozen additions passed base hits.
+Of the 32 additions, 25 also verified the selected mastery. Five Topple
+and two Graze profiles remain partial. Filter the [single catalog](https://github.com/Drakosfire/RulesIngestion/blob/main/evals/semantic_lifting/srd_effects/catalog.csv)
+by kind weapon. All 339 spell decisions stand. Attack remains partial
+outside the tested choices. No live admission.
 
 **[H4 · direction](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-direction.md)** Commander’s Strike passed for two separate owners.
 A fighter replaces an attack and spends a die. The statblock transfers

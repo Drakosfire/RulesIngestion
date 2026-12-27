@@ -4,7 +4,7 @@
 [Goal and gate](https://github.com/Drakosfire/DungeonOverMind/blob/2fd69541/Research/preflight/srd-reconcile.md) ·
 [Capability owners](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/Reports/H4-capabilities.md)
 
-[Current results](../context/README.md) · [Catalog refresh](../linked/README.md#refresh-the-shared-catalog). The following counts and commands describe the historical reconciliation at af94672.
+[Current results](../equipment/README.md) · [Catalog refresh](../linked/README.md#refresh-the-shared-catalog). The following counts and commands describe the historical reconciliation at af94672.
 
 ## Decision
 
@@ -42,6 +42,11 @@ consumer, its entry conditions and the remaining clause on each row.
   review. **pdf_pages** follows available physical source metadata.
   **source_refs** contains Gold evidence locators. Some are page anchors.
   **owner** on a held spell is its earlier tested owner.
+* [Actor equipment](../equipment/README.md) adds 38 native weapon rows.
+  Filter kind weapon. The program digest identifies each compiled profile.
+  The trace identifies its base hit. Consult the paired transfer receipt
+  for the separate selected mastery trace, including seven refusals.
+  Attack is partial. Set equipment beside direction for refresh.
 * [Immediate attack grants](../direction/README.md) add two qualified
   nonspell rows with separate owners and the same label. Filter reader
   `offers` for these proofs. Keep them outside spell coverage. The
@@ -53,7 +58,7 @@ consumer, its entry conditions and the remaining clause on each row.
   These are graph identities. Several can describe one ability. Display
   labels fall back to humanized IDs. Owner links here include association
   or list context, never runtime entitlement. Wisdom cites the ability list.
-  Mark these rows **unassessed** for standalone execution. Partial tests of
+  Keep the remaining 1,410 original rows **unassessed** for standalone execution. Partial tests of
   individual features still stand. Untyped prose and embedded stat block
   lists without separate identities remain outside this inventory.
 * Keep new evidence on this path. Edit reviews in catalog.csv, refresh measured
