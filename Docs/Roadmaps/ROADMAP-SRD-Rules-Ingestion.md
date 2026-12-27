@@ -36,6 +36,12 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+#### H4 · Generic area composition
+
+[Goal and controls](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-area-composition.md). Independently bind shape, continuous effects and occurrence steps.
+Prove Insect Plague, freeze consumers, replay twelve areas and update
+the 339-spell comparison. Live Cast admission stays separate.
+
 #### H4 · Transfer across 260 holds
 
 [Goal and comparison](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-held260.md).
