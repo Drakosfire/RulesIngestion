@@ -38,23 +38,25 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 #### H4 · Generic area composition
 
-[Goal and controls](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-area-composition.md). Independently bind shape, continuous effects and occurrence steps.
-Prove Insect Plague, freeze consumers, replay twelve areas and update
-the 339-spell comparison. Live Cast admission stays separate.
+[Goal and controls](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-area-composition.md) ·
+[Verified results and replay](../../evals/semantic_lifting/srd_effects/composition/area_composition/README.md) ·
+[Single spell, action and ability catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
 
-#### H4 · Transfer across 260 holds
+**Complete offline. 78 complete, two partial and 259 held across 339.**
+One assembler binds geometry, continuous contributions and occurrence
+subscriptions to their own Gold owners. Insect Plague passed 31 requests.
+All twelve prior areas preserved behavior after graph-only owner splits
+with the compiler and engine frozen. Reuse this reader for independent
+growth, sight checks and shared save limits. Host observations are
+required. Moving sources and H5 admission remain separate.
 
-[Goal and comparison](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-held260.md).
-[Verified offline](../../evals/semantic_lifting/srd_effects/composition/occurrences/transfer/README.md) ·
-[Single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
+#### H4 · Earlier transfer across 260 holds
 
-All 260 holds tested. Twelve first decisions changed when reviewed facts
-were restored. Six deeper area treatments added no programs. Preserve
-77 complete, two partial and 260 held across 339. For Insect Plague,
-keep damage growth local, join shape, terrain and occurrence terms, and
-scope light obscurement to sight-based Wisdom (Perception). Independent
-component reads passed for shape, terrain and damage. The full cast
-did not compile.
+[Comparison](../../evals/semantic_lifting/srd_effects/composition/occurrences/transfer/README.md).
+Restoring one reviewed fact changed twelve first decisions. Six deeper
+area trials added no programs. Those historical columns preserve the
+damage versus radius collision, the wall constraint and the missing
+light obscurement rule that motivated the completed work above.
 
 #### H4 · Independently owned consequences verified offline
 

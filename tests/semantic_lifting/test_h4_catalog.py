@@ -24,7 +24,7 @@ class Catalog(unittest.TestCase):
         )
         self.assertEqual(
             Counter(v["status"] for v in self.spells.values()),
-            dict(constructed=77, partial=2, held=260),
+            dict(constructed=78, partial=2, held=259),
         )
         self.assertEqual(
             {k for k, v in self.spells.items() if v["status"] == "partial"},
@@ -73,8 +73,12 @@ class Catalog(unittest.TestCase):
                 }
             },
         )
-        self.assertEqual(held - proof["new"].keys(), self.held.keys())
-        for k, row in proof["new"].items():
+        areas = json.loads(
+            c.verified(c.HERE.parent / "area_composition/receipt.json", c.AREA_TRANSFER)
+        )
+        promoted = proof["new"] | areas["new"]
+        self.assertEqual(held - promoted.keys(), self.held.keys())
+        for k, row in promoted.items():
             current[k].update(
                 status="constructed",
                 stop="",
@@ -102,7 +106,7 @@ class Catalog(unittest.TestCase):
                 self.assertEqual(v["prior_obligation"], current[k]["remaining"])
                 for f in ("entry_stop", "full_stop", "clock_after", "capacity_after"):
                     self.assertEqual(v[f], prior[k][f])
-        self.assertEqual(sum(bool(v["casting_modes"]) for v in self.held.values()), 253)
+        self.assertEqual(sum(bool(v["casting_modes"]) for v in self.held.values()), 252)
 
     def test_comparison_scope(self):
         detail = {k for k, v in self.spells.items() if v["area_detail"]}
@@ -185,6 +189,52 @@ class Catalog(unittest.TestCase):
         self.assertIn("srd_effects/catalog.csv", body)
         self.assertNotIn("spell_coverage/results/", body)
 
+    def test_area_replay(self):
+        folder = c.HERE.parent / "area_composition"
+        control, transfer = [
+            json.loads((folder / (name + "-plan.json")).read_bytes())["freeze"]
+            for name in ("control", "transfer")
+        ]
+        self.assertEqual({k: transfer[k] for k in control}, control)
+        self.assertEqual(set(transfer) - control.keys(), {"transfer", "parent"})
+        for pin, name in {
+            "control": "control.json",
+            "runner": "study.py",
+            "observations": "control-cases.json",
+            "transfer": "transfer.json",
+            "parent": "control-receipt.json",
+        }.items():
+            c.verified(folder / name, transfer[pin])
+        before = json.loads(c.verified(folder / "control-receipt.json", c.AREA_CONTROL))
+        after = json.loads(c.verified(folder / "receipt.json", c.AREA_TRANSFER))
+        self.assertEqual(before["new"], after["new"])
+        self.assertEqual(set(after["new"]), {"spell_insect_plague"})
+        self.assertEqual(
+            (
+                after["roots"],
+                after["records"],
+                after["prior_cases"],
+                after["mutations"],
+            ),
+            (339, 79, 164, 221),
+        )
+        self.assertEqual(len(set(after["transferred"])), 12)
+        self.assertTrue(
+            all(self.spells[k]["status"] == "constructed" for k in after["transferred"])
+        )
+        for k, suite in json.loads(
+            (folder / "control-cases.json").read_bytes()
+        ).items():
+            result = after["new"][k]
+            self.assertEqual(
+                (result["accepted"], result["refused"], result["relabeled"]),
+                (10, 21, 31),
+            )
+            self.assertEqual(len(suite["cases"]), result["relabeled"])
+            self.assertEqual(
+                sum(bool(x.get("expect")) for x in suite["cases"]), result["accepted"]
+            )
+
     def test_frozen_assertion_scope(self):
         from evals.semantic_lifting.srd_effects.composition.held.overlay import (
             proposals,
@@ -192,16 +242,19 @@ class Catalog(unittest.TestCase):
         )
 
         historical = proposals()
-        self.assertEqual(len(self.held), 260)
+        tested = {k: v for k, v in self.spells.items() if v["tested_assertion"]}
+        self.assertEqual(len(tested), 260)
+        self.assertEqual(tested.keys() - self.held.keys(), {"spell_insect_plague"})
+        baseline = c.snapshots()[0]
         self.assertTrue(
             all(
                 not any(v[f] for f in c.TRIAL_FIELDS)
                 for key, v in self.items.items()
-                if key not in self.held
+                if key not in tested
             )
         )
         changes = set()
-        for k, v in self.held.items():
+        for k, v in tested.items():
             field, _ = fact(historical[k]["fact"])
             kind = (
                 "semantics" if field in ("on_failure", "repeat_damage") else "mechanics"
@@ -210,7 +263,10 @@ class Catalog(unittest.TestCase):
                 v["tested_assertion"], ".".join([historical[k]["owner"], kind, field])
             )
             self.assertTrue(v["without_assertion_stop"])
-            if v["without_assertion_stop"] != " / ".join([v["reader"], v["stop"]]):
+            reference = v if k in self.held else baseline[k]
+            if v["without_assertion_stop"] != " / ".join(
+                [reference["reader"], reference["stop"]]
+            ):
                 changes.add(v["name"])
         self.assertEqual(
             changes,
@@ -230,7 +286,7 @@ class Catalog(unittest.TestCase):
             },
         )
         self.assertEqual(
-            Counter(v["occurrence_screen"] for v in self.held.values()),
+            Counter(v["occurrence_screen"] for v in tested.values()),
             {
                 "other or additional roles": 203,
                 "single owner": 6,
@@ -241,7 +297,7 @@ class Catalog(unittest.TestCase):
 
     def test_stops_remain_independent(self):
         def observed(field):
-            return {v["name"]: v[field] for v in self.held.values() if v[field]}
+            return {v["name"]: v[field] for v in self.spells.values() if v[field]}
 
         self.assertEqual(observed("single_area_stop"), {"Insect Plague": "extent"})
         self.assertEqual(
@@ -259,10 +315,10 @@ class Catalog(unittest.TestCase):
             observed("alias_stop"),
             {"Insect Plague": "obscurement", "Cloudkill": "wall"},
         )
-        primary = self.held["spell_insect_plague"]
+        primary = self.spells["spell_insect_plague"]
         self.assertEqual(
             [primary[k] for k in ("stop", "area_detail")],
-            ["ambiguous owner role", "role"],
+            ["", "role"],
         )
         with self.assertRaisesRegex(ValueError, "study coverage"):
             c.trials({}, dict(arms={}, cohort=[]), {})
