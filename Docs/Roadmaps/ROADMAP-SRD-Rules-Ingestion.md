@@ -30,10 +30,11 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
-**[H4 · entities](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-entities.md)** Start from 155 complete. Test Summon Dragon and Animate Dead,
-then every other held action under frozen consumers. Follow the existing
-statblock edges, check the source pages, and separate existence from
-command duration. Keep the Buddy provider and release untouched.
+**[H4 · entities](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-entities.md)** Summon Dragon and Animate Dead qualified, then three
+of 180 holds transferred. Verify the original statblock tables.
+The actor frame must include new recipients before turn validation.
+Authority expires independently of the body. Renewal preserves
+damage and standing orders. Ten of fifteen named candidates stay held.
 
 **[H4 · predicates](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-predicates.md)** Slow and Foresight passed. Six additional transfers among
 188 holds included Haste outside the original thirteen. Separate incoming
@@ -96,7 +97,7 @@ Verified qualifying hits, granted actions and illumination in sequence.
 After each phase we froze the consumers, tested transfer and repeated
 the 339-spell audit. The final pass revisited every hold.
 
-[Results and replay](../../evals/semantic_lifting/srd_effects/composition/context/README.md) · **155 complete, two partial and 182 held across 339.**
+[Results and replay](../../evals/semantic_lifting/srd_effects/composition/context/README.md) · **160 complete, two partial and 177 held across 339.**
 
 **Final convergence verified offline.** Revisited all 242 holds with
 the compiler and RulesEngine frozen. Arcane Sword reused a priced
