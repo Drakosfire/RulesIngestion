@@ -1,0 +1,46 @@
+{
+  "baseline": "h4-area-composition-edges-control",
+  "evidence_sha256": "fdef5b795fd646674f2a9b8766ed5e2359b3365b209567cfc441a7bb6ba60501",
+  "freeze": {
+    "compiler": "a44429c5e2583541d1698378f69de85681fb4ab5044004723d8f0227078ab669",
+    "engine": "dfa0f789a087596a8e14e1022778dcd4cb932c9f41cfe54979699541a3ba0f4d",
+    "harness": "6901b3a42c9fab608829d4ba1081c809247820bb6177d46df68b7ff5be9581b8",
+    "bundle": "4bb75bc03f86b660fe1c553f97d28fb8eb3ba84f7c892dfe124e10ac4aa83481",
+    "transfer17": "31dabd43dd69eaa3291fe5d50c0403890098f1001179121845c54eb589fc4b16",
+    "transfer17.gold": "308915b5db581858a087481e5b823442a88c8dc6aed914adb2c8f6178c3248bd",
+    "transfer17.compiled": "fa53f53d0f228d9261d79e641c7f2a6e6db9614f85ce8c6c9dc86e35ee17ea89",
+    "composition-probe": "3444fcfdfd1ee6582992d5867b181d5260d06a9500ad50a4009061b4dd62eb86",
+    "study.py": "9424c915fbe66edec515b37e847dad68ac32aa7a0eb43f079d39981bd5269ee4",
+    "overlay.py": "08e7d9c5abc99b7ead469d7ceaf842ba7bf010d148d7037eb9b5ee15ff1b2707",
+    "thorns.json": "d712485abb895ad9ca6a150944a2f88461305efb95bf1cce9fb386efd0d99c1c",
+    "controls.json": "61b197c0745aae09932ae588dd6b02d1e5e60c7f6c3928ddd3074b49620418ff",
+    "examples.json": "ed67f236a882e160275182e47313a9e8b8553090f274d192f1567db518c2f20c",
+    "additional.json": "ef36e421843b73f5f110aa612e8c495759a49e0eca0ced16f945cf004d915381",
+    "srd-occurrences.md": "4e20abcbae062b88cd6879ae575f0f16b8abf1abbf74bafe8674263bdf09513b",
+    "additional-cases.json": "c450477b83af6a28df696b7104b75873bc7899e2319fc13fc838a37492338389",
+    "more.json": "98d8e6ca1fa5584986721423d8ded6bc5a0bf3b1c6e25c85e5e0299cf8a73c34",
+    "reference": "c586c1fec547f1769e7e0c52b47c2aa6f0ef632e7d3ce394bc1d1fe1eb0d296c",
+    "previous_graph": "6746fadf50efe576795c9b4973228888a91dc6868043e86d48b571ce45f7dc6b",
+    "previous_programs": "d5ddeeaa65a25c7e6c976cfdfef1118bfe66da58f7dddaad969b0f1428f8beac",
+    "binary": "a7134ba6cd6d74cc710e6f684d6a764c8104c055d302777344cd57065fce2a18",
+    "protocol": "92210bd43a609914e1c3bf670be6a8c8162fdc3933331b9f3a58a26f1e1ac337",
+    "runner": "ce2225af869b29e1c280a5454424796e1b39a953e136acd5e173ecf320efbe2c",
+    "control": "3e50d082649339a697c57ad8c23d8fb3bd5c290ee4780737d5cb597780195d10",
+    "observations": "80e2662e28c5a5b4a3c062b06ca31d3298b900e5aead80917d462d4b7d144de7",
+    "transfer": "effc72597d967ba8193750e534af461ff41105e7810cc9982dd2b211ea920bcd",
+    "parent": "fdef5b795fd646674f2a9b8766ed5e2359b3365b209567cfc441a7bb6ba60501"
+  },
+  "mode": "comparison",
+  "question": "Do twelve source-backed owner splits preserve execution with both consumers frozen?",
+  "prior_work": "The 260-root comparison isolated a radius collision, missing sight support and mandatory wall. The strongest executable baseline is the 78-program occurrence transfer. See srd-area-composition.md.",
+  "decision": "Count only a fully exercised new program. Reject on any unexplained regression or gain.",
+  "success": "All 339 roots, opaque identity parity, 78 prior programs and prior area traces unchanged. Check positive, negative, and mutation cases and preserve provenance.",
+  "inherit": [],
+  "changes": {
+    "graph": {
+      "to": "effc72597d967ba8193750e534af461ff41105e7810cc9982dd2b211ea920bcd",
+      "why": "Move only existing geometry or continuous terms to source-backed owners."
+    }
+  },
+  "repeat_reason": "Confirm byte equality across two seeds. Preserve failed attempts."
+}

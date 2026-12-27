@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 Q = Path(os.environ["Q"])
 BASE = old.Y / "transfer17"
 PROBE = Q / "target/debug/composition-probe"
-FAMILY = "h4-area-composition-"
+FAMILY = "h4-area-composition-edges-"
 METRICS = "roots protected opaque accepted refused cases mutations".split()
 
 
@@ -224,8 +224,8 @@ def run(stage, out):
             for a, b in zip(v["proof"], now["proof"], strict=True):
                 require(
                     all(b["proof"].get(o) == proof for o, proof in a["proof"].items())
-                    and all(e in b["edges"] for e in a["edges"]),
-                    "lost proof",
+                    and all(tuple(e) in b["edges"] for e in a["edges"]),
+                    "lost proof " + name,
                 )
         else:
             require(canonical(now) == canonical(v), "changed proof " + name)

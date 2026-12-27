@@ -1,0 +1,14 @@
+{
+  "spell_black_tentacles_area": ["terrain"],
+  "spell_blade_barrier_area": ["terrain", "cover"],
+  "spell_entangle_area": ["terrain"],
+  "spell_fog_cloud_area": ["obscurement", "strong_wind_disperses"],
+  "spell_grease_area": ["ground_effect", "flammable"],
+  "spell_silence_effect": ["suppress_sound", "deafened_scope", "thunder_immunity_scope"],
+  "spell_sleet_storm_area": ["terrain", "douse_flames"],
+  "spell_spike_growth_effect": ["terrain"],
+  "spell_stinking_cloud_effect": ["obscurement", "strong_wind_disperses"],
+  "spell_wall_of_fire_shape": ["blocks_sight"],
+  "spell_wall_of_thorns_shape": ["blocks_sight"],
+  "spell_zone_of_truth_effect": ["shape", "radius_feet"]
+}
