@@ -125,3 +125,7 @@ The rerun retained all 102 records and used the same 339 identities.
 Use the same loop with detection and detection-transfer at the phase
 revisions. Preserve the two ward runs. Both seeds reproduced all artifact
 bytes and 637 requests plus 607 graph mutation refusals.
+
+Detection replay revisions are RulesIngestion 812d688, RulesEngine
+bccd120 and DungeonOverMind 6d39cc05. Use each phase's own study code
+when checking its pins.

@@ -34,6 +34,8 @@ LINKED = {
     "growth": "80424101510bfa0327e4d132639368caa35a65f59e2d37be2366737fd8f91b30",
     "wards": "c741c03750282bfcf0fbe30d128f5d6fcf3722a0a77080114d6c089548615552",
     "wards-transfer": "57c8a2d912736188b5b10e4bbcf296f931128bab0c918503c0c2978314e2ca2f",
+    "detection": "4f85403d16ce6474fa0464db4eaa9c84a3c02becf50f69636218c66778a29121",
+    "detection-transfer": "ef7af6c8c948c9df37d0030ef2fdc8fbe1d71069fd010cb0910b5ba2ed33130e",
 }
 AREA_DIAGNOSTICS = [
     "area_inventory_stop",
