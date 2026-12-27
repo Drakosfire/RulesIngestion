@@ -18,38 +18,6 @@ def take(m, *keys):
     return matches[0]
 
 
-def collect(r, key):
-    owners = r.links(key, "has_rule")
-    compose.verify_owners(r.g, key, owners)
-    m = {}
-    refs = set()
-    for owner in sorted(owners):
-        n = r.node(owner)
-        require(
-            n.get("type") == "Rule"
-            and n.keys() <= {"type", "id", "mechanics", "claim", "semantics"},
-            "owner fields",
-        )
-        roles = r.field(owner, "semantics")
-        require(
-            roles.keys() == {"recipient", "area_fields"}
-            and roles["recipient"] == "area",
-            "role",
-        )
-        fields = r.mechanics(owner)
-        require(
-            sorted(fields) == roles["area_fields"]
-            and fields
-            and not m.keys() & fields.keys(),
-            "incomplete area facts",
-        )
-        m.update(fields)
-        uses = r.links(owner, "uses_concept")
-        require(key in uses, "orphan")
-        refs.update(uses)
-    return m, refs - owners - {key}
-
-
 def geometry(m, level):
     kind = m.pop("shape", None)
     g = dict(kind=kind)
@@ -61,8 +29,8 @@ def geometry(m, level):
         g["radius"] = number(take(m, "radius_feet", "base_radius_feet"))
         if kind == "cylinder":
             g["height"] = number(m.pop("height_feet", None))
-        if "base_slot" in m:
-            require(m.pop("base_slot") == level, "growth")
+        if "extra_radius_per_slot_feet" in m:
+            require(number(m.pop("base_slot", None)) == level, "growth")
             g["extra"] = number(m.pop("extra_radius_per_slot_feet", None))
     elif kind == "wall":
         require(m.pop("create_wall", None) is True, "wall")
@@ -73,6 +41,18 @@ def geometry(m, level):
             "thickness_feet",
         ):
             g[dim] = number(m.pop(dim, None))
+        if "solid_surface" in m:
+            require(m.pop("solid_surface") is True, "support")
+            g.update(
+                solid=True,
+                ring_height=number(take(m, "ring_height_feet")),
+                fixed_diameter=take(m, "fixed_ring_diameter"),
+                variable_height=take(m, "variable_ring_height"),
+            )
+            require(
+                all(type(g[f]) is bool for f in ("fixed_diameter", "variable_height")),
+                "wall limits",
+            )
     else:
         require(False, "geometry")
     g["visible"] = m.pop("requires_visible_ground", False)
@@ -80,8 +60,55 @@ def geometry(m, level):
     return g
 
 
-def passive(r, m, refs):
+def check_policy(r, owner):
+    policy = r.concept(owner, "check_policy")
+    context = r.links(policy, "uses_concept", "context")
+    rule = r.mechanics(policy)
+    require(
+        context == {"wisdom", "skill_perception", "lightly_obscured", "disadvantage"}
+        and rule
+        == dict(
+            check="Wisdom (Perception)",
+            relies_on="sight",
+            obscurement="Lightly Obscured",
+            penalty="Disadvantage",
+        ),
+        "unsupported check policy",
+    )
+    require(
+        r.concept("skill_perception", "typical_ability") == "wisdom", "check ability"
+    )
+    for k in ("skill_perception", "lightly_obscured", "disadvantage"):
+        r.node(k)
+    return dict(
+        check=rule["check"], requires=rule["relies_on"], mode=rule["penalty"].lower()
+    )
+
+
+def passive(r, m, refs, owner=None):
     out = {}
+    if "properties" in m:
+        properties = m.pop("properties")
+        require(type(properties) is list and properties, "properties")
+        for value in properties:
+            term = (
+                {
+                    "Lightly Obscured": "obscurement",
+                    "Heavily Obscured": "obscurement",
+                    "Difficult Terrain": "terrain",
+                }.get(value)
+                if isinstance(value, str)
+                else None
+            )
+            require(term and term not in m, "duplicate or unknown property")
+            m[term] = value
+    if "blocks_sight" in m:
+        require(m.pop("blocks_sight") is True, "sight")
+        out["blocks_sight"] = True
+    if "feet_per_foot" in m:
+        require("movement_budget" in refs, "movement")
+        r.node("movement_budget")
+        out["cost"] = number(m.pop("feet_per_foot"))
     if "ground_effect" in m or "terrain" in m:
         require(
             take(m, "ground_effect", "terrain") == "Difficult Terrain"
@@ -96,7 +123,13 @@ def passive(r, m, refs):
     if "flammable" in m:
         require(m.pop("flammable") is False, "ignition")
         out["flammable"] = False
-    if "obscurement" in m:
+    if owner and r.links(owner, "uses_concept", "check_policy"):
+        require(m.get("obscurement") == "Lightly Obscured", "unbound check policy")
+    if m.get("obscurement") == "Lightly Obscured":
+        require("lightly_obscured" in refs and owner, "light policy")
+        m.pop("obscurement")
+        out["check_modifier"] = check_policy(r, owner)
+    elif "obscurement" in m:
         require(
             m.pop("obscurement") == "Heavily Obscured"
             and refs & {"heavily_obscured", "glossary_heavily_obscured"},
@@ -306,11 +339,6 @@ def lower(g, key, units, *, components_only=False):
     r = Damage(g, {})
     spec, _ = casting_terms(r, key)
     root = r.node(key)
-    bound = any(
-        "occurrence" in g.nodes[o].get("semantics", {})
-        for o in r.links(key, "has_rule")
-    )
-    m, refs = ({}, set()) if bound else collect(r, key)
     duration = compose.lifetime(r, key, root, units)
     require(
         duration
@@ -325,7 +353,7 @@ def lower(g, key, units, *, components_only=False):
         "origin",
     )
     feet = int(distance.split()[0])
-    require(m.pop("range_feet", feet) == feet and "mechanics" not in root, "range")
+    require("mechanics" not in root, "range")
     spec.update(
         feet=feet,
         recipient="area",
@@ -333,11 +361,7 @@ def lower(g, key, units, *, components_only=False):
         concentration=duration["concentration"],
         activation=activation.project(r, key, units),
     )
-    branch = (
-        exposures.bind(r, key, spec["level"], geometry)
-        if bound
-        else single_exposure(r, m, refs, spec["level"])
-    )
+    branch = assemble(r, key, spec["level"], feet)
     spec["steps"] = [dict(op="linked_action", ports={"area": branch})]
     return dict(
         program=spec,
@@ -347,29 +371,160 @@ def lower(g, key, units, *, components_only=False):
     )
 
 
-def single_exposure(r, m, refs, level):
-    branch = dict(shape=geometry(m, level), passive=passive(r, m, refs))
-    if "save" in m or "save_ability" in m:
-        branch["save"] = exposure(r, m, refs)
-    if "movement_damage" in m:
-        branch["travel"] = travel(m)
-    for name, requires in [
-        ("persistent_terrain", "terrain"),
-        ("restraining_zone", "speed_zero"),
-        ("obscuring_zone", "obscured"),
-        ("noxious_zone", "block"),
-    ]:
-        if name in m:
+# A source can contribute to multiple components. Only intrinsic subclauses
+# (an escape check or a search action) are joined to another owner's fields.
+MARKERS = {
+    "persistent_terrain": "terrain",
+    "restraining_zone": "speed_zero",
+    "obscuring_zone": "obscured",
+    "noxious_zone": "block",
+    "persistent_zone": "subscriptions",
+}
+
+
+def owners(r, key):
+    ids = r.links(key, "has_rule")
+    compose.verify_owners(r.g, key, ids)
+    for o in sorted(ids):
+        node = r.node(o)
+        require(
+            node.get("type") == "Rule"
+            and node.keys() <= {"id", "type", "claim", "mechanics", "semantics"},
+            "owner fields",
+        )
+        m = dict(r.mechanics(o))
+        roles = dict(r.field(o, "semantics"))
+        require(
+            m and roles.pop("area_fields", None) == sorted(m), "incomplete area facts"
+        )
+        kind = roles.pop("occurrence", None)
+        require(
+            kind in (None, "boundary", "continuous", "exposure"), "unknown occurrence"
+        )
+        if roles == {"delivery": "sphere"}:
+            require(kind == "exposure", "delivery")
+        else:
             require(
-                m.pop(name) is True
-                and (
-                    requires in branch["passive"]
-                    or requires in branch.get("save", {}).get("grant", {})
-                ),
-                "scope conflict",
+                roles == {"recipient": "area"}
+                or (kind == "boundary" and roles == {"audience": "recipient"}),
+                "area roles",
             )
+        refs = r.links(o, "uses_concept")
+        require(key in refs, "orphan")
+        yield o, kind, roles, m, refs - ids - {key}
+
+
+def assemble(r, key, level, feet):
+    branch = {"passive": {}}
+    markers = set()
+    effects = {}
+    growth = {}
+    deliveries = {}
+    # Existing save and travel ports each have at most one producer.
+    save, search, travel_terms, escape = {}, {}, {}, {}
+    save_refs = set()
+    for o, kind, roles, m, refs in owners(r, key):
+        if "delivery" in roles:
+            deliveries[o] = roles["delivery"]
+        if "range_feet" in m:
+            require(number(m.pop("range_feet")) == feet, "range")
+        for marker in m.keys() & MARKERS.keys():
+            require(marker not in markers and m.pop(marker) is True, "scope")
+            markers.add(marker)
+        if "shape" in m:
+            require(
+                kind in (None, "boundary") and "shape" not in branch, "duplicate shape"
+            )
+            boundary = o
+            branch["shape"] = geometry(m, level)
+            if "audience" in roles:
+                require(branch["shape"]["kind"] in refs, "unlinked geometry")
+        else:
+            require(kind != "boundary", "missing boundary")
+        contributions = passive(r, m, refs, o)
+        require(
+            not branch["passive"].keys() & contributions.keys(),
+            "duplicate contribution",
+        )
+        branch["passive"].update(contributions)
+        if kind == "exposure":
+            require(m, "empty exposure")
+            effects[o] = m
+            if {"base_slot", "base_slot_level"} & m.keys():
+                exposures.linked(r, o, "scaling", "spell_higher_slot_level")
+                growth[o] = dict(
+                    base_slot=take(m, "base_slot", "base_slot_level"),
+                    extra_dice_per_slot=take(
+                        m, "dice_per_extra_level", "extra_dice_per_slot"
+                    ),
+                )
+        elif kind:
+            require(
+                not m and (kind != "continuous" or contributions),
+                "unconsumed area role",
+            )
+        elif "save" in m or "save_ability" in m:
+            require(not save, "multiple condition saves")
+            save = m
+            save_refs.update(refs)
+        elif "movement_damage" in m:
+            require(not travel_terms, "duplicate movement")
+            travel_terms = m
+        elif "check" in m:
+            require(
+                not escape and set(m) == {"action_required", "check", "dc_source"},
+                "escape owner",
+            )
+            escape = m
+            save_refs.update(refs)
+        elif "camouflaged" in m:
+            require(
+                not search and set(m) == {"action", "ability", "camouflaged", "skills"},
+                "search owner",
+            )
+            search = m
+        else:
+            require(not m, "unresolved area terms " + str(sorted(m)))
     require(
-        not m and (branch["passive"] or "save" in branch or "travel" in branch),
-        "unresolved area terms " + str(sorted(m)),
+        "shape" in branch and set(deliveries.values()) <= {branch["shape"]["kind"]},
+        "area shape or delivery",
     )
+    require(deliveries.keys() <= r.links(boundary, "uses_concept"), "unlinked delivery")
+    if save or escape:
+        require(save and not save.keys() & escape.keys(), "orphan or duplicate escape")
+        fields = save | escape
+        branch["save"] = exposure(r, fields, save_refs)
+        require(not fields, "unconsumed save")
+    if travel_terms or search:
+        require(
+            travel_terms and not travel_terms.keys() & search.keys(),
+            "orphan or duplicate search",
+        )
+        fields = travel_terms | search
+        branch["travel"] = travel(fields)
+        require(not fields, "unconsumed movement")
+    for o, m in effects.items():
+        provider = r.links(o, "uses_concept", "growth_provider")
+        fixed = "fixed_damage" in m
+        require(
+            not (provider and (o in growth or fixed)) and not (fixed and o in growth),
+            "ambiguous growth",
+        )
+        source = r.concept(o, "growth_provider") if provider else o
+        require(fixed or source in growth, "missing growth policy")
+        step = exposures.exposure(r, o, m, growth.get(source), level, branch["passive"])
+        require("reach" not in step or branch["shape"]["kind"] == "wall", "side scope")
+        identity = digest(canonical(step))
+        steps = branch.setdefault("subscriptions", {})
+        require(identity not in steps, "duplicate exposure")
+        steps[identity] = step
+    for name in markers:
+        term = MARKERS[name]
+        require(
+            term in branch["passive"]
+            or term in branch.get("save", {}).get("grant", {})
+            or term in branch,
+            "scope conflict",
+        )
+    require(branch["passive"] or branch.keys() - {"shape", "passive"}, "empty area")
     return branch
