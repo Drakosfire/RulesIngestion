@@ -39,10 +39,19 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 #### H4 · Frozen transfer across 259 holds
 
 [Goal and controls](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-held259.md).
-Test native owners against the new assembler. Use Incendiary Cloud
-and Cloudkill to distinguish source movement and creature entry.
-Compare complete spells with diagnostic components, preserve prior
-behavior and update the same catalog. H5 stays separate.
+[Verified comparison](../../evals/semantic_lifting/srd_effects/composition/area_composition/transfer/README.md) · [Single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
+
+**No complete promotions.** All 259 received a native area reader test.
+Six received detailed graph treatments. Incendiary Cloud and Cloudkill
+each passed 18 stationary diagnostic cases. Neither can move or trigger
+a save by sweeping over a stationary actor. The compiler and engine
+stayed frozen. All 79 prior records and 195 earlier cases matched.
+
+The next shared question is how to bind source movement at caster turn
+start and observe crossings. Keep one save per creature per turn across
+all triggers. Preserve direction choice on Incendiary Cloud and slot
+growth on Cloudkill. The host can supply observed crossings. Neither
+diagnostic qualifies for live Cast.
 
 #### H4 · Generic area composition
 

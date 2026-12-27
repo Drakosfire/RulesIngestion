@@ -128,6 +128,9 @@ source text, compiled rows and detailed observations stay private.
 
 ## Refresh the shared catalog
 
+[Current instructions and 259-hold findings](transfer/README.md#refresh-the-shared-catalog).
+The command below is historical at b215c96.
+
 Use the [single catalog](../../catalog.csv) for spells, abilities and
 actions. Filter kind spell for the 339-root denominator. The current
 status, reader, stop, program and trace columns come from the verified

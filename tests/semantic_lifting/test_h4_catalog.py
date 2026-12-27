@@ -322,3 +322,41 @@ class Catalog(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "study coverage"):
             c.trials({}, dict(arms={}, cohort=[]), {})
+
+    def test_native_area_inventory_and_movement(self):
+        folder = c.HERE.parent / "area_composition/transfer"
+        pins = json.loads((folder / "motion-plan.json").read_bytes())["freeze"]
+        self.assertEqual(c.HELD259, pins["trial"])
+        self.assertEqual(c.AREA_TRANSFER, pins["area_report"])
+        self.assertEqual(
+            {k for k, v in self.items.items() if any(v[f] for f in c.AREA_DIAGNOSTICS)},
+            self.held.keys(),
+        )
+        counts = Counter(v["area_inventory_stop"] for v in self.held.values())
+        self.assertNotIn("", counts)
+        self.assertEqual(
+            counts.most_common(3),
+            [("origin", 88), ("area duration", 61), ("area roles", 47)],
+        )
+        clouds = {"spell_incendiary_cloud", "spell_cloudkill"}
+        detailed = clouds | {
+            "spell_wall_of_ice",
+            "spell_wind_wall",
+            "spell_moonbeam",
+            "spell_web",
+        }
+        for field in ("area_components", "area_reconstruction_stop"):
+            self.assertEqual({k for k, v in self.held.items() if v[field]}, detailed)
+        for field in ("motion_fields_stop", "crossing_stop", "stationary_replay"):
+            self.assertEqual({k for k, v in self.held.items() if v[field]}, clouds)
+        for k in clouds:
+            row = self.held[k]
+            self.assertEqual(row["area_reconstruction_stop"], "unknown occurrence")
+            self.assertIn("direction", row["motion_fields_stop"])
+            self.assertEqual(row["crossing_stop"], "event binding")
+            self.assertEqual(
+                row["stationary_replay"], "diagnostic only, 7 settled, 11 refused"
+            )
+            self.assertFalse(row["trace_sha256"] or row["program_sha256"])
+        self.assertIn("check_modifier", self.held["spell_web"]["area_components"])
+        self.assertEqual(self.held["spell_moonbeam"]["area_components"], "cylinder")
