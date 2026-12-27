@@ -36,6 +36,18 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+#### H4 · Casting time and persistent areas
+
+**Goal** · Derive casting alternatives and progress separately from
+effect lifetime. Bind a persistent source to observed area membership,
+then apply independent consequences on the correct occurrences. Prove
+Grease, Black Tentacles, Fog Cloud and Silence. Freeze the compiler and
+engine before testing six more candidates. Preserve all 65 complete
+programs, both partial boundaries and the frozen Buddy checks across
+339 spells. Record timing coverage separately from whole execution.
+
+[Acceptance gates](https://github.com/Drakosfire/DungeonOverMind/blob/9493616c/Research/preflight/srd-areas.md)
+
 #### H4 · Composable mechanical execution · verified offline
 
 [Development and transfer protocol](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-contributions.md).
