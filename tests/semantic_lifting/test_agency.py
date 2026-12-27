@@ -5,10 +5,13 @@ from pathlib import Path
 import pytest
 from semantic_lifting import communication as rules
 from semantic_lifting.reviewed import Review
-from evals.semantic_lifting.srd_effects.composition.agency import communication
+from evals.semantic_lifting.srd_effects.composition.agency import (
+    communication,
+    movement,
+)
 
 HERE = Path(communication.__file__).parent
-PHASES = [communication]
+PHASES = [communication, movement]
 
 
 def read(stem):
@@ -61,3 +64,14 @@ def test_family_disclosures():
             {"components": "M (tokens worth 25+ GP)"},
             {"minimum_gp": 25, "consume": True},
         )
+
+
+def test_movement_replay():
+    arm = read("movement-transfer-receipt")
+    assert len(arm["held"]) == 199
+    assert "spell_maze" in arm["new"]
+    assert arm["held"]["spell_blink"].startswith("unsupported")
+    assert arm["held"]["spell_teleport"] == "owner inventory"
+    changes = movement.controls()["spell_fly"]
+    assert any(c.get("expect", {}).get("result.trace.1.falls.a") for c in changes)
+    assert any(c.get("expect", {}).get("result.trace.1.left") == 15 for c in changes)
