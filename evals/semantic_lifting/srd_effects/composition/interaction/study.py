@@ -30,7 +30,7 @@ ORDER = [
     "illusions-transfer",
     "convergence",
 ]
-FAMILY = "h4-interaction-"
+FAMILY = "h4-interaction-anchors-"
 METRICS = s.METRICS + ["gained"]
 
 
@@ -65,6 +65,30 @@ def pins(stage):
             / ("Research/preflight/srd-interaction-" + name + ".md")
         )
     if "illusions" in phases(stage):
+        frozen["clarification"] = gate.digest(
+            Path(os.environ["OM"])
+            / "Research/preflight/srd-interaction-continuation.md"
+        )
+        first = gate.load(Path(os.environ["OM"]) / "Research/preflight/catalog.json")[
+            "h4-interaction-illusions"
+        ]["freeze"]
+        require(
+            all(
+                first[k] == frozen[k]
+                for k in (
+                    "compiler",
+                    "engine",
+                    "executable",
+                    "illusions",
+                    "illusions-suite",
+                    "detection",
+                    "detection-suite",
+                    "wards",
+                    "wards-suite",
+                )
+            ),
+            "prior consumers changed",
+        )
         frozen["bindings"] = gate.digest(HERE / "bindings.json")
         for record in gate.load(HERE / "bindings.json")["bindings"]:
             stem = f"SRD_CC_v5.2.1_p{record['page'] - 1}"
@@ -217,7 +241,27 @@ def run(stage, out):
         "opaque programs",
     )
     p = dict(probe=PROBE, bundle=s.old.BUNDLE)
-    prior = s.regress(g, u, rows, ids, other, p)
+    if stage == "convergence":
+        # The pre-area timing oracle includes negative evidence for every
+        # held header. Replay that exact graph with today's rows and probe.
+        from ..areas.study import timing
+
+        original, units = read_gold(
+            base.with_suffix(".gold").read_bytes(), previous["graph"]
+        )
+        prior = s.regress(original, units, rows, ids, other, p)
+        before = timing(original, units, sorted(stops))
+        now = timing(g, u, sorted(stops))
+        require(
+            {k for k in stops if now[k] != before[k]} == {repaired}
+            and isinstance(before[repaired], str)
+            and isinstance(now[repaired], dict)
+            and repaired in delta
+            and now[repaired]["activation"] == rows[repaired]["program"]["activation"],
+            "unexpected timing revision " + str(stops[repaired])[:520],
+        )
+    else:
+        prior = s.regress(g, u, rows, ids, other, p)
     earlier = {}
     for m in s.MODULES.values():
         earlier.update(m.controls() | m.candidates())

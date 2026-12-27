@@ -2,6 +2,17 @@
 
 [Single catalog](../../catalog.csv) · [Baseline](../linked/README.md#final-convergence) · [Protocol](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-interaction-wards.md)
 
+**116 complete, two partial and 221 held** across 339 spells, up from
+97 complete. Six development controls and **13 Gold-only transfers**
+qualified. The 44 initial candidates account for all 19 gains. The
+other 196 holds remained held. See [final convergence](#final-convergence).
+
+| Family | Complete among initial candidates | Gold only | Still held |
+|---|---:|---:|---:|
+| Wards | 4 of 16 | 2 | 12 |
+| Detection | 9 of 15 | 7 | 6 |
+| Illusions | 6 of 13 | 3 plus 1 at convergence | 7 |
+
 ## Boundary result
 
 97 → 101 complete, two partial and 236 held. Wall of Force and Tiny Hut
@@ -167,3 +178,66 @@ mutation refusals. The split header remains unsupported in this pair.
 
 Replay the appearance pair at RulesIngestion 654444c, RulesEngine
 e00d78f and DungeonOverMind a24ea8d7.
+
+## Final convergence
+
+Of all 222 remaining holds, only Arcanist’s Magic Aura transferred.
+The common program already covered the apparent property. The casting
+header spanned two pages. The saved first unit on the second page
+has no heading. Verify both page images, evidence files, identities,
+normalized anchor digests, adjacency, owner and typed properties.
+Keep both original anchors as locators. Add four verified evidence
+units. No rule follows from a page break alone.
+
+* A Tiny Hut denied Detect Magic across its boundary. Suppression
+  admitted the query, returning apparent Abjuration. Restoration
+  denied it again. Separately, suppressing the magical appearance
+  exposed the original Evocation and restoring it restored Abjuration.
+* A creature mask affected both detection and movement through an
+  Antilife Shell without editing creature type. A competing school
+  lacked a precedence ruling and the entire request was refused.
+  Ordinary expiry and the host-attested 30-day outcome diverged.
+* Silent Image still disclosed the underlying stone to one observer
+  while another saw a door. Discovery stays local to the source and
+  observer. Compose permissions, disclosure and perception separately
+  over authorized observations. Never write these views to the world.
+
+Keep the remaining 25 family holds explicit in the single catalog.
+Examples include unresolved familiarity for Locate Creature, unsupported
+appearance evidence for Seeming and the coupled entry and damage rules
+of Forbiddance. The 196 other spells got another full compile attempt.
+A rejection here establishes the current blocker. It cannot prove
+an alternative graph encoding is impossible. The transfer fixtures
+were anticipated. This measures deterministic reuse, without testing
+automatic discovery or live Combat.
+
+### Failed attempts and reproduction
+
+The occupied output path stopped 3023d7ffe291a828573f81da. Use fresh
+paths. Run b05cb02cab49f5e9dae070e9 treated an anchor as readable
+evidence. Preserve it with located_by as in the original physical adapter.
+Run 3ef2c61bf7bac0c7d78ba76e hit the old all-root timing assertion.
+The earlier timing oracle includes the missing header as a negative.
+Replay it against its original evidence with the current probe and rows.
+Separately compare timing on all 339 roots. Require exactly one revision
+from unsupported to the activation in the promoted program, identified
+by the verified physical owner. Preserve every earlier program and proof.
+
+Repeat the appearance steps under the continuation protocol with
+the original detection-transfer parent. Export PAGES to the private
+ingestion/SRD-5.2.1-mark3/SRD_CC_v5.2.1 directory. In the loop above
+use illusions, illusions-transfer and convergence in that order.
+Keep the same private paths and frozen Rust binary. Use a fresh WARD
+output location for each independent reproduction with the prior inputs
+available. The first two pairs reproduced the original reports, Gold and
+compiled bytes exactly. The last pair reproduced 117 records including
+restricted Sunburst, 711 requests and 701 graph mutation refusals.
+Hideous Laughter remains partial. Seven new cases settled, nine failed
+closed. Re-label every action and replay again. The graph digest and
+per-program trace digests are in [the final receipt](convergence-receipt.json).
+
+| Arm | Receipts for 17 and 71 | Seconds | Peak KiB | Report |
+|---|---|---|---:|---|
+| Illusions | 7b42b9188a82fd7a39429f9f / a0c5b911704abb8526dc968f | 8.39 / 8.18 | 535152 | dfbb3eaa |
+| Transfer | d40840101a87c79d27c980e1 / 2221d9887f7a2c64e0d21a07 | 8.08 / 8.25 | 538140 | 858d90b8 |
+| Convergence | 3440178caceef33d1cf68fb9 / 56ae0453bc3aee39ab175234 | 11.34 / 10.88 | 595108 | c055e6fa |

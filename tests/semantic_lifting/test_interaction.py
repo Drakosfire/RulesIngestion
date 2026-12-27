@@ -24,10 +24,13 @@ def test_verified_programs_and_denominators():
     for mod in PHASES:
         stage = mod.__name__.split(".")[-1]
         frozen = read(HERE, stage + "-plan")["freeze"]
-        for name, examples in [
+        arms = [
             (stage, mod.controls()),
             (stage + "-transfer", mod.candidates()),
-        ]:
+        ]
+        if mod is illusions:
+            arms.append(("convergence", illusions.convergence()))
+        for name, examples in arms:
             arm = read(HERE, name + "-receipt")
             after = read(HERE, name + "-plan")["freeze"]
             assert {
@@ -50,6 +53,11 @@ def test_verified_programs_and_denominators():
                     == len(cases)
                 )
             prev = arm
+    assert len(prev["held"]) == 221
+    assert prev["new"] == ["spell_arcanists_magic_aura"]
+    assert prev["attempted"] == 222
+    assert prev["qualified"][prev["new"][0]]["accepted"] == 7
+    assert prev["qualified"][prev["new"][0]]["refused"] == 9
 
 
 def test_observations_are_not_instructions():
