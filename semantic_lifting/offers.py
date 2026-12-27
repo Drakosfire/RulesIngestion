@@ -102,84 +102,97 @@ def compile_offer(g, units, k, schema):
         require(sorted(m) == row["inventory"], "incomplete " + role)
         return dict(m)
 
-    cost = clause("activation")
-    if cost.get("activation") == "replace":
-        fixed(
-            cost, activation="replace", action="Attack", own_turn=True, opportunities=1
-        )
-        require(not cost, "replacement remainder")
-        tiers = []
-        for role in sorted(r for r in roles if r.startswith("attack_tier_")):
-            t = node(role)
-            require(t["trigger"] == "attack_action_on_own_turn", "trigger")
-            tiers.append(
-                {
-                    "class": t["owner_class"],
-                    "level": count(t["class_level"]),
-                    "count": count(t["attack_action_max_attacks"]),
-                }
-            )
-        cost = dict(
-            activation="replace",
-            base=count(node("attack_base")["attack_action_max_attacks"]),
-            tiers=tiers,
-        )
+    if "action_kind" in roles:
+        from .equipment import compile_table
+
+        delivery = ["weapon", "unarmed"]
+        terms = dict(action="Attack", attacks=delivery, **compile_table(roles, node))
     else:
-        fixed(cost, activation="spend", own_turn=True)
+        cost = clause("activation")
+        if cost.get("activation") == "replace":
+            fixed(
+                cost,
+                activation="replace",
+                action="Attack",
+                own_turn=True,
+                opportunities=1,
+            )
+            require(not cost, "replacement remainder")
+            tiers = []
+            for role in sorted(r for r in roles if r.startswith("attack_tier_")):
+                t = node(role)
+                require(t["trigger"] == "attack_action_on_own_turn", "trigger")
+                tiers.append(
+                    {
+                        "class": t["owner_class"],
+                        "level": count(t["class_level"]),
+                        "count": count(t["attack_action_max_attacks"]),
+                    }
+                )
+            cost = dict(
+                activation="replace",
+                base=count(node("attack_base")["attack_action_max_attacks"]),
+                tiers=tiers,
+            )
+        else:
+            fixed(cost, activation="spend", own_turn=True)
+            require(
+                set(cost) == {"action"}
+                and cost["action"] in ("Bonus Action", "Action"),
+                "action cost",
+            )
+            cost.update(activation="spend")
+        if "pool" in roles:
+            pool = clause("pool")
+            require(
+                set(pool) == {"key", "capacity", "units", "sides"}
+                and isinstance(pool["key"], str)
+                and pool["key"],
+                "resource",
+            )
+            require(
+                count(pool["units"]) <= count(pool["capacity"])
+                and 2 <= count(pool["sides"]) <= 100,
+                "capacity",
+            )
+            cost["resource"] = pool
+        recipient = clause("recipient")
         require(
-            set(cost) == {"action"} and cost["action"] in ("Bonus Action", "Action"),
-            "action cost",
+            canonical(recipient)
+            in [
+                canonical(dict(ally=True)),
+                canonical(dict(willing=True, any_signal=["see", "hear"])),
+            ],
+            "recipient",
         )
-        cost.update(activation="spend")
-    if "pool" in roles:
-        pool = clause("pool")
+        grant = clause("opportunity")
+        fixed(grant, reaction=True, immediate=True, optional=True, count=1)
+        delivery = take(grant, "attacks")
         require(
-            set(pool) == {"key", "capacity", "units", "sides"}
-            and isinstance(pool["key"], str)
-            and pool["key"],
-            "resource",
+            not grant and delivery in (["weapon"], ["weapon", "unarmed"]), "opportunity"
         )
         require(
-            count(pool["units"]) <= count(pool["capacity"])
-            and 2 <= count(pool["sides"]) <= 100,
-            "capacity",
+            node("timing")["mechanics"]["default"] == "immediately_after_trigger"
+            and node("trigger")["mechanics"].get("any_turn") is True
+            and node("trigger_limit")["mechanics"]
+            == dict(reset="start_of_own_turn", resume_interrupted_other_turn=True),
+            "reaction clock",
         )
-        cost["resource"] = pool
-    recipient = clause("recipient")
-    require(
-        canonical(recipient)
-        in [
-            canonical(dict(ally=True)),
-            canonical(dict(willing=True, any_signal=["see", "hear"])),
-        ],
-        "recipient",
-    )
-    grant = clause("opportunity")
-    fixed(grant, reaction=True, immediate=True, optional=True, count=1)
-    delivery = take(grant, "attacks")
-    require(
-        not grant and delivery in (["weapon"], ["weapon", "unarmed"]), "opportunity"
-    )
-    require(
-        node("timing")["mechanics"]["default"] == "immediately_after_trigger"
-        and node("trigger")["mechanics"].get("any_turn") is True
-        and node("trigger_limit")["mechanics"]
-        == dict(reset="start_of_own_turn", resume_interrupted_other_turn=True),
-        "reaction clock",
-    )
-    terms = dict(cost=cost, recipient=recipient, action="Reaction", attacks=delivery)
-    if "hit_pool" in roles:
-        m = clause("hit_pool")
-        fixed(m, when="hit", scope="granted_attack", die="spent", damage="weapon")
-        require(not m and "resource" in cost, "missing paid die")
-        terms["on_hit"] = dict(
-            dice=cost["resource"]["units"], sides=cost["resource"]["sides"]
+        terms = dict(
+            cost=cost, recipient=recipient, action="Reaction", attacks=delivery
         )
-    if "roll" in roles:
-        m = clause("roll")
-        fixed(m, scope="granted_attack", mode="advantage")
-        require(not m, "roll remainder")
-        terms["advantage"] = True
+        if "hit_pool" in roles:
+            m = clause("hit_pool")
+            fixed(m, when="hit", scope="granted_attack", die="spent", damage="weapon")
+            require(not m and "resource" in cost, "missing paid die")
+            terms["on_hit"] = dict(
+                dice=cost["resource"]["units"], sides=cost["resource"]["sides"]
+            )
+        if "roll" in roles:
+            m = clause("roll")
+            fixed(m, scope="granted_attack", mode="advantage")
+            require(not m, "roll remainder")
+            terms["advantage"] = True
     bounds = node("range")["mechanics"]
     require(
         bounds
@@ -188,11 +201,17 @@ def compile_offer(g, units, k, schema):
         ),
         "range policy",
     )
-    terms["weapons"] = {
-        role[7:]: weapon(node(role))
-        for role in sorted(r for r in roles if r.startswith("weapon_"))
-    }
-    require(terms["weapons"], "missing weapons")
+    if "recipient_loadout" in roles:
+        require(
+            "action_kind" in node("recipient_loadout")["roles"], "missing attack source"
+        )
+        terms["loadout"] = True
+    elif "weapons" not in terms:
+        terms["weapons"] = {
+            role[7:]: weapon(node(role))
+            for role in sorted(r for r in roles if r.startswith("weapon_"))
+        }
+        require(terms["weapons"], "missing weapons")
     if "unarmed" in delivery:
         punch = node("unarmed_damage")["mechanics"]
         require(punch["resolution"] == "attack_roll", "damage only")

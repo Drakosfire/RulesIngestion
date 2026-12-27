@@ -1,0 +1,28 @@
+{
+  "root":"action_attack",
+  "controls":["Greataxe","Longsword","Light Crossbow","Warhammer","Dagger","Shortsword"],
+  "roles":{
+    "modifiers":"modifier_table",
+    "rule_hands":"weapon_two_handed",
+    "rule_bonus":"sheet_weapon_attack_bonus",
+    "rule_finesse":"weapon_finesse",
+    "rule_heavy":"weapon_heavy",
+    "rule_light":"weapon_light",
+    "rule_reach":"weapon_reach",
+    "rule_proficiency":"weapon_prof_use",
+    "rule_damage":"weapon_damage_modifier",
+    "rule_versatile":"weapon_versatile",
+    "rule_permission":"weapon_mastery_permission",
+    "rule_loading":"weapon_loading",
+    "rule_thrown":"weapon_thrown",
+    "rule_ammunition":"weapon_ammunition",
+    "mastery_Cleave":"mastery_cleave",
+    "mastery_Nick":"mastery_nick",
+    "mastery_Vex":"mastery_vex",
+    "mastery_Slow":"mastery_slow",
+    "mastery_Push":"mastery_push",
+    "mastery_Sap":"mastery_sap",
+    "mastery_Topple":"mastery_topple",
+    "mastery_Graze":"mastery_graze"
+  }
+}
