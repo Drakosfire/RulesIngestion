@@ -41,6 +41,8 @@ LINKED = {
     "convergence": "c055e6fa08d8cd1f48cb331c5c7c94b926f33cb17ec32e9eb5c710b1c516c692",
     "communication": "d6833ac9b386756730f92666f09b795d0c134d1b07b0edd41c234a2c324933b7",
     "communication-transfer": "10ba22fd6b93db55ec302d84b37267bf8cd9c5999c991251688aa4a2eacce73b",
+    "movement": "1c2ad59883078774cec7c39f4cc85e61647288adaf6c119a5c8b6f65f4e28bd4",
+    "movement-transfer": "c711d89dd7574a76473f29d12e088357a5f96f9b426603075b1f1c1e3b1bbd80",
 }
 AREA_DIAGNOSTICS = [
     "area_inventory_stop",

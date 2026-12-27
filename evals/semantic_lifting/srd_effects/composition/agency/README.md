@@ -85,3 +85,53 @@ Wizards of the Coast LLC, available at [D&D Beyond](https://www.dndbeyond.com/sr
 licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Replay at RulesIngestion 849b1713, RulesEngine ad273d5 and DungeonOverMind 1f5b1b2f.
+
+## Movement and relocation
+
+125 → 138 complete. Two partial. 199 held. Fly and Misty Step qualified.
+Eleven of 210 other holds transferred under unchanged consumers. Twelve
+of the 23 primary movement or relocation candidates now qualify. Maze
+came from the dependent effect group. A review label would have missed it.
+
+* Jump and Spider Climb share willing touch and higher-slot capacity
+  with flight. Water Breathing adds a capability without replacing the
+  original. Water Walk separates voluntary transit from a fall and
+  preserves heat. Expeditious Retreat adds turn-scoped movement.
+* Track feet spent by turn and actor across grants. Do not sum two
+  Fly Speeds. Test falling only when the last source is lost. The
+  host supplies aloft, available support and valid path observations.
+  Displacement observed after the fact spends no voluntary movement.
+  Dissonant Whispers uses the existing save and damage allocation, then
+  requires a safe route and an available reaction after damage.
+* The teleport glossary excludes a physical sweep. A casting boundary
+  can still deny a transition. Dimension Door assesses the whole party
+  before proposing arrival. Collision invokes allocation independently
+  for each traveler. Word of Recall separates site designation from
+  transport. Plane Shift checks attunement and distinguishes a host
+  destination from a known circle. Transport via Plants charges for
+  the linked passage. Maze returns to the observed original space or
+  nearest available space after Study, release or expiry.
+
+### Remaining holds
+
+Blink lacks verified disappearance and perception owners. Teleport
+and Teleportation Circle retain incomplete table or sigil owners.
+Astral Projection needs two bodies, linked life and per-person pricing.
+Etherealness needs plane exceptions, a non-concentration maximum
+duration and shunting. Tree Stride requires a same-turn tree search,
+choice and forced exit. Feather Fall requires a pending fall interrupt.
+Gust of Wind couples push to environmental changes. Levitate needs
+altitude control and a gentle landing. Telekinesis switches among
+distinct grips with suspension and object handling. Time Stop inserts
+turns and interrupts them on a newly affected subject. Keep each held.
+
+Repeat the paired loop with movement and movement-transfer using
+RulesIngestion 8b6084f3, RulesEngine 5d749ea and DungeonOverMind cff85e4f.
+The first Rust build failed on a redundant error propagation operator.
+It was corrected before the measured runs. Both seeds matched on all
+139 records, 959 requests and 891 graph mutation checks.
+
+| Arm | Receipt pair | Times | Peak KiB | Report |
+|---|---|---|---:|---|
+| Movement | a444247986a5d57bc1b98560 / 7d0b560456582ead531d71a5 | 11.76 / 11.35 | 595876 | 1c2ad598 |
+| Transfer | 81b51175623bb920ed708d0e / fc63ce43f6f2e68cf3abee62 | 11.64 / 11.63 | 595892 | c711d89d |
