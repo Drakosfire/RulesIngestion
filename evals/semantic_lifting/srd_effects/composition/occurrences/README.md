@@ -28,3 +28,29 @@ independent of spell ID, owner spelling and edge order. Identical duplicate
 terms are ambiguous. The compiled proof retains the original source nodes
 and used links. The area still consumes one activation and one interval.
 Existing single-exposure programs retain their exact schema and hashes.
+
+## Control result
+
+RulesIngestion 9422d3a and RulesEngine cad05b9. The first registered
+execution failed on case 0. Straight wall geometry supplied height_feet
+but the engine asked for height. Ring-only synthetic tests missed it.
+[Fix and regression](https://github.com/Drakosfire/RulesEngine/pull/69).
+Rebuilt, registered the corrected pins and reran the full cohort before
+transfer. No change to the expected outcomes.
+
+Seeds 17 and 71 gave identical Gold, programs and report
+3924c2bfc2aa9c2cf7730f9d07dd5dfa08b858b26fe1054e53e719d15d0ef9b4
+(receipts 8a63484254050020165d5582 and a28cdfd0c692ababb3d6ba1d).
+339 roots, 76 existing program records unchanged, one new program.
+105 earlier area cases and 20 timing cases retained their traces.
+31 missing or unknown mechanical field probes rejected. All six positive
+and thirteen refused control requests also ran with renamed identities.
+
+One 21-point roll yielded 10 after a pass. A different creature failed,
+resisted Piercing and absorbed two temporary HP, losing eight HP. Reverse
+order matched those assertions. On a new turn a creature entering and
+passing its save took ten Slashing damage, paid nothing more at that
+turn end, then took 21 at the next end. The same elapsed tick can contain
+multiple turns. A slot-nine ring tested both ten-die pools, sight,
+movement, zero HP and removal. The complete inputs and expected fields
+are in controls.json. No case reads the catalog.

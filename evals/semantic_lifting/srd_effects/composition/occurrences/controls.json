@@ -1,0 +1,42 @@
+{
+  "spell_wall_of_thorns": {
+    "bindings": {
+      "INIT_STEP": {
+        "when": [
+          "initial"
+        ],
+        "kind": "Piercing",
+        "once": false
+      },
+      "LATER_STEP": {
+        "when": [
+          "end",
+          "first_entry"
+        ],
+        "kind": "Slashing",
+        "once": true
+      }
+    },
+    "cases": [
+      {"selected":[{"actor":"a","full":true,"answers":{"INIT_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false}}}},{"actor":"b","full":true,"answers":{"INIT_STEP":{"save":{"ability":"Dexterity","modifier":2,"faces":[12],"advantage":false,"disadvantage":false}}}}],"input":{"shared":{"INIT_STEP":[3,3,3,3,3,3,3]}},"actors":{"a":{"temporary":2,"defenses":[{"source":"ward","kind":"resistance","damage_type":"Piercing"}]}},"expect":{"result.initial.a.steps.INIT_STEP.raw":21,"result.initial.b.steps.INIT_STEP.raw":21,"result.initial.a.steps.INIT_STEP.passed":false,"result.initial.b.steps.INIT_STEP.passed":true,"result.initial.a.steps.INIT_STEP.kind":"Piercing","result.initial.b.steps.INIT_STEP.damage.amount":10,"result.actors.a.state.hp":52,"result.actors.a.state.temporary":0,"result.actors.b.state.hp":50,"result.until":100,"result.shape.height":10},"origin":{"layout":"line","solid":true,"extent":60}},
+      {"selected":[{"actor":"b","full":true,"answers":{"INIT_STEP":{"save":{"ability":"Dexterity","modifier":2,"faces":[12],"advantage":false,"disadvantage":false}}}},{"actor":"a","full":true,"answers":{"INIT_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false}}}}],"input":{"shared":{"INIT_STEP":[3,3,3,3,3,3,3]}},"actors":{"a":{"temporary":2,"defenses":[{"source":"ward","kind":"resistance","damage_type":"Piercing"}]}},"expect":{"result.initial.a.steps.INIT_STEP.raw":21,"result.initial.b.steps.INIT_STEP.raw":21,"result.initial.a.steps.INIT_STEP.passed":false,"result.initial.b.steps.INIT_STEP.passed":true,"result.initial.a.steps.INIT_STEP.kind":"Piercing","result.initial.b.steps.INIT_STEP.damage.amount":10,"result.actors.a.state.hp":52,"result.actors.a.state.temporary":0,"result.actors.b.state.hp":50,"result.until":100,"result.shape.height":10},"origin":{"layout":"line","solid":true,"extent":60}},
+      {"selected":[{"actor":"a","full":true,"answers":{"INIT_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false}}}}],"input":{"shared":{"INIT_STEP":[3,3,3,3,3,3,3]}},"events":[{"kind":"exit"},{"kind":"enter","full":true,"answers":{"LATER_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[19],"advantage":false,"disadvantage":false},"damage":[3,3,3,3,3,3,3]}}},{"kind":"exit"},{"kind":"enter","full":true},{"kind":"enter","full":true,"actor":"b","answers":{"LATER_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false},"damage":[3,3,3,3,3,3,3]}}},{"kind":"turn_end","turn":1,"owner":"a","answers":{"LATER_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false},"damage":[3,3,3,3,3,3,3]}}}],"expect":{"result.trace.1.steps.LATER_STEP.kind":"Slashing","result.trace.1.steps.LATER_STEP.damage.amount":10,"result.trace.3.steps":{},"result.trace.4.steps.LATER_STEP.raw":21,"result.trace.5.steps.LATER_STEP.passed":false,"result.actors.a.state.hp":8,"result.actors.b.state.hp":39},"origin":{"layout":"line","solid":true,"extent":60}},
+      {"events":[{"kind":"enter","full":true,"turn":1,"owner":"a","answers":{"LATER_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[19],"advantage":false,"disadvantage":false},"damage":[3,3,3,3,3,3,3]}}},{"kind":"turn_end","turn":1,"owner":"a"},{"kind":"turn_end","turn":2,"owner":"a","answers":{"LATER_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false},"damage":[3,3,3,3,3,3,3]}}}],"expect":{"result.trace.1.steps":{},"result.trace.2.steps.LATER_STEP.raw":21,"result.actors.a.state.hp":29},"origin":{"layout":"line","solid":true,"extent":60}},
+      {"selected":[{"actor":"a","full":true,"answers":{"INIT_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false}}}}],"input":{"shared":{"INIT_STEP":[3,3,3,3,3,3,3,3,3,3]}},"slot":9,"origin":{"layout":"ring","solid":true,"extent":20,"height":17},"events":[{"kind":"move","feet":5,"forced":false,"other_terrain":0},{"kind":"sight","crosses":true},{"kind":"exit"},{"kind":"enter","full":true,"answers":{"LATER_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false},"damage":[3,3,3,3,3,3,3,3,3,3]}}},{"kind":"concentration_end","actor":"c","cast":"z"},{"kind":"sight","crosses":true}],"expect":{"result.shape.height":17,"result.trace.0.effect.cost":20,"result.trace.1.effect.blocked":true,"result.trace.3.steps.LATER_STEP.raw":30,"result.initial.a.steps.INIT_STEP.raw":30,"result.active":false,"result.members":{},"result.trace.5.effect.blocked":false}},
+      {"events":[{"kind":"sight","crosses":true},{"kind":"elapse","turn":1,"tick":100},{"kind":"sight","crosses":true,"turn":1,"tick":100}],"expect":{"result.trace.0.effect.blocked":true,"result.trace.2.effect.blocked":false,"result.active":false},"origin":{"layout":"line","solid":true,"extent":60}},
+      {"selected":[{"actor":"a","full":true,"answers":{"INIT_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false}}}}],"input":{"shared":{"INIT_STEP":[3,3,3,3,3,3]}},"origin":{"layout":"line","solid":true,"extent":60}},
+      {"selected":[{"actor":"a","full":true,"answers":{"INIT_STEP":{"save":{"ability":"Wisdom","modifier":0,"faces":[7],"advantage":false,"disadvantage":false}}}}],"input":{"shared":{"INIT_STEP":[3,3,3,3,3,3,3]}},"origin":{"layout":"line","solid":true,"extent":60}},
+      {"events":[{"kind":"enter","full":true,"answers":{"LATER_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false},"damage":[3,3,3,3,3,3,3]}}},{"kind":"exit"},{"kind":"enter","full":true,"answers":{"LATER_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false},"damage":[3,3,3,3,3,3,3]}}}],"origin":{"layout":"line","solid":true,"extent":60}},
+      {"events":[{"kind":"enter","full":true}],"origin":{"layout":"line","solid":true,"extent":60}},
+      {"events":[{"kind":"sight","crosses":true,"id":"dup"},{"kind":"sight","crosses":true,"id":"dup"}],"origin":{"layout":"line","solid":true,"extent":60}},
+      {"events":[{"kind":"enter","full":true,"answers":{"LATER_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false},"damage":[3,3,3,3,3,3,3]}}},{"kind":"turn_end","turn":1,"owner":"a","answers":{"LATER_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false},"damage":[3,3,3,3,3,3,3,3]}}}],"origin":{"layout":"line","solid":true,"extent":60}},
+      {"origin":{"layout":"line","solid":false,"extent":60}},
+      {"origin":{"layout":"line","solid":true,"extent":61}},
+      {"origin":{"layout":"ring","solid":true,"extent":19,"height":20}},
+      {"origin":{"layout":"ring","solid":true,"extent":20,"height":21}},
+      {"events":[{"kind":"concentration_end","actor":"c","cast":"wrong"}],"origin":{"layout":"line","solid":true,"extent":60}},
+      {"input":{"shared":{"INIT_STEP":[2,2,2,2,2,2,2]}},"origin":{"layout":"line","solid":true,"extent":60}},
+      {"events":[{"kind":"enter","full":true,"turn":1,"owner":"a","answers":{"LATER_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false},"damage":[3,3,3,3,3,3,3]}}},{"kind":"turn_end","turn":1,"owner":"a","answers":{"LATER_STEP":{"save":{"ability":"Dexterity","modifier":0,"faces":[4],"advantage":false,"disadvantage":false},"damage":[3,3,3,3,3,3,3]}}}],"origin":{"layout":"line","solid":true,"extent":60}}
+    ]
+  }
+}
