@@ -216,6 +216,32 @@ def quantities(r, e, level):
     }
 
 
+def procedure(r, a):
+    r.node(r.concept(a, "applicable_structure"))
+    start = r.concept(a, "procedure")
+    mods = r.single(start, "precedes")
+    end = r.single(mods, "precedes")
+    hit = r.concept(end, "comparison")
+    require(
+        "creature" in r.links(start, "uses_concept", "context")
+        and "armor_class" in r.links(hit, "uses_concept", "related")
+        and r.field(end, "damage_gate") == "hit"
+        and r.field(hit, "comparison") == "gte",
+        "hit",
+    )
+    natural = []
+    for role in ["automatic_hit", "automatic_miss"]:
+        n = r.concept(hit, role)
+        require(hit in r.links(n, "exception_to"), "exception")
+        natural.append(r.mechanics(n))
+    crit = r.mechanics(r.concept(end, "critical_damage"))
+    require(
+        crit["includes_other_attack_dice"] and crit["modifier_applications"] == 1,
+        "critical",
+    )
+    return mods, natural, crit
+
+
 def lower(g, key):
     r = Damage(g, {})
     level = r.field(key, "level")
@@ -285,28 +311,7 @@ def lower(g, key):
             "attack header",
         )
     a = r.concept(e, "melee_spell_attack" if melee else "ranged_spell_attack")
-    r.node(r.concept(a, "applicable_structure"))
-    start = r.concept(a, "procedure")
-    mods = r.single(start, "precedes")
-    end = r.single(mods, "precedes")
-    hit = r.concept(end, "comparison")
-    require(
-        "creature" in r.links(start, "uses_concept", "context")
-        and "armor_class" in r.links(hit, "uses_concept", "related")
-        and r.field(end, "damage_gate") == "hit"
-        and r.field(hit, "comparison") == "gte",
-        "hit",
-    )
-    natural = []
-    for role in ["automatic_hit", "automatic_miss"]:
-        n = r.concept(hit, role)
-        require(hit in r.links(n, "exception_to"), "exception")
-        natural.append(r.mechanics(n))
-    crit = r.mechanics(r.concept(end, "critical_damage"))
-    require(
-        crit["includes_other_attack_dice"] and crit["modifier_applications"] == 1,
-        "critical",
-    )
+    mods, natural, crit = procedure(r, a)
     bonus = r.mechanics(r.concept(mods, "spell_bonus"))
     sheet = r.mechanics(r.concept(mods, "sheet_bonus"))
     require(
