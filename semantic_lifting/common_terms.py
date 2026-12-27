@@ -78,7 +78,10 @@ def providers(graph, units):
         lower = action_links.lower if attack or delivery else compose.lower
         if not attack and not delivery and contributions.applicable(view, owners):
             lower = contributions.lower
-        if any("area_fields" in view.nodes[o].get("semantics", {}) for o in owners):
+        if any(
+            {"area_fields", "occurrence"} & view.nodes[o].get("semantics", {}).keys()
+            for o in owners
+        ):
             lower = areas.lower
         try:
             outcomes[k] = lower(view, k, units, components_only=True)
