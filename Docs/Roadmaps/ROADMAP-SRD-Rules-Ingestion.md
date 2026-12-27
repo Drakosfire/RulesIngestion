@@ -36,6 +36,13 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+#### H4 · Transfer across 260 holds
+
+[Goal and comparison](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-held260.md).
+Keep the compiler and RulesEngine frozen. Compare the original reviewed
+facts and six deeper area treatments with Insect Plague as control.
+Retain unresolved obligations in the [single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv).
+
 #### H4 · Independently owned consequences verified offline
 
 [Goal and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-occurrences.md) ·
