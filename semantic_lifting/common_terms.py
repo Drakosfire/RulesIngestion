@@ -15,6 +15,7 @@ from semantic_lifting import (
     compose,
     contributions,
     areas,
+    subscriptions,
 )
 from semantic_lifting.lifecycle import compile_effect
 from semantic_lifting.reviewed import require, Review
@@ -83,6 +84,8 @@ def providers(graph, units):
             for o in owners
         ):
             lower = areas.lower
+        if any("linked_fields" in view.nodes[o].get("semantics", {}) for o in owners):
+            lower = subscriptions.lower
         try:
             outcomes[k] = lower(view, k, units, components_only=True)
         except Review as exc:
