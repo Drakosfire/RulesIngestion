@@ -36,13 +36,18 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
-#### H4 · Bind independently owned consequences
+#### H4 · Independently owned consequences verified offline
 
 [Goal and acceptance criteria](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-occurrences.md) ·
-[Source bindings](../../evals/semantic_lifting/srd_effects/composition/occurrences/README.md).
-Keep the occurrence, scope, distribution and frequency with their owners.
-Prove Wall of Thorns through the common program, freeze, compare Wall of
-Fire and Weird, then refresh the [single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv).
+[Findings and replay](../../evals/semantic_lifting/srd_effects/composition/occurrences/README.md) ·
+[Single spell, action and ability catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
+
+**77 complete, two partial and 260 held across 339.** Wall of Thorns
+binds separate appearance and later damage to one cast. Wall of Fire
+transferred with frozen consumers, including automatic damage and
+chosen-side reach. Weird reached the condition reader. It still needs
+source-relative fear and a different damage formula on retry. Preserve
+both when testing recipient subscriptions. H5 admission is separate.
 
 #### H4 · Reconciled against frozen capabilities
 
@@ -50,9 +55,9 @@ Fire and Weird, then refresh the [single catalog](../../evals/semantic_lifting/s
 [Evidence and reproduction](../../evals/semantic_lifting/srd_effects/composition/reconcile/README.md) ·
 [Goal](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-reconcile.md)
 
-Every held spell has a current review. 64 received area bindings and six
+At reconciliation all 262 holds received a review. 64 received area bindings and six
 received further detail. Three first refusals changed with detail and no
-program was added. Preserve 75 complete and two partial across 339.
+program was added. That baseline had 75 complete and two partial across 339.
 Use this catalog for every subsequent H4 update. Treat older totals below
 as historical and H5 availability as a separate decision.
 

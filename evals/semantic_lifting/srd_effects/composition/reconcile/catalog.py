@@ -14,6 +14,7 @@ CATALOG = ROOT / "catalog.csv"
 TABLES = ROOT / "spell_coverage/results"
 REPORT = "bbd408c9b93cb1ac2223a492152058fb15a5d9f9923971033c51c3f2e283249b"
 GOLD = "308915b5db581858a087481e5b823442a88c8dc6aed914adb2c8f6178c3248bd"
+OCCURRENCES = "c586c1fec547f1769e7e0c52b47c2aa6f0ef632e7d3ce394bc1d1fe1eb0d296c"
 HISTORICAL = {
     "closure": "3406136372139b073430fa6ae19377cd0c3e8d248c62b7b6c4082e8d71ee6eba",
     "transfer": "f1cbbd89a885f5537109f472f4c3c96136e03b29dfb3747497726ba897bf0989",
@@ -261,7 +262,7 @@ def evidence(graph):
     return nodes, inventory, source
 
 
-def render(graph, report, reviews):
+def render(graph, report, reviews, replay):
     now, old, closure, held = snapshots()
     original = read(TABLES / "spells.csv", "spell")
     nodes, extra, source = evidence(graph)
@@ -269,8 +270,13 @@ def render(graph, report, reviews):
         {k for k, m in nodes.items() if m.get("kind") == "Spell"} == now.keys(),
         "Graph spell coverage",
     )
+    promoted, refused = replay["new"], replay["held"]
     check(
-        held == reviews.keys()
+        replay["roots"] == len(now)
+        and set(promoted) <= held
+        and set(refused) <= held - promoted.keys()
+        and set(reviews) <= held
+        and set(reviews) >= held - promoted.keys()
         and all(set(v) == set(REVIEW) and all(v.values()) for v in reviews.values()),
         "incomplete reconciliation",
     )
@@ -320,7 +326,7 @@ def render(graph, report, reviews):
         )
         if k in held:
             row.update(
-                reviews[k],
+                reviews.get(k, {}),
                 basis="review + owner detail"
                 if k in expanded
                 else "review + area binding"
@@ -348,6 +354,28 @@ def render(graph, report, reviews):
         )
         if k in held:
             row["roles"] = joined(filter(None, [row["roles"], old[k]["scope"]]))
+        # Preserve the historical area probes and earlier obligations.
+        if k in promoted:
+            proof = promoted[k]
+            check(proof["accepted"] >= 3 and proof["refused"] >= 5, "behavior")
+            row.update(
+                status="constructed",
+                reader="areas",
+                stop="",
+                basis="offline occurrence replay",
+                gap_family="",
+                remaining="",
+                related_capability="",
+                program_sha256=proof["program"],
+                trace_sha256=proof["trace"],
+            )
+        if k in refused:
+            ((reader, reason),) = refused[k].items()
+            row.update(
+                reader=reader.removeprefix("semantic_lifting."),
+                stop=reason,
+                basis="frozen occurrence transfer",
+            )
         result[k] = row
     result.update(extra)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
@@ -362,11 +390,17 @@ def render(graph, report, reviews):
     return out.getvalue()
 
 
-def refresh(gold, first, second):
+def refresh(gold, first, second, transfer_a, transfer_b):
     report = verified(first, REPORT)
     check(report == verified(second, REPORT), "replay mismatch")
+    replay = verified(transfer_a, OCCURRENCES)
+    check(replay == verified(transfer_b, OCCURRENCES), "transfer mismatch")
+    latest = json.loads(replay)
     return render(
-        json.loads(verified(gold, GOLD))["graph"], json.loads(report), annotations()
+        json.loads(verified(gold, latest["graph"]))["graph"],
+        json.loads(report),
+        annotations(),
+        latest,
     )
 
 

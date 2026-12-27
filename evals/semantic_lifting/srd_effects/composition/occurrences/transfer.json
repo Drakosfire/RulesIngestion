@@ -1,0 +1,37 @@
+{
+  "baseline": "h4-occurrences-proof",
+  "evidence_sha256": "3924c2bfc2aa9c2cf7730f9d07dd5dfa08b858b26fe1054e53e719d15d0ef9b4",
+  "freeze": {
+    "compiler": "66784569aac35c7bb50c3e66fdac8db92715604fcb8083478c6af99bbf636978",
+    "engine": "0b863560ce342176aba1bb5b60b70c635bbb46758bb22a06f5926c3eab7ee516",
+    "harness": "6901b3a42c9fab608829d4ba1081c809247820bb6177d46df68b7ff5be9581b8",
+    "bundle": "4bb75bc03f86b660fe1c553f97d28fb8eb3ba84f7c892dfe124e10ac4aa83481",
+    "transfer17": "31dabd43dd69eaa3291fe5d50c0403890098f1001179121845c54eb589fc4b16",
+    "transfer17.gold": "308915b5db581858a087481e5b823442a88c8dc6aed914adb2c8f6178c3248bd",
+    "transfer17.compiled": "fa53f53d0f228d9261d79e641c7f2a6e6db9614f85ce8c6c9dc86e35ee17ea89",
+    "composition-probe": "3444fcfdfd1ee6582992d5867b181d5260d06a9500ad50a4009061b4dd62eb86",
+    "study.py": "9424c915fbe66edec515b37e847dad68ac32aa7a0eb43f079d39981bd5269ee4",
+    "overlay.py": "08e7d9c5abc99b7ead469d7ceaf842ba7bf010d148d7037eb9b5ee15ff1b2707",
+    "thorns.json": "d712485abb895ad9ca6a150944a2f88461305efb95bf1cce9fb386efd0d99c1c",
+    "controls.json": "61b197c0745aae09932ae588dd6b02d1e5e60c7f6c3928ddd3074b49620418ff",
+    "examples.json": "ed67f236a882e160275182e47313a9e8b8553090f274d192f1567db518c2f20c",
+    "additional.json": "ef36e421843b73f5f110aa612e8c495759a49e0eca0ced16f945cf004d915381",
+    "srd-occurrences.md": "4e20abcbae062b88cd6879ae575f0f16b8abf1abbf74bafe8674263bdf09513b",
+    "more.json": "98d8e6ca1fa5584986721423d8ded6bc5a0bf3b1c6e25c85e5e0299cf8a73c34",
+    "additional-cases.json": "c450477b83af6a28df696b7104b75873bc7899e2319fc13fc838a37492338389",
+    "proof17": "3924c2bfc2aa9c2cf7730f9d07dd5dfa08b858b26fe1054e53e719d15d0ef9b4"
+  },
+  "mode": "comparison",
+  "question": "Can the frozen subscriptions resolve a second wall and a non-area effect?",
+  "prior_work": "After 76 area and earlier programs the diagnostic overlay found separate owners but no execution. See srd-occurrences.md for the comparison and limitations.",
+  "decision": "Qualify only after complete observed behavior. Keep specific unresolved obligations visible.",
+  "success": "All 339 roots, opaque identity parity, 76 prior programs and prior area traces unchanged. Require explicit positive and negative behavior or record a transfer refusal.",
+  "inherit": [],
+  "changes": {
+    "graph": {
+      "to": "98d8e6ca1fa5584986721423d8ded6bc5a0bf3b1c6e25c85e5e0299cf8a73c34",
+      "why": "Supply only additional facts on existing owners and independent transfer examples."
+    }
+  },
+  "repeat_reason": "Confirm byte equality across two seeds. Preserve failed attempts."
+}

@@ -4,6 +4,8 @@
 [Goal and gate](https://github.com/Drakosfire/DungeonOverMind/blob/2fd69541/Research/preflight/srd-reconcile.md) ·
 [Capability owners](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/Reports/H4-capabilities.md)
 
+[Current results and catalog refresh](../occurrences/README.md). The following counts and commands describe the historical reconciliation at af94672.
+
 ## Decision
 
 Keep **75 constructed, two partial and 262 held**. The 339-spell comparison
@@ -92,7 +94,7 @@ zones as the primary gap. No claim that one change would finish all eight.
 
 ## Reproduce and verify
 
-SRD 5.2.1. Baseline RulesIngestion e28dec9 and RulesEngine d547fa2.
+For the historical command below use RulesIngestion af94672. SRD 5.2.1. Baseline RulesIngestion e28dec9 and RulesEngine d547fa2.
 Use the [existing area environment](../areas/README.md) including OM,
 RE, T, P, Z and BB. BB is Buddy's pinned attack_bundle. Point
 DUNGEON_RESEARCH_ROOT to OM. Keep the private transfer17 report, Gold,
