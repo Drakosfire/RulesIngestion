@@ -20,8 +20,9 @@ def batch(paths, programs, **request):
 
 
 def bind(paths, rows, dest):
+    complete = {k: r["program"] for k, r in rows.items() if not r["program"]["held"]}
+    bindings = batch(paths, complete, bind=True)
     live = reference(paths["bundle"])
-    bindings = batch(paths, {k: rows[k]["program"] for k in live}, bind=True)
     require(set(bindings) == set(live), "binding inventory")
     for k, v in bindings.items():
         actual = terms(live[k])

@@ -1,0 +1,38 @@
+{
+  "baseline": "srd-attack-links",
+  "evidence_sha256": "e78bede902d0cb4a22d17ba8cd12238d30d133d58a2d59b57a6d6eaebb645332",
+  "freeze": {
+    "effect": "dd6b829141a516119ffd534eec9008f2cd86f09de8f4e423765e6ecdc9192fce",
+    "providers": "d0859f74901172f6edb8853ccdc8102a061b44ab0b8d6c9a7142690bf29ec14d",
+    "programs": "f117526ea6c51ea4f0e6543c02b2b3d2154f3a2de167bc91731db4519af0e9bc",
+    "probe": "a16a3704cb4ffd899beb5dd51f64137fcde8e94d26984da946db3529a26c3a4e",
+    "worker": "86b1b54ba935ff2e19cf7b3a515c433ae17e5f14ebb2b0fa9772e34adbd858cd",
+    "revision": "2a53acc8fc726cbe9ae3b70019464b90581a302f7b1f27f4665d79d0984b921a",
+    "protocol": "f21802c64ff530a04de29ce220f67b411fca7f2fb7112f157159408e29442f38",
+    "archive": "880065c8d0c3291e37455bf5d2e52fb7c334bc4b630e6346c3003dd03bb3f5ae",
+    "catalog": "5f5bc20ca26957e1872e0c787ced04612365207724661b9756a51d02d3c135af",
+    "prior": "e78bede902d0cb4a22d17ba8cd12238d30d133d58a2d59b57a6d6eaebb645332",
+    "reference": "1d3612fff16f43425626d4b801ce859c40b6f27dda6fee01507c7e44808000f0",
+    "attacks": "ad00013c80403ee82630f3ab7349195572196727ac7a7a9b49702335422450ea",
+    "folder": "bc35cb33b3504c365d7d6ffeacd450aa516cd8db711523cdab30b87db1e9bbbf",
+    "bundle": "4bb75bc03f86b660fe1c553f97d28fb8eb3ba84f7c892dfe124e10ac4aa83481",
+    "implementation": "38d54df3da0e990148f477a6a90162de9dfbc53ff73583fcea06dea2487b34ab",
+    "lifecycle": "fc1430da1536d03552795fd32f3c9728c52d87f6c9e05ab656775416a53f6558",
+    "fixtures": "18da93b22ae551d9863b1d9d0c6487bf44a07f81efebc9c6cac62669b8d837f4",
+    "checksums": "9593261cd1389cd316c32433c9b33af1c58be8426b9dc3f179ef809eb934753e",
+    "engine": "1bb679e2a787fbca181b488fb76d055b67557ba1c96d4471b58ce7cc9e0b30fb"
+  },
+  "mode": "comparison",
+  "question": "Can all prior adjudicated controls execute on the common ports without any change to resource or consequence receipts?",
+  "prior_work": "Nine linked actions and one partial. Runtime supplies 46 overlapping routes. Historical composition retains additional controls.",
+  "decision": "Admit only an offline projection. No change to live Combat.",
+  "success": "Require every historical case, including decline, refusal, mixed outcomes, later events, two synthetic compositions, and the partial without debit. Keep all 45 worker proposals and fourteen lifecycle cases.",
+  "inherit": [],
+  "changes": {
+    "projection": {
+      "to": "38d54df3da0e990148f477a6a90162de9dfbc53ff73583fcea06dea2487b34ab",
+      "why": "Move adjudicated controls to the shared action evaluator while retaining earlier binary outputs as independent oracles."
+    }
+  },
+  "repeat_reason": "Two hash seeds and preserved attempts. Register changed inputs separately."
+}

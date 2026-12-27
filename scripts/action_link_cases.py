@@ -215,7 +215,7 @@ def activate(i, who, t):
 def independent(programs):
     # Artificial counterfactuals only. No source credit for these edits.
     save = deepcopy(programs[CIRCLE])
-    branch = save["steps"][0]["ports"]["save"]
+    branch = save["ports"]["save"]
     branch["recover"] = dict(
         basis="damage_taken", divisor=2, cap="maximum_hp", recipient="caster"
     )
@@ -243,7 +243,7 @@ def independent(programs):
     )
     single = deepcopy(programs[FIRE])
     single.update(duration=dict(rounds=3, concentration=True), concentration=True)
-    single["steps"][0]["ports"]["repeat"] = dict(
+    single["ports"]["repeat"] = dict(
         action="Magic", turn="caster", retarget=True
     )
     q = cast(FIRE, 0, 0, strike(dice=[1]))
