@@ -241,3 +241,9 @@ per-program trace digests are in [the final receipt](convergence-receipt.json).
 | Illusions | 7b42b9188a82fd7a39429f9f / a0c5b911704abb8526dc968f | 8.39 / 8.18 | 535152 | dfbb3eaa |
 | Transfer | d40840101a87c79d27c980e1 / 2221d9887f7a2c64e0d21a07 | 8.08 / 8.25 | 538140 | 858d90b8 |
 | Convergence | 3440178caceef33d1cf68fb9 / 56ae0453bc3aee39ab175234 | 11.34 / 10.88 | 595108 | c055e6fa |
+
+Final replay revisions are RulesIngestion 5acc25b5, RulesEngine e00d78f
+and DungeonOverMind da9f78f3. Refresh the single catalog with the paired
+compiled files as well as the paired receipts. The recovered activation
+comes from the program verified against its proof. The historical
+snapshot alone would retain a missing timing result for a complete action.

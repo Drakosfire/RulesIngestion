@@ -51,7 +51,7 @@ class Catalog(unittest.TestCase):
         )
         self.assertEqual(
             Counter(v["status"] for v in self.spells.values()),
-            dict(constructed=115, partial=2, held=222),
+            dict(constructed=116, partial=2, held=221),
         )
         self.assertEqual(
             {k for k, v in self.spells.items() if v["status"] == "partial"},
@@ -113,6 +113,12 @@ class Catalog(unittest.TestCase):
         promoted = proof["new"] | areas["new"] | clouds["new"] | self.qualified
         self.assertEqual(held - promoted.keys(), self.held.keys())
         for k, row in promoted.items():
+            if not current[k]["casting_modes"]:
+                self.assertEqual(k, "spell_arcanists_magic_aura")
+                self.assertTrue(current[k]["timing_stop"])
+                self.assertEqual(self.spells[k]["unresolved_references"], "0")
+                self.assertEqual(self.spells[k]["pdf_pages"], "110|111")
+                current[k].update(casting_modes="action", timing_stop="")
             current[k].update(
                 status="constructed",
                 stop="",
@@ -140,7 +146,10 @@ class Catalog(unittest.TestCase):
                 self.assertEqual(v["prior_obligation"], current[k]["remaining"])
                 for f in ("entry_stop", "full_stop", "clock_after", "capacity_after"):
                     self.assertEqual(v[f], prior[k][f])
-        self.assertEqual(sum(bool(v["casting_modes"]) for v in self.held.values()), 215)
+        self.assertEqual(
+            sum(bool(v["casting_modes"]) for v in self.held.values()),
+            sum(bool(current[k]["casting_modes"]) for k in self.held),
+        )
 
     def test_comparison_scope(self):
         detail = {k for k, v in self.spells.items() if v["area_detail"]}
