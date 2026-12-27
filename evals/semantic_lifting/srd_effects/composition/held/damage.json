@@ -1,0 +1,8 @@
+{
+  "spell_starry_wisp": {"owner":"spell_starry_wisp_effect","fields":{"die_sides":8,"dice_by_level":{"1":1,"5":2,"11":3,"17":4}}},
+  "spell_sorcerous_burst": {"owner":"spell_sorcerous_burst_effect"},
+  "spell_finger_of_death": {"owner":"spell_finger_of_death_effect","rounding":"successful_save_rounding_context","fields":{"base_dice":7,"die_sides":8}},
+  "spell_harm": {"owner":"spell_harm_effect","rounding":"successful_save_rounding_context","fields":{"base_dice":14,"die_sides":6}},
+  "spell_weird": {"owner":"spell_weird_effect","rounding":"initial_save_rounding_context"},
+  "spell_mind_spike": {"owner":"spell_mind_spike_effect","rounding":"initial_save_rounding_context"}
+}
