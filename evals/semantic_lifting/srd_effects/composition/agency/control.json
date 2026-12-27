@@ -1,0 +1,32 @@
+{
+  "spell_suggestion_target": {
+    "activity_requirements": [
+      "sounds_achievable",
+      "no_obvious_damage_to_targets_or_allies"
+    ],
+    "maximum_targets": 1,
+    "maximum_words": 25,
+    "range_feet": 30,
+    "target_requirements": [
+      "visible",
+      "can_hear",
+      "understands"
+    ]
+  },
+  "spell_suggestion_effect": {
+    "completion_ends_for_target": true
+  },
+  "spell_mass_suggestion_effect": {
+    "pursuit": "best_of_ability"
+  },
+  "spell_geas_command": {
+    "requires_visible": true
+  },
+  "spell_confusion_save": {
+    "roll_at": "turn_start",
+    "die_sides": 10
+  },
+  "spell_command_upcast": {
+    "base_slot": 1
+  }
+}

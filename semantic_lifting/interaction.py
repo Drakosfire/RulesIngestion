@@ -184,20 +184,25 @@ def project(r, p, key, root, m, fields):
             all(r.field(o, "semantics").get("agency") == phases for o in owners),
             "unreviewed co-owner",
         )
-        from semantic_lifting import communication
+        from semantic_lifting import communication, movement, control
 
-        if "communication" in phases:
-            ports = communication.lower(r, p, root, m, fields)
-            if ports:
-                return ports
-        if "movement" in phases:
-            from semantic_lifting import movement
-
-            ports = movement.lower(r, p, root, m, fields)
-            if ports:
-                return ports
-        require(False, "unbound relationships among " + ",".join(sorted(m)))
-
+        combined = all(r.field(o, "semantics").get("combined") is True for o in owners)
+        terms = {}
+        for name, reader in (
+            ("communication", communication),
+            ("movement", movement),
+            ("control", control),
+        ):
+            if name in phases:
+                ports = reader.lower(r, p, root, m, fields) or {}
+                require(not terms.keys() & ports.keys(), "competing ports")
+                terms.update(ports)
+        if terms:
+            return terms
+        if not combined:
+            require(False, "unbound relationships among " + ",".join(sorted(m)))
+        # Reopen the original interaction roles only on the combined
+        # treatment. The same final closed-field check is always required.
     roles = {r.field(o, "semantics").get("reviewed_role") for o in owners}
     if roles == {"appearance"} and appearances.applies(m):
         require(p.get("duration") and not root.get("mechanics"), "appearance header")
