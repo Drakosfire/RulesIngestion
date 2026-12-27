@@ -2,7 +2,7 @@
 
 **No new complete spell under the tested changes.** Of 339 identities,
 55 retain complete offline behavior, Sunburst and Hideous Laughter remain
-partial, and 282 remain held. [Catalog](../../spell_coverage/results/transfer.csv)
+partial, and 282 remain held. [current catalog](../../catalog.csv)
 · [Protocol and reproduction](README.md)
 · [Follow-up design](https://github.com/Drakosfire/DungeonOverMind/blob/1c7bb4c6/Research/preflight/srd-held-check.md).
 

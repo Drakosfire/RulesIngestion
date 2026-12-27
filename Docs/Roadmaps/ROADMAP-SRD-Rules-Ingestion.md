@@ -36,6 +36,18 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+#### H4 · Reconciled against frozen capabilities
+
+**[Single catalog for spells, actions and abilities](../../evals/semantic_lifting/srd_effects/catalog.csv)** ·
+[Evidence and reproduction](../../evals/semantic_lifting/srd_effects/composition/reconcile/README.md) ·
+[Goal](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-reconcile.md)
+
+Every held spell has a current review. 64 received area bindings and six
+received further detail. Three first refusals changed with detail and no
+program was added. Preserve 75 complete and two partial across 339.
+Use this catalog for every subsequent H4 update. Treat older totals below
+as historical and H5 availability as a separate decision.
+
 #### H4 · Casting time and persistent areas · verified offline
 
 **Goal** · Derive casting alternatives and progress separately from
@@ -49,7 +61,7 @@ programs, both partial boundaries and the frozen Buddy checks across
 [Acceptance gates](https://github.com/Drakosfire/DungeonOverMind/blob/9493616c/Research/preflight/srd-areas.md)
 
 [Findings and replay](../../evals/semantic_lifting/srd_effects/composition/areas/RESULTS.md)
-· [Current catalog](../../evals/semantic_lifting/srd_effects/spell_coverage/results/areas.csv)
+· [spell, action and ability catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
 
 All four controls and six known transfer candidates passed offline.
 75 complete, two partial and 262 held. The freeze protected 65 earlier
@@ -63,7 +75,7 @@ Buddy and live admission remain unchanged.
 
 [Development and transfer protocol](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-contributions.md).
 [Replay and lessons](../../evals/semantic_lifting/srd_effects/composition/contributions/RESULTS.md)
-· [Prior catalog](../../evals/semantic_lifting/srd_effects/spell_coverage/results/contributions.csv)
+· [spell, action and ability catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
 
 Eight controls and two of 274 post-freeze candidates settled. Charm Monster
 and Stoneskin used existing Gold relationships without a consumer edit.
@@ -75,7 +87,7 @@ obligations. Buddy remains frozen.
 #### H4 · Frozen transfer across 282 holds · verified offline
 
 [Findings and replay](../../evals/semantic_lifting/srd_effects/composition/held/RESULTS.md)
-· [Prior catalog](../../evals/semantic_lifting/srd_effects/spell_coverage/results/transfer.csv)
+· [spell, action and ability catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
 
 Zero complete transfers under the tested graph changes. All 282 reached
 a shared reader. The 55 complete and two partial controls stayed unchanged.
@@ -86,7 +98,7 @@ The contribution replay above tested ownership independence. No runtime change.
 
 #### H4 · One executable representation · verified offline
 
-[Full catalog](../../evals/semantic_lifting/srd_effects/spell_coverage/results/common.csv)
+[spell, action and ability catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
 · [Comparison, failures and replay](../../evals/semantic_lifting/srd_effects/composition/common/README.md)
 
 One reopened Gold revision produced common programs for all 55
@@ -105,7 +117,7 @@ receipts and require an independent transfer before widening the claim.
 #### H4 · Composable attack resolution · offline transfer verified
 
 [Replay and limitations](../../evals/semantic_lifting/srd_effects/composition/foundation/action_links.md)
-· [Cumulative catalog](../../evals/semantic_lifting/srd_effects/spell_coverage/README.md)
+· [spell, action and ability catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
 · [Remaining attack gaps](../../evals/semantic_lifting/srd_effects/spell_coverage/attack-gaps.psv)
 
 Attack hits and failed saves share consequence handling. An independent
@@ -193,14 +205,14 @@ No H5 admission, Buddy implementation, geometry or automatic ingestion.
 #### H4/H5 · Mechanical closure audit · reviewed
 
 [RulesIngestion #225](https://github.com/Drakosfire/RulesIngestion/pull/225)
-adds CLOSURE.md and results/closure.csv to spell_coverage. Saved evidence
+recorded the original closure review. Saved evidence
 reproduced 46 constructed, one partial and 292 held. First investigation
 by review puts 41 in composition, 180 in capability, 67 in world and four
 unresolved. Graph flags (72) and judgment flags (74) overlap these groups.
 A field name or clean inventory cannot prove execution. Only four prior
 held roots received paired graph interventions. No new unlock claimed.
 
-**Next H4 proof proposed** · Spare the Dying has HP and life predicates
+**Historical proposal, since tested** · Spare the Dying has HP and life predicates
 and the engine tracks stability. Test a direct transition with no HP
 award or synthetic death save, then verify renewed risk on damage.
 Keep H5 gated on full replay. Ice Knife tests sequencing independently.
@@ -212,7 +224,7 @@ baseline against the existing source inventory, compiler evidence and Rust
 contracts. Record at least one concrete unmet obligation or uncertainty
 per spell, distinguish graph, composition, execution and judgment, and
 keep partial evidence separate from proven unlocks. Publish reproducible
-catalog joins and findings in RulesIngestion spell_coverage. Preserve 46
+evidence in the shared RulesIngestion catalog. Preserve 46
 constructed programs and one partial. Saved evidence review only. No new
 benchmark, inference, runtime change or live admission.
 
@@ -307,7 +319,7 @@ audit and revise the mechanic inventory using measured outcomes.
 preserved 42 constructions, one partial and 296 holds. Four ranged attacks
 received five missing relationships in a disposable graph. All four reached
 the scaling gate. Zero new constructions demonstrated. No changes to the 41
-live catalog actions or engine. The [research catalog](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/spell_coverage)
+live catalog actions or engine. The [spell, action and ability catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
 separates observed holds from estimated mechanic reach.
 
 **Recommended next H4 proof** · 12 of 23 repeated-save candidates use
@@ -369,7 +381,7 @@ both before payment. No new inference or automatic spatial checks.
 
 **Original selection and verification criteria**
 
-**Reproduce the ranking.** Join the [audit](../../evals/semantic_lifting/srd_effects/spell_coverage/results/spells.csv)
+**Reproduce the ranking.** Join the [spell, action and ability catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
 by spell ID to the [sight release](../../evals/semantic_lifting/srd_effects/sense_grants)
 factory and attack routes. Exclude their 40 distinct roots and the
 partial Hideous Laughter. Count each code once per held root. For the
@@ -523,7 +535,7 @@ Keep warlock pact resources and unverified class grants outside this release.
 
 
 [Iteration and release criteria](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#standing-h4h5-goal--deterministic-projection-of-all-srd-spells)
-· [339-spell audit](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/spell_coverage)
+· [spell, action and ability catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
 · [Latest measured graph delta](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/sense_grants)
 
 **H4/H5 frozen baseline after revision 33.** The registered replay
@@ -531,7 +543,7 @@ Keep warlock pact resources and unverified class grants outside this release.
 All 339 aliases, 81 entry omissions and 115 exclusions passed. See the
 revision 33 reproduction link below. No new inference or activation.
 
-Read the [audit](../../evals/semantic_lifting/srd_effects/spell_coverage/results/spells.csv)
+Read the [spell, action and ability catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
 against the empty routes in that map. Of 302 without a construction
 (including the partial), 66 have an Instantaneous duration and 236 have
 a different or missing duration. Twenty of the 66 carry the damage

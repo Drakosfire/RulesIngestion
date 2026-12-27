@@ -1,7 +1,7 @@
 # H4 · Casting and persistent area results
 
 **75 complete, two partial, 262 held in the offline contract.** The
-[339-row catalog](../../spell_coverage/results/areas.csv) counts a spell
+[current catalog](../../catalog.csv) counts a spell
 once. All 65 earlier behaviors matched. Sunburst and Hideous Laughter
 retain their partial boundaries. There are 76 emitted programs because
 Sunburst already had a restricted program.

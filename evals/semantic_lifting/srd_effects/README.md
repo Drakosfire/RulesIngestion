@@ -1,5 +1,7 @@
 # SL3 · Start here for the SRD Sleep chain
 
+[Current spell, action and ability catalog](catalog.csv) · [Coverage, limits and update instructions](composition/reconcile/README.md)
+
 [Current Rust lifecycle evidence](#rust-lifecycle-qualification)
 
 **2026-12-21 · Offline control.** The goal was exact parity with all 14

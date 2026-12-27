@@ -1,5 +1,7 @@
 # RulesIngestion
 
+[Current spell, action and ability catalog](evals/semantic_lifting/srd_effects/catalog.csv) · [Coverage, limits and update instructions](evals/semantic_lifting/srd_effects/composition/reconcile/README.md)
+
 Deterministic rulebook ingestion and retrieval-evaluation pipeline.
 
 **Start here:** [Docs/Design/README.md](Docs/Design/README.md)
