@@ -1,0 +1,4 @@
+{
+  "spell_incendiary_cloud": {"ability":"Dexterity","type":"Fire","dice":10,"slot":8,"higher":10,"range":150,"rounds":10,"choice":true},
+  "spell_cloudkill": {"ability":"Constitution","type":"Poison","dice":5,"slot":5,"higher":6,"range":120,"rounds":100,"choice":false}
+}

@@ -89,3 +89,50 @@ def test_motion_is_a_source_instruction():
             maximum_saves_per_turn=1,
         )
     ) == dict(when=["crossing", "end", "entry", "initial"], once=True)
+
+
+def test_motion_control_matches_public_cases():
+    import json
+    from hashlib import sha256
+    from evals.semantic_lifting.srd_effects.composition.clouds.cases import suite
+    from evals.semantic_lifting.srd_effects.composition.area_composition.transfer import (
+        graph,
+    )
+
+    folder = graph.HERE.parents[1] / "clouds"
+
+    def read(name):
+        return json.loads((folder / name).read_bytes())
+
+    pins = read("control-plan.json")["freeze"]
+    for field, name in dict(
+        cloud_control="control.json",
+        projection="graph.py",
+        evaluator="study.py",
+        cloud_cases="cases.py",
+        expectations="observations.json",
+    ).items():
+        assert sha256((folder / name).read_bytes()).hexdigest() == pins[field]
+    key = read("control.json")["root"]
+    original = json.loads((graph.HERE / "cases.json").read_bytes())
+    receipt = read("control-receipt.json")
+    assert (receipt["roots"], receipt["records"], receipt["prior"]) == (
+        339,
+        80,
+        dict(cases=195, mutations=221),
+    )
+    assert set(receipt["new"]) == {key}
+    for name, facts in read("observations.json").items():
+        fixture = suite(facts, original[name])
+        assert len(fixture["cases"]) == receipt["new"][key]["relabeled"] == 59
+        assert (
+            sum("expect" in case for case in fixture["cases"])
+            == receipt["new"][key]["accepted"]
+            == 20
+        )
+        assert fixture["bindings"]["POOL"]["when"] == [
+            "crossing",
+            "end",
+            "entry",
+            "initial",
+        ]
