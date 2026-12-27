@@ -163,3 +163,20 @@ checks now run here, plus two isolated consumer removals. The older
 35-candidate comparison and its dependencies remain as pinned evidence.
 Only use their historical sources and old reference binary to reproduce
 them. They cannot admit new actions.
+
+## Where to look before adding another mechanic
+
+[Current 339-root catalog](../../spell_coverage/results/common.csv).
+Start with the failing obligation, then inspect the relationship reader,
+the common port and the consuming solver in that order. The first
+refusal can simply mean two readers know different ways to express
+the same fact. That happened with Color Spray and Circle of Death.
+Accepting every extra relationship would hide contradictions.
+
+A common representation does not prove arbitrary combinations. The
+same save can feed a grant and an allocation, or a later activation can
+reuse a strike without charging again. A new order, actor scope or
+timing boundary still needs its own evidence. Legacy solver bindings
+reject terms that their signatures cannot express. Inputs such as
+spatial membership and authoritative actor facts remain host supplied.
+This study changed neither published content nor Buddy admission.

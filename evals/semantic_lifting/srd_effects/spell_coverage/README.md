@@ -1,6 +1,29 @@
 # SRD 5.2.1 · mechanical coverage
 
-**Latest cumulative H4** · [55 constructed, 2 partial, 282 held](results/actions.csv) · [Attack transfer](../composition/foundation/action_links.md)
+**[Current H4 catalog](results/common.csv)** · [Compiler, parity and retirement](../composition/common/README.md)
+
+One Gold revision. 339 roots. All 55 previously constructed identities
+now have common programs with successful replay. Their entries are
+26 saves, 17 automatic actions, 11 attacks and one attack followed
+by a save. These counts describe initial entry, not every later event.
+No new spells or H5 admissions.
+
+Read common separately from status. Sunburst has one restricted component
+and still lacks dispelling. Hideous Laughter has a historical lifecycle
+but lacks action target binding. Both stay partial. All 282 held rows
+retain their full reviewed gaps. The prior linked column is historical.
+A failed request in refusals is an adjudicated negative control, never
+a separate spell. Worker proposals, lifecycle traces and offline settlements
+can overlap. Program and proof digests identify what was compiled.
+Binding digests identify arguments consumed by the actor solvers.
+Trace digests cover staged or adjudicated outputs. The worker comparison
+checks every response within a run and records per-action proposal counts.
+
+    python refresh_common.py "$U/h4-common-rebuild-17" | cmp - results/common.csv
+
+## Historical attack comparison
+
+**Prior cumulative H4** · [55 constructed, 2 partial, 282 held](results/actions.csv) · [Attack transfer](../composition/foundation/action_links.md)
 
 The cumulative column combines historical proofs and subsequent offline
 results. It adds Invisibility, Blindness/Deafness, Phantasmal Killer and
@@ -8,8 +31,8 @@ Vampiric Touch since the composition snapshot. Sunburst joins Hideous
 Laughter as partial. Only Vampiric Touch was newly qualified by the attack
 comparison. No H5 changes.
 
-Read linked_action separately. The new representation covers nine full
-creature programs and one partial component. Outside means the new path
+Read linked_action separately. That comparison covered nine full
+creature programs and one partial component. Outside meant the prior path
 has no qualified entry. The remaining column retains [closure](results/closure.csv)
 and [35-candidate](../composition/remaining/catalog.csv) requirements and
 updates [all ten remaining attack-coded holds](attack-gaps.psv). Those are
