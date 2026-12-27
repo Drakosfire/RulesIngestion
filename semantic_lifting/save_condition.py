@@ -101,6 +101,11 @@ def lower(graph, key):
     )
     node = r.node(owner)
     data = r.mechanics(owner)
+    if "semantics" in node:
+        require(
+            node["semantics"] == {"delivery": "cone", "audience": "unrestricted"},
+            "condition scope",
+        )
     require(
         node.keys()
         <= {
@@ -111,6 +116,7 @@ def lower(graph, key):
             "slot_effect_policy",
             "recipients",
             "successful_save",
+            "semantics",
         }
         and node.get("slot_effect_policy") == "fixed"
         and node.get("recipients") == "simultaneous"
