@@ -221,20 +221,36 @@ def combined_damage(r, owner, roles, attrs, concepts, spec):
     return steps
 
 
-def lower(g, key, units, *, components_only=False):
-    r = Damage(g, {})
-    root = r.node(key)
-    spec, _ = casting_terms(r, key)
-    owners = sorted(r.links(key, "has_rule"))
-    require(owners, "missing owned rules")
-    reverse = {
+def verify_owners(g, key, owners):
+    """A reference to another root does not transfer ownership."""
+    references = {
         e["subject"]
         for e in g.edges
         if e["object"] == key
         and e["predicate"] == "uses_concept"
         and "semantics" in g.nodes.get(e["subject"], {})
     }
-    require(reverse == set(owners), "incomplete ownership")
+    parents = {o: [] for o in references}
+    for e in g.edges:
+        if e["predicate"] == "has_rule" and e["object"] in parents:
+            parents[e["object"]].append(e["subject"])
+    require(
+        all(len(v) == 1 and v[0] in g.nodes for v in parents.values()),
+        "ambiguous or orphan owner",
+    )
+    require(
+        {o for o, v in parents.items() if v == [key]} == set(owners),
+        "incomplete ownership",
+    )
+
+
+def lower(g, key, units, *, components_only=False):
+    r = Damage(g, {})
+    root = r.node(key)
+    spec, _ = casting_terms(r, key)
+    owners = sorted(r.links(key, "has_rule"))
+    require(owners, "missing owned rules")
+    verify_owners(g, key, owners)
     life = lifetime(r, key, root, units)
     spec["duration"] = life
     spec["concentration"] = bool(life and life["concentration"])
