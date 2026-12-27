@@ -44,3 +44,70 @@ observed crossings, their simultaneity and final coverage. The engine
 cannot detect omitted turns or unreported pass-throughs, infer geometry,
 or verify a chosen bearing against a map. This is one cast in an offline
 replay. Future host integration must supply those observations.
+
+## Cloudkill transfer and findings
+
+The [only additional graph input](transfer.json) selects the native
+fog motion and damage owners. The [transfer plan](transfer-plan.json)
+pins the control graph, compiled rows and report. All previous pins
+match, including compiler 8bf8b4e7, engine 91bedff8, probe 04249365,
+bundle 4bb75bc0, projection and both sets of expected results. Both
+cloud treatments had already been authored for the 259-hold study.
+This tests reuse of that evidence and the new execution contract.
+It does not test automatic extraction or arbitrary moving areas.
+
+Both sources advance 10 feet away at later caster turn starts. Cloudkill
+prescribes the direction. Supplying a caster choice there is invalid.
+Its Constitution save and 5d8 Poison at level 5 grow to 6d8 at level 6.
+Incendiary Cloud requires the choice and retains 10d8 Fire with a
+Dexterity save. No spell identifier dispatches the behavior.
+
+The key distinction is a crossing versus final occupancy. In the shared
+roll example the cloud sweeps over A and B, leaving only B inside.
+A fails, B saves. With an 11-point Cloudkill roll the actors lose 11 and
+5 HP respectively, even when their input order is reversed. B's ongoing
+coverage survives. A still spent its opportunity this turn. Computing
+just the difference between two membership lists would miss A.
+
+The [final receipt](transfer-receipt.json) adds a second complete spell.
+Of 339, 80 are complete, two partial and 257 held. The 81 programs include
+restricted Sunburst. Hideous Laughter still lacks binding. Both stages
+preserved all earlier program bytes and proofs and unrelated stops.
+The two new suites each cover 18 earlier requests plus 41 additional
+requests. Each settles 20 and rejects 39, also with opaque identities.
+Together with 195 earlier requests that gives 313 replay cases. The
+final comparison rejected 221 previous graph mutations and 57 for these
+two sources. Eight pin substitutions were rejected per stage. Both
+registered stages passed on the first scored pair. Neither uses inference.
+
+| Stage | Registered runs, seeds 17 and 71 | Seconds | Peak KiB | Gold | Report |
+|---|---|---|---|---|---|
+| Incendiary Cloud | e209dbefcb46cee9445dce33 / feb0e6135646473314398e7c | 7.52 / 7.35 | 513708 | 764514be | 245bfa07 |
+| Cloudkill | b63d4e6fc4d19e857354af59 / 9396223eabbe34a6259b08df | 7.61 / 7.91 | 514624 | d4292ebe | 1ef54432 |
+
+## Reproduce privately
+
+Use the [earlier environment](../area_composition/transfer/README.md)
+including its original Q transfer files and U trial17 and motion17.
+Export OM, RE, BB, T, P, Z, X, Y, J, Q, U, DUNGEON_RESEARCH_ROOT and
+I, a fresh private output directory. Use RulesIngestion compiler 79fa21a
+with this study, RulesEngine 248b097 and DungeonOverMind f9bc597e.
+Keep the registered binaries. Changed builds require fresh registration.
+Build in RulesEngine. Run the paired study in RulesIngestion. Keep raw
+Gold, programs and source evidence private.
+
+    CARGO_TARGET_DIR="$I/target" cargo build --locked --offline --features controls --bin composition-probe
+
+    B=evals.semantic_lifting.srd_effects.composition.clouds
+    for stage in control transfer
+    do
+        python -m "$B.study" "$stage"
+        for seed in 17 71
+        do
+            PYTHONHASHSEED=$seed python -m "$B.study" "$stage" "$I/$stage$seed"
+        done
+        for ext in '' .gold .compiled
+        do
+            cmp "$I/${stage}17$ext" "$I/${stage}71$ext"
+        done
+    done

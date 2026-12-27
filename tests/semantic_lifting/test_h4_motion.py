@@ -136,3 +136,39 @@ def test_motion_control_matches_public_cases():
             "entry",
             "initial",
         ]
+
+
+def test_cloudkill_uses_frozen_consumers_and_preserves_control():
+    import json
+    from hashlib import sha256
+    from evals.semantic_lifting.srd_effects.composition.clouds import graph
+
+    from pathlib import Path
+
+    folder = Path(graph.__file__).parent
+
+    def read(name):
+        return json.loads((folder / name).read_bytes())
+
+    pins = read("control-plan.json")["freeze"]
+    transfer = read("transfer-plan.json")["freeze"]
+    assert transfer.keys() - pins.keys() == {
+        "proposal",
+        "control17",
+        "control17.gold",
+        "control17.compiled",
+    }
+    assert all(transfer[k] == v for k, v in pins.items())
+    for key, name in (
+        ("proposal", "transfer.json"),
+        ("control17", "control-receipt.json"),
+    ):
+        assert sha256((folder / name).read_bytes()).hexdigest() == transfer[key]
+    control = read("control-receipt.json")
+    receipt = read("transfer-receipt.json")
+    assert receipt["prior"] == control["prior"]
+    assert (receipt["roots"], receipt["records"], receipt["mutations"]) == (339, 81, 57)
+    assert receipt["new"].keys() == read("observations.json").keys()
+    assert control["new"].items() <= receipt["new"].items()
+    proof = receipt["new"][read("transfer.json")["root"]]
+    assert (proof["accepted"], proof["refused"], proof["relabeled"]) == (20, 39, 59)
