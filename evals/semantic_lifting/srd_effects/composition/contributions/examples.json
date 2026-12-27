@@ -1,0 +1,84 @@
+{
+  "spell_protection_from_poison": {
+    "level": 2, "targets": [{"actor":"a","touch":true,"willing":true}],
+    "scenarios": [
+      {"events":[{"kind":"save","faces":[5,16],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"purpose":"avoid_poisoned"},{"kind":"save","faces":[2,9],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"purpose":"end_poisoned"},{"kind":"save","faces":[8],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"purpose":"other"},{"kind":"damage","actor":"enemy","target":"a","damage_type":"Poison","incoming":9},{"kind":"damage","actor":"enemy","target":"a","damage_type":"Acid","incoming":9}],"expect":{"initial.a.removed":["Poisoned"],"actors.a.conditions":["Prone"],"trace.0.result.total":18,"trace.1.result.mode":"advantage","trace.2.result.mode":"normal","trace.3.result.taken":4,"trace.4.result.taken":9,"grants.a.resistance":["Poison"],"focus":"old"},"actors":{"a":{"conditions":["Poisoned","Prone"]}}},
+      {"events":[{"kind":"damage","actor":"enemy","target":"a","damage_type":"Poison","incoming":9},{"kind":"elapse","tick":600},{"kind":"damage","actor":"enemy","target":"a","damage_type":"Poison","incoming":9,"tick":600}],"expect":{"initial.a.removed":[],"trace.0.result.taken":4,"trace.2.result.taken":9,"grants":{}}},
+      {"events":[{"kind":"end_grant","cast":"new","actor":"a"},{"kind":"damage","actor":"enemy","target":"a","damage_type":"Poison","incoming":9}],"expect":{"trace.1.result.taken":4,"trace.1.result.matched":["prior"]},"actors":{"a":{"defenses":[{"damage_type":"Poison","kind":"resistance","source":"prior"}]}}},
+      {"targets":[{"actor":"a","touch":false,"willing":true}]}
+    ]
+  },
+  "spell_blur": {
+    "level": 2, "targets": [{"actor":"c","touch":true,"willing":true}],
+    "scenarios": [
+      {"events":[{"kind":"attack","faces":[15,3],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"target":"c","perceives_with":[]},{"kind":"attack","faces":[9],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"target":"c","perceives_with":["Blindsight"]},{"kind":"attack","faces":[9],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"target":"c","perceives_with":["Truesight"]},{"kind":"attack","faces":[11],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"target":"a","perceives_with":[],"actor":"c"},{"kind":"attack","faces":[6],"advantage":true,"disadvantage":false,"modifier":2,"bonus":[],"target":"c","perceives_with":[]}],"expect":{"trace.0.result.total":5,"trace.1.result.mode":"normal","trace.2.result.mode":"normal","trace.3.result.mode":"normal","trace.4.result.mode":"normal","focus":"new","replaced":"old"}},
+      {"events":[{"kind":"concentration_end","actor":"c","cast":"old"},{"kind":"attack","faces":[7,2],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"target":"c","perceives_with":[]},{"kind":"concentration_end","actor":"c","cast":"new"},{"kind":"attack","faces":[6],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"target":"c","perceives_with":[]}],"expect":{"trace.1.result.face":2,"trace.3.result.mode":"normal","focus":null,"grants":{}}},
+      {"targets":[{"actor":"a","touch":true,"willing":true}]},
+      {"events":[{"kind":"attack","faces":[12],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"target":"c","perceives_with":[]}]}
+    ]
+  },
+  "spell_guidance": {
+    "level": 0, "targets": [{"actor":"a","touch":true,"willing":true,"choices":{"skill":"Stealth"}}],
+    "scenarios": [
+      {"events":[{"kind":"check","faces":[9],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[4],"skill":"Stealth"},{"kind":"check","faces":[9],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"skill":"Athletics"},{"kind":"check","faces":[9],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[1],"skill":"Stealth"}],"expect":{"trace.0.result.total":15,"trace.1.result.total":11,"trace.2.result.total":12}},
+      {"events":[{"kind":"concentration_end","actor":"c","cast":"new"},{"kind":"check","faces":[9],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"skill":"Stealth"}],"expect":{"trace.1.result.extra":0,"grants":{}}},
+      {"events":[{"kind":"check","faces":[9],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[5],"skill":"Stealth"}]},
+      {"targets":[{"actor":"a","touch":true,"willing":true,"choices":{"skill":"Fake"}}]},
+      {"targets":[{"actor":"a","touch":true,"willing":false,"choices":{"skill":"Stealth"}}]}
+    ]
+  },
+  "spell_enhance_ability": {
+    "level": 2, "targets": [{"actor":"a","touch":true,"willing":true,"choices":{"ability":"Strength"}}],
+    "scenarios": [
+      {"events":[{"kind":"check","faces":[2,16],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"ability":"Strength","actor":"a"},{"kind":"check","faces":[8],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"ability":"Dexterity","actor":"a"},{"kind":"check","faces":[3,10],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"ability":"Dexterity","actor":"b"},{"kind":"end_grant","cast":"new","actor":"a"},{"kind":"check","faces":[11],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"ability":"Strength","actor":"a"}],"expect":{"trace.0.result.face":16,"trace.1.result.mode":"normal","trace.2.result.face":10,"trace.4.active":["b"]},"slot":3,"targets":[{"actor":"a","touch":true,"willing":true,"choices":{"ability":"Strength"}},{"actor":"b","touch":true,"willing":true,"choices":{"ability":"Dexterity"}}]},
+      {"events":[{"kind":"elapse","tick":600}],"expect":{"grants":{},"until":600}},
+      {"targets":[{"actor":"a","touch":true,"willing":true,"choices":{"ability":"Strength"}},{"actor":"b","touch":true,"willing":true,"choices":{"ability":"Dexterity"}}]},
+      {"targets":[{"actor":"a","touch":true,"willing":true,"choices":{"ability":"Constitution"}}]},
+      {"targets":[{"actor":"a","touch":true,"willing":true,"choices":{"ability":"Wisdom"}},{"actor":"a","touch":true,"willing":true,"choices":{"ability":"Strength"}}],"slot":4}
+    ]
+  },
+  "spell_protection_from_energy": {
+    "level": 3, "targets": [{"actor":"a","touch":true,"willing":true,"choices":{"damage_type":"Fire"}}],
+    "scenarios": [
+      {"events":[{"kind":"damage","actor":"enemy","target":"a","damage_type":"Fire","incoming":9},{"kind":"damage","actor":"enemy","target":"a","damage_type":"Cold","incoming":9},{"kind":"damage","actor":"enemy","target":"b","damage_type":"Fire","incoming":9},{"kind":"concentration_end","actor":"c","cast":"new"},{"kind":"damage","actor":"enemy","target":"a","damage_type":"Fire","incoming":9}],"expect":{"trace.0.result.taken":4,"trace.1.result.taken":9,"trace.2.result.taken":9,"trace.4.result.taken":9,"grants":{}}},
+      {"events":[{"kind":"damage","actor":"enemy","target":"a","damage_type":"Cold","incoming":9},{"kind":"end_grant","cast":"new","actor":"a"},{"kind":"damage","actor":"enemy","target":"a","damage_type":"Cold","incoming":9}],"expect":{"trace.0.result.taken":4,"trace.2.result.taken":4,"actors.a.state.defenses":[{"damage_type":"Cold","kind":"resistance","source":"prior"}]},"targets":[{"actor":"a","touch":true,"willing":true,"choices":{"damage_type":"Cold"}}],"actors":{"a":{"defenses":[{"damage_type":"Cold","kind":"resistance","source":"prior"}]}}},
+      {"targets":[{"actor":"a","touch":true,"willing":true,"choices":{"damage_type":"Force"}}]},
+      {"targets":[{"actor":"a","touch":true,"willing":true}]},
+      {"targets":[{"actor":"a","touch":true,"willing":false,"choices":{"damage_type":"Fire"}}]}
+    ]
+  },
+  "spell_animal_friendship": {
+    "level": 1, "targets": [{"actor":"a","distance":30,"visible":true,"fighting_caster_side":false,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[5]}}],
+    "scenarios": [
+      {"events":[{"kind":"casts_spell","actor":"a","target":"c"},{"kind":"check","faces":[3,16],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"actor":"c","target":"a","social":true},{"kind":"damage","actor":"a","target":"b","damage_type":"Fire","incoming":9},{"kind":"damage","actor":"enemy","target":"a","damage_type":"Fire","incoming":9},{"kind":"damage","actor":"ally","target":"a","damage_type":"Fire","incoming":9}],"expect":{"trace.0.result.prohibited":true,"trace.1.result.face":16,"trace.2.active":["a"],"trace.3.active":["a"],"trace.4.active":[],"aware":[],"until":14400},"actors":{"a":{"type":"Beast"}}},
+      {"events":[{"kind":"damage","actor":"c","target":"a","damage_type":"Acid","incoming":9}],"expect":{"initial.d.save.passed":true,"trace.0.active":["b"],"grants.b.condition":"Charmed"},"slot":3,"targets":[{"actor":"a","distance":30,"visible":true,"fighting_caster_side":false,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[5]}},{"actor":"b","distance":30,"visible":true,"fighting_caster_side":false,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[5]}},{"actor":"d","distance":30,"visible":true,"fighting_caster_side":false,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[15]}}],"actors":{"a":{"type":"Beast"},"b":{"type":"Beast"},"d":{"type":"Beast"}}},
+      {"events":[{"kind":"elapse","tick":14400}],"expect":{"grants":{}},"actors":{"a":{"type":"Beast"}}},
+      {},
+      {"actors":{"a":{"type":"Beast"}},"targets":[{"actor":"a","distance":30,"visible":false,"fighting_caster_side":false,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[5]}}]}
+    ]
+  },
+  "spell_charm_person": {
+    "level": 1, "targets": [{"actor":"a","distance":30,"visible":true,"fighting_caster_side":false,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[5]}}],
+    "scenarios": [
+      {"events":[{"kind":"attack","faces":[],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"target":"c","perceives_with":[]},{"kind":"ability","target":"c","magical":false,"damaging":true},{"kind":"check","faces":[9,19],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"actor":"c","target":"a","social":true},{"kind":"damage","actor":"ally","target":"a","damage_type":"Fire","incoming":9},{"kind":"attack","faces":[10],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"target":"c","perceives_with":[]}],"expect":{"trace.0.result.prohibited":true,"trace.1.result.prohibited":true,"trace.2.result.total":21,"trace.3.aware":["a"],"trace.4.result.face":10,"grants":{}}},
+      {"events":[],"expect":{"grants.a.attitude":"Friendly","grants.a.condition":"Charmed","initial.b.save.mode":"advantage","initial.b.save.passed":true,"aware":[]},"slot":2,"targets":[{"actor":"a","distance":30,"visible":true,"fighting_caster_side":false,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[5]}},{"actor":"b","distance":30,"visible":true,"fighting_caster_side":true,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[3,16]}}]},
+      {"events":[{"kind":"elapse","tick":600}],"expect":{"aware":["a"],"grants":{}}},
+      {"events":[],"expect":{"initial.a.immune":true,"grants":{}},"actors":{"a":{"immunities":["Charmed"]}}},
+      {"targets":[{"actor":"a","distance":30,"visible":true,"fighting_caster_side":true,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[8]}}]},
+      {"actors":{"a":{"type":"Beast"}}},
+      {"targets":[{"actor":"a","distance":31,"visible":true,"fighting_caster_side":false,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[5]}}]}
+    ]
+  },
+  "spell_heroism": {
+    "level": 1, "targets": [{"actor":"a","touch":true,"willing":true}],
+    "scenarios": [
+      {"events":[{"kind":"condition","condition":"Frightened"},{"kind":"turn_start","actor":"a"},{"kind":"damage","actor":"enemy","target":"a","damage_type":"Cold","incoming":9},{"kind":"turn_start","actor":"a","tick":2},{"kind":"concentration_end","actor":"c","cast":"new","tick":2},{"kind":"condition","condition":"Frightened","tick":2}],"expect":{"trace.0.result.immune":true,"trace.1.result.temporary":4,"trace.2.result.hp":55,"trace.3.result.temporary":4,"trace.5.result.immune":false,"actors.a.state.temporary":4,"grants":{}}},
+      {"events":[{"kind":"turn_start","actor":"a","choice":"keep_old"},{"kind":"turn_start","actor":"b"},{"kind":"turn_start","actor":"a","tick":2,"choice":"take_new"}],"expect":{"trace.0.result.temporary":7,"trace.1.result.temporary":4,"trace.2.result.temporary":4},"slot":2,"targets":[{"actor":"a","touch":true,"willing":true},{"actor":"b","touch":true,"willing":true}],"actors":{"a":{"temporary":7}}},
+      {"events":[{"kind":"turn_start","actor":"a"},{"kind":"turn_start","actor":"a"}]},
+      {"events":[{"kind":"turn_start","actor":"a"}],"actors":{"a":{"temporary":2}}},
+      {"targets":[{"actor":"a","touch":true,"willing":false}]},
+      {"events":[{"kind":"turn_start","actor":"a","tick":3},{"kind":"concentration_end","actor":"c","cast":"new"}]},
+      {"events":[{"kind":"turn_start","actor":"a"},{"kind":"concentration_end","actor":"c","cast":"new","id":"0"}]}
+    ]
+  }
+}
