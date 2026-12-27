@@ -2,7 +2,7 @@
 
 import re
 
-from semantic_lifting import save_grant
+from semantic_lifting import save_grant, outcomes
 
 from semantic_lifting.action_factory import casting_terms
 from semantic_lifting.grant_clauses import clauses
@@ -221,7 +221,7 @@ def combined_damage(r, owner, roles, attrs, concepts, spec):
     return steps
 
 
-def lower(g, key, units):
+def lower(g, key, units, *, components_only=False):
     r = Damage(g, {})
     root = r.node(key)
     spec, _ = casting_terms(r, key)
@@ -250,10 +250,21 @@ def lower(g, key, units):
         spec["window"] = window["event"]
         spec.update(timing=window["timing"], refresh=window["refresh"])
     distance = root["range"]
-    require(distance == "Touch" or re.fullmatch("[1-9][0-9]* feet", distance), "range")
-    spec["feet"] = None if distance == "Touch" else int(distance.split()[0])
+    linked = any("delivery" in r.field(k, "semantics") for k in owners)
+    if distance == "Self" and linked:
+        spec["feet"] = 0
+    else:
+        require(
+            distance == "Touch" or re.fullmatch("[1-9][0-9]* feet", distance), "range"
+        )
+        spec["feet"] = None if distance == "Touch" else int(distance.split()[0])
     spec["components"] = root["components"]
-    if any("on_failure" in r.field(k, "semantics") for k in owners):
+    if linked:
+        ports, held = outcomes.compile_terms(r, key, owners, spec)
+        require(not held or components_only, "unresolved obligations: " + str(held))
+        spec["held"] = held
+        steps = [dict(op="linked_save", ports=ports)]
+    elif any("on_failure" in r.field(k, "semantics") for k in owners):
         steps = [save_grant.lower(r, key, owners, spec)]
     else:
         steps = ordinary_steps(r, key, owners, spec, life)
