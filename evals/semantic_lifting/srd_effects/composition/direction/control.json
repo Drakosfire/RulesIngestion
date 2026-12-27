@@ -1,0 +1,65 @@
+{
+  "id": "ability_phb24_commander_strike",
+  "name": "Commander’s Strike",
+  "kind": "ability",
+  "sources": [
+    "handbook",
+    "fighter"
+  ],
+  "links": {
+    "timing": "reaction_timing",
+    "trigger": "reaction_trigger",
+    "trigger_limit": "reaction_limit",
+    "critical_damage": "critical_damage",
+    "miss": "attack_natural_1",
+    "critical": "attack_natural_20",
+    "range": "weapon_range_notation",
+    "turn_rider": "rogue_sneak_attack",
+    "progression": "rogue_progression",
+    "weapon_blade": "equipment_weapon_dagger",
+    "weapon_sword": "equipment_weapon_shortsword",
+    "attack_base": "glossary_attack_action_base",
+    "attack_tier_a": "fighter_extra_attack",
+    "attack_tier_b": "fighter_two_extra_attacks",
+    "attack_tier_c": "fighter_three_extra_attacks",
+    "unarmed_choice": "glossary_unarmed_choice",
+    "unarmed_damage": "glossary_unarmed_damage"
+  },
+  "rules": {
+    "activation": {
+      "activation": "replace",
+      "action": "Attack",
+      "own_turn": true,
+      "opportunities": 1
+    },
+    "pool": {
+      "key": "superiority",
+      "capacity": 4,
+      "sides": 8,
+      "units": 1
+    },
+    "recipient": {
+      "willing": true,
+      "any_signal": [
+        "see",
+        "hear"
+      ]
+    },
+    "opportunity": {
+      "reaction": true,
+      "immediate": true,
+      "optional": true,
+      "count": 1,
+      "attacks": [
+        "weapon",
+        "unarmed"
+      ]
+    },
+    "hit_pool": {
+      "when": "hit",
+      "scope": "granted_attack",
+      "die": "spent",
+      "damage": "weapon"
+    }
+  }
+}

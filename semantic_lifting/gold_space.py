@@ -41,7 +41,7 @@ def project_gold(g, units, *, release, overlays):
             dict(
                 schema_version="dm_evidence_ref_v3",
                 evidence_ref_id=key,
-                source_artifact_id="gold:srd",
+                source_artifact_id=g.evidence.get(key, {}).get("artifact", "gold:srd"),
                 source_revision_id=release,
                 evidence_role="support",
                 can_open_source=False,

@@ -1,0 +1,44 @@
+{
+  "id": "action_statblock_commander_strike",
+  "name": "Commander’s Strike",
+  "kind": "action option",
+  "sources": [
+    "officer"
+  ],
+  "links": {
+    "timing": "reaction_timing",
+    "trigger": "reaction_trigger",
+    "trigger_limit": "reaction_limit",
+    "critical_damage": "critical_damage",
+    "miss": "attack_natural_1",
+    "critical": "attack_natural_20",
+    "range": "weapon_range_notation",
+    "turn_rider": "rogue_sneak_attack",
+    "progression": "rogue_progression",
+    "weapon_blade": "equipment_weapon_dagger",
+    "weapon_sword": "equipment_weapon_shortsword"
+  },
+  "rules": {
+    "activation": {
+      "activation": "spend",
+      "own_turn": true,
+      "action": "Bonus Action"
+    },
+    "recipient": {
+      "ally": true
+    },
+    "opportunity": {
+      "reaction": true,
+      "immediate": true,
+      "optional": true,
+      "count": 1,
+      "attacks": [
+        "weapon"
+      ]
+    },
+    "roll": {
+      "scope": "granted_attack",
+      "mode": "advantage"
+    }
+  }
+}
