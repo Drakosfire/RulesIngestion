@@ -30,6 +30,11 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
+**[H4 · control](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-control.md)** Qualify Command and Suggestion. Follow the existing control and
+condition links. Check overlapping authority, turn and reaction costs,
+release per recipient and host judgment. Freeze for transfer and
+cross-family convergence over every remaining hold.
+
 **[H4 · movement](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-movement.md)** Fly and Misty Step qualified. Eleven of 210 holds transferred,
 including Maze outside the 23 starting candidates. A teleport spends
 no movement and does not cross intervening spaces. Ward checks still
