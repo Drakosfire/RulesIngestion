@@ -36,7 +36,7 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
-#### H4 · Casting time and persistent areas
+#### H4 · Casting time and persistent areas · verified offline
 
 **Goal** · Derive casting alternatives and progress separately from
 effect lifetime. Bind a persistent source to observed area membership,
@@ -48,15 +48,26 @@ programs, both partial boundaries and the frozen Buddy checks across
 
 [Acceptance gates](https://github.com/Drakosfire/DungeonOverMind/blob/9493616c/Research/preflight/srd-areas.md)
 
+[Findings and replay](../../evals/semantic_lifting/srd_effects/composition/areas/RESULTS.md)
+· [Current catalog](../../evals/semantic_lifting/srd_effects/spell_coverage/results/areas.csv)
+
+All four controls and six known transfer candidates passed offline.
+75 complete, two partial and 262 held. The freeze protected 65 earlier
+outcomes. Of 81 trigger stops, 78 yielded casting options and one
+completed. Of 90 unknown consequences, nine completed. Six selected
+spells used only additional Gold claims after freezing the vocabulary,
+which anticipated their requirements. The host supplies area facts.
+Buddy and live admission remain unchanged.
+
 #### H4 · Composable mechanical execution · verified offline
 
 [Development and transfer protocol](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-contributions.md).
 [Replay and lessons](../../evals/semantic_lifting/srd_effects/composition/contributions/RESULTS.md)
-· [Current catalog](../../evals/semantic_lifting/srd_effects/spell_coverage/results/contributions.csv)
+· [Prior catalog](../../evals/semantic_lifting/srd_effects/spell_coverage/results/contributions.csv)
 
 Eight controls and two of 274 post-freeze candidates settled. Charm Monster
 and Stoneskin used existing Gold relationships without a consumer edit.
-The 339 identities now comprise 65 constructed, two partial and 272 held.
+That replay recorded 65 constructed, two partial and 272 held.
 All 31 reference collisions cleared the specific ownership refusal. Each
 still had another blocker. Keep the first stop separate from complete
 obligations. Buddy remains frozen.
