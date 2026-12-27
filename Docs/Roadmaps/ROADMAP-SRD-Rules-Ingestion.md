@@ -38,6 +38,10 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 #### H4 · Composable combat mechanics
 
+**[H4 · detection](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-interaction-detection.md)** Use Detect Magic and Locate Object to separate observed facts from
+the information a rule permits an observer to receive. Freeze after
+the controls and attempt all remaining holds.
+
 **[H4 · wards](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-interaction-wards.md)** Verified Wall of Force and Tiny Hut. Two of 238 remaining spells
 transferred under frozen consumers. Antilife Shell distinguishes intent
 from a forced crossing. Globe of Invulnerability permits targeting but
