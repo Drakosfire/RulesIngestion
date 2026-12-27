@@ -38,6 +38,10 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 #### H4 · Composable combat mechanics
 
+**[H4 · illusions](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-interaction-illusions.md)** Bind discovery to observer and source with Minor Illusion and Silent
+Image. Test all holds, then separately test the saved split-header
+evidence and competing observations under the same freeze.
+
 **[H4 · detection](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-interaction-detection.md)** Detect Magic and Locate Object passed. Seven of 234 other spells
 transferred using existing evidence and frozen consumers. The host
 supplies complete observations. Only permitted answer fields leave
