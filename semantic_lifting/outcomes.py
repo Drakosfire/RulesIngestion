@@ -66,7 +66,8 @@ def interval(r, fields, spec):
     if "until" in fields:
         require(fields.pop("until") == "end_caster_next_turn", "boundary")
         clocks.append(dict(until="end_caster_next_turn"))
-    return one(clocks, "grant clock")
+    require(len(clocks) == 1, "grant clock")
+    return clocks[0]
 
 
 def definition(r, owner, fields, expected):

@@ -27,3 +27,16 @@ def test_reject_alias_conflict_and_wrong_origin():
         take({"save": "x", "save_ability": "x"}, "save", "save_ability")
     with pytest.raises(Review):
         delivery({"cone_feet": 5}, {"delivery": "cone"}, {"feet": 50})
+
+
+def test_exactly_one_structured_clock():
+    from semantic_lifting.outcomes import interval
+
+    fixed = {"duration": {"rounds": 3}}
+    boundary = {"until": "end_caster_next_turn"}
+    assert interval(None, {}, fixed) == {"rounds": 3}
+    assert interval(None, dict(boundary), {"duration": None}) == boundary
+    with pytest.raises(Review, match="grant clock"):
+        interval(None, {}, {"duration": None})
+    with pytest.raises(Review, match="grant clock"):
+        interval(None, dict(boundary), fixed)
