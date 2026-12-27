@@ -135,3 +135,68 @@ It was corrected before the measured runs. Both seeds matched on all
 |---|---|---|---:|---|
 | Movement | a444247986a5d57bc1b98560 / 7d0b560456582ead531d71a5 | 11.76 / 11.35 | 595876 | 1c2ad598 |
 | Transfer | 81b51175623bb920ed708d0e / fc63ce43f6f2e68cf3abee62 | 11.64 / 11.63 | 595892 | c711d89d |
+
+## Behavioral control
+
+138 → 147 complete. Two partial. 190 held. Command and Suggestion
+qualified. Seven other spells transferred out of 197 holds. Nine of
+the twelve original candidates qualified. All preceding ordinary and
+opaque behavior was preserved. Reproduce using control and
+control-transfer, keeping both earlier pairs.
+
+* A one-word direction has no spell duration but has a pending
+  next-turn obligation. Use the observed target turn, close that
+  obligation on departure and reject a missing due turn. Keep
+  reactions available under a prohibition limited to movement,
+  actions and Bonus Actions. A recorded displacement costs no movement.
+* Suggestion and Mass Suggestion share recipient eligibility, a
+  host-adjudicated activity and an independent exit on completion
+  or qualifying harm. The comprehension check belongs at delivery.
+  Losing translation later cannot revoke a previously understood task.
+* The three Dominate roots already link to **one command owner and one
+  reaction owner**. Resolving by owner ID or reading only direct
+  has_rule edges would miss them. Follow the relationship from the
+  save, bind the Charmed definition once and apply its social and
+  targeting restrictions. Test both reaction budgets. A later order
+  requires a functioning link. A successful retry releases that target.
+  Keep incompatible instructions pending a reasoned host choice.
+* Compulsion spends a Bonus Action and retries after the observed
+  movement. Confusion chooses from the existing closed roll intervals
+  and retries at turn end. Geas checks understanding, the daily
+  counter, violation damage, slot lifetime and the three named ending
+  relationships. The host attests a completed removal occurrence.
+  This grants no execution credit to the remedies themselves.
+
+Irresistible Dance has competing movement owners on success and failure.
+Qualify the two branches separately before binding an action retry.
+Modify Memory lacks complete limits and completion semantics. Planar
+Binding has unsupported target evidence and a service duration that
+interacts with its original summon. All three stay held.
+
+### Why we repeated the comparison
+
+Review found that a separate proposed step could bypass a restriction
+already returned to the host. Apply the restriction before spending
+the movement or action. Keep an observed displacement distinct.
+An initial Rust test build also needed the new link state in its
+appearance fixture. The first enforcement attempt c253a55e1e626b1a2e050e8e
+refused promotion after 9.74 seconds because it accepted a skipped turn.
+The corrected guard 6b5611ddb7d7d5e9a7782d87 took 11.05 seconds.
+Only the mixed-save Command trace changed. It formerly left the failed
+recipient active after the next recipient began its turn.
+
+See the [registered correction](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-turn.md).
+Reverse just those stale pending fields in a copy and require the
+original whole-suite digest. Require exact Gold, compiled artifact
+and every unrelated proof across both pairs. The unpromoted reports
+remain in initial. The accepted pair includes this check. Across the
+ordinary suites there are 1,079 requests and 1,006 mutation refusals.
+
+| Arm | Receipt pair | Times | Peak KiB | Report |
+|---|---|---|---:|---|
+| First controls | 96c5d4e3f780aefdeec3769f / 882daf02ae7d99f59e994da5 | 10.96 / 10.96 | 597192 | 9ab7f417 |
+| First transfer | 209b326def5b85261f4177f8 / a8ca619b6187d83ac12d9b4c | 11.02 / 11.38 | 596784 | 1f07d9ce |
+| Revised controls | 850f915de32a782153de0bb1 / b8f5deb1ef9354168e3eed4d | 11.21 / 10.89 | 596540 | 2eedc0d8 |
+| Revised transfer | 573f5c70d09244ac8a70df41 / 77ad12ff1b5f086edf1b9f3b | 11.41 / 11.51 | 597756 | 8f6908b3 |
+
+Use RulesIngestion f08c6ee2, RulesEngine 8ddfe55 and DungeonOverMind c5c4376e.

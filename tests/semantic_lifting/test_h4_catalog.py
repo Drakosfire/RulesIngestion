@@ -49,7 +49,7 @@ class Catalog(unittest.TestCase):
         )
         self.assertEqual(
             Counter(v["status"] for v in self.spells.values()),
-            dict(constructed=138, partial=2, held=199),
+            dict(constructed=147, partial=2, held=190),
         )
         self.assertEqual(
             {k for k, v in self.spells.items() if v["status"] == "partial"},

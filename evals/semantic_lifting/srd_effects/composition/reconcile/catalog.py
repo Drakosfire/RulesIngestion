@@ -43,6 +43,8 @@ LINKED = {
     "communication-transfer": "10ba22fd6b93db55ec302d84b37267bf8cd9c5999c991251688aa4a2eacce73b",
     "movement": "1c2ad59883078774cec7c39f4cc85e61647288adaf6c119a5c8b6f65f4e28bd4",
     "movement-transfer": "c711d89dd7574a76473f29d12e088357a5f96f9b426603075b1f1c1e3b1bbd80",
+    "control": "2eedc0d8f9efdb0b842b405029cb08e17f6856653b174fc0e15d8e0f21790c4b",
+    "control-transfer": "8f6908b3dc652b7e7530e0f2229f942b58963e100e6331dccb546a967f0e0249",
 }
 AREA_DIAGNOSTICS = [
     "area_inventory_stop",

@@ -30,10 +30,11 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
-**[H4 · control](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-control.md)** Qualify Command and Suggestion. Follow the existing control and
-condition links. Check overlapping authority, turn and reaction costs,
-release per recipient and host judgment. Freeze for transfer and
-cross-family convergence over every remaining hold.
+**[H4 · control](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-control.md)** Command and Suggestion qualified, followed by seven transfers
+among 197 holds. Three Dominate actions reuse the same command and
+reaction owners. A restraint on action choice must also gate an
+actual expenditure. Corrected a stale next-turn obligation and verified
+the earlier traces. Revisit the remaining 190 under the same freeze.
 
 **[H4 · movement](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-movement.md)** Fly and Misty Step qualified. Eleven of 210 holds transferred,
 including Maze outside the 23 starting candidates. A teleport spends
@@ -82,7 +83,7 @@ Verified qualifying hits, granted actions and illumination in sequence.
 After each phase we froze the consumers, tested transfer and repeated
 the 339-spell audit. The final pass revisited every hold.
 
-[Results and replay](../../evals/semantic_lifting/srd_effects/composition/agency/README.md) · **138 complete, two partial and 199 held across 339.**
+[Results and replay](../../evals/semantic_lifting/srd_effects/composition/agency/README.md) · **147 complete, two partial and 190 held across 339.**
 
 **Final convergence verified offline.** Revisited all 242 holds with
 the compiler and RulesEngine frozen. Arcane Sword reused a priced
