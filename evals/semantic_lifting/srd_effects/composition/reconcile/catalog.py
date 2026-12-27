@@ -48,6 +48,8 @@ LINKED = {
     "synthesis": "e7951e16500f0a3bed5c67df12494704eaeb8f16a54fbb1a6910db19949fda6b",
     "predicates": "8d2443f53d4b9e4d7902bbb49d39f4069bd0c26ec18f45259905120011a50c94",
     "predicates-transfer": "97642b1b1f8498924999d91d52ae9311b8bba6efa0e468dacccaa0a99da5cfd6",
+    "entities": "18f2822652fa1e88c1b2b5665b0cf2cbb6dcbdcef1fd7d7f4bbb38391c4607a8",
+    "entities-transfer": "f61dba254e7a72947b290784e0167e0103e9a819daa3864eb388c8363024b3dc",
 }
 AREA_DIAGNOSTICS = [
     "area_inventory_stop",
