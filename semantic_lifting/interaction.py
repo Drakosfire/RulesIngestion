@@ -190,6 +190,7 @@ def project(r, p, key, root, m, fields):
             control,
             predicates,
             entities,
+            enclosures,
         )
 
         combined = all(r.field(o, "semantics").get("combined") is True for o in owners)
@@ -200,6 +201,7 @@ def project(r, p, key, root, m, fields):
             ("control", control),
             ("predicates", predicates),
             ("entities", entities),
+            ("enclosures", enclosures),
         ):
             if name in phases:
                 ports = reader.lower(r, p, root, m, fields) or {}

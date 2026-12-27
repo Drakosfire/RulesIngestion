@@ -1,0 +1,64 @@
+{
+  "spell_magic_circle_area": {
+    "envelope": "cylinder",
+    "point_visible": true,
+    "ground": true,
+    "surface_runes": true,
+    "minimum_types": 1,
+    "minimum_gp": 100,
+    "consume": true
+  },
+  "spell_private_sanctum_area": {
+    "envelope": "cube"
+  },
+  "spell_private_sanctum_options": {
+    "channel_filters": {
+      "perimeter_sound": [
+        [
+          "sound",
+          "crossing"
+        ]
+      ],
+      "perimeter_vision": [
+        [
+          "sight",
+          "crossing"
+        ]
+      ],
+      "divination_sensor": [
+        [
+          "sensor",
+          "inside_or_crossing"
+        ]
+      ],
+      "divination_creature_target": [
+        [
+          "targeting",
+          "inside"
+        ]
+      ],
+      "teleport_boundary": [
+        [
+          "teleport",
+          "different_sides"
+        ]
+      ],
+      "planar_travel_inside": [
+        [
+          "planar",
+          "either_side_inside"
+        ]
+      ]
+    },
+    "school": "Divination"
+  },
+  "spell_forcecage_shape": {
+    "envelope": "cube",
+    "invisible": true,
+    "immobile": true,
+    "bar_half_inches": 1,
+    "spacing_half_inches": 1,
+    "minimum_gp": 1500,
+    "consume": true
+  }
+}
