@@ -1,0 +1,74 @@
+{"timing":{
+  "spell_divine_smite": [
+    {"mode":"bonus","casting":{"previous":{"id":"hit","actor":"c","target":"a","revision":1,"turn":"current","kind":"melee_weapon","immediate":true,"hit":true,"creature":true}},"status":"component","expect":{"quote.activation.event":"hit","quote.spent":1}},
+    {"mode":"bonus","casting":{"previous":{"id":"hit","actor":"c","target":"a","revision":null,"turn":"current","kind":"melee_weapon","immediate":true,"hit":true,"creature":true}}},
+    {"mode":"bonus","casting":{"previous":{"id":"hit","actor":"c","target":"a","revision":1,"turn":"current","kind":null,"immediate":true,"hit":true,"creature":true}}},
+    {"mode":"bonus","casting":{"previous":{"id":"hit","actor":"c","target":"a","revision":1,"turn":null,"kind":"melee_weapon","immediate":true,"hit":true,"creature":true}}},
+    {"mode":"bonus","casting":{"previous":{"id":"hit","actor":null,"target":"a","revision":1,"turn":"current","kind":"melee_weapon","immediate":true,"hit":true,"creature":true}}},
+    {"mode":"bonus","casting":{"previous":{"id":"hit","actor":"c","target":null,"revision":1,"turn":"current","kind":"melee_weapon","immediate":true,"hit":true,"creature":true}}},
+    {"mode":"bonus","casting":{"previous":{"id":"hit","actor":"c","target":"a","revision":1,"turn":"current","kind":"melee_weapon","immediate":null,"hit":true,"creature":true}}},
+    {"mode":"bonus","casting":{"previous":{"id":"hit","actor":"c","target":"a","revision":1,"turn":"current","kind":"melee_weapon","immediate":true,"hit":null,"creature":true}}},
+    {"mode":"bonus"}
+  ],
+  "spell_divine_favor": [
+    {"mode":"bonus","status":"component","expect":{"quote.spent":1}},
+    {"mode":"bonus","casting":{"actor":"b"}},
+    {"mode":"bonus","casting":{"available":false}},
+    {"mode":"bonus","casting":{"can_act":false}},
+    {"mode":"bonus","input":{"ledger":{"turn_spends":1}}}
+  ],
+  "spell_foresight": [
+    {"mode":"extended","progress":10,"status":"component","expect":{"quote.spent":1,"quote.activation.elapsed":10}},
+    {"mode":"extended","progress":9,"status":"casting","expect":{"payment.remaining_turns":1,"payment.spent":0}},
+    {"mode":"extended","progress":3,"elapsed":2,"break":"magic","status":"interrupted","expect":{"payment.spent":0}},
+    {"mode":"extended","progress":8,"elapsed":10}
+  ],
+  "spell_shield_of_faith": [
+    {"mode":"bonus","status":"component","expect":{"quote.activation.mode":"bonus"}},
+    {"mode":"action"}
+  ]
+},"areas":{
+  "spell_grease": [
+    {"selected":[{"actor":"a","full":true,"standing":true,"save":{"ability":"Dexterity","faces":[5],"modifier":1,"advantage":false,"disadvantage":false}},{"actor":"b","full":true,"standing":true,"save":{"ability":"Dexterity","faces":[15],"modifier":1,"advantage":false,"disadvantage":false}}],"events":[{"kind":"attack","against":"a","advantage":false,"disadvantage":false,"actor":"b","feet":5},{"kind":"move","feet":5,"forced":false,"other_terrain":1,"crawl":true},{"kind":"stand","turn":1,"owner":"a","actor":"a","tick":0,"speed":31,"remaining":15},{"kind":"turn_end","turn":1,"owner":"a","actor":"a","tick":0,"save":{"ability":"Dexterity","faces":[5],"modifier":1,"advantage":false,"disadvantage":false}}],"expect":{"result.initial.a.state.prone":true,"result.initial.b.passed":true,"result.trace.0.effect.mode":"advantage","result.trace.1.effect.cost":15,"result.trace.2.effect.cost":15,"result.trace.3.state.prone":true,"result.passive.flammable":false}},
+    {"selected":[{"actor":"a","full":true,"standing":false}],"events":[{"kind":"exit"},{"kind":"enter","full":true,"save":{"ability":"Dexterity","faces":[5],"modifier":1,"advantage":false,"disadvantage":false}},{"kind":"exit"},{"kind":"enter","full":true,"save":{"ability":"Dexterity","faces":[18],"modifier":1,"advantage":false,"disadvantage":false}},{"kind":"elapse","turn":4,"owner":"c","actor":"c","tick":10}],"expect":{"result.trace.1.passed":false,"result.trace.3.passed":true,"result.trace.4.active":false,"result.actors.a.actor.prone":true}},
+    {"selected":[{"actor":"a","full":true,"standing":true,"save":{"ability":"Dexterity","faces":[5],"modifier":1,"advantage":false,"disadvantage":false}}],"events":[{"kind":"stand","turn":1,"owner":"a","actor":"a","tick":0,"speed":0,"remaining":2}]},
+    {"selected":[{"actor":"a","full":true,"standing":true}]},
+    {"selected":[{"actor":"a","full":true,"standing":true,"save":{"ability":"Dexterity","faces":[5],"modifier":1,"advantage":false,"disadvantage":false}}],"events":[{"kind":"enter","full":true,"save":{"ability":"Dexterity","faces":[5],"modifier":1,"advantage":false,"disadvantage":false}}]},
+    {"origin":{"feet":61}},
+    {"selected":[{"actor":"a","full":true,"standing":true,"save":{"ability":"Dexterity","faces":[5],"modifier":1,"advantage":false,"disadvantage":false}}],"events":[{"kind":"attack","against":"a","advantage":false,"disadvantage":false,"actor":"b","feet":10},{"kind":"end_area","actor":"c","confirmed":true}],"expect":{"result.trace.0.effect.mode":"disadvantage","result.actors.a.actor.prone":true,"result.active":false}},
+    {"events":[{"kind":"end_area"}]},
+    {"selected":[{"actor":"a","full":true,"standing":false},{"actor":"a","full":true,"standing":false}]}
+  ],
+  "spell_black_tentacles": [
+    {"selected":[{"actor":"a","full":true,"save":{"ability":"Strength","faces":[5],"modifier":1,"advantage":false,"disadvantage":false},"damage":[5,3,4]},{"actor":"b","full":true,"save":{"ability":"Strength","faces":[15],"modifier":1,"advantage":false,"disadvantage":false}}],"events":[{"kind":"exit"},{"kind":"enter","full":true},{"kind":"defense","other_cover":0},{"kind":"escape","action_available":true,"check":{"skill":"Strength (Athletics)","ability":"Strength","faces":[16],"modifier":1,"advantage":false,"disadvantage":false},"turn":1,"owner":"a","actor":"a","tick":0},{"kind":"turn_end","turn":1,"owner":"a","actor":"a","tick":0,"save":{"ability":"Strength","faces":[5],"modifier":1,"advantage":false,"disadvantage":false},"damage":[1,2,3]},{"kind":"concentration_end","actor":"c","cast":"z","turn":2,"owner":"c","tick":0}],"expect":{"result.initial.a.damage.allocation.taken":12,"result.initial.b.passed":true,"result.trace.0.state.speed_zero":true,"result.trace.2.effect.dex_disadvantage":true,"result.trace.3.effect.escaped":true,"result.trace.4.state.condition":"Restrained","result.actors.a.state.hp":42,"result.grants":[],"result.active":false}},
+    {"selected":[{"actor":"a","full":true,"save":{"ability":"Strength","faces":[5],"modifier":1,"advantage":false,"disadvantage":false},"damage":[5,3,4]}],"events":[{"kind":"escape","action_available":true,"check":{"skill":"Strength (Athletics)","ability":"Strength","faces":[5],"modifier":1,"advantage":false,"disadvantage":false},"turn":1,"owner":"a","actor":"a","tick":0},{"kind":"attack","against":"b","advantage":false,"disadvantage":false,"turn":1,"owner":"a","actor":"a","tick":0},{"kind":"turn_end","turn":1,"owner":"a","actor":"a","tick":0,"save":{"ability":"Strength","faces":[17],"modifier":1,"advantage":false,"disadvantage":false}}],"expect":{"result.trace.0.effect.escaped":false,"result.trace.1.effect.mode":"disadvantage","result.grants":["a"]},"actors":{"a":{"defenses":[{"source":"ward","kind":"resistance","damage_type":"Bludgeoning"}]}}},
+    {"selected":[{"actor":"a","full":true,"save":{"ability":"Strength","faces":[5],"modifier":1,"advantage":false,"disadvantage":false},"damage":[5,3,4]}],"events":[],"expect":{"result.initial.a.immune":true,"result.actors.a.state.hp":48,"result.grants":[]},"actors":{"a":{"immunities":["Restrained"]}}},
+    {"selected":[{"actor":"a","full":true,"save":{"ability":"Strength","faces":[5],"modifier":1,"advantage":false,"disadvantage":false},"damage":[5,3,4]}],"events":[{"kind":"move","feet":5,"forced":false,"other_terrain":0}]},
+    {"selected":[{"actor":"a","full":true,"save":{"ability":"Strength","faces":[5],"modifier":1,"advantage":false,"disadvantage":false},"damage":[5,3,4]}],"events":[{"kind":"escape","action_available":true,"check":{"skill":"Strength (Athletics)","ability":"Strength","faces":[18],"modifier":1,"advantage":false,"disadvantage":false}}]},
+    {"selected":[{"actor":"a","full":true,"save":{"ability":"Strength","faces":[5],"modifier":1,"advantage":false,"disadvantage":false},"damage":[5,3,4]}],"events":[{"kind":"exit"},{"kind":"enter","full":true,"save":{"ability":"Strength","faces":[5],"modifier":1,"advantage":false,"disadvantage":false},"damage":[1,1,1]}]},
+    {"origin":{"visible":false}},
+    {"selected":[{"actor":"a","full":true,"save":{"ability":"Strength","faces":[5],"modifier":1,"advantage":false,"disadvantage":false}}]},
+    {"selected":[{"actor":"a","full":true,"save":{"ability":"Strength","faces":[5],"modifier":1,"advantage":false,"disadvantage":false},"damage":[3,4,5]}],"events":[{"kind":"attack","against":"a","advantage":false,"disadvantage":false,"actor":"b"},{"kind":"move","feet":5,"forced":true,"other_terrain":0},{"kind":"concentration_end","actor":"c","cast":"z"}],"expect":{"result.trace.0.effect.mode":"advantage","result.trace.1.effect.cost":0,"result.grants":[],"result.actors.a.state.hp":54},"actors":{"a":{"defenses":[{"source":"ward","kind":"resistance","damage_type":"Bludgeoning"}]}}},
+    {"events":[{"kind":"enter","full":true,"save":{"ability":"Strength","faces":[19],"modifier":1,"advantage":false,"disadvantage":false}},{"kind":"exit"},{"kind":"enter","full":true,"save":{"ability":"Strength","faces":[19],"modifier":1,"advantage":false,"disadvantage":false}}]}
+  ],
+  "spell_fog_cloud": [
+    {"selected":[{"actor":"a","full":true}],"events":[{"kind":"check","requires":"sight","obscured":true},{"kind":"attack","against":"b","advantage":false,"disadvantage":false,"target_obscured":false,"attacker_obscured":true},{"kind":"wind","strong":false},{"kind":"wind","strong":true},{"kind":"check","requires":"sight"}],"expect":{"result.shape.radius":60,"result.trace.0.effect.automatic_failure":true,"result.trace.1.effect.mode":"advantage","result.trace.2.active":true,"result.trace.3.active":false,"result.trace.4.effect.automatic_failure":false,"result.actors.c.focus":null},"slot":3},
+    {"selected":[],"events":[{"kind":"enter","full":false},{"kind":"attack","against":"c","advantage":false,"disadvantage":false,"attacker_obscured":true,"target_obscured":true},{"kind":"concentration_end","actor":"c","cast":"z"}],"expect":{"result.trace.0.state.obscured":true,"result.trace.1.effect.mode":"normal","result.active":false,"result.until":600}},
+    {"events":[{"kind":"exit"}]},
+    {"events":[{"kind":"enter","full":true,"source":"x"}]},
+    {"events":[{"kind":"wind","strong":false,"id":"1"},{"kind":"concentration_end","actor":"c","cast":"z"}]},
+    {"events":[{"kind":"elapse","turn":1,"owner":"a","actor":"a","tick":1},{"kind":"elapse","turn":2,"owner":"a","actor":"a","tick":0}]}
+  ],
+  "spell_silence": [
+    {"selected":[{"actor":"a","full":true},{"actor":"b","full":false},{"actor":"d","full":true}],"events":[{"kind":"check","requires":"hearing"},{"kind":"action","cost":"Action","verbal":true},{"kind":"speech","actor":"c","crosses":true},{"kind":"damage","incoming":20,"damage_type":"Thunder"},{"kind":"exit"},{"kind":"action","cost":"Action","verbal":true},{"kind":"damage","incoming":10,"damage_type":"Thunder"}],"expect":{"result.initial.a.state.deafened":true,"result.initial.b.state.thunder_immunity":false,"result.initial.d.state.deafened":false,"result.initial.d.state.thunder_immunity":true,"result.trace.0.effect.automatic_failure":true,"result.trace.1.effect.blocked":true,"result.trace.2.effect.suppressed":true,"result.trace.3.effect.immune":true,"result.trace.5.effect.blocked":false,"result.actors.a.state.hp":50},"actors":{"d":{"object":true}}},
+    {"selected":[],"events":[{"kind":"enter","full":false},{"kind":"coverage","full":true},{"kind":"concentration_end","actor":"c","cast":"z"}],"expect":{"result.until":200,"result.trace.0.state.deafened":false,"result.trace.1.state.deafened":true,"result.active":false,"result.replaced":"old"},"mode":"ritual","progress":100},
+    {"mode":"ritual","progress":25,"elapsed":24,"break":"maintained","status":"interrupted","expect":{"payment.spent":0,"payment.restart":true}},
+    {"mode":"ritual","progress":25,"status":"casting","expect":{"payment.remaining_turns":75,"payment.spent":0}},
+    {"mode":"ritual","progress":100,"prepared":false},
+    {"mode":"ritual","progress":100,"slot":3},
+    {"mode":"ritual","progress":1,"elapsed":100},
+    {"events":[{"kind":"enter","full":false},{"kind":"enter","full":true}]},
+    {"actors":{"c":{"actor":{"scope":"character","dead":true}}}},
+    {"actors":{"a":{"focus":"z"}}}
+  ]
+}}
