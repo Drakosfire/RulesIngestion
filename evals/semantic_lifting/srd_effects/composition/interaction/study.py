@@ -161,7 +161,7 @@ def run(stage, out):
     require(targets <= unresolved, "wrong population")
     facts = gate.load(HERE / (phases(stage)[-1] + ".json"))
     for key in sorted(targets):
-        graph.bind(g, key, facts)
+        graph.bind(g, key, facts, phase)
     raw = project_gold(
         g,
         u,
@@ -174,7 +174,8 @@ def run(stage, out):
     rows, stops = compile_all(g, u)
     delta = rows.keys() - ref["rows"].keys()
     require(
-        stops.keys() == catalog.keys() and delta <= targets, "unexpected projection"
+        stops.keys() == catalog.keys() and delta <= targets,
+        "unexpected projection " + str(sorted(delta - targets)),
     )
     require(
         transfer(stage) or delta == targets,
@@ -186,7 +187,12 @@ def run(stage, out):
     )
     require(
         all(stops[k] == ref["stops"][k] for k in catalog.keys() - targets),
-        "unrelated decision",
+        "unrelated decision "
+        + str(
+            sorted(k for k in catalog.keys() - targets if stops[k] != ref["stops"][k])[
+                :6
+            ]
+        ),
     )
     ids, alias = opaque(g, sorted(stops))
     other, _ = compile_all(alias, u)

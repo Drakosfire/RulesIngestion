@@ -1,0 +1,10 @@
+{
+  "spell_detect_magic_effect":{"disclose":["presence"],"property":"magical"},
+  "spell_locate_object_target":{"disclose":["direction","motion"],"subjects":["object"]},
+  "spell_locate_creature_target":{"disclose":["direction","motion"],"subjects":["creature"]},
+  "spell_detect_evil_and_good_effect":{"disclose":["location"]},
+  "spell_detect_poison_and_disease_effect":{"disclose":["location","kind"]},
+  "spell_find_traps_effect":{"requires_sight":true,"created_for_danger":true},
+  "spell_nondetection_effect":{"willing_creature":true,"consume_gp":25},
+  "spell_arcane_eye_creation":{"relay":"sight","mental":true}
+}
