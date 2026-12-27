@@ -43,16 +43,21 @@ Begin with qualifying hits, then granted actions, then illumination and
 visibility. Revisit combinations after the third transfer. Compare each
 phase against the previous complete 339-spell replay. Keep H5 separate.
 
-**Hit subscriptions under study.** Bind Divine Favor and Divine Smite
-to the actual hit. Reuse existing timing, payment and damage policies.
-Freeze both consumers before testing the remaining dependent owners.
+[Results and replay](../../evals/semantic_lifting/srd_effects/composition/linked/README.md) · **84 complete, two partial and 253 held across 339.**
+
+**Hit subscriptions verified offline.** Divine Favor and Divine Smite
+bound later and immediate attacks. With both consumers frozen, two
+of 43 candidates completed through Gold alone. Searing Smite orders
+damage before the save. Ensnaring Strike grants source-owned restraint
+and assisted escape. The host supplies attack outcomes. Mark transfer,
+light suppression and moving membership remain separate dependencies.
 
 #### H4 · Moving area sources and observed crossings
 
 [Goal and qualification](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-source-motion.md).
 [Results and replay](../../evals/semantic_lifting/srd_effects/composition/clouds/README.md) · [Single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
 
-**Verified offline. 80 complete, two partial and 257 held across 339.**
+**Earlier cloud baseline.**
 Incendiary Cloud qualified the common motion and crossing rules.
 Cloudkill transferred through Gold alone after freezing the compiler
 and RulesEngine. Both passed 59 requests each. All 195 earlier cases

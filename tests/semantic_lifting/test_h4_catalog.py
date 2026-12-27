@@ -13,6 +13,22 @@ class Catalog(unittest.TestCase):
         self.spells = {k: v for k, v in self.items.items() if v["kind"] == "spell"}
         self.held = {k: v for k, v in self.spells.items() if v["status"] == "held"}
 
+        self.arms = {
+            stage: json.loads(
+                c.verified(c.HERE.parent / "linked" / (stage + "-receipt.json"), pin)
+            )
+            for stage, pin in c.LINKED.items()
+        }
+        self.qualified = list(self.arms.values())[-1]["qualified"]
+
+    def test_linked_observations(self):
+        for stage, arm in self.arms.items():
+            for k, reason in arm["held"].items():
+                if k in self.held:
+                    self.assertIn(stage + " / " + reason, self.held[k]["basis"])
+            for k, proof in arm["qualified"].items():
+                self.assertEqual(proof, self.qualified[k])
+
     def test_one_entry_per_identity(self):
         with c.CATALOG.open() as f:
             self.assertEqual(next(csv.reader(f)), c.FIELDS)
@@ -24,7 +40,7 @@ class Catalog(unittest.TestCase):
         )
         self.assertEqual(
             Counter(v["status"] for v in self.spells.values()),
-            dict(constructed=80, partial=2, held=257),
+            dict(constructed=84, partial=2, held=253),
         )
         self.assertEqual(
             {k for k, v in self.spells.items() if v["status"] == "partial"},
@@ -83,13 +99,13 @@ class Catalog(unittest.TestCase):
             c.verified(c.HERE.parent / "clouds/control-receipt.json", c.CLOUD_CONTROL)
         )
         self.assertTrue(control["new"].items() <= clouds["new"].items())
-        promoted = proof["new"] | areas["new"] | clouds["new"]
+        promoted = proof["new"] | areas["new"] | clouds["new"] | self.qualified
         self.assertEqual(held - promoted.keys(), self.held.keys())
         for k, row in promoted.items():
             current[k].update(
                 status="constructed",
                 stop="",
-                reader="areas",
+                reader="subscriptions" if k in self.qualified else "areas",
                 program_sha256=row["program"],
                 trace_sha256=row["trace"],
             )
@@ -113,7 +129,7 @@ class Catalog(unittest.TestCase):
                 self.assertEqual(v["prior_obligation"], current[k]["remaining"])
                 for f in ("entry_stop", "full_stop", "clock_after", "capacity_after"):
                     self.assertEqual(v[f], prior[k][f])
-        self.assertEqual(sum(bool(v["casting_modes"]) for v in self.held.values()), 250)
+        self.assertEqual(sum(bool(v["casting_modes"]) for v in self.held.values()), 246)
 
     def test_comparison_scope(self):
         detail = {k for k, v in self.spells.items() if v["area_detail"]}
@@ -252,7 +268,7 @@ class Catalog(unittest.TestCase):
         tested = {k: v for k, v in self.spells.items() if v["tested_assertion"]}
         self.assertEqual(len(tested), 260)
         self.assertEqual(
-            tested.keys() - self.held.keys(),
+            tested.keys() - self.held.keys() - self.qualified.keys(),
             {"spell_insect_plague", "spell_incendiary_cloud", "spell_cloudkill"},
         )
         baseline = c.snapshots()[0]
@@ -337,7 +353,7 @@ class Catalog(unittest.TestCase):
         tested = {k: v for k, v in self.spells.items() if v["area_inventory_stop"]}
         self.assertEqual(len(tested), 259)
         self.assertEqual(
-            tested.keys() - self.held.keys(),
+            tested.keys() - self.held.keys() - self.qualified.keys(),
             {"spell_incendiary_cloud", "spell_cloudkill"},
         )
         folder = c.HERE.parent / "area_composition/transfer"

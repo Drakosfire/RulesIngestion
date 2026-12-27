@@ -114,6 +114,8 @@ Gold, programs and source evidence private.
 
 ## Refresh the shared catalog
 
+[Current replay and refresh](../linked/README.md#refresh-the-shared-catalog). The following command is historical at 2f73ae6.
+
 Use the [single catalog](../../catalog.csv). Filter kind to spell and
 use status for current coverage. Historical area fields describe the
 [259 probes](../area_composition/transfer/README.md#refresh-the-shared-catalog).

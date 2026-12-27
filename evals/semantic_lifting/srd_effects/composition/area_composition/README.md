@@ -128,7 +128,7 @@ source text, compiled rows and detailed observations stay private.
 
 ## Refresh the shared catalog
 
-[Current results and refresh](../clouds/README.md#refresh-the-shared-catalog).
+[Current results and refresh](../linked/README.md#refresh-the-shared-catalog).
 The command below is historical at b215c96.
 
 Use the [single catalog](../../catalog.csv) for spells, abilities and
