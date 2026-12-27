@@ -90,3 +90,38 @@ def test_control_revision_only_changes_one_new_trace():
     assert current["held"]["spell_irresistible_dance"] == "competing movement"
     assert current["held"]["spell_modify_memory"] == "owner inventory"
     assert current["held"]["spell_planar_binding"].startswith("unsupported")
+
+
+def test_cross_family_reproduction_without_new_credit():
+    from hashlib import sha256
+
+    old = read("control-transfer-receipt")
+    now = read("synthesis-receipt")
+    assert now["roots"] == 339 and now["records"] == 148
+    assert now["new"] == [] and now["qualified"] == old["qualified"]
+    assert now["attempted"] == len(old["held"]) == 190
+    assert now["held"].keys() == old["held"].keys()
+    arm = read("synthesis-plan")["freeze"]
+    control_pins = read("control-plan")["freeze"]
+    assert arm.keys() == control_pins.keys()
+    assert {k for k in arm if arm[k] != control_pins[k]} <= {
+        "base",
+        "base.gold",
+        "base.compiled",
+    }
+    replay = read("verification-plan")
+    assert replay["mode"] == "reproduction" and not replay["changes"]
+    assert replay["freeze"] == dict(
+        arm,
+        verification=sha256((HERE / "verify.py").read_bytes()).hexdigest(),
+        original=sha256((HERE / "synthesis-plan.json").read_bytes()).hexdigest(),
+    )
+    suites = control.combined()
+    assert suites.keys() == now["cross"].keys() and len(suites) == 6
+    for key, tests in suites.items():
+        proof = now["cross"][key]
+        assert proof["program"] == old["qualified"][key]["program"]
+        assert proof["accepted"] == sum("expect" in x for x in tests) >= 3
+        assert proof["refused"] >= 6
+        assert proof["relabeled"] == len(tests) == proof["accepted"] + proof["refused"]
+    assert sum(p["relabeled"] for p in now["cross"].values()) == 61

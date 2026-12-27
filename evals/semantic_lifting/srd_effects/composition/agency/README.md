@@ -2,6 +2,10 @@
 
 [One catalog](../../catalog.csv) · [Earlier proof](../interaction/README.md#final-convergence) · [Registered question](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-communication.md)
 
+**147 complete, 2 partial, 190 held.** Of 31 additions, 25 transferred
+through Gold alone after each freeze. Six were development controls.
+[Final convergence](#final-convergence) reproduced zero further gains.
+
 ## Communication and knowledge
 
 116 → 125 complete. Two partial. 212 held. Message and Speak with
@@ -200,3 +204,80 @@ ordinary suites there are 1,079 requests and 1,006 mutation refusals.
 | Revised transfer | 573f5c70d09244ac8a70df41 / 77ad12ff1b5f086edf1b9f3b | 11.41 / 11.51 | 597756 | 8f6908b3 |
 
 Use RulesIngestion f08c6ee2, RulesEngine 8ddfe55 and DungeonOverMind c5c4376e.
+
+## Final convergence
+
+| Phase | Controls | Gold-only gains / holds attempted | Named complete / tested |
+|---|---:|---:|---:|
+| Communication | 2 | 7 / 219 | 9 / 18 |
+| Movement | 2 | 11 / 210 | 12 / 23 |
+| Control | 2 | 7 / 197 | 9 / 12 |
+| Combined | 0 | 0 / 190 | 30 / 53 cumulative |
+
+The same compiler and engine evaluated the remaining 190 roots with
+all three families and earlier appearance and disclosure roles enabled.
+109 first diagnostics changed. No additional program qualified.
+Inspect the latest stop in **basis**, the reviewed obligations in
+**remaining**, and the [full diagnostics](synthesis-receipt.json).
+The 23 named holds are the remaining communication, movement,
+relocation and control groups. Maze was the one gain beyond them.
+All 116 starting programs and their trace hashes, both partial statuses
+and 1,411 other catalog entries were preserved. The 148 records include
+one limited program. Count only 147 complete spells.
+
+The [combined cases](control.py) ran 24 positive examples and 37
+expected refusals, each again with opaque graph identities. These
+are separate from 1,079 ordinary requests and 1,006 mutation checks.
+
+* An applicable Tiny Hut prevented a Message and movement through
+  its boundary. Suppression allowed passage. Restoration blocked
+  it again. Misty Step checked destination visibility separately
+  from a ward's crossing and slot threshold.
+* A required approach cannot supply its own Fly Speed. Independent
+  flight can make the route possible. Suppressing flight or blocking
+  the route removes that option. A specific next-turn obligation
+  cannot restrict a later turn.
+* Literal comprehension permits understanding a Suggestion but
+  cannot deliver a Message. Suppression prevents fresh translation.
+  An understood task persists. A muted control link prevents new
+  orders but does not erase the last one.
+* Conflicting independent obligations require an explicit host
+  decision. Damage followed by a successful save restored choice.
+  Reject rulings that name no applicable source.
+
+A shared channel does not supply a summoned actor or schedule its
+turn. Travel eligibility does not implement a compound ward. A form
+must restore equipment, defenses and permissions together. Moving
+sources still need observed crossings and their own consequences.
+Projection of a voice does not grant a remote sense or resolve
+discovery. These remain held even when one constituent works.
+
+### Reproducing the negative result
+
+The original positive-gain gate **blocked** 6acc2c1531fe536a3efd3769
+after 11.51 seconds. The separate [verification contract](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-verification.md)
+requires zero gains, the exact blocked report digest and the complete
+prior behavior. It cannot promote a spell. Use the control revisions
+above with the final verification files and DungeonOverMind 83622ea9.
+Keep the parent pairs. The original synthesis check validates pins.
+Running its positive-gain comparison is expected to fail.
+
+    python -m "$LABM.study" synthesis
+    python -m "$LABM.verify"
+    for seed in 17 71
+    do
+        PYTHONHASHSEED=$seed python -m "$LABM.verify" "$ACT/synthesis$seed"
+    done
+    for ext in '' .gold .compiled
+    do
+        cmp "$ACT/synthesis17$ext" "$ACT/synthesis71$ext"
+    done
+    cmp "$ACT/synthesis17" evals/semantic_lifting/srd_effects/composition/agency/synthesis-receipt.json
+
+| Arm | Receipt pair | Times | Peak KiB | Report |
+|---|---|---|---:|---|
+| Verification | 21f6d2f68cb822430800caed / ba8430015a987dc0d56c0e30 | 11.85 / 11.72 | 596564 | e7951e16 |
+
+Compare the compiled rows as well as diagnostics. A changed first
+refusal shows that a different reader reached the evidence. Only
+new complete behavior can increase coverage.
