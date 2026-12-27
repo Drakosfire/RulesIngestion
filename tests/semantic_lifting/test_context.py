@@ -4,12 +4,16 @@ import json
 from pathlib import Path
 import pytest
 
-from evals.semantic_lifting.srd_effects.composition.context import predicates, entities
+from evals.semantic_lifting.srd_effects.composition.context import (
+    predicates,
+    entities,
+    enclosures,
+)
 from semantic_lifting.reviewed import Review
 from semantic_lifting import predicates as compiler
 
 HERE = Path(predicates.__file__).parent
-PHASES = [predicates, entities]
+PHASES = [predicates, entities, enclosures]
 
 
 def load(name):
@@ -103,3 +107,43 @@ def test_creation_inherits_body_evidence_and_renewal():
             {"creation": "remains"},
             {},
         )
+
+
+def test_convergence_preserves_frozen_ward_programs():
+    earlier = load("enclosures-transfer-receipt")
+    final = load("integration-receipt")
+    before = load("enclosures-plan")["freeze"]
+    after = load("integration-plan")["freeze"]
+    assert {
+        k for k in before.keys() | after.keys() if before.get(k) != after.get(k)
+    } == {"base", "base.gold", "base.compiled"}
+    assert earlier["qualified"].items() <= final["qualified"].items()
+    assert final["cross"] == earlier["cross"]
+    assert final["renewed"] == earlier["renewed"]
+    assert final["attempted"] == len(earlier["held"]) == 174
+    assert set(final["new"]) == {"spell_mage_armor", "spell_calm_emotions"}
+    assert final["held"].keys() == earlier["held"].keys() - set(final["new"])
+    assert final["records"] + len(final["held"]) + 1 == final["roots"] == 339
+    check_cases(
+        {k: predicates.candidates()[k] for k in final["new"]}, final["qualified"]
+    )
+    assert enclosures.combined().keys() == final["combined"].keys()
+    check_cases(enclosures.combined(), final["combined"])
+    for key, v in final["combined"].items():
+        assert v["program"] == final["qualified"][key]["program"]
+
+
+def test_ward_options_must_have_an_interpretable_filter():
+    from semantic_lifting.enclosures import gates
+
+    for mutation in [
+        {},
+        {"screen": []},
+        {"other": [["sound", "crossing"]]},
+        {"screen": [["unspecified", "inside"]]},
+        {"screen": [["sensor", "anywhere"]]},
+    ]:
+        with pytest.raises(Review):
+            gates(
+                dict(school="Divination", options=["screen"], channel_filters=mutation)
+            )

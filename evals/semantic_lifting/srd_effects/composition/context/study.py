@@ -31,7 +31,7 @@ ORDER = [
     "enclosures-transfer",
     "integration",
 ]
-FAMILY = "h4-context-creation-"
+FAMILY = "h4-context-ward-"
 METRICS = s.METRICS
 
 
@@ -142,6 +142,8 @@ def run(stage, out):
     targets = unresolved if transfer(stage) else set(mod.controls())
     require(targets <= unresolved, "wrong population")
     for key in sorted(targets):
+        if stage == "integration":
+            mod.normalize(g, key)
         graph.bind(g, key, facts, prior_run.phases("synthesis") + phases(stage), True)
     raw = project_gold(
         g,
