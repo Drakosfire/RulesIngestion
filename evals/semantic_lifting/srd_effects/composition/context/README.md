@@ -2,6 +2,10 @@
 
 [Single catalog](../../catalog.csv) · [Prior evidence](../agency/README.md#final-convergence) · [Registration](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-predicates.md)
 
+**[Final convergence](#final-convergence)** · 147 → 165 complete. Six controls
+and twelve additional spells under frozen consumers. Two partial
+and 172 held across 339. Offline only.
+
 ## Conditional grants and roll context
 
 147 → 155 complete, two partial, 182 held. Slow and Foresight
@@ -26,7 +30,7 @@ The 156 records include restricted Sunburst. Never count it as complete.
   still come from the host. These are offline proposals.
 * Calm Emotions repeats the header slot on its rule. Mage Armor uses
   a different willingness field. Preserve both stops and the unscored
-  fixtures. Test faithful normalization in the final comparison.
+  fixtures. The final comparison below resolved both.
   The other holds still need multi-branch saves, consumed components,
   curse tiers, retaliation or indefinite stasis.
 * Preflight setup initially pointed to a local copy of the graph
@@ -135,3 +139,85 @@ folders. Keep the paired parent. Run the [same loop](#reproduction).
 |---|---|---|---:|---|
 | Controls | f906a3a2bae942962dc660d6 / fcad39c73d8aa753e422a3bc | 12.71 / 12.98 | 600900 | 18f28226 |
 | Transfer | 73b62c38d5e37d036f278c24 / 6caab8d8203e2dd002374e25 | 12.73 / 12.96 | 597736 | f61dba25 |
+
+## Compound wards
+
+160 → 163 complete. Both controls passed. Forcecage transferred
+among 175 other holds. Nine of twelve wards still require work.
+See the [decision](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-enclosures.md)
+and the remaining obligations in the [single catalog](../../catalog.csv).
+
+* Magic Circle joins geometry, protected side, selected types,
+  voluntary crossing, the entry save and incoming attack context.
+  Reversal changes both the prohibited direction and protected side.
+  A forced crossing is possible. A qualifying teleport uses the
+  actual Charisma roll and the DC of each source. Different origins
+  can disagree about the same face. Never return at the first success.
+* Private Sanctum contributes independent channel filters. A barrier
+  can stop sound while permitting sight. A sensor can start inside.
+  Targeting a creature and crossing the perimeter are separate tests.
+  Require the host to attest the same site on consecutive days.
+  Day 364 expires normally. Day 365 persists until dispelled.
+* Forcecage reuses placement, payment and saved passage. Its
+  full and partial placement, cage and box, Ethereal exclusion,
+  failed escape cost and dispel exception were anticipated in the
+  compiler before freeze. This is a measured transfer under that
+  contract. It gives no evidence of discovering unknown semantics.
+  An outward push is a direction for the host to place the subject.
+  A wasted escape is reported to the caller. H4 has no live ledger.
+* Whole-source suspension preserves expiry. Antimagic Field needs
+  finer scope for areas, portals and items. Its two different owners
+  also collide on the same field name. A targeted dispel observation
+  can remove a source here. It does not qualify Dispel Magic. Stored
+  releases, mobile damage isolation, structural sections and selective
+  component dispels remain separate obligations.
+
+## Final convergence
+
+163 → **165 complete, two partial and 172 held**. Reconciled every
+remaining 174 against the same frozen consumers. Normalize a willing
+target on the single recipient owner and move a duplicate base slot
+to a verified assertion only when equal to the header. Mage Armor and
+Calm Emotions then passed the original oracles. No new execution
+operation was needed. Inspect field ownership before proposing one.
+
+* Of the initial 40, 8 of 13 conditional, 5 of 15 entity and 3 of
+  12 ward candidates passed. Haste and Mage Armor both came from AC
+  formula. They bring the total to 18 across the original 190.
+  All further holds were submitted through the same reader with the
+  available Gold facts. A failed compilation is evidence of a stop
+  on this graph, not proof that no other faithful encoding exists.
+* 313 inherited requests and 994 linked requests (331 settled, 663
+  refused), 1,265 mutation checks, 61 earlier combinations and 41
+  new ones (15 settled, 26 refused). Replaying renamed identities
+  and the second seed does not multiply the counts. Compare ordinary
+  traces, renamed traces, earlier immutable rows and the renewal
+  digest. All 1,411 nonspell records are unchanged.
+* A protected attack can cancel an opposing advantage. Restricted
+  actions and extra opportunities share a turn ledger. A controller
+  can still own a body while unable to spend another action. An order
+  does not override a crossing denial. Expiring authority releases the
+  body. Suppressing a summoned source withdraws its shared resistance.
+  Ending one blocker leaves other blockers intact. A suppressed ward
+  still expires on its original schedule.
+* First integration be4d4fbf975c2e13d38be248 stopped after 12.49 s.
+  The oracle expected a Frightened entry on an immune dragon. Keep
+  the immunity and separately assert Prone is admitted. Only the
+  comparison identifier and oracle changed. Repeated controls and
+  transfer reports matched the first two reports byte for byte.
+  Keep the original registrations for the failed comparison.
+
+### Reproduce the final freeze
+
+Use RulesIngestion f22d7bb2, RulesEngine 637a2e5e and DungeonOverMind
+8f26fc5b with the paired parent, original PDF and page directory.
+Use the [same loop](#reproduction) for enclosures, enclosures-transfer
+and integration in that order. Run before promoting the catalog.
+Keep the previous catalog for the parent baseline. The 166 records
+include restricted Sunburst. Partial programs remain excluded.
+
+| Arm | Receipts | Time (s) | Peak KiB | Digest |
+|---|---|---|---:|---|
+| Controls | eeb388af0ee11a29c6eca363 / 573448ef6ebb4f7729261632 | 12.73 / 12.76 | 598832 | 4c4404eb |
+| Transfer | 82f6996e5e5f8d3898f347bd / 47dca00c6fc8b790910c0078 | 12.24 / 12.43 | 598188 | 2ba84978 |
+| Integration | ce88f7dbc8552b55ab1b40b8 / fc92ed686422bf29d9896fca | 12.74 / 12.39 | 597620 | 478ba7d8 |

@@ -50,6 +50,9 @@ LINKED = {
     "predicates-transfer": "97642b1b1f8498924999d91d52ae9311b8bba6efa0e468dacccaa0a99da5cfd6",
     "entities": "18f2822652fa1e88c1b2b5665b0cf2cbb6dcbdcef1fd7d7f4bbb38391c4607a8",
     "entities-transfer": "f61dba254e7a72947b290784e0167e0103e9a819daa3864eb388c8363024b3dc",
+    "enclosures": "4c4404eb13a621a9da3d0dbe69bfc65a1a7d20a1676707ac28069e8443ff426c",
+    "enclosures-transfer": "2ba849784ff297535bac481e8b00f8b965c4cb25f5a6aee970effba4b78cf20a",
+    "integration": "478ba7d8a68e3c6e76ca93c89f8d51b2c0131bc0e9355831f92ae334980b3b41",
 }
 AREA_DIAGNOSTICS = [
     "area_inventory_stop",

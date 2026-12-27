@@ -30,9 +30,13 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ## Compilation for [H4](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#h4--rulesengine-bridge)
 
-**[H4 · enclosures](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-enclosures.md)** Test directed crossings, exceptions, independently selected channels and
-source lifetime using Magic Circle and Private Sanctum, then freeze
-and retry 175 other holds and converge across all three families.
+**[H4 · enclosures](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-enclosures.md)** Magic Circle and Private Sanctum qualified. Forcecage
+transferred among 175 other holds. Under the same freeze two Gold
+corrections recovered Calm Emotions and Mage Armor among 174. Across
+the three families six controls and twelve other spells qualified,
+including Haste and Mage Armor outside the forty. Preserve separate roll,
+command, passage and lifetime decisions. The 41 new combination cases
+add no identities. H4 only. Spatial and calendar facts come from the host.
 
 **[H4 · entities](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-entities.md)** Summon Dragon and Animate Dead qualified, then three
 of 180 holds transferred. Verify the original statblock tables.
@@ -43,7 +47,7 @@ damage and standing orders. Ten of fifteen named candidates stay held.
 **[H4 · predicates](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-predicates.md)** Slow and Foresight passed. Six additional transfers among
 188 holds included Haste outside the original thirteen. Separate incoming
 and outgoing roll context. Enforce costs and saves at the turn boundary.
-Keep the two field mismatches for the combined comparison.
+The combined comparison later resolved both field mismatches.
 
 **[H4 · control](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-agency-control.md)** Command and Suggestion qualified, followed by seven transfers
 among 197 holds. Three Dominate actions reuse one pair of command
@@ -101,7 +105,7 @@ Verified qualifying hits, granted actions and illumination in sequence.
 After each phase we froze the consumers, tested transfer and repeated
 the 339-spell audit. The final pass revisited every hold.
 
-[Results and replay](../../evals/semantic_lifting/srd_effects/composition/context/README.md) · **160 complete, two partial and 177 held across 339.**
+[Results and replay](../../evals/semantic_lifting/srd_effects/composition/context/README.md) · **165 complete, two partial and 172 held across 339.**
 
 **Final convergence verified offline.** Revisited all 242 holds with
 the compiler and RulesEngine frozen. Arcane Sword reused a priced
