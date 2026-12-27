@@ -1,6 +1,15 @@
 # SRD 5.2.1 · mechanical coverage
 
-**[Current 339-row catalog](results/contributions.csv)** · [Contribution replay](../composition/contributions/RESULTS.md)
+**[Current 339-row catalog](results/areas.csv)** · [Casting and area replay](../composition/areas/RESULTS.md)
+
+75 constructed, two partial and 262 held offline. Compare previous_stop
+with stop. The casting_modes column is independent of complete execution.
+A timing_stop records where that component could not be proved.
+Filter cohort for four development and six transfer spells. The settled,
+refused and other_states counts apply to those ten. See remaining for
+unresolved obligations and reviewed_obligation for earlier review text.
+
+[Prior contribution catalog](results/contributions.csv) · [Contribution replay](../composition/contributions/RESULTS.md)
 
 65 constructed, two partial, 272 held offline. Filter cohort to separate
 the 55 protected spells, eight development spells and two transfers.

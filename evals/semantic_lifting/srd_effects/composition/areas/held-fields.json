@@ -1,0 +1,141 @@
+{
+  "fields": {
+    "spell_entangle_area": {
+      "semantics.area_fields": [
+        "persistent_terrain",
+        "range_feet",
+        "shape",
+        "square_feet_per_side",
+        "terrain"
+      ],
+      "mechanics.shape": "square"
+    },
+    "spell_entangle_save_escape": {
+      "semantics.area_fields": [
+        "action_required",
+        "check",
+        "dc_source",
+        "events",
+        "exclude_caster",
+        "failed_condition",
+        "impairment_ends",
+        "save"
+      ],
+      "mechanics.events": [
+        "initial_inside"
+      ],
+      "mechanics.action_required": true,
+      "mechanics.exclude_caster": true,
+      "mechanics.dc_source": "spell_save_dc",
+      "mechanics.impairment_ends": "spell_end"
+    },
+    "spell_sleet_storm_area": {
+      "semantics.area_fields": [
+        "douse_flames",
+        "height_feet",
+        "obscurement",
+        "persistent_terrain",
+        "radius_feet",
+        "shape",
+        "terrain"
+      ],
+      "mechanics.shape": "cylinder",
+      "mechanics.height_feet": 40,
+      "mechanics.radius_feet": 20,
+      "mechanics.obscurement": "Heavily Obscured",
+      "mechanics.terrain": "Difficult Terrain",
+      "mechanics.douse_flames": true
+    },
+    "spell_sleet_storm_save": {
+      "semantics.area_fields": [
+        "failure_condition",
+        "failure_ends_concentration",
+        "impairment_ends",
+        "save_ability",
+        "triggers"
+      ],
+      "mechanics.impairment_ends": "stand"
+    },
+    "spell_blade_barrier_area": {
+      "semantics.area_fields": [
+        "cover",
+        "create_wall",
+        "height_feet",
+        "max_ring_diameter_feet",
+        "max_straight_length_feet",
+        "shape",
+        "terrain",
+        "thickness_feet"
+      ],
+      "mechanics.shape": "wall"
+    },
+    "spell_blade_barrier_save": {
+      "semantics.area_fields": [
+        "events",
+        "failed_damage",
+        "maximum_saves_per_creature_per_turn",
+        "save",
+        "success_divisor"
+      ]
+    },
+    "spell_stinking_cloud_effect": {
+      "semantics.area_fields": [
+        "blocked_actions",
+        "condition",
+        "events",
+        "impairment_ends",
+        "noxious_zone",
+        "obscurement",
+        "radius_feet",
+        "save_ability",
+        "shape",
+        "strong_wind_disperses"
+      ],
+      "mechanics.shape": "sphere",
+      "mechanics.radius_feet": 20,
+      "mechanics.obscurement": "Heavily Obscured",
+      "mechanics.events": [
+        "starts_turn_inside"
+      ]
+    },
+    "spell_spike_growth_detection": {
+      "semantics.area_fields": [
+        "ability",
+        "action",
+        "camouflaged",
+        "skills"
+      ],
+      "mechanics.camouflaged": true
+    },
+    "spell_spike_growth_effect": {
+      "semantics.area_fields": [
+        "damage_type",
+        "dice_per_increment",
+        "die_sides",
+        "feet_per_increment",
+        "movement_damage",
+        "radius_feet",
+        "shape",
+        "terrain"
+      ],
+      "mechanics.terrain": "Difficult Terrain",
+      "mechanics.shape": "sphere",
+      "mechanics.radius_feet": 20
+    },
+    "spell_zone_of_truth_effect": {
+      "semantics.area_fields": [
+        "allows_evasion_or_silence",
+        "caster_knows_result",
+        "radius_feet",
+        "save_ability",
+        "save_triggers",
+        "shape",
+        "truth_constraint"
+      ],
+      "mechanics.caster_knows_result": true,
+      "mechanics.shape": "sphere",
+      "mechanics.radius_feet": 15
+    }
+  },
+  "links": []
+}
