@@ -98,3 +98,16 @@ registrations available.
 Mechanical facts adapted from the System Reference Document 5.2.1 by
 Wizards of the Coast LLC, available at [D&D Beyond](https://www.dndbeyond.com/srd),
 licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Refresh the shared catalog
+
+Use the [single catalog](../../catalog.csv) for all actions, abilities and
+spells. Filter by kind and status. For held rows, basis retains earlier
+reviews plus the measured refusal for each attempted phase. A refusal is
+a boundary of that treatment. Read remaining for independent requirements.
+Use the digest-pinned paired reports and latest private Gold alongside all
+[earlier comparison inputs](../clouds/README.md#refresh-the-shared-catalog).
+The renderer verifies every report pair. Run from RulesIngestion.
+
+    M=evals.semantic_lifting.srd_effects.composition.reconcile
+    python -m "$M.catalog" "$Y/transfer17.gold" "$X/trial17" "$X/trial71" "$Y/transfer17" "$Y/transfer71" "$J/trial17" "$J/trial71" "$J/alias17" "$J/alias71" "$Q/control17" "$Q/control71" "$Q/transfer17" "$Q/transfer71" "$Q/transfer17.gold" "$U/trial17" "$U/trial71" "$U/motion17" "$U/motion71" "$I/control17" "$I/control71" "$I/transfer17" "$I/transfer71" "$I/transfer17.gold" "$R" | cmp - evals/semantic_lifting/srd_effects/catalog.csv

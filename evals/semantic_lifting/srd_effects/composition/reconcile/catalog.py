@@ -23,6 +23,10 @@ HELD259 = "4f2ba82226d89b03279cd18aaebb2f7fd6d3b68eeec792f976b3b029dd12c7ef"
 MOTION = "0dcba7d88b51bbdca1888ad0a7b796d8ad9498e9f2cc6a8a1db124e8df9692d2"
 CLOUD_CONTROL = "245bfa076814e8b8a095c4014b0bf744b31894b647fe4f30955fc4eeca4ed750"
 CLOUD_TRANSFER = "1ef54432779296e150dece5c9d4dab62edb3cb5f8a1d1491c4ee610f20e16f40"
+LINKED = {
+    "hit": "ef4b2d152342fc085c8922b144219ae3f027428220668d11ac09aa6907c5980a",
+    "hit-transfer": "1f4a2868515ce40131b60b639229220b1133dd4205d49b300272c2bce1a884da",
+}
 AREA_DIAGNOSTICS = [
     "area_inventory_stop",
     "area_reconstruction_stop",
@@ -379,7 +383,7 @@ def area_trials(result, trial, motion):
 
 
 def render(
-    graph, report, reviews, replay, study, aliases, areas, trial, motion, clouds
+    graph, report, reviews, replay, study, aliases, areas, trial, motion, clouds, linked
 ):
     now, old, closure, held = snapshots()
     original = read(TABLES / "spells.csv", "spell")
@@ -388,6 +392,7 @@ def render(
         {k for k, m in nodes.items() if m.get("kind") == "Spell"} == now.keys(),
         "Graph spell coverage",
     )
+    qualified = list(linked.values())[-1]["qualified"]
     promoted, refused = replay["new"], replay["held"]
     check(
         replay["roots"] == len(now)
@@ -397,7 +402,11 @@ def render(
         and set(areas["new"]) <= held - promoted.keys()
         and set(clouds["new"]) <= held - promoted.keys() - areas["new"].keys()
         and set(reviews)
-        >= held - promoted.keys() - areas["new"].keys() - clouds["new"].keys()
+        >= held
+        - promoted.keys()
+        - areas["new"].keys()
+        - clouds["new"].keys()
+        - qualified.keys()
         and all(set(v) == set(REVIEW) and all(v.values()) for v in reviews.values()),
         "incomplete reconciliation",
     )
@@ -539,6 +548,41 @@ def render(
             program_sha256=proof["program"],
             trace_sha256=proof["trace"],
         )
+    done = set()
+    for stage, arm in linked.items():
+        check(
+            arm["roots"] == 339 and arm["records"] == 81 + len(arm["qualified"]),
+            "linked denominator",
+        )
+        check(
+            set(arm["new"]) == arm["qualified"].keys() - done
+            and done <= arm["qualified"].keys(),
+            "linked delta",
+        )
+        for k, reason in arm["held"].items():
+            check(result[k]["status"] == "held" and reason, "transfer diagnostic")
+            result[k]["basis"] += " | " + stage + " / " + reason
+        for k, proof in arm["qualified"].items():
+            check(
+                proof == qualified[k]
+                and proof["accepted"] >= 3
+                and proof["refused"] >= 5,
+                "missing event proof",
+            )
+            if k not in done:
+                check(result[k]["status"] == "held", "unexpected promotion")
+                result[k].update(
+                    status="constructed",
+                    basis="offline " + stage + " replay",
+                    reader="subscriptions",
+                    stop="",
+                    gap_family="",
+                    remaining="",
+                    related_capability="",
+                    program_sha256=proof["program"],
+                    trace_sha256=proof["trace"],
+                )
+                done.add(k)
     result.update(extra)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
     out = io.StringIO()
@@ -582,6 +626,7 @@ def refresh(
     final_a,
     final_b,
     final_gold,
+    directory,
 ):
     report = verified(first, REPORT)
     check(report == verified(second, REPORT), "replay mismatch")
@@ -606,8 +651,16 @@ def refresh(
         and clouds["records"] == 81,
         "moving area transfer",
     )
+    verified(final_gold, clouds["graph"])
+    linked = {
+        stage: paired(directory / (stage + "17"), directory / (stage + "71"), pin)
+        for stage, pin in LINKED.items()
+    }
+    final = list(linked)[-1]
     return render(
-        json.loads(verified(final_gold, clouds["graph"]))["graph"],
+        json.loads(verified(directory / (final + "17.gold"), linked[final]["graph"]))[
+            "graph"
+        ],
         json.loads(report),
         annotations(),
         latest,
@@ -617,6 +670,7 @@ def refresh(
         paired(held_a, held_b, HELD259),
         paired(motion_a, motion_b, MOTION),
         clouds,
+        linked,
     )
 
 

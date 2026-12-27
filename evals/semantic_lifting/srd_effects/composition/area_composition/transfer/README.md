@@ -27,7 +27,7 @@ Mechanical facts adapted from the System Reference Document 5.2.1 by
 Wizards of the Coast LLC, available at [D&D Beyond](https://www.dndbeyond.com/srd),
 licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-[Current results and refresh](../../clouds/README.md#refresh-the-shared-catalog). This study records the historical comparison at 952e8ad.
+[Current results and refresh](../../linked/README.md#refresh-the-shared-catalog). This study records the historical comparison at 952e8ad.
 
 ## Decision
 
@@ -138,7 +138,7 @@ output directory. From RulesIngestion run
 
 ## Refresh the shared catalog
 
-Use the [current renderer](../../clouds/README.md#refresh-the-shared-catalog).
+Use the [current renderer](../../linked/README.md#refresh-the-shared-catalog).
 The command below is historical at 952e8ad. In the [single catalog](../../../catalog.csv)
 filter by nonempty area_inventory_stop. Compare these six fields
 in order. A blank means that treatment did not apply.
