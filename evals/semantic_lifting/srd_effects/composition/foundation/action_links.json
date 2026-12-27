@@ -1,0 +1,43 @@
+{
+  "baseline": "h4-linked-outcomes-v4",
+  "evidence_sha256": "7b746a58b02ffed4e342f6518b41299cb3dda09fffb73d18e990a44a95099c95",
+  "freeze": {
+    "revision": "7b746a58b02ffed4e342f6518b41299cb3dda09fffb73d18e990a44a95099c95",
+    "baseline": "fdbf4d1d58351e51f8c1c88dedffa95a41273d02f017a87b61a8476ff7e92a16",
+    "protocol": "9c5f501483a98b45185c51f8eb59d2db8ea1e219dd1f8f2059436047f733821a",
+    "runtime": "1d3612fff16f43425626d4b801ce859c40b6f27dda6fee01507c7e44808000f0",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "implementation": "8969c526e6efa629506d620a60cc760fbaac2c646e092e62c838b2bba95c7f94",
+    "prior": "1b937245589feaf0ec21a48543e64a4a318f9565df2e0f992fddbccde55b59e1",
+    "sight": "b0e7f3be02a06c58b9d2752e21f9c277ab2f05119aeac2a9f865b6fae38d4504",
+    "delta": "0d762ab2103b02ab69abf212c0974860c2d4bc866b9e16d6e075e794dce2af11",
+    "reference": "0718c348ba2527dd14e298bb525d34bf993e855dc5998f05d7309e2f19585224",
+    "design": "ae674dc11383cfd41b6c18b89627eca2f6bd5c298ebad7630175fbed0e22b387",
+    "controls": "90978a1e7857ceaa94ac5c0d4ca4bc01accf572943cd03e0264d3a1a51c0480d",
+    "treatment": "e6bfb816ce061b756b9b0b73e092fa7ce54fcc6149b818a0acaef63e9d634154",
+    "engine": "250d78404d1a5470d48fbcc84000e08ece8b25bfc35c854148418c7ae5f0eb93",
+    "design_attack": "90292838fe8f564ebef941ca91f0ce0cf11a3f0194e84026b54367922d6b337b",
+    "attacks": "3583e4fe57fa2b30dbb3f9002c10e61a11e93bfc3e405bdd1bfe59568d347c2e",
+    "modifier": "5b03746ffbb899d2d521aff62848c2127dc7987901324aabf0160a56fd34921b",
+    "entry": "eee745fde2720c20dc199469d54b64e9ed43a4207e94cdf9325f9201ad508cd8",
+    "binding": "cdfb6bec164673941d326e04a73b83a13a1a706a8b97620d93ecb67a9fac7ce6",
+    "catalog": "146febe3c0e058b9abd0c2811658f59ceda742f6b36a14d87ad9d2a287fb2d40",
+    "closure": "3406136372139b073430fa6ae19377cd0c3e8d248c62b7b6c4082e8d71ee6eba",
+    "linked": "c26f4772967b9215ba5945abc9a4527b2df03678a2e0cc1cccb67290728ce6d3"
+  },
+  "mode": "comparison",
+  "question": "Can an independently compiled attack supply a recovery consumer and remain available on later turns?",
+  "prior_work": "Linked save v4 settled one illusion and a creature component. Ice Knife already burst on a miss. The 35-root frozen audit held drain and activation at range.",
+  "decision": "Qualify only a complete offline transfer for supplied creature facts. Keep the product unchanged.",
+  "success": "Require 339 roots, five attack controls, unchanged previous report, shared consumers, repeat without repayment, opaque transfer and malformed graph refusals. No changed controls or lost programs.",
+  "inherit": [],
+  "changes": {
+    "bindings": {
+      "to": "cdfb6bec164673941d326e04a73b83a13a1a706a8b97620d93ecb67a9fac7ce6",
+      "why": "Add only reviewed ownership, procedure, beneficiary, amount and targeting facts to one held root."
+    }
+  },
+  "repeat_reason": "Two hash seeds and preserved receipts. New registrations for changed implementations."
+}
