@@ -36,6 +36,13 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
+#### H4 · Moving area sources and observed crossings
+
+[Goal and qualification](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-source-motion.md).
+Resolve Incendiary Cloud from the existing Gold owners, compile one
+source motion instruction and apply observed crossings. Freeze consumers,
+transfer Cloudkill and verify 339 spell decisions. Offline only.
+
 #### H4 · Frozen transfer across 259 holds
 
 [Goal and controls](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-held259.md).

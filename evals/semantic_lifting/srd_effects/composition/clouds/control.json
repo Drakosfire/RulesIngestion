@@ -1,0 +1,6 @@
+{
+  "root": "spell_incendiary_cloud",
+  "boundary": "spell_incendiary_cloud_area",
+  "movement_link": "caster_turn_movement_continuation",
+  "damage_link": "once_per_turn_damage_triggers"
+}
