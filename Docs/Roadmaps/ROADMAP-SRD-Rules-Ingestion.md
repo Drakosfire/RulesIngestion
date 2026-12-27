@@ -36,24 +36,30 @@ Buddy's existing retrieval path. SL numbers identify completed experiments only.
 
 ### Standing H4/H5 goal · Deterministic projection of all SRD spells
 
-#### H4 · Composable mechanical execution
+#### H4 · Composable mechanical execution · verified offline
 
 [Development and transfer protocol](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-contributions.md).
-Distinguish references from ownership, qualify independent contributions
-and subscriptions, then freeze both consumers for all 282 prior holds.
+[Replay and lessons](../../evals/semantic_lifting/srd_effects/composition/contributions/RESULTS.md)
+· [Current catalog](../../evals/semantic_lifting/srd_effects/spell_coverage/results/contributions.csv)
+
+Eight controls and two of 274 post-freeze candidates settled. Charm Monster
+and Stoneskin used existing Gold relationships without a consumer edit.
+The 339 identities now comprise 65 constructed, two partial and 272 held.
+All 31 reference collisions cleared the specific ownership refusal. Each
+still had another blocker. Keep the first stop separate from complete
+obligations. Buddy remains frozen.
 
 #### H4 · Frozen transfer across 282 holds · verified offline
 
 [Findings and replay](../../evals/semantic_lifting/srd_effects/composition/held/RESULTS.md)
-· [Current catalog](../../evals/semantic_lifting/srd_effects/spell_coverage/results/transfer.csv)
+· [Prior catalog](../../evals/semantic_lifting/srd_effects/spell_coverage/results/transfer.csv)
 
 Zero complete transfers under the tested graph changes. All 282 reached
 a shared reader. The 55 complete and two partial controls stayed unchanged.
 Eight more finite clocks and nine more target ceilings projected against
 the common baseline. Four of the ceilings extend the earlier 35-spell study.
 Isolating unrelated annotations changed 30 of 31 ownership refusals.
-Test owner versus reference independence before estimating how many
-spells any additional mechanic would complete. No runtime change.
+The contribution replay above tested ownership independence. No runtime change.
 
 #### H4 · One executable representation · verified offline
 

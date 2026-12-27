@@ -1,0 +1,34 @@
+{
+  "spell_charm_monster": {
+    "level": 4, "targets": [{"actor":"a","distance":30,"visible":true,"fighting_caster_side":false,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[5]}}],
+    "scenarios": [
+      {"events":[{"kind":"attack","faces":[],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"target":"c","perceives_with":[]},{"kind":"casts_spell","target":"c"},{"kind":"check","faces":[13,7],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"actor":"c","target":"a","social":true},{"kind":"damage","actor":"enemy","target":"a","damage_type":"Acid","incoming":9},{"kind":"damage","actor":"ally","target":"a","damage_type":"Fire","incoming":9},{"kind":"attack","faces":[5],"advantage":false,"disadvantage":false,"modifier":2,"bonus":[],"target":"c","perceives_with":[]}],"expect":{"trace.0.result.prohibited":true,"trace.1.result.prohibited":true,"trace.2.result.total":15,"trace.3.active":["a"],"trace.4.aware":["a"],"trace.5.result.face":5,"grants":{}},"actors":{"a":{"type":"Dragon"}}},
+      {"events":[{"kind":"damage","actor":"c","target":"a","damage_type":"Fire","incoming":9}],"expect":{"initial.b.save.mode":"advantage","initial.b.save.passed":true,"grants.d.condition":"Charmed","grants.d.attitude":"Friendly","trace.0.active":["d"],"aware":["a"]},"slot":6,"targets":[{"actor":"a","distance":30,"visible":true,"fighting_caster_side":false,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[5]}},{"actor":"b","distance":30,"visible":true,"fighting_caster_side":true,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[3,15]}},{"actor":"d","distance":30,"visible":true,"fighting_caster_side":false,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[5]}}],"actors":{"b":{"type":"Fey"},"d":{"type":"Ooze"}}},
+      {"events":[{"kind":"elapse","tick":600}],"expect":{"grants":{},"aware":["a"],"until":600}},
+      {"events":[],"expect":{"initial.a.immune":true,"grants":{}},"actors":{"a":{"immunities":["Charmed"]}}},
+      {"events":[{"kind":"damage","actor":"c","target":"a","damage_type":"Fire","incoming":9}],"expect":{"trace.0.result.taken":0,"trace.0.active":["a"],"aware":[]},"actors":{"a":{"defenses":[{"damage_type":"Fire","kind":"immunity","source":"prior"}]}}},
+      {"targets":[{"actor":"a","distance":30,"visible":true,"fighting_caster_side":false,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[5]}},{"actor":"b","distance":30,"visible":true,"fighting_caster_side":false,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[5]}}]},
+      {"targets":[{"actor":"a","distance":30,"visible":false,"fighting_caster_side":false,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[5]}}]},
+      {"targets":[{"actor":"a","distance":31,"visible":true,"fighting_caster_side":false,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[5]}}]},
+      {"targets":[{"actor":"a","distance":30,"visible":true,"fighting_caster_side":true,"save":{"ability":"Wisdom","advantage":false,"disadvantage":false,"modifier":1,"faces":[4]}}]},
+      {"slot":3}
+    ]
+  },
+  "spell_stoneskin": {
+    "level": 4, "targets": [{"actor":"a","touch":true,"willing":true}],
+    "material": {"id":"stock","gp":100,"owner":"c","eligible":true,"revision":1},
+    "scenarios": [
+      {"events":[{"kind":"damage","actor":"enemy","target":"a","damage_type":"Bludgeoning","incoming":9},{"kind":"damage","actor":"enemy","target":"a","damage_type":"Piercing","incoming":9},{"kind":"damage","actor":"enemy","target":"a","damage_type":"Slashing","incoming":9},{"kind":"damage","actor":"enemy","target":"a","damage_type":"Fire","incoming":9},{"kind":"damage","actor":"enemy","target":"b","damage_type":"Slashing","incoming":9}],"expect":{"trace.0.result.taken":4,"trace.1.result.taken":4,"trace.2.result.taken":4,"trace.3.result.taken":9,"trace.4.result.taken":9,"grants.a.resistance":["Bludgeoning","Piercing","Slashing"],"actors.a.state.hp":39,"actors.a.state.defenses":[],"replaced":"old","focus":"new"}},
+      {"events":[{"kind":"damage","actor":"enemy","target":"a","damage_type":"Piercing","incoming":9},{"kind":"concentration_end","actor":"c","cast":"new"},{"kind":"damage","actor":"enemy","target":"a","damage_type":"Piercing","incoming":9},{"kind":"damage","actor":"enemy","target":"a","damage_type":"Slashing","incoming":9}],"expect":{"trace.0.result.taken":4,"trace.2.result.taken":4,"trace.3.result.taken":9,"grants":{},"focus":null},"slot":5,"actors":{"a":{"defenses":[{"damage_type":"Piercing","kind":"resistance","source":"prior"}]}}},
+      {"events":[{"kind":"elapse","tick":600},{"kind":"damage","actor":"enemy","target":"a","damage_type":"Slashing","incoming":9,"tick":601}],"expect":{"trace.1.result.taken":9,"grants":{},"until":600},"input":{"material":{"id":"stock","gp":125,"owner":"c","eligible":true,"revision":1}}},
+      {"targets":[{"actor":"a","touch":true,"willing":false}]},
+      {"targets":[{"actor":"a","touch":false,"willing":true}]},
+      {"input":{"material":null}},
+      {"input":{"material":{"id":"stock","gp":99,"owner":"c","eligible":true,"revision":1}}},
+      {"input":{"material":{"id":"stock","gp":100,"owner":"a","eligible":true,"revision":1}}},
+      {"input":{"material":{"id":"stock","gp":100,"owner":"c","eligible":false,"revision":1}}},
+      {"input":{"material":{"id":"stock","gp":100,"owner":"c","eligible":true,"revision":0}}},
+      {"slot":3}
+    ]
+  }
+}
