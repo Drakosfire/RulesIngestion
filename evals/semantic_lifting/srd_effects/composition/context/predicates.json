@@ -1,0 +1,41 @@
+{
+  "spell_slow_target": {
+    "recipients_scope": "chosen_cube",
+    "cube_feet": 40,
+    "maximum_targets": 6,
+    "save": "Wisdom",
+    "repeat_save": "end_of_targets_turn"
+  },
+  "spell_foresight_effect": {
+    "recipients_scope": "single"
+  },
+  "spell_enthrall_effect": {
+    "recipients_scope": "visible_selection",
+    "automatic_success": "fighting_caster_side"
+  },
+  "spell_glibness_effect": {
+    "recipients_scope": "self"
+  },
+  "spell_calm_emotions_target": {
+    "recipients_scope": "all_in_sphere"
+  },
+  "spell_haste_benefits": {
+    "recipients_scope": "single",
+    "requires_visible": true,
+    "requires_willing": true
+  },
+  "spell_mage_armor_effect": {
+    "recipients_scope": "single"
+  },
+  "spell_pass_without_trace_effect": {
+    "recipients_scope": "chosen_emanation",
+    "emanation_feet": 30
+  },
+  "spell_freedom_of_movement_effect": {
+    "recipients_scope": "touch_group",
+    "requires_touch": true
+  },
+  "spell_mind_blank_effect": {
+    "recipients_scope": "single"
+  }
+}
