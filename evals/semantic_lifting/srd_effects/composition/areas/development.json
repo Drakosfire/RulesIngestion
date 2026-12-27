@@ -1,0 +1,106 @@
+{
+  "cohort": [
+    "spell_grease",
+    "spell_black_tentacles",
+    "spell_silence",
+    "spell_fog_cloud"
+  ],
+  "fields": {
+    "glossary_prone_effect": {
+      "mechanics.requires_speed": true,
+      "mechanics.outgoing_disadvantage": true
+    },
+    "glossary_crawling_cost": {
+      "mechanics": {
+        "extra_feet": 1
+      }
+    },
+    "glossary_restrained_effect": {
+      "mechanics.speed_zero": true,
+      "mechanics.attack_roll_modifiers": [
+        "incoming_advantage",
+        "outgoing_disadvantage"
+      ]
+    },
+    "spell_grease_area": {
+      "semantics.area_fields": [
+        "flammable",
+        "ground_effect",
+        "persistent_terrain",
+        "range_feet",
+        "shape",
+        "side_feet"
+      ],
+      "mechanics.shape": "square"
+    },
+    "spell_grease_save": {
+      "semantics.area_fields": [
+        "condition_on_failure",
+        "impairment_ends",
+        "save",
+        "triggers"
+      ],
+      "mechanics.impairment_ends": "stand"
+    },
+    "spell_black_tentacles_area": {
+      "semantics.area_fields": [
+        "requires_visible_ground",
+        "restraining_zone",
+        "shape",
+        "square_side_feet",
+        "terrain"
+      ],
+      "mechanics.shape": "square"
+    },
+    "spell_black_tentacles_escape": {
+      "semantics.area_fields": [
+        "action_required",
+        "check",
+        "dc_source"
+      ]
+    },
+    "spell_black_tentacles_save": {
+      "semantics.area_fields": [
+        "events",
+        "failed_condition",
+        "failed_damage",
+        "impairment_ends",
+        "maximum_saves_per_creature_per_turn",
+        "save"
+      ],
+      "mechanics.impairment_ends": "spell_end"
+    },
+    "spell_fog_cloud_area": {
+      "semantics.area_fields": [
+        "base_radius_feet",
+        "base_slot",
+        "extra_radius_per_slot_feet",
+        "obscurement",
+        "obscuring_zone",
+        "range_feet",
+        "shape",
+        "strong_wind_disperses"
+      ],
+      "mechanics.shape": "sphere"
+    },
+    "spell_silence_effect": {
+      "semantics.area_fields": [
+        "deafened_scope",
+        "radius_feet",
+        "shape",
+        "suppress_sound",
+        "thunder_immunity_scope"
+      ],
+      "mechanics.shape": "sphere",
+      "mechanics.radius_feet": 20
+    }
+  },
+  "links": [
+    {
+      "subject": "glossary_restrained",
+      "predicate": "uses_concept",
+      "object": "glossary_restrained_effect",
+      "role": "condition_definition"
+    }
+  ]
+}
