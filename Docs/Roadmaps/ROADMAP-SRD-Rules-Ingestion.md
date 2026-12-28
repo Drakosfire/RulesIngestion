@@ -1,5 +1,7 @@
 # SRD Rules Ingestion
 
+**H4 and H5 · Carried illumination.** Compile existing light, Darkvision, obscurement and sight-based Perception roles for independent observers. Verify five-foot emission and transfer with both Hooded Lantern settings. Keep the spell and weapon catalog unchanged. [Goal and boundaries](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-equipment.md#h4-and-h5--carried-illumination).
+
 ## Current decisions for rules work
 
 [Cross-repository foundation](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/roadmaps/ROADMAP-rules-source-and-retrieval.md#rules-foundation) · [Draft and report register](https://github.com/Drakosfire/DungeonOverMind/blob/main/Docs/Plans/STACK-rules-lawyer-graph-experiment-prs.md) · [Semantic lifting principles](../Design/PRINCIPLES-Semantic-Lifting.md)
