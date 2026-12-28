@@ -1712,3 +1712,18 @@ retains 4F, 4G, earlier Docling configuration goals, RB delivery and SL protocol
 | [#51 report](https://github.com/Drakosfire/RulesIngestion/blob/6d5d2d35b287d32a9a7e3f61966fcf3c3112b574/Docs/Research/Docling-SRD/FAILURE-PATTERNS.md) · [full snapshot](https://github.com/Drakosfire/RulesIngestion/tree/6d5d2d35b287d32a9a7e3f61966fcf3c3112b574/Docs/) | 2Q traced 127 outcomes. Inspect the distinction between fields and grants. |
 | [#52 report](https://github.com/Drakosfire/RulesIngestion/blob/68e76a30b92da35827fb6a0d22b27d9c0f299d41/Docs/Roadmaps/ROADMAP-SRD-Rules-Ingestion.md) · [full snapshot](https://github.com/Drakosfire/RulesIngestion/tree/68e76a30b92da35827fb6a0d22b27d9c0f299d41/Docs/) | 3B retained the whole-book extraction and replay data for diagnostics. |
 | [#53 report](https://github.com/Drakosfire/RulesIngestion/blob/c9d764a9e7e7d51c66d26374b2f20d570a631854/Docs/Roadmaps/ROADMAP-SRD-Rules-Ingestion.md) · [full snapshot](https://github.com/Drakosfire/RulesIngestion/tree/c9d764a9e7e7d51c66d26374b2f20d570a631854/Docs/) | 3C diagnosed retrieval regressions. Preserve native references and table coordinates. |
+
+### Carried light reproduction
+
+Use the transfer17 export in the H4 equipment evidence, Buddy's attack_bundle
+and the locked RulesEngine attacks binary built with controls. Run
+`python -m semantic_lifting.point_light transfer17.gold illumination.json`
+and `python -m scripts.verify_point_light transfer17.gold attacks attack_bundle`
+with absolute paths. The pinned artifact starts 7d7716df. Three omissions
+failed admission. The 19 worker samples include two invalid requests.
+A further artifact substitution failed startup. The same band observer
+accepted the review fixture and the lowered and open Hooded Lantern
+(5 dim, or 30 bright plus 30 dim). This uses known, lit sources. Fuel,
+lighting and changing the hood remain GM decisions. An observer's distance
+to the subject is independent of each emitter's distance to that subject.
+Perception disadvantage from this rule is sight-only. No attack roll changes.
