@@ -1,0 +1,26 @@
+{
+  "baseline": "h4-equipment-1062a16d99-transfer",
+  "evidence_sha256": "e879e26ab062faedce32c1853e0024906669430837866c4e6d35fc06d531919c",
+  "freeze": {
+    "gold": "fab956d3ce17ed9890080eed09e57c6f37790e9d981878c092abd7f62031ebc5",
+    "compiled": "ccaa52b644067093e99bc9959169ac029e3a238b8c0679a252358de37884261d",
+    "compiler": "72d5aa0121c8b75478980c62b1f9f83d5e71430ecbb227bed783183bd337abfd",
+    "engine": "75971d4d498786476b795cde6d3f1a81efa32384ca8673c16b3ede515d5b76e0",
+    "harness": "298c1999bd3047ca1c46689ee68a56987237871beed2551f4e105ab2cd0bff6a",
+    "roles": "0743ae6e6d2e705aa315bdd27452234c5375aa5084160c863444e75d08f52ec4",
+    "bundle": "8ce28a5820f3682254340ec0d51777a36526364945d181e6ebe871f231444c6f"
+  },
+  "mode": "comparison",
+  "question": "Can reviewed inventory grants compose executable actions in control?",
+  "prior_work": "Paired equipment transfer proved hits, carried illumination proved independent observation. Neither exercised consumables.",
+  "decision": "Admit only verified capabilities. Preserve every prior decision.",
+  "success": "Exact prior parity, removed roles refused and stock, recovery, damage and light outcomes exact for applicable arm.",
+  "inherit": [],
+  "changes": {
+    "implementation": {
+      "to": "92c0d011373c759b0821c090fbcc9a2813b8249639c90a2ccb6b21e7997d1f01",
+      "why": "Introduce item capability construction"
+    }
+  },
+  "repeat_reason": "Second seed verifies deterministic replay. Corrected failures retained in local receipts."
+}

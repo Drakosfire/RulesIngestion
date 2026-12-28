@@ -1,0 +1,15 @@
+{
+  "equipment_gear_potion_of_healing": {
+    "restore": "gear_healing_potion_use",
+    "payment": "magic_potion_category",
+    "family": "magic_potions_healing",
+    "amounts": "magic_potions_healing_recovery_table",
+    "limit": "healing_cap",
+    "wake": "zero_unconscious",
+    "reset": "death_save_counters"
+  },
+  "equipment_gear_torch": {"emission":"gear_torch_use"},
+  "equipment_gear_lantern_bullseye": {"emission":"gear_bullseye_lantern_light", "fuel":"gear_oil_fuel"},
+  "equipment_gear_lantern_hooded": {"emission":"gear_hooded_lantern_light", "fuel":"gear_oil_fuel"},
+  "equipment_gear_lamp": {"emission":"gear_lamp_light", "fuel":"gear_oil_fuel"}
+}
