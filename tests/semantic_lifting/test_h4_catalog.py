@@ -102,6 +102,11 @@ class Catalog(unittest.TestCase):
                 bool(row["remaining"]), trial["mastery"] in ("Graze", "Topple")
             )
         self.assertEqual(self.items["action_attack"]["status"], "partial")
+        gear = [v for v in extras if v["kind"] == "gear"]
+        self.assertEqual(Counter(v["status"] for v in gear), dict(constructed=1, partial=4, held=77))
+        self.assertTrue(all(bool(v["remaining"]) == (v["status"] != "constructed") for v in gear))
+        self.assertTrue(all(bool(v["program_sha256"]) == (v["status"] != "held") for v in gear))
+        extras = [v for v in extras if v["kind"] != "gear"]
         extras = [
             v for v in extras if v["id"] not in offers and v["reader"] != "equipment"
         ]

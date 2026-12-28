@@ -523,6 +523,9 @@ def equipped(directory):
             **source(k),
         )
     check(len(results) == 38, "equipment population")
+    from evals.semantic_lifting.srd_effects.composition.reconcile.gear import audit
+
+    results.update(audit(nodes, source))
     attack = dict(
         reader="equipment",
         status="partial",
