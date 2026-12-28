@@ -282,4 +282,7 @@ def compile_all(graph, units):
     from semantic_lifting import offers
 
     offers.extend(graph, units, SCHEMA, rows, holds)
+    from semantic_lifting import items
+
+    items.extend(graph, units, SCHEMA, rows, holds)
     return rows, holds
