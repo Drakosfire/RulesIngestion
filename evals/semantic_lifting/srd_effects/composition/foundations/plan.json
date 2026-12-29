@@ -1,0 +1,23 @@
+{
+  "baseline": "h4-sheet-capability-transfer",
+  "freeze": {
+    "gold": "cf17aaf0798304a8ad42696d101d25006e53fd8e817133cd913ed293a5f7f8bb",
+    "economy": "d9917ff49b2eec8b4bbe53d53c0f4bd0effa2737499c1d4636db94da36b9a05b",
+    "grants": "8a795638f20f50b5410a63e0ccf1ab76e98c3f6ce409c3b00bc248ae1b7597af",
+    "equipment": "52f99c9b684a6582f3d8fa8a8c8590ea71869bdea6cac0c5cb3320cc4bf4e3ff"
+  },
+  "evidence_sha256": "504a6fd6fe08192077895231cc9dfef42b94623a4dcd94b9ed2dc465b05b7613",
+  "mode": "comparison",
+  "question": "Can ordinary action definitions serve both level one actors and alternative feature costs?",
+  "prior_work": "srd-context-direction.md and projection/transfer-receipt.json verify three grants. The economy controls price six standard operations. Neither result shows ordinary action consequences.",
+  "decision": "Admit verified alternatives separately from unresolved choices and GM observations. Keep the current weapon and spell paths.",
+  "success": "Recover twelve cited roots and three prior grants. Compare level one Fighter and Wizard, test alternate costs without a second implementation, retain negative cases and trace partial outcomes.",
+  "inherit": [],
+  "changes": {
+    "actions": {
+      "to": "universal",
+      "why": "Make the base action the owner of consequences shared by different grants."
+    }
+  },
+  "repeat_reason": "Compare independent seeds and recheck after boundary corrections."
+}
