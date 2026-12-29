@@ -1,0 +1,12 @@
+{
+  "id": "ability_phb24_precision_attack",
+  "name": "Precision Attack",
+  "sources": ["handbook"],
+  "pages": [92, 94],
+  "links": {"pool": "ability_phb24_commander_strike_pool", "miss": "attack_natural_1", "critical": "attack_natural_20"},
+  "rules": {
+    "window": {"test":"attack", "result":"miss", "owner":"self", "optional":true},
+    "limit": {"group":"maneuver", "per_attack":1},
+    "adjustment": {"operation":"add", "to":"roll_total", "value":"paid_die"}
+  }
+}
