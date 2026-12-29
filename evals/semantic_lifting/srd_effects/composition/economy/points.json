@@ -1,0 +1,16 @@
+{
+  "pools": {
+    "points": {"label":"Points","units":3,"window":"turn"},
+    "gift": {"label":"Restricted","units":1,"window":"turn","requires":"boost","only":["single"]},
+    "response": {"label":"Defense","units":1,"window":"round"},
+    "distance": {"label":"Travel","units":6,"window":"turn"}
+  },
+  "operations": {
+    "single":{"own":true,"pools":["points","gift"],"units":1},
+    "pair":{"own":true,"pools":["points","gift"],"units":2},
+    "all":{"own":true,"pools":["points"],"units":3},
+    "guard":{"own":false,"pools":["response"],"units":1,"trigger":true},
+    "move":{"own":true,"pools":["distance"],"units":1,"measured":true}
+  },
+  "modifiers":{}
+}
