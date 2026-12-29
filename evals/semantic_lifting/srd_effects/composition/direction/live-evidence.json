@@ -3,7 +3,7 @@
     "ability_phb24_commander_strike": {
       "name": "Commander’s Strike", "operation": "replace", "feature": "maneuver",
       "source": {
-        "class": "fighter", "page": 2, "column": [71,145],
+        "class": "fighter", "page": 2, "columns": [[71,145],[145,222]],
         "passages": [
           [3,"29caff430d9fe6a960280eb64d8b47eab2576148a3d317e096c8e7109bb541a6"],
           [8,"91928a320d7585fdcb2c324f9dfd6da17d935943648b064e09b8e0bb7b26b749"],
@@ -17,7 +17,7 @@
     }
   },
   "riders": [{
-    "name": "Sneak Attack", "class": "rogue", "level": 5, "page": 2, "column": [0,69],
+    "name": "Sneak Attack", "class": "rogue", "level": 5, "page": 2, "columns": [[0,69]],
     "passages": [[17,"066f3dc7202d5091c907f7f80839d6ba4ba878e3214ce777fe8c920e68f90629"]]
   }]
 }

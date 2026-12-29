@@ -31,11 +31,16 @@ def package(rows):
         if terms["action"] != "Reaction" or not terms["loadout"]:
             raise ValueError("Unsupported response")
         source = evidence["owners"][key]
-        if (
-            source["operation"] == "replace"
-            and terms["cost"]["activation"] != "replace"
+        expected = {
+            ("replace", None): ("replace", "maneuver"),
+            ("spend", "Bonus Action"): ("order", "order"),
+        }
+        cost = terms["cost"]
+        if expected.get((cost["activation"], cost.get("action"))) != (
+            source["operation"],
+            source["feature"],
         ):
-            raise ValueError("Unverified replacement")
+            raise ValueError("Unverified activation")
         grants[key] = dict(program=program, digest=pin, **source)
     if grants.keys() != evidence["owners"].keys():
         raise ValueError("Unexpected grants")

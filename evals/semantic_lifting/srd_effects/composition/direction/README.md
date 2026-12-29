@@ -140,7 +140,7 @@ beside that exact equipment bundle. No new compilation or catalog credit.
 
 The reviewed source adapter uses SHA-256 of single-space joined NFKC
 words from zero-based half-open page columns in pdftotext -layout output.
-The Fighter column verifies the subclass, printed pool and full maneuver.
+Match each passage independently in one approved column. The maneuver moved from column three to two on the newer export. The Fighter profile verifies the subclass, printed pool and full maneuver.
 The single-action summary elsewhere on the sheet loses the replacement
 clause. The other column binds the optional damage progression to Rogue
 rank five even on a multiclass sheet. A changed layout can withhold a
