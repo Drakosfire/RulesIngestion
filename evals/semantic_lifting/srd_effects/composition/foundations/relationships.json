@@ -1,0 +1,58 @@
+{
+  "menu": "glossary_action_choices",
+  "clock": "turn_budget",
+  "rules": {
+    "action_attack": {
+      "weapon": ["glossary_attack_action_base", "glossary_attack_action_equipping"],
+      "strike": ["glossary_unarmed_choice", "glossary_unarmed_damage", "attack_natural_1", "attack_natural_20"],
+      "seize": ["glossary_unarmed_choice", "glossary_unarmed_grapple", "glossary_grapple_initiation", "grapple_part_capacity", "grapple_speed", "grapple_drag", "grapple_attacks", "grapple_end"],
+      "displace": ["glossary_unarmed_choice", "glossary_unarmed_shove", "glossary_prone_effect"]
+    },
+    "action_dash": {"extend": ["glossary_dash", "movement_budget", "glossary_speed_definition"]},
+    "action_disengage": {"ward": ["glossary_disengage", "opportunity_avoid"]},
+    "action_dodge": {"evade": ["glossary_dodge", "glossary_disadvantage_rule", "glossary_advantage_roll"]},
+    "action_help": {
+      "assist_roll": ["glossary_help_ability", "glossary_proficiency_definition"],
+      "assist_attack": ["glossary_help_attack"],
+      "first_aid": ["stabilize_check", "stable_state"]
+    },
+    "action_hide": {"conceal": ["glossary_hide_attempt", "glossary_hide_success_end", "glossary_invisible_effect", "skill_stealth"]},
+    "action_influence": {"request": ["glossary_influence_disposition", "glossary_influence_hesitant", "glossary_influence_checks_table"]},
+    "magic_action": {"cast": ["glossary_magic_action"]},
+    "action_ready": {"reserve": ["glossary_ready_setup", "glossary_ready_response", "glossary_ready_spell", "reaction_limit", "concentration"]},
+    "action_search": {"discover": ["glossary_search_table", "glossary_hide_success_end"]},
+    "action_study": {"recall": ["glossary_study_check", "glossary_study_areas"]},
+    "action_utilize": {"object": ["glossary_utilize_action", "combat_object_additional", "combat_object_obstacle"]}
+  },
+  "incidental": {
+    "movement_budget": {"travel": ["movement_split", "movement_speed_source", "glossary_speed_definition", "movement_modes"]},
+    "movement_drop_prone": {"posture": ["glossary_prone_effect"]},
+    "combat_object_free": {"interact": ["combat_object_obstacle"]},
+    "opportunity_attack": {"interrupt": ["opportunity_avoid", "reaction_trigger", "reaction_limit"]},
+    "grapple_end": {"escape": ["escape_athletics", "escape_acrobatics"], "release": ["grapple_part_capacity"]},
+    "action_improvise": {"ruling": ["glossary_ability_check_definition"]}
+  },
+  "costs": {
+    "weapon": "Attack", "strike": "Attack", "seize": "Attack", "displace": "Attack",
+    "extend": "Dash", "ward": "Disengage", "conceal": "Hide", "cast": "Magic",
+    "object": "Utilize", "travel": null, "posture": null, "release": null,
+    "interact": null, "interrupt": "respond"
+  },
+  "checks": ["d20_compare", "d20_modifiers", "glossary_ability_check_definition", "glossary_advantage_roll", "glossary_disadvantage_rule", "glossary_advantage_cancellation", "check_dc", "glossary_incapacitated"],
+  "qualifiers": {
+    "extend": {"extra": "adjusted_speed", "choice": "available_speed"},
+    "evade": {"incoming": "disadvantage"},
+    "assist_roll": {"until": "next_start", "consume": "next_matching_check"},
+    "assist_attack": {"until": "next_start", "consume": "next_allied_attack"},
+    "conceal": {"skill": "Stealth", "ability": "Dexterity", "out_of_enemy_sight": true, "obscured_alternative": true, "discovery_dc": "total"},
+    "discover": {"ability": "Wisdom"},
+    "recall": {"ability": "Intelligence"},
+    "request": {"default_dc": "max_floor_intelligence"},
+    "reserve": {"until": "next_start", "when": "after_trigger", "response": "respond", "pay_spell": "on_prepare", "requires_concentration": true},
+    "interrupt": {"response": "respond"},
+    "escape": {"skills": ["Athletics", "Acrobatics"]},
+    "seize": {"dc_terms": ["strength", "proficiency"], "escape_dc": "same"},
+    "displace": {"dc_terms": ["strength", "proficiency"]},
+    "strike": {"hit_terms": ["strength", "proficiency"], "damage_term": "strength", "damage_type": "Bludgeoning"}
+  }
+}
