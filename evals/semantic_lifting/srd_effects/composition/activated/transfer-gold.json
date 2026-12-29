@@ -1,0 +1,6 @@
+[
+ {"id":"option_cunning_disengage","name":"Cunning Action · Disengage","native":"rogue_cunning_action","selection":"Disengage"},
+ {"id":"option_patient_free","name":"Patient Defense · Free","native":"monk_patient_defense_free"},
+ {"id":"option_patient_focus","name":"Patient Defense · Focus","native":"monk_patient_defense_focus","hold":"unsupported bundled grant or payment"},
+ {"id":"option_tactical_shift","name":"Tactical Shift","native":"fighter_tactical_shift","hold":"needs triggering action and scoped movement"}
+]

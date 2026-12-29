@@ -24,6 +24,26 @@ class Catalog(unittest.TestCase):
         }
         self.qualified = list(self.arms.values())[-1]["qualified"]
 
+    def test_activated(self):
+        expected = {
+            "ability_phb24_evasive_footwork": "constructed",
+            "rogue_cunning_action": "partial",
+            "monk_patient_defense_free": "constructed",
+            "monk_patient_defense_focus": "held",
+            "fighter_tactical_shift": "held",
+        }
+        self.assertEqual(len(self.spells), 339)
+        self.assertEqual(
+            {k: v["status"] for k, v in self.items.items() if v["reader"] == "activated"},
+            expected,
+        )
+        base = {k: {"status":"unassessed"} for k in list(expected)[1:]}
+        c.activated(base)
+        for key, row in base.items():
+            self.assertEqual(self.items[key]["status"], row["status"])
+            self.assertEqual(self.items[key]["trace_sha256"], row.get("trace_sha256", ""))
+            self.assertEqual(bool(row.get("remaining")), expected[key] != "constructed")
+
     def test_linked_observations(self):
         for stage, arm in self.arms.items():
             for k, reason in arm["held"].items():
@@ -68,7 +88,7 @@ class Catalog(unittest.TestCase):
             self.assertEqual(adjusted[k]["status"], "partial")
             self.assertEqual(adjusted[k]["trace_sha256"], expected["trace_sha256"])
             self.assertEqual(adjusted[k]["program_sha256"], expected["program_sha256"])
-        extras = [v for v in extras if v["id"] not in adjusted]
+        extras = [v for v in extras if v["id"] not in adjusted and v["reader"] != "activated"]
         offers = {v["id"]: v for v in extras if v["reader"] == "offers"}
         self.assertEqual(offers.keys(), proof["proofs"].keys())
         self.assertEqual(len(offers), 2)
@@ -132,7 +152,7 @@ class Catalog(unittest.TestCase):
                 "action": 11,
                 "ability": 6,
                 "action option": 101,
-                "ability evidence": 475,
+                "ability evidence": 471,
                 "action or trait evidence": 817,
             },
         )

@@ -458,6 +458,78 @@ EQUIPMENT_CONTROL = "208b3a23d6316764ec8a0707e1bbdacac9c7efa82e399fca859b8bd8b80
 EQUIPMENT_TRANSFER = "e879e26ab062faedce32c1853e0024906669430837866c4e6d35fc06d531919c"
 
 
+def activated(result):
+    directory = HERE.parent / "activated"
+    control = json.loads(
+        verified(
+            directory / "control.json",
+            "38b88f07128be4c23eecb413140481230b77067310b24c3718ed6e53689f5544",
+        )
+    )
+    transfer = json.loads(
+        verified(
+            directory / "transfer.json",
+            "56121894dc754ee2283042e5365aa5ab1dbce6c277c5091ca5af943a922dca08",
+        )
+    )
+    check(
+        all(control[k] == transfer[k] for k in ("worker", "compiler", "scenarios"))
+        and control["outcomes"].items() <= transfer["outcomes"].items(),
+        "changed activation consumers",
+    )
+    grants = json.loads(
+        verified(directory / "transfer-programs.json", transfer["release"])
+    )["grants"]
+    check(grants.keys() == transfer["outcomes"].keys(), "activation proof coverage")
+    owner = json.loads((directory / "footwork.json").read_bytes())
+    k = owner["id"]
+    check(k not in result and list(control["outcomes"]) == [k], "activation owner")
+    result[k] = dict(
+        id=k,
+        name=owner["name"],
+        kind="ability",
+        status="constructed",
+        basis="paid self activation / independent expiry",
+        owner="handbook",
+        reader="activated",
+        roles=joined([*owner["links"], *owner["rules"]]),
+        program_sha256=grants[k]["digest"],
+        trace_sha256=transfer["outcomes"][k],
+        pdf_pages=joined(owner["pages"]),
+        source_refs=grants[k]["program"]["proof"],
+    )
+    for row in json.loads(
+        verified(
+            directory / "transfer-gold.json",
+            "5ce610f7a02d3e0ba16ff9e24d8ed1b72f0ce0c663b906cf13159895d9308317",
+        )
+    ):
+        item = result[row["native"]]
+        key = row["id"]
+        check(
+            item["status"] == "unassessed" and (key in grants) == ("hold" not in row),
+            "transfer drift",
+        )
+        item.update(reader="activated", basis="frozen self activation / " + row["name"])
+        if "hold" in row:
+            item.update(
+                status="held",
+                remaining=row["hold"]
+                + (
+                    " / Dodge and Focus debit"
+                    if "bundled" in row["hold"]
+                    else " / Second Wind, half speed"
+                ),
+            )
+        else:
+            item.update(
+                program_sha256=grants[key]["digest"],
+                trace_sha256=transfer["outcomes"][key],
+                status="partial" if "selection" in row else "constructed",
+                remaining="Dash and Hide options" if "selection" in row else "",
+            )
+
+
 def interventions():
     directory = HERE.parent / "interventions"
     control = json.loads(
@@ -833,6 +905,7 @@ def render(
     adjustments = interventions()
     check(not result.keys() & adjustments.keys(), "duplicate intervention")
     result.update(adjustments)
+    activated(result)
     attack, weapons = equipment
     check(not result.keys() & weapons.keys(), "duplicate equipment")
     result["action_attack"].update(attack)

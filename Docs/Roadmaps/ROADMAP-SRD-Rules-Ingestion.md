@@ -1763,3 +1763,8 @@ turn starts. Preserve the original AC, both attacks and other reactions.
 4. Freeze consumers. Test Cunning Action and both Patient Defense options,
    Tactical Shift and a different synthetic budget. Record holds and
    measured transfer in the single catalog and research notes.
+
+**Measured H4 outcome.** The [paired self activation study](../../evals/semantic_lifting/srd_effects/composition/activated/README.md)
+reused the frozen executor for Cunning Action’s Disengage option and free
+Patient Defense. Focus and Tactical Shift remain held. The [single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
+preserves all spell decisions and tracks these branches at their existing owners.
