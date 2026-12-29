@@ -1,5 +1,7 @@
 # SRD Rules Ingestion
 
+[Immediate attacks](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-direction.md#h5--immediate-attacks) · H5 packages both existing Gold offer programs from the equipment proof. Verify transfer without changing the compiler or counting any new completions.
+
 [Shared action economy](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-equipment.md#shared-action-economy) · H4 verified the SRD profile and a three-point substitute on the same worker. All 22 missing-role probes refused. The 258 supported casting-time headers establish costs only. [Paired results and replay](../../evals/semantic_lifting/srd_effects/composition/economy/README.md) · [Single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv).
 
 **Measured item coverage** · 82 gear identities in the single catalog. One complete recovery grant, four partial emitters and 77 held. [Frozen transfer and limitations](../../evals/semantic_lifting/srd_effects/composition/items/README.md). Existing 339 spell and 38 weapon decisions unchanged.
