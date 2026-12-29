@@ -1743,3 +1743,8 @@ Goal — Let Baergrom spend one shared Superiority Die after a miss and before c
 2. RulesEngine offers only reachable changes, accepts or declines and settles once. Protect natural outcomes and unchanged item replays.
 3. Combat uses the printed Players feature in the current attack dialog. Cover shared dice, retries, Undo and unlocked turns. Verify production without party writes.
 4. Freeze compiler, evaluator and probes. Add Guided Strike for the attacker through Gold alone. Record results in the existing catalog and research notes. Defer allied reactions and competing interventions.
+
+**Measured H4 result.** [Provisional weapon roll study](../../evals/semantic_lifting/srd_effects/composition/interventions/README.md)
+retained 40 item outcomes and added self-only Guided Strike through relationships
+under the Precision Attack freeze. Both rows remain partial in the single
+catalog. All 339 spell decisions stand. Allied reaction and spell roll entry remain held.

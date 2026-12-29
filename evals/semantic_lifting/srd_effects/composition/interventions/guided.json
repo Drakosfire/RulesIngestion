@@ -1,0 +1,13 @@
+{
+  "id": "ability_phb24_guided_strike_self",
+  "name": "Guided Strike",
+  "sources": ["handbook"],
+  "pages": [76],
+  "links": {"miss": "attack_natural_1", "critical": "attack_natural_20"},
+  "rules": {
+    "window": {"test":"attack", "result":"miss", "owner":"self", "optional":true},
+    "limit": {"group":"channel_divinity", "per_attack":1},
+    "pool": {"key":"channel_divinity","units":1},
+    "adjustment": {"operation":"add", "to":"roll_total", "value":10}
+  }
+}

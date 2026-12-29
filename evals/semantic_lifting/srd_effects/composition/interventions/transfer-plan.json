@@ -1,0 +1,26 @@
+{
+  "baseline": "h4-provisional-control",
+  "freeze": {
+    "gold": "cf17aaf0798304a8ad42696d101d25006e53fd8e817133cd913ed293a5f7f8bb",
+    "items": "52f99c9b684a6582f3d8fa8a8c8590ea71869bdea6cac0c5cb3320cc4bf4e3ff",
+    "source": "bb82d30895cd1da116dfb94d6bee210805888516be79b8247a625d16f29621ff",
+    "compiler": "1a08749340a13c88ebd1fa68e5a5421ebe429232e8a1644567023dfd4df50256",
+    "worker": "def4ff639684d6165f37067c0c092a327cb135e76c973cb76f2b95cc12ced807",
+    "runner": "57991d22d5a2ec059ec577fd84162df0b60dc58ce5ff8294af430da4718932fd",
+    "control": "f4c5b1d1e46fed760fb63e4c5e25eaa7c289a0574eea8e05ffd2f1df93b806d6"
+  },
+  "evidence_sha256": "bc29abb5765aaa25fd52dc9520c4bde2ac63cbcef6cf79cd4de5c4957ab5578c",
+  "mode": "comparison",
+  "question": "Can the same provisional attack accept a second independent owner through Gold alone?",
+  "prior_work": "See srd-context-direction.md. Shared windows price attacks and maneuvers. Immediate attacks replace a strike and grant another. Ordinary misses settle immediately.",
+  "decision": "Hold incomplete evidence and allied variants. Keep spell decisions unchanged.",
+  "success": "Preserve item controls, change an eligible miss only by consent, test payment, unavailable and malformed choices and reject missing relationships.",
+  "inherit": [],
+  "changes": {
+    "intervention": {
+      "to": "two",
+      "why": "Second independent self-only grant under frozen consumers."
+    }
+  },
+  "repeat_reason": "Repeat with independent hash seeds and after validation fixes. Preserve gate receipts."
+}
