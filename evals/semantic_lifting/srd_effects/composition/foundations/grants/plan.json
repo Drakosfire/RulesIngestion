@@ -1,0 +1,23 @@
+{
+  "baseline": "h4-character-obligations",
+  "freeze": {
+    "gold": "cf17aaf0798304a8ad42696d101d25006e53fd8e817133cd913ed293a5f7f8bb",
+    "catalog": "2feb36e19161d1570da33036b76530b471dada92e92f49618f5156c1d78e4677",
+    "choices": "7b16cbba00adce22bcb102459121aaeaccb54d07f66893d281cb6169a70b4ec0",
+    "menu": "6502add587ce5f62fc8193e5a53a11b86b6b1b74d9a52020f2970d0f35e13ff4"
+  },
+  "evidence_sha256": "ec47de878af02d49b7768417188b9cc39c899076b9c581fa4219c9f1232f0524",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "grants": {
+      "to": "executable",
+      "why": "Bind audited alternatives to economic and recovery receipts."
+    }
+  },
+  "question": "Can one economic contract serve dual grants, independent timing and shared stock?",
+  "prior_work": "Character audit traces two distinct grants and tests structural payment shapes. Ordinary menus and the economy already price actions.",
+  "decision": "Admit supported payments only with verified authority. Preserve incomplete effects as explicit holds or manual consequences.",
+  "success": "Prove Fern and Second Wind. Hold the operators fixed for Rage and a crew scene. Test refusal paths, bounded recovery and conservation.",
+  "repeat_reason": "Verify deterministic construction after review and compare hash seeds."
+}
