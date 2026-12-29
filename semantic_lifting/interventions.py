@@ -31,21 +31,34 @@ def compile_grant(g, root):
         and proof["critical"][0] == "attack_natural_20",
         "attack contract",
     )
+    for role, face, hits in (("miss", 1, False), ("critical", 20, True)):
+        require(
+            "attack_hit" in g.links(proof[role][0], "exception_to")
+            and canonical(roles[role])
+            == canonical(dict(critical=hits, hits=hits, natural_roll=face)),
+            "inconsistent natural outcomes",
+        )
     window = roles["window"]
     require(
-        window == dict(test="attack", result="miss", owner="self", optional=True),
+        window.get("optional") is True
+        and window == dict(test="attack", result="miss", owner="self", optional=True),
         "unavailable timing",
     )
     limit = roles["limit"]
     require(
         set(limit) == {"group", "per_attack"}
-        and limit["group"]
+        and isinstance(limit["group"], str)
+        and limit["group"].strip()
+        and type(limit["per_attack"]) is int
         and limit["per_attack"] == 1,
         "unsupported limit",
     )
     cost = roles["pool"]
     require(
-        isinstance(cost.get("key"), str) and cost["key"] and cost.get("units") == 1,
+        isinstance(cost.get("key"), str)
+        and cost["key"].strip()
+        and type(cost.get("units")) is int
+        and cost.get("units") == 1,
         "unknown payment",
     )
     adj = roles["adjustment"]
