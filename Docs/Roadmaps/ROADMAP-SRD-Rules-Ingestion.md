@@ -2,6 +2,8 @@
 
 ### H4 and H5 · Constructing capabilities
 
+**Verified offline** · [Results and reproduction](../../evals/semantic_lifting/srd_effects/composition/foundations/capabilities/README.md). The frozen release added twelve selected spell occurrences and one composite ability. No whole-spell promotion.
+
 **Goal** · Let the same reviewed action run through independent grants.
 Preserve the source, choices, account owner, recipient, effective level,
 turn cost, lifetime and receipts. Bind facts from accepted revisions.

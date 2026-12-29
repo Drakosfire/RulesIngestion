@@ -88,6 +88,11 @@ class Catalog(unittest.TestCase):
                 c.HERE.parent / "direction/transfer-receipt.json", c.OFFER_TRANSFER
             )
         )
+        funded = {r["id"]: r for r in extras if r["reader"] == "funding"}
+        self.assertEqual(Counter(r["status"] for r in funded.values()), dict(constructed=4, held=2, partial=2))
+        self.assertEqual(funded["orc_adrenaline_rush"]["status"], "constructed")
+        self.assertTrue(all(bool(r["remaining"]) == (r["status"] != "constructed") for r in funded.values()))
+        extras = [r for r in extras if r["id"] not in funded]
         adjusted = {v["id"]: v for v in extras if v["reader"] == "interventions"}
         self.assertEqual(len(adjusted), 2)
         for k, expected in c.interventions().items():
@@ -164,7 +169,7 @@ class Catalog(unittest.TestCase):
             {
                 "ability": 6,
                 "action option": 101,
-                "ability evidence": 471,
+                "ability evidence": 463,
                 "action or trait evidence": 817,
             },
         )

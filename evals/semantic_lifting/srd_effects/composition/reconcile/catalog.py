@@ -730,6 +730,30 @@ def equipped(directory):
     return attack, results
 
 
+def funding(result):
+    """Record host evidence after construction. Never supply these judgments to it."""
+    result["spell_speak_with_animals"]["basis"] = "communication replay and first level dual grants"
+    for key, remaining in {
+        "druid_druidic": "other Druidic mechanics",
+        "fighter_second_wind": "",
+        "fighter_second_wind_uses": "",
+        "rage_entry": "manual Rage consequences and lifetime",
+        "rage_uses": "",
+        "ranger_favored_enemy": "Higher ranks and separate spell attack continuations outside this profile",
+        "magic_initiate": "Other selections, feat replacement, higher tiers and other lists",
+        "orc_adrenaline_rush": "",
+    }.items():
+        item = result[key]
+        check(item["kind"] == "ability evidence", "missing grant evidence")
+        item.update(
+            reader="funding",
+            status="held" if key in {"druid_druidic","rage_entry"} else "partial" if remaining else "constructed",
+            basis="composition/foundations/capabilities",
+            related_capability="level one funded actions",
+            remaining=remaining,
+        )
+
+
 def render(
     graph,
     report,
@@ -981,6 +1005,7 @@ def render(
     result["action_attack"].update(attack)
     result.update(weapons)
     standard(result)
+    funding(result)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
     out = io.StringIO()
     w = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
