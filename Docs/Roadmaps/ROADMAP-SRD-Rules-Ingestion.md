@@ -1,5 +1,27 @@
 # SRD Rules Ingestion
 
+### H4 and H5 · Character mechanics across games
+
+**Goal** · Determine which operations a ruleset must supply to take a
+character from choices to a playable turn. Use twelve level-one characters
+from SRD 5.2.1 as the first configuration. One character per class, nine
+species and twelve ancestry configurations. Preserve the existing menu
+proof, single catalog and live permissions.
+
+1. Separate reusable operations from the edition’s names, quantities,
+   clocks, permissions and exceptions. Challenge the separation with a
+   contrasting synthetic ruleset. Flag assumptions with no transfer proof.
+2. Check each build and account for its choices, derived values, ongoing
+   traits, equipment, actions, reactions, selected magic and recovery.
+3. Trace each obligation through cited source, Gold evidence, RulesEngine
+   and Buddy. Distinguish a recorded relationship, a tested provider,
+   sheet eligibility and actual live verification. Count no partial feature
+   as complete. Identify the first missing link and shared dependencies.
+4. Replay from pinned inputs, retain failures and prioritize the next
+   reusable primitive. No new runtime behavior or changes to a saved World.
+
+[Character sheets and audit](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/composition/foundations/party) · [Single catalog](https://github.com/Drakosfire/RulesIngestion/blob/main/evals/semantic_lifting/srd_effects/catalog.csv)
+
 ### H4 and H5 · Standard actions from Gold
 
 [Measured results and replay](../../evals/semantic_lifting/srd_effects/composition/foundations/README.md#what-the-twelve-choices-buy) · Twelve roots, 24 forms, 63 provider links. Six roots retain explicit dependencies. Cunning Action now covers all three choices. Free Patient Defense transferred in isolation. The paid option remains held. Spell and weapon decisions stayed fixed.
