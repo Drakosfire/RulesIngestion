@@ -62,6 +62,13 @@ class Catalog(unittest.TestCase):
                 c.HERE.parent / "direction/transfer-receipt.json", c.OFFER_TRANSFER
             )
         )
+        adjusted = {v["id"]: v for v in extras if v["reader"] == "interventions"}
+        self.assertEqual(len(adjusted), 2)
+        for k, expected in c.interventions().items():
+            self.assertEqual(adjusted[k]["status"], "partial")
+            self.assertEqual(adjusted[k]["trace_sha256"], expected["trace_sha256"])
+            self.assertEqual(adjusted[k]["program_sha256"], expected["program_sha256"])
+        extras = [v for v in extras if v["id"] not in adjusted]
         offers = {v["id"]: v for v in extras if v["reader"] == "offers"}
         self.assertEqual(offers.keys(), proof["proofs"].keys())
         self.assertEqual(len(offers), 2)
@@ -103,9 +110,15 @@ class Catalog(unittest.TestCase):
             )
         self.assertEqual(self.items["action_attack"]["status"], "partial")
         gear = [v for v in extras if v["kind"] == "gear"]
-        self.assertEqual(Counter(v["status"] for v in gear), dict(constructed=1, partial=4, held=77))
-        self.assertTrue(all(bool(v["remaining"]) == (v["status"] != "constructed") for v in gear))
-        self.assertTrue(all(bool(v["program_sha256"]) == (v["status"] != "held") for v in gear))
+        self.assertEqual(
+            Counter(v["status"] for v in gear), dict(constructed=1, partial=4, held=77)
+        )
+        self.assertTrue(
+            all(bool(v["remaining"]) == (v["status"] != "constructed") for v in gear)
+        )
+        self.assertTrue(
+            all(bool(v["program_sha256"]) == (v["status"] != "held") for v in gear)
+        )
         extras = [v for v in extras if v["kind"] != "gear"]
         extras = [
             v for v in extras if v["id"] not in offers and v["reader"] != "equipment"

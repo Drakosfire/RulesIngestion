@@ -163,7 +163,7 @@ def annotations():
     return {
         k: {f: v[f] for f in REVIEW}
         for k, v in read(CATALOG, "id").items()
-        if v["status"] == "held"
+        if v["kind"] == "spell" and v["status"] == "held"
     }
 
 
@@ -456,6 +456,57 @@ def offered(directory):
 
 EQUIPMENT_CONTROL = "208b3a23d6316764ec8a0707e1bbdacac9c7efa82e399fca859b8bd8b8099aa8"
 EQUIPMENT_TRANSFER = "e879e26ab062faedce32c1853e0024906669430837866c4e6d35fc06d531919c"
+
+
+def interventions():
+    directory = HERE.parent / "interventions"
+    control = json.loads(
+        verified(
+            directory / "control.json",
+            "bc29abb5765aaa25fd52dc9520c4bde2ac63cbcef6cf79cd4de5c4957ab5578c",
+        )
+    )
+    transfer = json.loads(
+        verified(
+            directory / "transfer.json",
+            "134c140ea01c6ef49e3e838b4e60db26537f2f259e7faec8e7612529ae679404",
+        )
+    )
+    check(
+        all(control[k] == transfer[k] for k in ("worker", "compiler", "scenarios"))
+        and control["outcomes"].items() <= transfer["outcomes"].items(),
+        "changed provisional comparison",
+    )
+    grants = json.loads(
+        verified(directory / "transfer-programs.json", transfer["release"])
+    )["grants"]
+    check(grants.keys() == transfer["outcomes"].keys(), "missing intervention")
+    result = {}
+    for path, scope in (
+        ("precision", "spell and other non-item attacks"),
+        ("guided", "allied Reaction and other attack paths"),
+    ):
+        source = json.loads((directory / (path + ".json")).read_bytes())
+        k = source["id"]
+        g = grants[k]
+        check(source["name"] == g["name"], "wrong intervention owner")
+        result[k] = dict(
+            id=k,
+            name=g["name"],
+            kind="ability",
+            status="partial",
+            remaining=scope,
+            basis="ordinary weapon attacks / "
+            + ("control" if k in control["outcomes"] else "self-only frozen transfer"),
+            roles=joined([*source["links"], *source["rules"]]),
+            owner="handbook",
+            reader="interventions",
+            program_sha256=g["digest"],
+            trace_sha256=transfer["outcomes"][k],
+            pdf_pages=joined(source["pages"]),
+            source_refs=g["program"]["proof"],
+        )
+    return result
 
 
 def equipped(directory):
@@ -779,6 +830,9 @@ def render(
     result.update(extra)
     check(not result.keys() & offers.keys(), "competing identity")
     result.update(offers)
+    adjustments = interventions()
+    check(not result.keys() & adjustments.keys(), "duplicate intervention")
+    result.update(adjustments)
     attack, weapons = equipment
     check(not result.keys() & weapons.keys(), "duplicate equipment")
     result["action_attack"].update(attack)
