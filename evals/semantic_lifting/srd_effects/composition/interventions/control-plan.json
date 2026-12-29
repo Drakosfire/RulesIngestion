@@ -1,0 +1,22 @@
+{
+  "baseline": "h4-shared-windows-v1",
+  "freeze": {
+    "gold": "cf17aaf0798304a8ad42696d101d25006e53fd8e817133cd913ed293a5f7f8bb",
+    "items": "52f99c9b684a6582f3d8fa8a8c8590ea71869bdea6cac0c5cb3320cc4bf4e3ff",
+    "source": "bb82d30895cd1da116dfb94d6bee210805888516be79b8247a625d16f29621ff"
+  },
+  "evidence_sha256": "77591d50723fcf40edb3f8601bc34b4fb8fdd766ddac36b77d0a57d3819f4069",
+  "mode": "comparison",
+  "question": "Can an optional paid modifier change a provisional miss before settlement?",
+  "prior_work": "See srd-context-direction.md. Shared windows price attacks and maneuvers. Immediate attacks replace a strike and grant another. Ordinary misses settle immediately.",
+  "decision": "Hold incomplete evidence and allied variants. Keep spell decisions unchanged.",
+  "success": "Preserve item controls, change an eligible miss only by consent, test payment, unavailable and malformed choices and reject missing relationships.",
+  "inherit": [],
+  "changes": {
+    "intervention": {
+      "to": "optional",
+      "why": "Offer an optional change to an unsettled roll."
+    }
+  },
+  "repeat_reason": "Repeat with independent hash seeds and after validation fixes. Preserve gate receipts."
+}

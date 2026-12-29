@@ -1734,3 +1734,12 @@ accepted the review fixture and the lowered and open Hooded Lantern
 lighting and changing the hood remain GM decisions. An observer's distance
 to the subject is independent of each emitter's distance to that subject.
 Perception disadvantage from this rule is sight-only. No attack roll changes.
+
+### H4/H5 · Intervene before a weapon attack settles
+
+Goal — Let Baergrom spend one shared Superiority Die after a miss and before consequences. Preserve one attack identity, its original d20, action and ammunition. Require consent even when the die could guarantee a hit.
+
+1. RulesIngestion connects reviewed timing, owner, payment and contribution in Gold. Hold incomplete relationships.
+2. RulesEngine offers only reachable changes, accepts or declines and settles once. Protect natural outcomes and unchanged item replays.
+3. Combat uses the printed Players feature in the current attack dialog. Cover shared dice, retries, Undo and unlocked turns. Verify production without party writes.
+4. Freeze compiler, evaluator and probes. Add Guided Strike for the attacker through Gold alone. Record results in the existing catalog and research notes. Defer allied reactions and competing interventions.
