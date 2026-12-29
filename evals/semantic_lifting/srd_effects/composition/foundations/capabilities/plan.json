@@ -1,0 +1,24 @@
+{
+  "baseline": "h4-grant-recovery",
+  "freeze": {
+    "gold": "cf17aaf0798304a8ad42696d101d25006e53fd8e817133cd913ed293a5f7f8bb",
+    "catalog": "17170183441cabf6e7fc8ebd87e21e6a6a0d59a29985d483d0b18376c5733d85",
+    "choices": "7b16cbba00adce22bcb102459121aaeaccb54d07f66893d281cb6169a70b4ec0",
+    "menu": "6502add587ce5f62fc8193e5a53a11b86b6b1b74d9a52020f2970d0f35e13ff4",
+    "funding": "d047148f0a225444153b2a2b0fb13552bdd95cb7bbbb7d8dded10d4a91bca7b9"
+  },
+  "evidence_sha256": "ec47de878af02d49b7768417188b9cc39c899076b9c581fa4219c9f1232f0524",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "construction": {
+      "to": "composed",
+      "why": "Join Gold source and choice scopes to funded executable programs."
+    }
+  },
+  "question": "Can the same evaluator pay for independently compiled actions and composite outcomes?",
+  "prior_work": "Mira proved source-scoped DC and alternative slot access. Linked grants proved transferable marks. The character study and funding comparison tied four specific sources to the host.",
+  "decision": "Keep actor evidence and prior receipts, admit only complete linked operations and separately measure frozen transfer.",
+  "success": "Reproduce three controls, resolve a mark, then assess four feat instances and a composite movement action with frozen operators.",
+  "repeat_reason": "Verify construction under two hash seeds and after adding only transfer relationships."
+}
