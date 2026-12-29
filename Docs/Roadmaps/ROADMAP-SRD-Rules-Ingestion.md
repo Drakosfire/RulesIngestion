@@ -2,6 +2,8 @@
 
 ### H4 and H5 · Standard actions from Gold
 
+[Measured results and replay](../../evals/semantic_lifting/srd_effects/composition/foundations/README.md#what-the-twelve-choices-buy) · Twelve roots, 24 forms, 63 provider links. Six roots retain explicit dependencies. Cunning Action now covers all three choices. Free Patient Defense transferred in isolation. The paid option remains held. Spell and weapon decisions stayed fixed.
+
 **Goal** · Give a level 1 Fighter and Wizard the same twelve standard
 action roots. Discover choices from verified actor facts. Resolve a turn
 through the shared action program, ledger and fictional time. An entitlement

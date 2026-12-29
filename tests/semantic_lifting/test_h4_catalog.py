@@ -27,7 +27,7 @@ class Catalog(unittest.TestCase):
     def test_activated(self):
         expected = {
             "ability_phb24_evasive_footwork": "constructed",
-            "rogue_cunning_action": "partial",
+            "rogue_cunning_action": "constructed",
             "monk_patient_defense_free": "constructed",
             "monk_patient_defense_focus": "held",
             "fighter_tactical_shift": "held",
@@ -39,7 +39,13 @@ class Catalog(unittest.TestCase):
         )
         base = {k: {"status":"unassessed"} for k in list(expected)[1:]}
         c.activated(base)
+        base.update({k: dict(kind="action") for k,v in self.items.items() if v["kind"]=="action"})
+        c.standard(base)
         for key, row in base.items():
+            if row.get("kind") == "action":
+                for name in ("status", "basis", "remaining", "program_sha256"):
+                    self.assertEqual(self.items[key][name], row[name])
+                continue
             self.assertEqual(self.items[key]["status"], row["status"])
             self.assertEqual(self.items[key]["trace_sha256"], row.get("trace_sha256", ""))
             self.assertEqual(bool(row.get("remaining")), expected[key] != "constructed")
@@ -128,6 +134,13 @@ class Catalog(unittest.TestCase):
             self.assertEqual(
                 bool(row["remaining"]), trial["mastery"] in ("Graze", "Topple")
             )
+        ordinary = [r for r in extras if r["reader"] == "standard"]
+        self.assertEqual(len(ordinary), 12)
+        self.assertEqual({r["kind"] for r in ordinary}, {"action"})
+        self.assertEqual(len({r["program_sha256"] for r in ordinary}), 1)
+        self.assertEqual(sum(r["status"] == "constructed" for r in ordinary), 6)
+        self.assertTrue(all(bool(r["remaining"]) == (r["status"] == "partial") for r in ordinary))
+        extras = [v for v in extras if v["reader"] != "standard"]
         self.assertEqual(self.items["action_attack"]["status"], "partial")
         gear = [v for v in extras if v["kind"] == "gear"]
         self.assertEqual(
@@ -149,7 +162,6 @@ class Catalog(unittest.TestCase):
         self.assertEqual(
             Counter(v["kind"] for v in extras),
             {
-                "action": 11,
                 "ability": 6,
                 "action option": 101,
                 "ability evidence": 471,
