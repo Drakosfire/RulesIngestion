@@ -1,0 +1,63 @@
+{
+  "orc_adrenaline_rush": {
+    "title": "Adrenaline Rush",
+    "origin": "Orc",
+    "stock": "uses_and_temporary_hp_source",
+    "benefits": [
+      "action_granted",
+      "uses_and_temporary_hp_source"
+    ]
+  },
+  "sage_origin": {
+    "title": "Magic Initiate",
+    "selection": {
+      "feature": "magic_initiate",
+      "list": "Wizard",
+      "background": "Sage",
+      "selectors": [
+        "initiate_cantrips",
+        "initiate_spell"
+      ],
+      "lists": [
+        "wizard_cantrip_list",
+        "wizard_list"
+      ],
+      "classes": {
+        "Cleric": [
+          "cleric_progression",
+          "cleric_spell_slots"
+        ]
+      }
+    }
+  },
+  "background_acolyte": {
+    "title": "Magic Initiate",
+    "selection": {
+      "feature": "magic_initiate",
+      "list": "Cleric",
+      "background": "Acolyte",
+      "selectors": [
+        "initiate_cantrips",
+        "initiate_spell"
+      ],
+      "lists": [
+        "cleric_cantrip_list_p38",
+        "cleric_level1_list_p38"
+      ],
+      "classes": {
+        "Bard": [
+          "bard_progression",
+          "bard_spell_slots"
+        ],
+        "Sorcerer": [
+          "sorcerer_progression",
+          "sorcerer_spell_slots"
+        ],
+        "Warlock": [
+          "warlock_progression",
+          "warlock_pact_slots"
+        ]
+      }
+    }
+  }
+}
