@@ -210,6 +210,14 @@ def exercise(send, grants):
 
 
 def construct():
+    if transfer:
+        control = gate.load(parent)
+        require(
+            control["worker"] == gate.digest(WORKER)
+            and control["scenarios"] == gate.digest(__file__)
+            and control["compiler"] == gate.digest(compiler.__file__),
+            "changed control consumers",
+        )
     entries, graph, count = build(paths)
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
@@ -238,6 +246,7 @@ def construct():
                     release=digest(data),
                     worker=gate.digest(WORKER),
                     outcomes=results,
+                    compiler=gate.digest(compiler.__file__),
                     scenarios=gate.digest(__file__),
                 )
             )
