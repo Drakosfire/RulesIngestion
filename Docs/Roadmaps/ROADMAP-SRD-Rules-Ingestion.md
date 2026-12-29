@@ -1,6 +1,6 @@
 # SRD Rules Ingestion
 
-[Immediate attacks](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-direction.md#h5--immediate-attacks) · H5 packages both existing Gold offer programs from the equipment proof. Verify transfer without changing the compiler or counting any new completions.
+[Immediate attacks](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-direction.md#h5--immediate-attacks) · H5 packages both existing Gold offer programs from the equipment proof. [Verified transfer](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-direction.md#h5-results-and-reproducibility) produced identical release bytes from both equipment runs. The compiler and catalog totals are unchanged. See [live packaging](../../evals/semantic_lifting/srd_effects/composition/direction/README.md#live-packaging).
 
 [Shared action economy](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-equipment.md#shared-action-economy) · H4 verified the SRD profile and a three-point substitute on the same worker. All 22 missing-role probes refused. The 258 supported casting-time headers establish costs only. [Paired results and replay](../../evals/semantic_lifting/srd_effects/composition/economy/README.md) · [Single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv).
 
@@ -54,7 +54,7 @@ through Gold alone with a Bonus Action and Advantage. The recipient
 owns the optional Reaction and strike. Keep the interrupted turn for
 once-per-turn contributions. All 339 spell decisions are unchanged.
 The two nonspell roots settled 28 cases and refused 47. Host facts
-and supported weapon profiles remain required. H5 stays separate.
+and supported weapon profiles remain required. H5 consumes the verified equipment transfer above.
 [Results and replay](../../evals/semantic_lifting/srd_effects/composition/direction/README.md)
 
 **[H4 · enclosures](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-enclosures.md)** Magic Circle and Private Sanctum qualified. Forcecage
