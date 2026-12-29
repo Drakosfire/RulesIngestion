@@ -558,6 +558,48 @@ def activated(result):
         )
 
 
+def standard(result):
+    directory = HERE.parent / "foundations"
+    proof = json.loads(verified(
+        directory / "control-proof.json",
+        "a87de2c1daf38e2bb6190db064ede7c77d2256efa9741b52cae8eba9528bc6e8",
+    ))
+    rules = json.loads(verified(
+        directory / "relationships.json",
+        "b9afb3998a3a318f168b6db9b69ddd26121f3309e659970178a3c6930efe7b27",
+    ))["rules"]
+    check(set(rules) == {k for k, v in result.items() if v.get("kind") == "action"},
+          "ordinary menu drift")
+    # Assessment of the standard form only. Equipment and spell decisions
+    # remain independent rows and language or space is always GM-supplied.
+    limits = {
+        "action_attack": "Equipment changes and unsupported masteries",
+        "action_ready": "Spell release limited to verified action-time target providers",
+        "action_utilize": "Object consequences require GM outcome or a supported item",
+        "magic_action": "Needs an admitted spell or magic item and verified grant",
+        "action_hide": "GM reports loud sounds and other unobserved reveals",
+        "action_influence": "GM advances out-of-combat hours and clears retry after the wait",
+    }
+    for k, forms in rules.items():
+        row = result[k]
+        remaining = limits.get(k, "")
+        row.update(
+            status="partial" if remaining else "constructed",
+            reader="standard",
+            program_sha256=proof["program"],
+            basis="standard action / " + joined(forms),
+            related_capability="Combat / placed actor and GM-observed facts",
+            remaining=remaining,
+        )
+    grant = result["rogue_cunning_action"]
+    check(grant["remaining"] == "Dash and Hide options", "Cunning Action scope changed")
+    grant.update(
+        status="constructed", remaining="",
+        basis="verified alternative cost / Dash, Disengage, Hide",
+        related_capability="ordinary program " + proof["program"],
+    )
+
+
 def interventions():
     directory = HERE.parent / "interventions"
     control = json.loads(
@@ -938,6 +980,7 @@ def render(
     check(not result.keys() & weapons.keys(), "duplicate equipment")
     result["action_attack"].update(attack)
     result.update(weapons)
+    standard(result)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
     out = io.StringIO()
     w = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
