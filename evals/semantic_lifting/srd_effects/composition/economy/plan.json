@@ -1,0 +1,21 @@
+{
+  "baseline": "h4-inventory-92c0d011373c-transfer",
+  "evidence_sha256": "6072f7f44baa3f3e85600bf0b44784bdc4bd72ce4607911fec73b0a109be5c68",
+  "freeze": {
+    "gold": "cf17aaf0798304a8ad42696d101d25006e53fd8e817133cd913ed293a5f7f8bb",
+    "items": "52f99c9b684a6582f3d8fa8a8c8590ea71869bdea6cac0c5cb3320cc4bf4e3ff"
+  },
+  "mode": "comparison",
+  "question": "Does one expenditure contract support distinct budgets without consumer changes?",
+  "prior_work": "Inventory used stock, direction split clocks and context kept an independent spent set. No shared budget.",
+  "decision": "Require one binary and proof-linked policy for admission. No new spell claims.",
+  "success": "Reproduce all item outcomes. Reject incomplete bindings. Compose restricted grants and attack continuation. Change configuration only for three interchangeable points.",
+  "inherit": [],
+  "changes": {
+    "accounting": {
+      "to": "shared-windows",
+      "why": "Replace independent costs with one occurrence-bound projection."
+    }
+  },
+  "repeat_reason": "Repeat with a second hash seed for determinism. Preserve earlier receipts."
+}
