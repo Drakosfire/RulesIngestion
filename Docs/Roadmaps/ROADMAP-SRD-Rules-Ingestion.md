@@ -1,5 +1,30 @@
 # SRD Rules Ingestion
 
+### H4 and H5 · Character capability projection
+
+**Goal** · Open a pinned sheet in standard Combat and offer the supported
+options granted by its verified features. A generic action list, class name
+or repeated heading alone cannot grant an option. Use the existing action
+program, allowance ledger and fictional clock. Keep the original reading.
+
+1. Players extracts cited feature occurrences from the supported layout.
+   Reconcile summaries and full entries. Check all six Old Bath House
+   sheets including Rogue 5 / Fighter 1 and contradictory evidence.
+2. RulesIngestion follows the reviewed progression, option, cost and
+   consequence links. Bind the 2024 sheet reference explicitly. Check the
+   resulting programs against the unchanged RulesEngine worker.
+3. Buddy exposes Cunning Action’s Disengage for one Bonus Action on the
+   owner's turn. Keep Dash and Hide manual. Verify no extra questions,
+   expiry on departure, pending checks, retry, Undo, retcon and existing
+   Evasive Footwork. Never submit a live party payment for verification.
+4. Freeze the readers, compiler, worker and UI. Supply a Monk fixture
+   and reviewed data only. Require free Patient Defense to work on that
+   same path. Hold paid Dodge, Tactical Shift and ambiguous evidence.
+   Record the six-sheet audit and transfer in the existing
+   [single catalog](https://github.com/Drakosfire/RulesIngestion/blob/main/evals/semantic_lifting/srd_effects/catalog.csv)
+   and report actual live availability separately from offline support.
+
+
 [Immediate attacks](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-direction.md#h5--immediate-attacks) · H5 packages both existing Gold offer programs from the equipment proof. [Verified transfer](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-direction.md#h5-results-and-reproducibility) produced identical release bytes from both equipment runs. The compiler and catalog totals are unchanged. See [live packaging](../../evals/semantic_lifting/srd_effects/composition/direction/README.md#live-packaging).
 
 [Shared action economy](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-equipment.md#shared-action-economy) · H4 verified the SRD profile and a three-point substitute on the same worker. All 22 missing-role probes refused. The 258 supported casting-time headers establish costs only. [Paired results and replay](../../evals/semantic_lifting/srd_effects/composition/economy/README.md) · [Single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv).
