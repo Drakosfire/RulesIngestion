@@ -1748,3 +1748,18 @@ Goal — Let Baergrom spend one shared Superiority Die after a miss and before c
 retained 40 item outcomes and added self-only Guided Strike through relationships
 under the Precision Attack freeze. Both rows remain partial in the single
 catalog. All 339 spell decisions stand. Allied reaction and spell roll entry remain held.
+
+### H4/H5 · Activated abilities with independent consequences
+
+Goal — Activate Evasive Footwork from Baergrom’s verified sheet. Pay one
+Bonus Action and one shared Superiority Die. Suppress movement provocation
+through the current turn and add the die result to AC until the next own
+turn starts. Preserve the original AC, both attacks and other reactions.
+
+1. Bind existing Disengage, resource, activation and clock facts in Gold.
+2. Use one common action and independently expiring consequences in RulesEngine.
+3. Project the action in Combat, share effective AC with incoming attacks,
+   and verify save, retry, Undo and retcon accounting without party writes.
+4. Freeze consumers. Test Cunning Action and both Patient Defense options,
+   Tactical Shift and a different synthetic budget. Record holds and
+   measured transfer in the single catalog and research notes.
