@@ -1793,3 +1793,5 @@ turn starts. Preserve the original AC, both attacks and other reactions.
 reused the frozen executor for Cunning Action’s Disengage option and free
 Patient Defense. Focus and Tactical Shift remain held. The [single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
 preserves all spell decisions and tracks these branches at their existing owners.
+
+[Character projection results and replay](../../evals/semantic_lifting/srd_effects/composition/activated/projection/README.md) · Two self activations qualified against the pinned party. One additional free option transferred with a synthetic Monk sheet. No change to spell counts.
