@@ -2,6 +2,10 @@
 
 ### H4 and H5 · Character mechanics across games
 
+**[Measured comparison](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/composition/foundations/party)** · [Twelve level-one sheets](https://github.com/Drakosfire/RulesIngestion/blob/main/evals/semantic_lifting/srd_effects/composition/foundations/party/sheets.md) and 988 character-rule rows. All twelve actors projected their own Dash speed through the local worker. Of 33 selected spells, 28 have offline construction evidence. The class permission check held six occurrences. No live character or cast certification. No deployment.
+
+**Next** · Keep the source, recipient and payment account distinct when two grants authorize one action. Test the Forest Gnome Druid’s two routes to Speak with Animals and compare short and long rest recovery on Second Wind and Rage. Gold records both grants. Check the grant edges independently of the spell payload.
+
 **Goal** · Determine which operations a ruleset must supply to take a
 character from choices to a playable turn. Use twelve level-one characters
 from SRD 5.2.1 as the first configuration. One character per class, nine

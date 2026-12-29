@@ -1,0 +1,122 @@
+# Applicability / printed SRD pages / existing node ids / neutral operations / evidence route / selected rule and outstanding dependency
+all|19-21|creation_level creation_class creation_origin creation_level_one_xp|bind choose|sheet|Choose one class at level one, 0 XP, one origin and alignment. Preserve revision and source of each grant.
+all|20-22,83|array background_score_increases modifier_table|choose derive|sheet|Assign each array value once. Increase two permitted scores by 2 and 1. Subtract 10 and halve rounding down for modifiers.
+all|20,83-86|origin_species origin_species_size_speed origin_languages|bind choose|sheet|Humanoid, selected size and speed, Common plus two distinct standard languages. Keep extra languages separately.
+all|7-9,22|proficiency_table proficiency_origin proficiency_no_double skill_proficiency tool_prof_use|derive guard modify|sheet|Add proficiency once to trained tests and saves. A relevant trained skill and tool can also give advantage. GM sets relevance.
+all|8-9,183|glossary_passive_perception|derive modify|checks|Passive Perception is 10 plus Perception with ±5 for advantage or disadvantage. Situational adjustment requires context.
+all|16-18,22|level_one_hp_table hp_current_bounds glossary_hit_dice|derive apply|life|Maximum die plus Constitution and scoped bonuses. Start full with one unspent recovery die. Bound HP by maximum.
+all|13-14,22|armor_class glossary_armor_class_base|choose derive modify|sheet|Choose a legal base AC, default 10 plus Dexterity. Alternative bases compete. Apply only eligible bonuses.
+all|5-9|ability_check saving_throw attack_roll d20_compare|observe sample derive compare|checks|GM chooses ability and DC or AC. d20 plus eligible modifiers meets or beats threshold. Natural attack exceptions use the attack path.
+all|7-8|advantage advantage_cancel advantage_no_stack advantage_reroll|guard sample modify|checks|Highest or lowest of two. Opposing sources cancel, like sources never multiply. Only one die rerolled or replaced.
+all|8|glossary_inspiration_character_reroll glossary_inspiration_character_excess|grant pay interrupt recover|feature|One inspiration at a time. Spend immediately to reroll any die and keep replacement. May pass overflow to another PC without it.
+all|12-14|initiative_roll initiative_surprised initiative_ties|observe sample derive choose|sheet|Dexterity check, disadvantage for surprise, GM or players order ties. Snapshot for combat.
+all|9-10,12-14|turn_budget bonus_action_limit reaction_limit|guard pay recover|turn|Action and only granted bonus actions on own turn. Reaction renews at own turn start. Preserve independent windows.
+all|13,177|combat_object_free combat_object_additional combat_communication|guard choose pay|menu|Brief communication and one ordinary free object interaction. Additional use requires an action. Equipping can be part of an attack.
+all|13-15|movement_budget movement_split movement_drop_prone movement_through_creature|observe guard pay apply|movement|Spend movement across steps, split around actions, account for difficult terrain, standing, occupied spaces and changing speeds. Host supplies path.
+all|11-15,180|glossary_cover_benefits glossary_invisible|observe guard modify|checks|Light, obstruction and visibility are observed per pair. Apply unseen advantage or disadvantage, cover bonuses or total obstruction. Reveal after attacks as applicable.
+all|14-15|opportunity_attack reaction_trigger|observe listen guard pay interrupt|movement|Leaving reach visibly by qualifying movement permits reaction melee attack before leaving. Exclude forced movement, teleport and protected movement.
+all|14-16|attack_natural_1 attack_natural_20 critical_damage damage_roll|sample compare modify apply|attack|Natural 1 misses and 20 crits. Double qualifying damage dice on a critical, then add fixed bonuses. Miss and zero damage are distinct.
+all|16-18|damage_adjustment_order damage_resistance damage_vulnerability damage_type_immunity|guard modify apply|life|Resolve typed damage, mitigation, immunity and rounding. Spend temporary HP before ordinary HP. Replace or keep temporary HP, never stack them.
+all|17-18,191|zero_massive_damage zero_unconscious death_save_trigger death_save_counters death_save_natural|listen guard sample compare apply|life|Check instant death from excess. Otherwise fall unconscious, start-turn death tests, natural exceptions, failures from damage and criticals, three successes stabilize or three failures kill.
+all|17-18|healing_cap unconscious_inert|listen choose apply recover|life|Melee knockout at 1 HP with unconsciousness through short rest unless healed or given successful DC 10 Medicine first aid, stabilization, stable recovery after 1d4 hours, further damage, healing clears counters and associated unconsciousness. Keep independent causes.
+all|16,187|glossary_short_rest_requirements glossary_short_rest_interrupt glossary_short_rest_benefits|guard choose pay sample recover|rest|Require 1 HP at start, one hour downtime, observe interruptions. Spend recovery die plus Constitution, minimum one. Resolve each eligible recharge.
+all|16,185|glossary_long_rest_requirements glossary_long_rest_interrupt glossary_long_rest_benefits|guard listen recover expire|rest|Require 1 HP and 16 hours since prior completion. Eight hours including six asleep unless replaced. Apply interruptions, restore HP, maximums, scores, dice and eligible pools, reduce exhaustion.
+all|89,178|glossary_carrying_capacity_table origin_starting_equipment|choose derive guard|inventory|Class cash plus 50 GP. Price purchases, count coin weight, compare to carrying capacity. Custody and equipment state are independent.
+all|190|glossary_unarmed_damage glossary_unarmed_grapple glossary_unarmed_shove|choose guard compare apply|menu|Unarmed damage or target chooses Strength or Dexterity save against grapple or shove. Check size, free grabbing hand, forced 5 ft or prone.
+all|182|grapple_speed grapple_drag grapple_attacks grapple_end|modify guard pay expire|menu|Grapple limits speed and attacks. Check dragging costs, escape test, separation and incapacitated grappler before continuing.
+all|12-14|turn_sequence|bind settle|turn|Host obligation for any paid change. Preserve occurrence identity, validate revision and avoid double spend on retry. Undo is host policy.
+cast|23,104-106|spell_attack_modifier spell_save_dc spell_targets_overview spell_range_overview spell_areas_overview|derive observe guard choose|casting|Use the granting ability. Check legal targets, clear path, area membership and range before applying the selected profile.
+cast|104-106|spell_one_slot_per_turn spell_slot_expenditure spell_casting_time spell_casting_time_triggers spell_ritual_general|choose pay listen guard|casting|Pay the specified action, reaction or longer casting. Limit to one slot on a turn. Ritual adds ten minutes without slot. Respect independent free routes.
+cast|104-106|spell_components_required spell_casting_armor_training|observe guard pay|casting|Speech, hands, trained armor and material access matter. Pouch or eligible focus covers ordinary materials only. Track priced and consumed items.
+cast|104-106,179|glossary_concentration_damage glossary_concentration_replacement glossary_concentration_incapacitated_dead spell_effect_overlap|listen guard compare expire|life|One concentration owner. Check Constitution per damage source at half damage rounded down, DC 10 to 30, replacement, incapacitation, death and voluntary end. Overlapping like effects use potency then recency.
+cast|104-106|spell_duration_types|listen apply expire|casting|Separate instant, timed and concentration lifetimes from the action. Keep ownership per target through expiry, interruption and removal.
+Human|86|human_resourceful|listen recover|rest|Resourceful gives Heroic Inspiration on finishing a long rest.
+Human|86|human_skillful human_versatile|choose grant|sheet|Skillful grants Insight. Versatile grants Alert independently of Soldier.
+Alert|87|alert_initiative_proficiency|derive modify|sheet|Add proficiency to Initiative once.
+Alert|87|alert_initiative_swap|listen choose guard interrupt|feature|Immediately after rolling, may swap initiative with a willing ally if neither is incapacitated.
+Soldier|87|feat_savage_attacker|listen guard choose sample modify|feature|Savage Attacker once per turn after a weapon hit. Roll the weapon damage dice twice and use either.
+initiate|87|initiate_cantrips initiate_spell initiate_spell_change|choose grant pay recover|casting|Magic Initiate grants two cantrips and one always prepared spell. Cast it free once per long rest or with slots. Same-list replacement on level gain.
+Halfling|86|halfling_brave|guard modify|checks|Advantage to resist or end Frightened.
+Halfling|86|halfling_nimbleness|guard modify|movement|Pass through a larger creature, without ending there.
+Halfling|86|halfling_luck|listen interrupt sample|feature|After a natural 1 on a D20 Test may reroll that die and must keep it.
+Halfling|86|halfling_stealth|observe guard modify|movement|A larger creature alone can provide sufficient concealment for Hide.
+Goliath|86|goliath_powerful_build|guard derive modify|sheet|One larger carrying category. Advantage on checks to end Grappled.
+Stone Goliath|85|goliath_stone_endurance goliath_ancestry|listen pay interrupt sample modify recover|feature|Stone’s Endurance twice per long rest. Reaction to damage reduces it by 1d12 plus Constitution.
+Frost Goliath|85|goliath_frost_chill goliath_ancestry|listen pay sample apply expire recover|feature|Frost’s Chill twice per long rest. Damaging hit adds 1d6 Cold and reduces speed by 10 ft until own next start.
+Orc|86|orc_adrenaline_rush|grant pay apply recover|feature|Adrenaline Rush twice per short or long rest. Bonus Dash also gives 2 temporary HP.
+Orc|86|orc_relentless_endurance|listen guard interrupt recover|feature|Relentless Endurance once per long rest. Replace reduction to zero with 1 HP unless killed outright.
+Elf|85|elf_fey_ancestry elf_keen_senses|choose grant guard modify|checks|Keen Senses grants Perception. Advantage to avoid or end Charmed.
+Elf|85|elf_trance|guard modify recover|rest|No sleep requirement, immune to magical sleep. Four conscious hours of trance can complete long rest.
+Wood Elf|85|elf_lineage elf_lineage_ability|choose grant modify|sheet|35 ft walking speed and Druidcraft using Wisdom.
+High Elf|85|elf_lineage elf_lineage_ability|choose grant recover|casting|Prestidigitation using Charisma, exchange for a Wizard cantrip at long rest.
+Dragonborn|84|dragonborn_ancestry dragonborn_resistance|choose guard modify|life|Red ancestry supplies Fire for breath and Fire resistance.
+Dragonborn|84|dragonborn_breath|choose interrupt pay sample compare apply recover|feature|Twice per long rest replace one own-turn Attack strike. Choose 15 ft cone or 30 by 5 ft line. Each creature Dexterity DC 12, 1d10 Fire or half.
+Dwarf|84|dwarf_hp dwarf_resilience|derive guard modify|life|One extra HP per level. Poison resistance and advantage avoiding or ending Poisoned.
+Dwarf|84,190|dwarf_stonecunning|pay observe grant expire recover|feature|Bonus Stonecunning twice per long rest. Ten minutes of 60 ft Tremorsense while touching stone. Shared surface required, no sight.
+Gnome|85|gnome_cunning|guard modify|checks|Advantage on Intelligence, Wisdom and Charisma saves.
+Forest Gnome|85|gnome_forest|grant choose pay recover|casting|Wisdom Minor Illusion and always prepared Speak with Animals. Two free casts per long rest plus slots. Keep Druidic grant separate.
+Rock Gnome|85|gnome_rock|choose grant|casting|Intelligence Mending and Prestidigitation.
+Rock Gnome|85|gnome_rock|choose pay apply grant expire|feature|Ten minute Prestidigitation creates Tiny device AC 5 HP 1 with one fixed effect and choice. Limit three. Anyone can touch and activate as bonus. Expires in eight hours or on creator’s Utilize touch.
+Tiefling|86|tiefling_legacy tiefling_otherworldly_presence|choose grant modify|life|Infernal Fire resistance, Fire Bolt and Thaumaturgy using Charisma. Preserve lineage source for class restrictions.
+Fighter|47,88|fighter_fighting_style feat_defense|choose guard modify|sheet|Defense style gives +1 AC while wearing armor. Change on a Fighter level.
+Fighter|48|fighter_second_wind fighter_second_wind_uses|pay sample apply recover|feature|Second Wind twice. Bonus heal 1d10+1 self. Recover one on short rest, all on long.
+Rogue|61|rogue_expertise|choose modify|sheet|Expertise doubles proficiency for Stealth and Perception.
+Rogue|61-62|rogue_sneak_attack|listen observe guard sample modify|feature|Sneak Attack once per turn. Hit creature with finesse or ranged weapon and advantage, or non-incapacitated ally within 5 ft of target and no disadvantage. Add 1d6 of weapon type, double dice on critical.
+Rogue|62|rogue_thieves_cant|choose grant|sheet|Thieves’ Cant and Goblin beyond the two ordinary choices.
+Barbarian|28-29|rage_entry rage_uses|guard pay grant recover|feature|Rage twice. Bonus while outside heavy armor. Recover one on short rest, all on long.
+Barbarian|29|rage_damage rage_strength_advantage rage_resistance rage_no_spells|guard modify expire|feature|Rage grants Bludgeoning, Piercing and Slashing resistance, +2 on damaging Strength weapon or unarmed attacks, advantage on Strength checks and saves. Forbids casting and maintaining concentration.
+Barbarian|29|rage_duration rage_extend|listen pay expire|feature|Through next turn end. Extend by attack roll against enemy, forcing enemy save or bonus action. Maximum ten minutes. End early on heavy armor or incapacitation.
+Barbarian|29|barb_unarmored|guard derive|sheet|Unarmored base adds Constitution to 10 plus Dexterity. Shield allowed.
+Monk|50|monk_unarmored_defense|guard derive|sheet|Without armor or shield add Wisdom to 10 plus Dexterity.
+Monk|50|monk_martial_arts_scope monk_martial_die monk_dexterous_attacks|guard choose modify|feature|Unarmed or only simple melee or light martial melee weapons, no armor or shield. May use d6 damage and Dexterity for attack, damage and unarmed DC.
+Monk|50|monk_bonus_unarmed|guard grant pay|feature|Same Martial Arts gate grants bonus Unarmed Strike. No prior Attack required.
+Paladin|53-54|paladin_lay_hands_pool paladin_lay_hands_heal|choose guard pay apply recover|feature|Lay On Hands has five points per long rest. Bonus touch including self, spend chosen amount for capped healing.
+Paladin|54|paladin_lay_hands_poison|choose pay expire|feature|Instead pay five from the same pool to remove Poisoned without healing.
+Ranger|58|ranger_favored_enemy|grant choose pay recover|casting|Hunter’s Mark always prepared outside count. Two free casts per long rest or slots.
+Wizard|77-78|wizard_spellbook_properties wizard_prepare|bind choose grant|sheet|Personal Tiny 100 page book, only owner or Identify can read. Six spells, prepare four. Use book or Arcane Focus.
+Wizard|78|wizard_copy_found_spell wizard_copy_book wizard_lost_spellbook|observe guard pay apply|inventory|Copy eligible new spells at two hours and 50 GP per level. Own copies or restoring prepared spells after loss takes one hour and 10 GP per level.
+Wizard|78|wizard_ritual_adept|guard grant pay|casting|Ritual Adept can use even unprepared rituals from book while reading it.
+Wizard|78|wizard_arcane_recovery|listen choose recover|rest|Arcane Recovery after studying book on short rest. Recover one spent first-level slot once per long rest.
+Cleric|37|cleric_divine_order cleric_protector|choose grant|sheet|Divine Order Protector adds heavy armor and martial weapons.
+Druid|42|druid_primal_order druid_warden|choose grant|sheet|Primal Order Warden adds medium armor and martial weapons.
+Druid|42|druid_druidic druid_hidden_message|grant guard compare|checks|Druidic and always prepared Speak with Animals. Insiders detect hidden messages automatically, others need Investigation DC 15 and magic to decipher.
+Bard|31-32|bard_inspiration_grant bard_inspiration_target bard_inspiration_uses|choose observe pay grant recover|feature|Three Bardic Inspiration uses per long rest from Charisma. Bonus grant to another within 60 ft who sees or hears you. Only one die per recipient.
+Bard|32|bard_inspiration_die_initial bard_inspiration_use|listen interrupt sample pay modify expire|feature|Recipient may spend d6 on failed D20 Test within an hour. Add result and recompare. Expend even if still failed.
+Sorcerer|65-66|sorcerer_innate_sorcery|pay guard modify expire recover|feature|Innate Sorcery twice per long rest. Bonus grants one minute of +1 save DC and attack advantage only for Sorcerer spells.
+Warlock|70-72|warlock_invocations_initial invocation_eldritch_mind|choose grant guard modify|checks|One invocation, Eldritch Mind. Advantage on Constitution saves to maintain concentration.
+Chain_Mail|92|equipment_armor_chain_mail|guard derive modify|sheet|AC 16. Strength 13 or speed penalty. Stealth disadvantage. Heavy armor don ten minutes, doff five.
+Leather_Armor|92|equipment_armor_leather_armor|guard derive|sheet|AC 11 plus Dexterity. Light armor don or doff one minute.
+Clothes|95|equipment_gear_clothes_traveler_s|bind|inventory|Traveler’s clothes carried. No activated effect assigned.
+Thieves_Tools|93-94|equipment_tool_thieves_tools|guard pay compare|inventory|Utilize thieves’ tools with Dexterity to pick a lock or disarm a trap, DC 15.
+Component_Pouch|95,97|equipment_gear_component_pouch|guard grant|inventory|Pouch provides ordinary materials, subject to component and hand constraints.
+Amulet|97,113|equipment_gear_holy_symbol|bind guard|inventory|Worn 5 GP Holy Symbol qualifies for Bless. Also class focus for Paladin or Cleric.
+Quiver|99|equipment_gear_quiver|guard|inventory|Quiver holds twenty arrows.
+Arrows|89,96|equipment_ammo_arrows weapon_ammunition|pay recover|inventory|Start with twenty arrows. Spend one even on miss. After a fight one minute recovers half used rounded down.
+Shortbow|89-91|equipment_weapon_shortbow|guard observe pay sample apply|weapon|Two-handed ammunition attack. Dexterity, 1d6 Piercing, 80/320 ft. Long range disadvantage and adjacent hostile check.
+Mace|91|equipment_weapon_mace|guard sample apply|weapon|Strength melee, 1d6 Bludgeoning.
+Dagger|89-91|equipment_weapon_dagger weapon_finesse weapon_thrown|choose guard sample apply|weapon|Finesse chooses Strength or Dexterity for both rolls. 1d4 Piercing. Melee or throw 20/60 ft. Track the thrown instance.
+Handaxe|89-91|equipment_weapon_handaxe weapon_thrown|choose guard sample apply|weapon|Strength melee or thrown 20/60 ft, 1d6 Slashing. Track the thrown instance.
+light|89|weapon_light|guard grant pay modify|feature|Light enables a later bonus attack with a different Light weapon on the same Attack turn. Omit positive damage modifier. The second weapon must be available.
+Nick|90|mastery_nick|guard modify pay|mastery|Move qualifying Light extra attack into Attack, at most once per turn. Still requires the second weapon.
+Vex|90|mastery_vex|listen guard modify expire|mastery|Damaging hit grants advantage to same attacker’s next attack on that creature before own next turn ends.
+Sap|90|mastery_sap|listen modify expire|mastery|Hit gives target disadvantage on its next attack before own next turn starts.
+all|9,13|action_improvise|choose observe guard apply|menu|Improvised actions require a GM ruling. Keep the ruling separate from installed mechanics.
+all|187|glossary_simultaneous_effects|listen choose apply|turn|For effects simultaneous on a turn, the person taking the turn determines order.
+all|178-179,189|glossary_climbing_cost glossary_crawling_cost glossary_swimming_movement|observe guard pay|movement|Climb, crawl and swim cost an extra foot per foot absent a matching special speed. Account for difficult terrain and GM checks.
+all|183-185|glossary_high_jump glossary_long_jump_distance glossary_long_jump_landing|derive observe pay compare|movement|After 10 ft on foot, long jump up to Strength score and high jump 3 plus Strength modifier, minimum zero. Halve from standing. Spend distance, check obstacles and landing.
+all|177,181|glossary_blinded_effect glossary_deafened_effect|guard modify|checks|Blinded fails sight checks, outgoing attack disadvantage and incoming advantage. Deafened fails hearing checks.
+all|178|glossary_charmed_effect|guard modify|checks|Charmed prevents attacks and harmful targeting of charmer and benefits charmer’s social checks against recipient.
+all|182|glossary_frightened_effect|observe guard modify|checks|Frightened forbids willing approach. Checks and attacks have disadvantage while source in line of sight.
+all|184|glossary_incapacitated|guard modify expire|life|Incapacitated blocks actions, bonuses, reactions and speech. Break concentration and apply initiative disadvantage.
+all|184|glossary_invisible_effect|observe guard modify|checks|Invisible affects initiative, targeting by sight and attack advantage in both directions. Respect observers who can see the actor.
+all|186|glossary_prone_effect|guard pay modify expire|movement|Prone permits crawling or spending half speed to stand unless speed zero. Attack disadvantage. Incoming advantage within 5 ft, disadvantage beyond.
+all|186|glossary_poisoned_effect|guard modify|checks|Poisoned applies disadvantage to checks and attacks.
+all|187|glossary_restrained_effect|guard modify|life|Restrained fixes speed at zero, disadvantages outgoing attacks and Dexterity saves, advantages incoming attacks.
+all|189|glossary_stunned_effect|guard apply modify|life|Stunned incapacitates, fails Strength and Dexterity saves and gives incoming attack advantage.
+all|186|glossary_paralyzed_effect|guard apply modify|life|Paralyzed incapacitates, fixes speed at zero, fails Strength and Dexterity saves, incoming advantage and hits within 5 ft crit.
+all|186|glossary_petrified_effect|guard apply modify|life|Petrified transforms nonmagical belongings too. Tenfold weight, no aging, incapacitation, zero speed, incoming advantage, automatic Strength and Dexterity save failure, all damage resisted, Poisoned immunity.
+all|191|glossary_unconscious_inert glossary_unconscious_attacks_saves glossary_unconscious_movement glossary_unconscious_unaware|guard apply modify expire|life|Unconscious drops held items, incapacitates and leaves Prone after waking. Unaware, zero speed, Strength and Dexterity saves fail, incoming advantage and hits within 5 ft crit.
+all|181|glossary_exhaustion_effect|derive modify recover|life|Exhaustion stacks. Subtract twice level on D20 Tests and 5 ft per level of speed. Death at six. Remove one per long rest.
+all|187|glossary_short_rest_interrupt|listen guard expire|rest|Rolling initiative, casting above cantrip or taking damage interrupts the short rest with no benefits.
+all|185|glossary_long_rest_interrupt|listen guard recover|rest|Same triggers or an hour of physical exertion interrupt long rest. Award short rest after at least one hour. Resuming adds one hour per interruption.
+cast|104-106|spell_long_cast|pay guard expire|casting|Longer casting needs Magic each turn and concentration. Breaking it requires restarting without slot loss.
