@@ -1,0 +1,24 @@
+{
+  "baseline": "h4-activated-transfer",
+  "freeze": {
+    "gold": "cf17aaf0798304a8ad42696d101d25006e53fd8e817133cd913ed293a5f7f8bb",
+    "worker": "207c2d19052f0792c738be7ec2ee1da14cdad637fda5dd9bade9c6b8c0e02ca5",
+    "compiler": "972cb1ac7ebc8a2369d8c8ab00a937398edaf21baa8b1f12e2cb361081f13aae",
+    "prior": "29afb7b53ff56a13e868d9cdb30ca62e2b6a2dec8c7d8ddb861e5beb785be5a0",
+    "policy": "d9917ff49b2eec8b4bbe53d53c0f4bd0effa2737499c1d4636db94da36b9a05b"
+  },
+  "evidence_sha256": "56121894dc754ee2283042e5365aa5ab1dbce6c277c5091ca5af943a922dca08",
+  "mode": "comparison",
+  "question": "Can independently evidenced feature options project into the existing action port?",
+  "prior_work": "srd-context-direction.md records three self grants. The prior transfer selected Disengage in fixture data and did not bind the Rogue sheet.",
+  "decision": "Require reviewed feature ownership and edition, withhold ambiguous and unsupported options. No party writes.",
+  "success": "Retain all three action programs and both held boundaries. Verify actual Rogue rank, one Bonus Action, independent departure, duplicate evidence and free Monk transfer after code freeze.",
+  "inherit": [],
+  "changes": {
+    "projection": {
+      "to": "derived",
+      "why": "Derive options from linked Gold roles and match verified sheet occurrences."
+    }
+  },
+  "repeat_reason": "Reproduce with seeds 17 and 71 and preserve initial failures and corrections."
+}
