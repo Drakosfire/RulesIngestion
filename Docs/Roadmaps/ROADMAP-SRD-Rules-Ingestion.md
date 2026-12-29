@@ -1,5 +1,7 @@
 # SRD Rules Ingestion
 
+[Shared action economy](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-equipment.md#shared-action-economy) · H4. Attach cited costs, refresh scopes, limits and nested attack allowances to the common program. Check transfer with an unrelated point budget under frozen execution. Preserve the single catalog and keep proof of a cost distinct from proof of a complete ability.
+
 **Measured item coverage** · 82 gear identities in the single catalog. One complete recovery grant, four partial emitters and 77 held. [Frozen transfer and limitations](../../evals/semantic_lifting/srd_effects/composition/items/README.md). Existing 339 spell and 38 weapon decisions unchanged.
 **H4 and H5 · [Item capabilities](https://github.com/Drakosfire/DungeonOverMind/blob/main/Research/preflight/srd-context-equipment.md#h4-and-h5--item-capabilities)** · Bind cited item roles through the common program. Test graph-only transfer after freeze and audit all 82 gear rows in the single [catalog](../../evals/semantic_lifting/srd_effects/catalog.csv), preserving spell and weapon decisions.
 
