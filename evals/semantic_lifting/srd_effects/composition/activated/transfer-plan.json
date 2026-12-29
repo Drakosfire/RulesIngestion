@@ -1,0 +1,26 @@
+{
+  "baseline": "h4-activated-control",
+  "freeze": {
+    "gold": "cf17aaf0798304a8ad42696d101d25006e53fd8e817133cd913ed293a5f7f8bb",
+    "items": "52f99c9b684a6582f3d8fa8a8c8590ea71869bdea6cac0c5cb3320cc4bf4e3ff",
+    "source": "bb82d30895cd1da116dfb94d6bee210805888516be79b8247a625d16f29621ff",
+    "compiler": "972cb1ac7ebc8a2369d8c8ab00a937398edaf21baa8b1f12e2cb361081f13aae",
+    "worker": "207c2d19052f0792c738be7ec2ee1da14cdad637fda5dd9bade9c6b8c0e02ca5",
+    "runner": "8f8e3ca55c257485bf04253ad27145e23e7b2dab175ae03a43aadf7aab3c9332",
+    "control": "b76c29e254c1cb2bb7dd48ea761996878035ecf57293635368316040bdb57af6"
+  },
+  "evidence_sha256": "38b88f07128be4c23eecb413140481230b77067310b24c3718ed6e53689f5544",
+  "mode": "comparison",
+  "question": "Can the frozen executor reuse a paid or free grant from other owners?",
+  "prior_work": "See srd-context-direction.md. Shared windows price attacks and maneuvers. Immediate attacks replace a strike and grant another. Provisional rolls bind dice to one result. Disengage already has a movement predicate.",
+  "decision": "Hold incomplete evidence and allied variants. Keep spell decisions unchanged.",
+  "success": "Preserve prior outcomes, price an activation once, test independent expiry, absence and refusal, reject incomplete relationships.",
+  "inherit": [],
+  "changes": {
+    "activation": {
+      "to": "two",
+      "why": "Second independent self-only grant under frozen consumers."
+    }
+  },
+  "repeat_reason": "Repeat with independent hash seeds and after validation fixes. Preserve gate receipts."
+}
