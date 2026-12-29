@@ -1,0 +1,26 @@
+{
+  "baseline": "h4-standard-actions",
+  "freeze": {
+    "gold": "cf17aaf0798304a8ad42696d101d25006e53fd8e817133cd913ed293a5f7f8bb",
+    "srd": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "catalog": "2feb36e19161d1570da33036b76530b471dada92e92f49618f5156c1d78e4677",
+    "compiler": "ea71a5b3937f395e7d58c07c850b5f1a1098bf00",
+    "engine": "384e5aef505cf3c8817f5b385b74ab7d10451e3d",
+    "buddy": "8200defe5c1cf0729990b8a0707198643a21ce12",
+    "standard": "6502add587ce5f62fc8193e5a53a11b86b6b1b74d9a52020f2970d0f35e13ff4"
+  },
+  "evidence_sha256": "a87de2c1daf38e2bb6190db064ede7c77d2256efa9741b52cae8eba9528bc6e8",
+  "mode": "comparison",
+  "question": "Which reusable operations underlie each obligation on twelve complete first-level sheets?",
+  "prior_work": "Standard controls prove ordinary forms and alternative prices. The 204-entry transfer screen tests action projection only.",
+  "decision": "Prioritize missing shared operations and retain independent provider, integration and verification boundaries.",
+  "success": "Validate all twelve builds and trace every selected obligation to a source, operation and layer finding. Challenge the vocabulary with a contrasting non-class fixture.",
+  "inherit": [],
+  "changes": {
+    "scope": {
+      "to": "party",
+      "why": "Include passive, creation, timing and recovery obligations outside the action menu."
+    }
+  },
+  "repeat_reason": "Compare bytes across hash seeds and verify corrections after review."
+}
