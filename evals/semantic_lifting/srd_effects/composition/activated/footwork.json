@@ -1,0 +1,11 @@
+{
+  "id":"ability_phb24_evasive_footwork",
+  "name":"Evasive Footwork",
+  "sources":["handbook"],
+  "pages":[92,94],
+  "links":{"budget":"bonus_action_grant","pool":"ability_phb24_commander_strike_pool","movement":"glossary_disengage","defense":"armor_class"},
+  "rules":{
+    "activation":{"action":"Bonus Action","grants":["Disengage"],"point_cost":1},
+    "modifier":{"field":"armor_class","operation":"add","value":"paid_die","until":"next_start"}
+  }
+}
