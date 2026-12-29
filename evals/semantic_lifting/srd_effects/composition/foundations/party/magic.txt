@@ -1,0 +1,34 @@
+# Reviewed level-one payloads only. Identity, status, pages and blockers come from catalog.csv.
+Acid Splash|sample compare|5 ft sphere, Dexterity or 1d6 Acid per creature.
+Bless|choose listen sample modify expire|Up to three creatures, d4 on attacks and saves while active. Requires priced symbol.
+Burning Hands|sample compare|15 ft cone, Dexterity halves 3d6 Fire. Ignite eligible exposed flammables.
+Chill Touch|sample compare expire|Melee spell attack, 1d10 Necrotic and block healing until end of own next turn.
+Cure Wounds|sample recover|Heal touched creature 2d8 plus ability, capped.
+Detect Magic|grant pay expire|Ritual possible. Sense magic within 30 ft. Magic action reveals visible bearers and spell schools. Check intervening materials.
+Druidcraft|choose expire|Local 24 hour weather forecast for a round, plant bloom, harmless 5 ft cube sensation or light or snuff small flame.
+Eldritch Blast|sample compare|One ranged spell attack on creature, 1d10 Force.
+Faerie Fire|choose sample compare modify expire|20 ft cube outlines objects and creatures failing Dexterity. Choose color. Dim 10 ft, suppress Invisible benefits and grant sight-dependent attack advantage.
+Fire Bolt|sample compare|Ranged spell attack on creature or object, 1d10 Fire. Ignite eligible exposed flammables.
+Guidance|choose listen sample modify expire|Willing creature. Choose skill, add d4 on checks using it.
+Guiding Bolt|sample compare listen modify expire|Ranged spell hit 4d6 Radiant. Advantage on next attack against target before end of own next turn.
+Healing Word|sample recover|Visible creature heals 2d4 plus ability, capped.
+Hellish Rebuke|listen sample compare|Visible creature damaging caster, Dexterity halves 2d10 Fire.
+Hex|choose listen sample modify expire|Visible creature. Extra 1d6 Necrotic on each attack roll hit. Disadvantage on chosen ability checks. Bonus retarget on later turn after zero HP.
+Hunter’s Mark|listen sample modify expire|Visible creature. Extra 1d6 Force per attack roll hit. Advantage locating with Perception or Survival. Bonus retarget after zero HP.
+Light|choose modify expire|Large or smaller object not worn or held by another. Choose color, bright 20 ft then dim 20 ft. Opaque cover suppresses. Recast ends.
+Longstrider|modify expire|Touched creature gains 10 ft speed.
+Mage Armor|derive modify expire|Willing unarmored creature. Base AC 13 plus Dexterity. Ends on donning armor.
+Mending|recover|One break up to 1 ft in every dimension. Restore physical integrity only.
+Minor Illusion|choose compare expire|Sound or object image in 5 ft cube. Recast ends. Physical contact reveals image. Study Investigation vs DC to discern, becomes faint for observer.
+Poison Spray|sample compare|Ranged spell hit deals 1d12 Poison to creature.
+Prestidigitation|choose grant expire|Sensory event, small flame, clean or soil 1 cubic foot, flavor or temperature on nonliving material or mark for an hour, harmless valueless trinket or image through next turn. Cap three ongoing.
+Ray of Frost|sample compare modify expire|Ranged spell hit 1d8 Cold and speed −10 ft until own next start.
+Sacred Flame|sample compare modify|Visible creature. Dexterity or 1d8 Radiant. Ignore half and three-quarters cover.
+Shield|listen interrupt modify expire|+5 AC including triggering attack until own next start. Prevent Magic Missile damage.
+Shocking Grasp|sample compare expire|Melee spell hit 1d8 Lightning. No opportunity attacks until target’s next start.
+Sleep|choose sample compare listen expire|Chosen creatures in 5 ft sphere. Non-sleepers and exhaustion-immune succeed. Wisdom failure incapacitates until next end, repeat failure causes unconsciousness. Damage or adjacent shake action ends per target.
+Spare the Dying|guard|Living creature at zero becomes stable.
+Speak with Animals|grant expire|Ritual possible. Understand and speak with Beasts. Enable all Influence skill options.
+Thaumaturgy|choose modify expire|Eyes, amplified voice with Intimidation advantage, flames, unlocked door or window, sound or tremors. Cap three one-minute effects.
+Thunderwave|sample compare|15 ft cube. Constitution halves 2d8 Thunder. Failed saves and wholly enclosed loose objects pushed 10 ft. Audible 300 ft.
+Vicious Mockery|sample compare listen modify expire|See or hear creature. Wisdom failure 1d6 Psychic and disadvantage on next attack before target’s next turn ends.
