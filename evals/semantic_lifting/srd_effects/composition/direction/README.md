@@ -130,3 +130,20 @@ each of the 22 and 15 individual role links must prevent compilation.
 Keep private snapshots outside Git. Public tests verify paired pins
 and catalog receipts. Follow the [existing catalog refresh](../linked/README.md#refresh-the-shared-catalog)
 with the direction directory alongside context.
+
+## Live packaging
+
+Run `python live.py /path/to/equipment/transfer17.compiled immediate.json`
+from this directory. The equipment receipt pins every released program
+including the ordinary Attack used by the recipient. Install the result
+beside that exact equipment bundle. No new compilation or catalog credit.
+
+The reviewed source adapter uses SHA-256 of single-space joined NFKC
+words from zero-based half-open page columns in pdftotext -layout output.
+Match each passage independently in one approved column. The maneuver moved from column three to two on the newer export. The Fighter profile verifies the subclass, printed pool and full maneuver.
+The single-action summary elsewhere on the sheet loses the replacement
+clause. The other column binds the optional damage progression to Rogue
+rank five even on a multiclass sheet. A changed layout can withhold a
+valid grant. The separate Markdown source uses an exact file digest.
+These are deliberately bounded evidence profiles. No name authorizes a
+grant and a capacity is never the current pool balance.
