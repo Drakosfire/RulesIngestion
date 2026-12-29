@@ -1,0 +1,48 @@
+{
+  "druid_druidic": {
+    "job": "Druid",
+    "title": "Druidic",
+    "table": "druid_progression",
+    "spell": "always_prepared_by_druidic_feature",
+    "slots": "druid_spell_slots",
+    "ritual": true
+  },
+  "gnome_forest": {
+    "origin": "Forest Gnome",
+    "title": "Lineage",
+    "spell": "forest_gnome_spell_separate_trait_resource_context",
+    "stock": "free_uses_source",
+    "ritual": true
+  },
+  "fighter_second_wind": {
+    "job": "Fighter",
+    "title": "Second Wind",
+    "table": "fighter_progression",
+    "stockLink": "shared_second_wind_resource",
+    "benefits": [
+      "healing_addends"
+    ]
+  },
+  "rage_entry": {
+    "job": "Barbarian",
+    "title": "Rage",
+    "table": "barbarian_progression",
+    "stockLink": "resource_limit_context",
+    "benefits": [
+      "forbidden_armor"
+    ]
+  },
+  "ranger_favored_enemy": {
+    "job": "Ranger",
+    "title": "Favored Enemy",
+    "table": "ranger_progression",
+    "spell": "always_prepared_and_free_casts_by_ranger_level",
+    "slots": "ranger_spell_slots",
+    "stock": "cast_without_slot",
+    "requires": [
+      "slot_free_route",
+      "alternative_slot_route",
+      "slot_route_only"
+    ]
+  }
+}
