@@ -529,6 +529,34 @@ def activated(result):
                 remaining="Dash and Hide options" if "selection" in row else "",
             )
 
+    release = directory / "projection"
+    before = json.loads(verified(
+        release / "control-receipt.json",
+        "f3d7a44866e566db97f59a939ac909e0ef792a63090ad1b35496f82611c97f42",
+    ))
+    after = json.loads(verified(
+        release / "transfer-receipt.json",
+        "504a6fd6fe08192077895231cc9dfef42b94623a4dcd94b9ed2dc465b05b7613",
+    ))
+    programs = json.loads(verified(release / "transfer-programs.json", after["programs"]))["grants"]
+    links = json.loads(verified(release / "transfer-sources.json", after["sources"]))
+    check(before["results"].items() < after["results"].items() and
+          before["preserved_items"] == after["preserved_items"] == 40 and
+          after["held"] == 2 and programs.keys() == links.keys() == after["results"].keys(),
+          "self grant transfer")
+    for option, grant in programs.items():
+        binding = links[option]
+        native = option.partition(".")[0]
+        check(grant["digest"] == binding["digest"] and result[native]["reader"] == "activated",
+              "unverified binding")
+        result[native].update(
+            basis="verified self projection / " + grant["name"],
+            related_capability=("pinned party sheet" if option in before["results"]
+                                else "synthetic SRD sheet only"),
+            program_sha256=grant["digest"],
+            trace_sha256=after["results"][option],
+        )
+
 
 def interventions():
     directory = HERE.parent / "interventions"
