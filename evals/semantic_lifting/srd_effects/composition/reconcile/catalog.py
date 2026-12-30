@@ -1504,7 +1504,7 @@ def rank_advances(result):
     profile = json.loads(verified(base/"rank_advances/summary.json",
         "9d45714862d20c8c275813a9ac33fc0f8422397d487503617af473460e754728"))
     run = json.loads(verified(base/"rank_advance_worker/summary.json",
-        "d3b6bce50ed8d90c9caf30ccaaec67005a5b03392e2d71b28bfd9223655208ca"))["stats"]
+        "bea3782169a779d520775580c59b14d8be705386421522eb6f9994556c4d18d0"))["stats"]
     expected = profile["stats"]
     check(run["ranks"]==240 and run["transfer"]==expected["transfers"]==9
           and run["fixed"]==expected["fixed"]==2 and run["selectable"]==expected["selectable"]==9

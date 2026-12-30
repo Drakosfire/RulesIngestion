@@ -39,7 +39,7 @@ previous digest. No top-level execution status changed.
 ## Reproduce
 
 Use the [compilation setup](../rank_advances/README.md#reproduce),
-DungeonOverMind 62a7a84f, RulesEngine 6075942 as E and Buddy
+DungeonOverMind 62a7a84f, RulesEngine 92cc515 as E and Buddy
 62cc9be430c2 as AXHOST. Use the Buddy Python environment. Keep
 the bundle and raw results local. The initial host script imported
 the wrong top-level evals package. Importing the earlier host
@@ -58,4 +58,13 @@ cmp "$OUT/advanceWorker17/observed.json" "$OUT/advanceWorker93/observed.json"
 python -m pytest -q tests/semantic_lifting/test_h4_rank*.py tests/semantic_lifting/test_h4_catalog.py
 ```
 
-Receipts 91bff0ae392da6530e816d20 and 039f8e299696b1f26bb3f809 matched.
+The first replay on 6075942 (91bff0ae392da6530e816d20 and
+039f8e299696b1f26bb3f809) checked the completion flag but missed
+a spurious empty next choice. The Buddy editor correctly refused
+that reply. [RulesEngine #125](https://github.com/Drakosfire/RulesEngine/pull/125)
+stopped inserting a field when looking for optional allocations.
+The corrected replay requires exactly the two completion fields
+for every finished history. Receipts 963a7017bbc4322e1099b068 and
+51eadc4eff732787cadf622a match. All ranks and transfer counts are
+unchanged. Require the exact shape of every terminal response when
+testing a decision sequence.
