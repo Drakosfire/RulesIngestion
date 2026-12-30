@@ -1,0 +1,204 @@
+{
+  "installed": {
+    "activated": [
+      "ability_phb24_evasive_footwork",
+      "rogue_cunning_action.action_disengage"
+    ],
+    "alternatives": {
+      "rogue_cunning_action.action_disengage": [
+        "action_dash",
+        "action_disengage",
+        "action_hide"
+      ]
+    },
+    "funding": [
+      "background_acolyte",
+      "druid_druidic",
+      "fighter_second_wind",
+      "gnome_forest",
+      "orc_adrenaline_rush",
+      "rage_entry",
+      "ranger_favored_enemy",
+      "sage_origin"
+    ],
+    "interventions": [
+      "ability_phb24_precision_attack"
+    ],
+    "offers": [
+      "ability_phb24_commander_strike",
+      "action_statblock_commander_strike"
+    ]
+  },
+  "observations": {
+    "charged": {
+      "ability_phb24_precision_attack": [
+        "tests/test_interventions.py::test_shared_balance[choice1-12-3]",
+        "tests/test_interventions.py::test_shared_balance[choice2-5-3]",
+        "tests/test_interventions.py::test_unlocked_turn_and_existing_balance"
+      ]
+    },
+    "committed": {
+      "ability_phb24_commander_strike": [
+        "tests/test_immediate_attacks.py::test_live_grants[False-roll0-damage0-13]",
+        "tests/test_immediate_attacks.py::test_live_grants[False-roll2-damage2-22]",
+        "tests/test_immediate_attacks.py::test_live_grants[False-roll3-None-0]",
+        "tests/test_immediate_attacks.py::test_off_turn_receipt_replay_and_rider",
+        "tests/test_immediate_attacks.py::test_optional_cost_and_replay",
+        "tests/test_immediate_attacks.py::test_second_replacement_and_decline"
+      ],
+      "action_statblock_commander_strike": [
+        "tests/test_immediate_attacks.py::test_live_grants[True-roll1-damage1-7]",
+        "tests/test_immediate_attacks.py::test_order_at_long_range_can_still_use_the_adjacent_ally"
+      ]
+    },
+    "forms": {
+      "assist_roll": [
+        "tests/test_standard_actions.py::test_free_decision_cannot_consume_help",
+        "tests/test_standard_actions.py::test_help_then_search_against_hidden_dc"
+      ],
+      "conceal": [
+        "tests/test_funding.py::test_speech_ends_hidden_and_undo_restores",
+        "tests/test_standard_actions.py::test_check_sight_only_for_designated_visible_targets",
+        "tests/test_standard_actions.py::test_grant_reuses_term",
+        "tests/test_standard_actions.py::test_help_then_search_against_hidden_dc",
+        "tests/test_standard_actions.py::test_hidden_attacker_first_beam_only",
+        "tests/test_standard_actions.py::test_verbal_spell_ends_hidden_even_without_an_attack"
+      ],
+      "discover": [
+        "tests/test_standard_actions.py::test_help_then_search_against_hidden_dc"
+      ],
+      "displace": [
+        "tests/test_standard_actions.py::test_checks_and_choices",
+        "tests/test_standard_actions.py::test_wizard_zero_hit_and_dodge_loss"
+      ],
+      "escape": [
+        "tests/test_standard_actions.py::test_checks_and_choices"
+      ],
+      "evade": [
+        "tests/test_standard_actions.py::test_dodge_applies_to_only_one_recipient_in_area",
+        "tests/test_standard_actions.py::test_dodge_requires_remaining_speed",
+        "tests/test_standard_actions.py::test_grant_reuses_term",
+        "tests/test_standard_actions.py::test_held_weapon_response_and_dodge",
+        "tests/test_standard_actions.py::test_wizard_zero_hit_and_dodge_loss"
+      ],
+      "extend": [
+        "tests/test_standard_actions.py::test_grant_reuses_term",
+        "tests/test_standard_actions.py::test_level_one_movement_and_undo[stats0]",
+        "tests/test_standard_actions.py::test_level_one_movement_and_undo[stats1]"
+      ],
+      "interact": [
+        "tests/test_standard_actions.py::test_checks_and_choices"
+      ],
+      "object": [
+        "tests/test_standard_actions.py::test_checks_and_choices",
+        "tests/test_standard_actions.py::test_free_decision_cannot_consume_help"
+      ],
+      "recall": [
+        "tests/test_standard_actions.py::test_checks_and_choices"
+      ],
+      "release": [
+        "tests/test_standard_actions.py::test_checks_and_choices"
+      ],
+      "request": [
+        "tests/test_standard_actions.py::test_checks_and_choices"
+      ],
+      "reserve": [
+        "tests/test_standard_actions.py::test_held_weapon_response_and_dodge",
+        "tests/test_standard_actions.py::test_reactions"
+      ],
+      "ruling": [
+        "tests/test_standard_actions.py::test_checks_and_choices"
+      ],
+      "seize": [
+        "tests/test_standard_actions.py::test_checks_and_choices"
+      ],
+      "strike": [
+        "tests/test_funding.py::test_transfer_requires_drop_retains_deadline_and_undo",
+        "tests/test_standard_actions.py::test_reactions",
+        "tests/test_standard_actions.py::test_wizard_zero_hit_and_dodge_loss"
+      ],
+      "travel": [
+        "tests/test_standard_actions.py::test_level_one_movement_and_undo[stats0]",
+        "tests/test_standard_actions.py::test_level_one_movement_and_undo[stats1]"
+      ],
+      "ward": [
+        "tests/test_standard_actions.py::test_grant_reuses_term",
+        "tests/test_standard_actions.py::test_reactions"
+      ]
+    },
+    "grants": {
+      "ability_phb24_evasive_footwork": [
+        "tests/test_activated.py::test_incoming_item_and_spell_use_saved_bonus",
+        "tests/test_activated.py::test_past_debits_and_exhaustion",
+        "tests/test_activated.py::test_retcon",
+        "tests/test_activated.py::test_retcon_same_round_keeps_only_armor",
+        "tests/test_activated.py::test_shared_spend_and_undo"
+      ],
+      "rogue_cunning_action.action_disengage": [
+        "tests/test_activated.py::test_self_grants_without_resource",
+        "tests/test_standard_actions.py::test_grant_reuses_term"
+      ]
+    },
+    "payment": {
+      "background_acolyte": [
+        "capabilities/host_replay.py::exercise"
+      ],
+      "druid_druidic": [
+        "tests/test_funding.py::test_dual_grants_preserve_witnesses",
+        "tests/test_funding.py::test_speech_ends_hidden_and_undo_restores"
+      ],
+      "fighter_second_wind": [
+        "tests/test_funding.py::test_recovery_stale_quote_and_undo"
+      ],
+      "gnome_forest": [
+        "tests/test_funding.py::test_dual_grants_preserve_witnesses",
+        "tests/test_funding.py::test_speech_ends_hidden_and_undo_restores"
+      ],
+      "orc_adrenaline_rush": [
+        "capabilities/host_replay.py::exercise"
+      ],
+      "rage_entry": [
+        "tests/test_funding.py::test_unknown_and_transfer"
+      ],
+      "ranger_favored_enemy": [
+        "capabilities/host_replay.py::exercise",
+        "tests/test_funding.py::test_linked_costs_and_resume",
+        "tests/test_funding.py::test_transfer_requires_drop_retains_deadline_and_undo"
+      ],
+      "sage_origin": [
+        "capabilities/host_replay.py::exercise"
+      ]
+    },
+    "spent": {
+      "background_acolyte": [
+        "capabilities/host_replay.py::exercise"
+      ],
+      "fighter_second_wind_uses": [
+        "tests/test_funding.py::test_recovery_stale_quote_and_undo"
+      ],
+      "gnome_forest": [
+        "tests/test_funding.py::test_dual_grants_preserve_witnesses"
+      ],
+      "orc_adrenaline_rush": [
+        "capabilities/host_replay.py::exercise"
+      ],
+      "rage_uses": [
+        "tests/test_funding.py::test_unknown_and_transfer"
+      ],
+      "ranger_favored_enemy": [
+        "capabilities/host_replay.py::exercise",
+        "tests/test_funding.py::test_linked_costs_and_resume",
+        "tests/test_funding.py::test_transfer_requires_drop_retains_deadline_and_undo"
+      ],
+      "sage_origin": [
+        "capabilities/host_replay.py::exercise"
+      ],
+      "slot:1": [
+        "capabilities/host_replay.py::exercise",
+        "tests/test_funding.py::test_dual_grants_preserve_witnesses",
+        "tests/test_funding.py::test_linked_costs_and_resume"
+      ]
+    }
+  },
+  "tests": 71
+}
