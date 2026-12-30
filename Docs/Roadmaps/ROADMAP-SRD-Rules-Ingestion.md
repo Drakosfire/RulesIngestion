@@ -2,11 +2,12 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
-**Collection gains** · [Worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_collection_worker/README.md)
-matched all 20 Wizard levels and 4,180 ordered mixed splits.
-27 valid histories and 20 refusals preserved the two source holds
-and the ambiguous simultaneous trigger. Checked choices convey no
-casting authority. Book access, copying and replacement remain open.
+**Recorded collections** · [Replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_observed_collections/README.md)
+covered 2,758 eligible pairs, 20 preparation changes and 296
+refusals with the existing worker. The compatible reader preserves
+unprepared observations. Verify revisions and editing in Players.
+[Earned choices](https://github.com/Drakosfire/RulesIngestion/pull/525),
+book access, copying, replacement and cast authority stay independent.
 
 **Cantrip replacement** · [Worker comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_cantrip_worker/README.md)
 covered all 120 ranks, 114 adjacent advances and 1,320 eligible
