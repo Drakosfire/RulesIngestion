@@ -11,6 +11,10 @@ retains discrepancies and leaves permissions unchanged.
 
 **New track entry** · [Registered comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_entry/plan.json)
 under [the existing progression goal](https://github.com/Drakosfire/DungeonOverMind/pull/694).
+The initial comparison correctly rejected two PDF-only anchors.
+[Pin the two saved Stage B pages](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_entry/grounded.json)
+and retain the locators when supplying verified units. The page 24
+anchor covers a sentence inside a longer unit. Page 25 is a continuation.
 Bind primary abilities from both the overview and each core table to
 the new-and-current rule. Prove a single predicate over all twelve
 classes. Preserve coordinate lookup and distinguish future eligibility

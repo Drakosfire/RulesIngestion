@@ -1,0 +1,28 @@
+[
+  {
+    "page": 24,
+    "image": "a125217ccbd0255973eb19305de9eb8f97334bbf1ef8fb2d56ff8b39b7d0dea4",
+    "stage_b": "4a508c1b7a5bb4b7f799388fe8696f4756b672354aae39416ebcd76de11a9e4c",
+    "units": [
+      "84c0e53ee6ecd7dec4ba3d2efe4b5e261c3a86fa96c7947282ed5c0b01ce8e0c"
+    ],
+    "fingerprint": "f1c4e506cfa00ab213f4b50e1534049ac92d6c4fddf2c3d562e0b0a08da1401e",
+    "anchor": "7c5771d3dee4b8701a3ae888ce58e0f2ddfd80d8a7458379ec3ef5f8c1e7e624",
+    "start": 16,
+    "length": 130,
+    "locator": "e335a112c1a38d350c6bf45a27b5d23fec48cba6ac3f6460740be758ab0854d6"
+  },
+  {
+    "page": 25,
+    "image": "7198a9d5f16e368a7006d2b4a33fa14c829f70a53cd8e5fc9968e086310fde9f",
+    "stage_b": "f2c8b717ced383de9385f7e9282408b833e8fad6a046a9810cf8c220bbebe475",
+    "units": [
+      "71b5e1d8487b8df8e56696297ffd92aa7b63356deb0c2b878b338669206bd27a"
+    ],
+    "fingerprint": "05df8897bc5f7cec45f669eebcc97497cb4dac1db3b7b30f373c7c538e8736d9",
+    "anchor": "6e9c36f36f093554cfb2ac84eb1a5b4e706d2ce102df6e8f88fe5475cbb86552",
+    "start": 0,
+    "length": 98,
+    "locator": "6e9c36f36f093554cfb2ac84eb1a5b4e706d2ce102df6e8f88fe5475cbb86552"
+  }
+]
