@@ -11,9 +11,18 @@ import pymupdf
 from semantic_lifting.actor_binding import compile_bindings
 from semantic_lifting.gold_space import read_gold, project_gold
 from semantic_lifting.reviewed import canonical, digest, require
-from source import inventory
-from qualify import compare
-from projection import enrich, measure, ownership, resolve
+from evals.semantic_lifting.srd_effects.composition.foundations.definitions.source import (
+    inventory,
+)
+from evals.semantic_lifting.srd_effects.composition.foundations.definitions.qualify import (
+    compare,
+)
+from evals.semantic_lifting.srd_effects.composition.foundations.definitions.projection import (
+    enrich,
+    measure,
+    ownership,
+    resolve,
+)
 
 
 here = Path(__file__).resolve().parent
