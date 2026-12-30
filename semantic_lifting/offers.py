@@ -73,9 +73,16 @@ def turn_rider(node, table):
 
 
 def compile_offer(g, units, k, schema):
+    from .ordinary import form_providers
+
     root = g.nodes[k]
+    menu_roles = form_providers(g, k)
     links = [
-        e for e in g.edges if e["subject"] == k and e["predicate"] != "supported_by"
+        e
+        for e in g.edges
+        if e["subject"] == k
+        and e["predicate"] != "supported_by"
+        and e.get("role") not in menu_roles
     ]
     roles = {}
     for e in links:

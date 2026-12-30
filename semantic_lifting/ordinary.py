@@ -56,6 +56,44 @@ def attach(g, spec):
     require(set(spec["qualifiers"]) | set(spec["costs"]) <= seen, "orphan qualifier")
 
 
+def form_providers(g, root):
+    """Partition only fully declared menu links from a root's own terms."""
+    expected = {}
+    actual = {}
+    for e in g.edges:
+        role = e.get("role", "")
+        if e["object"] == root and role == "form":
+            spec = g.nodes[e["subject"]].get("ordinary", {})
+            kind = e.get("form")
+            keys = e.get("providers")
+            require(
+                e["predicate"] == "uses_concept"
+                and kind in spec.get("forms", [])
+                and isinstance(kind, str)
+                and kind
+                and kind not in expected
+                and isinstance(keys, list)
+                and keys
+                and keys == sorted(set(keys))
+                and all(key in g.nodes for key in keys),
+                "invalid menu declaration",
+            )
+            expected[kind] = keys
+        elif (
+            e["subject"] == root
+            and isinstance(role, str)
+            and role.startswith("provider.")
+        ):
+            require(
+                e["predicate"] == "uses_concept"
+                and set(e) == {"subject", "object", "predicate", "role"},
+                "invalid menu provider",
+            )
+            actual.setdefault(role.removeprefix("provider."), []).append(e["object"])
+    require({k: sorted(v) for k, v in actual.items()} == expected, "lost provider")
+    return {"provider." + kind for kind in expected}
+
+
 def compile_actions(g, menu, policy, grants, sources):
     proof = {}
 
@@ -88,12 +126,16 @@ def compile_actions(g, menu, policy, grants, sources):
         and e.get("role") == "listed_action"
     } - {"action", spec["clock"]}
     forms = {}
+    checked = set()
     operations = policy["ports"]["economy"]["operations"]
     for edge in g.edges:
         if edge["subject"] != menu or edge.get("role") != "form":
             continue
         kind = edge["form"]
         root = edge["object"]
+        if root not in checked:
+            form_providers(g, root)
+            checked.add(root)
         owner = cited(root)
         require(kind not in forms, "duplicate projection")
         links = g.links(root, "uses_concept", "provider." + kind)
