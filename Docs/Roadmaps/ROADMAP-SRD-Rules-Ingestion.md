@@ -2,6 +2,18 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Resource limits from class rank** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_allowances/plan.json)
+registered in [DungeonOverMind #737](https://github.com/Drakosfire/DungeonOverMind/pull/737) after
+[the class save replay](https://github.com/Drakosfire/RulesIngestion/pull/468).
+Connect the eight numeric resource columns to feature evidence, local
+rank and first availability. Start with Second Wind and Rage. Hold the
+compiler fixed for the six other columns. Check every cell, all 240
+ranks and 25,080 ordered pairs, including two Channel Divinity sources.
+Preserve the original 174 programs and the installed level-one accounts.
+Replay through RulesEngine before extending any live authorization.
+Capacity alone establishes neither a remaining balance nor a right to
+spend. Preserve the observed ledger on revision changes.
+
 **Class save training** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_training/plan.json)
 registered in [DungeonOverMind #732](https://github.com/Drakosfire/DungeonOverMind/pull/732).
 Bind the starting table and later entry evidence separately. Include

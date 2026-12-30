@@ -1,0 +1,24 @@
+{
+  "baseline": "h4-rank-training-worker",
+  "evidence_sha256": "d597c417c42acb13f26bb0825d61ada401f3c1507ca50e09b5588457a887ebee",
+  "freeze": {
+    "gold": "a8c2b23cc31e2f05a621f1c561a803c592dbf63110e72298a118f5b4e57a0318",
+    "program": "e6a99904b8da18e1cf6fb9f1a75e4e1d1f359f0bd69f7017029ad50dc715a352",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "index": "9f4c744e25809f5055c5153ec14d243d57f097362110a8fc409bfea7ca71c2e2",
+    "funding": "953de90bcfc8d44a6e88a865b7cd8778dd29645d200844abf44543c7c8ecdf49"
+  },
+  "mode": "comparison",
+  "question": "Can a local rank supply the capacity of an independently owned account without granting its actions or manufacturing remaining uses?",
+  "prior_work": "The installed funding program supplies fixed accounts and predicates at rank one. The joined rank program has printed cells, ownership, schedules and total proficiency. It has no relationship from a local milestone to an account limit. The training replay verifies class ownership independently of display order.",
+  "decision": "Bind resource columns through their owning features and local schedules. Compare Second Wind and Rage with installed limits, then transfer the same lowering to the remaining six class resource columns. Keep equal labels separate. Do not extend baseline funding eligibility or mutate a balance in this comparison.",
+  "success": "Verify every printed cell of eight class resource columns across 240 ranks and 25080 ordered pairs. Distinguish a blank from zero. Reject changed joins, rank drift and ambiguous evidence. Preserve 174 action bodies and all prior progression answers. Freeze executable code before transfer. No credit for whole features or untested recovery.",
+  "changes": {
+    "allowances": {
+      "to": "sources",
+      "why": "Supply a capacity reference backed by an owned numeric class column and its award rank."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Compare serialized outputs and independent traces across hash seeds."
+}
