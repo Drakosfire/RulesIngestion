@@ -111,6 +111,8 @@ def run(out):
                 initiative={"init": "init"},
             ).get(k, {})
             item["patch"] = c.get("patch", patch)
+            if "recharge" in c:
+                item["ledger"] = True
             if "effects" in c:
                 item["effects"] = c["effects"]
             if "then" in c:
@@ -139,6 +141,7 @@ def run(out):
                     == canonical(result["decision"][source]),
                     field,
                 )
+            require(result["recovered"] == case.get("recharge"), str((case, result)))
             require(result["revision"] >= 5, "save, undo, resume")
             for v, actual in zip(
                 [case, *case.get("then", [])],
@@ -155,6 +158,7 @@ def run(out):
                 row["sources"].update(definitions[k]["sources"])
                 row["terms"].add(k)
                 row["checks"] += 1
+        require(proof.keys() == rules.keys(), "incomplete shared scope")
         for line, row in proof.items():
             require(
                 rules[line] <= row["sources"], str((line, rules[line] - row["sources"]))
@@ -182,6 +186,8 @@ def run(out):
             projections=len(results),
             saved=passed,
             restored=passed,
+            continuations=sum(len(r.get("steps", [])) for r in results),
+            funded=sum("recharge" in c for c in cases),
         )
 
     with gate.experiment(

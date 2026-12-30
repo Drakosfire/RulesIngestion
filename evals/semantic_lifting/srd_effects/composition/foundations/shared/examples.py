@@ -602,4 +602,221 @@ def examples():
         (dict(amount=99), dict(hp=22, out=False)),
         (dict(amount=1, other_cause=True), dict(out=True, remains=False)),
     )
+    short = dict(
+        kind="short",
+        start=12,
+        wait=0,
+        prior=0,
+        slept=0,
+        light=60,
+        meditation=0,
+        segment=60,
+        breaks=0,
+        event="finish",
+        resume_now=False,
+        stopped=False,
+        trance=False,
+        asleep_now=False,
+        hp=12,
+        maximum=20,
+        original=22,
+        temp=3,
+        dice=1,
+        spend=True,
+        die=10,
+        roll=1,
+        con=-2,
+        reduced=8,
+        normal=12,
+        exhaustion=2,
+        protected=0,
+    )
+    long = dict(
+        short,
+        kind="long",
+        wait=960,
+        slept=360,
+        light=120,
+        segment=480,
+        dice=0,
+        spend=False,
+        roll=0,
+    )
+    brief, full = "finish_short_rest", "finish_long_rest"
+
+    def rest(line, base, want, recharge=None, **extra):
+        facts = {**base, **extra}
+        test([line], "rest", facts, want)
+        q = rows[-1]
+        q["patch"] = {"hp": "health", "max_hp": "cap", "temp_hp": "buffer"}
+        if recharge is not None:
+            q["recharge"] = recharge
+        return q
+
+    rest(
+        22,
+        short,
+        dict(
+            health=13,
+            available=0,
+            occurrence=brief,
+            remaining=2,
+            score_after=8,
+            buffer=3,
+        ),
+        1,
+    )
+    rest(22, short, dict(health=20, available=0), roll=10, con=2)
+    rest(22, short, dict(health=12, available=1), spend=False, roll=0)
+    for v in [
+        dict(start=0),
+        dict(segment=59, light=59),
+        dict(dice=0),
+        dict(roll=11),
+        dict(stopped=True),
+        dict(event="hour_of_exertion"),
+    ]:
+        rest(22, short, None, **v)
+    rest(
+        23,
+        long,
+        dict(
+            health=22,
+            cap=22,
+            score_after=12,
+            available=1,
+            remaining=1,
+            buffer=0,
+            occurrence=full,
+        ),
+        2,
+    )
+    rest(23, long, dict(remaining=2), protected=2)
+    rest(23, long, dict(remaining=0), exhaustion=1)
+    rest(
+        23,
+        long,
+        dict(occurrence=full, sleeping=False),
+        trance=True,
+        meditation=240,
+        segment=240,
+        slept=0,
+        light=0,
+    )
+    rest(
+        23,
+        long,
+        dict(occurrence="none", sleeping=True),
+        event="observe",
+        asleep_now=True,
+        slept=90,
+        light=0,
+        segment=90,
+    )
+    rest(
+        23,
+        long,
+        dict(occurrence="none", sleeping=False),
+        event="observe",
+        slept=90,
+        light=15,
+        segment=105,
+    )
+    rest(23, long, None, asleep_now=True)
+    for v in [
+        dict(start=0),
+        dict(wait=959),
+        dict(slept=359, light=121),
+        dict(slept=359, segment=479),
+        dict(meditation=240, segment=240, slept=0, light=0),
+        dict(spend=True),
+        dict(segment=481),
+    ]:
+        rest(23, long, None, **v)
+    events = ["rolls_initiative", "casts_non_cantrip", "takes_damage"]
+    for event in events:
+        rest(
+            120,
+            short,
+            dict(occurrence="none", health=12, available=1, closed=True),
+            0,
+            event=event,
+            spend=False,
+            roll=0,
+        )
+        rest(120, short, None, event=event)
+    rest(
+        120,
+        short,
+        dict(occurrence="none", closed=False),
+        0,
+        event="casts_cantrip",
+        spend=False,
+        roll=0,
+    )
+    for event in events + ["hour_of_exertion"]:
+        rest(
+            121,
+            long,
+            dict(occurrence="none", closed=True),
+            event=event,
+            slept=0,
+            light=59,
+            segment=59,
+        )
+        rest(
+            121,
+            long,
+            dict(occurrence=brief, closed=True, health=12, available=0, remaining=2),
+            1,
+            event=event,
+            slept=0,
+            light=60,
+            segment=60,
+        )
+    q = rest(
+        121,
+        long,
+        dict(occurrence=brief, closed=False, interruptions=1, total=60),
+        event="rolls_initiative",
+        resume_now=True,
+        slept=60,
+        light=0,
+        segment=60,
+    )
+
+    def follow(want, **extra):
+        q["then"].append(
+            dict(
+                key="rest",
+                facts={**long, **extra},
+                expected=want,
+                patch=q["patch"],
+                resume=dict(
+                    prior="total",
+                    breaks="interruptions",
+                    stopped="closed",
+                    hp="health",
+                    dice="available",
+                    exhaustion="remaining",
+                ),
+            )
+        )
+
+    q["then"] = []
+    follow(
+        dict(occurrence="none", total=90, interruptions=2),
+        event="takes_damage",
+        resume_now=True,
+        slept=90,
+        light=0,
+        segment=30,
+    )
+    follow(
+        dict(occurrence=full, closed=True, total=600, health=22, remaining=1),
+        slept=480,
+        segment=510,
+    )
+    rest(121, long, None, breaks=2, prior=90, segment=509, slept=479)
+    rest(121, long, None, breaks=1, prior=60, segment=420)
     return rows
