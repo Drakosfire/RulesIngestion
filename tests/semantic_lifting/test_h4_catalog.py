@@ -26,6 +26,36 @@ class Catalog(unittest.TestCase):
         }
         self.qualified = list(self.arms.values())[-1]["qualified"]
 
+    def test_class_feature_occurrences_are_indexed_as_evidence(self):
+        proof = json.loads(c.verified(
+            c.HERE.parent / "foundations/class_features/summary.json", c.FEATURE_PROOF
+        ))
+        report = proof["report"]
+        indexed = {k: r for k, r in self.items.items() if r["feature_anchor"]}
+        self.assertEqual(len(indexed), report["records"])
+        self.assertEqual(len({r["feature_anchor"] for r in indexed.values()}), report["headings"])
+        self.assertEqual(indexed["fighter_action_surge"]["feature_ranks"], "2|17")
+        self.assertEqual(indexed["champion_improved_critical"]["feature_owner"], "champion")
+        for row in indexed.values():
+            self.assertTrue(row["feature_heading"])
+            self.assertIn(row["feature_owner"], self.items)
+            self.assertIn(row["definition_owner"], ("", row["feature_owner"]))
+            ranks = list(map(int, row["feature_ranks"].split("|")))
+            self.assertEqual(ranks, sorted(set(ranks)))
+            self.assertTrue(1 <= ranks[0] <= ranks[-1] <= 20)
+        self.assertEqual(sha256(self.pre_features(self.items)).hexdigest(),
+                         "2685ed3345c2bf99897adaef69499381af308ceafda1b1b732ed544ebfc05c0f")
+
+    def pre_features(self, rows):
+        historical = io.StringIO()
+        writer = csv.DictWriter(
+            historical, [f for f in c.FIELDS if f not in c.FEATURE_FIELDS],
+            lineterminator="\n", extrasaction="ignore"
+        )
+        writer.writeheader()
+        writer.writerows(rows.values())
+        return historical.getvalue().encode()
+
     def test_advancement_is_table_proof_only(self):
         proof = json.loads(c.verified(
             c.HERE.parent / "foundations/advancement/summary.json", c.ADVANCEMENT_PROOF
@@ -41,7 +71,7 @@ class Catalog(unittest.TestCase):
             self.assertFalse(row["program_sha256"])
             row.update(roles="", basis="graph identity only",
                        remaining="mechanical obligations, execution and live proof")
-        self.assertEqual(sha256(c.encode(draft).encode()).hexdigest(),
+        self.assertEqual(sha256(self.pre_features(draft)).hexdigest(),
                          "643147954337e6f0f2cb97bb35b0ed67b5a3e7b0c24a5e019d9410a7d1f8bc2e")
         self.assertEqual(c.advancement(draft), self.items)
         del draft["multi_spell_slot_table"]
@@ -103,7 +133,7 @@ class Catalog(unittest.TestCase):
         row.update(definition_owner=old["id"], ownership_basis="context")
         historical = io.StringIO()
         writer = csv.DictWriter(
-            historical, [f for f in c.FIELDS if f not in c.COMPONENT_FIELDS],
+            historical, [f for f in c.FIELDS if f not in c.COMPONENT_FIELDS + c.FEATURE_FIELDS],
             lineterminator="\n", extrasaction="ignore"
         )
         writer.writeheader()
@@ -119,7 +149,7 @@ class Catalog(unittest.TestCase):
         ))
         historical = io.StringIO()
         writer = csv.DictWriter(
-            historical, [f for f in c.FIELDS if f not in c.DEFINITION_FIELDS + c.COMPONENT_FIELDS],
+            historical, [f for f in c.FIELDS if f not in c.DEFINITION_FIELDS + c.COMPONENT_FIELDS + c.FEATURE_FIELDS],
             lineterminator="\n", extrasaction="ignore"
         )
         writer.writeheader()

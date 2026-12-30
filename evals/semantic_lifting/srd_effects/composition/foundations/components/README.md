@@ -79,7 +79,7 @@ python -m pytest -q tests/semantic_lifting/test_h4_{components,definitions,catal
 For the [shared renderer](../../linked/README.md#refresh-the-shared-catalog)
 set `SRD_COMPONENT_GOLD="$OUT/cc17/projection.gold"` and export it
 alongside the preceding definitions projection. To verify both stages
-without replaying historical experiments, run from the repository root
+after the [class feature comparison](../class_features/README.md), run from the repository root
 
 ```bash
 export OUT
@@ -92,6 +92,7 @@ rows = c.read(out / "base.csv", "id")
 c.definitions(rows, out / "17/projection.gold")
 c.components(rows, out / "cc17/projection.gold")
 c.advancement(rows)
+c.features(rows, out / "feature17/projection.gold")
 assert c.encode(rows).encode() == c.CATALOG.read_bytes()
 PY
 ```

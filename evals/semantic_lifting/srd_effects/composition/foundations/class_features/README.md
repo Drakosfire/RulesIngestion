@@ -57,5 +57,12 @@ cmp "$OUT/feature17/projection.gold" "$OUT/feature93/projection.gold"
 python -m pytest -q tests/semantic_lifting/test_h4_{class_features,advancement,components,definitions,catalog}.py
 ```
 
+Filter the single catalog by `feature_owner` for the character class or
+specific subclass. Group by `feature_anchor` for unique printed headings.
+`feature_ranks` records table mentions. The same feature can change at
+other levels through its body text. No extra use is presumed. The
+[shared renderer](../../linked/README.md#refresh-the-shared-catalog)
+consumes the pinned graph after the table controls.
+
 Both runs reproduced the same projection and measurements. No runtime,
 character sheet or action admission changed.
