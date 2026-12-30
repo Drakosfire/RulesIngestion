@@ -2,6 +2,17 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Gains through advancement** · [Goal and controls](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_gain_history/plan.json).
+The growth compiler verifies the attained-level basis. The existing
+worker uses a constant score. Combine the verified assignment and
+earned improvements with the initial gain, fixed gains and observed
+dice. Credit modifier increases at the attained level. A rolled gain
+at the minimum can distinguish this from recalculation at the final
+score. Check Fighter and Wizard, freeze and test ten other classes
+at every level. Preserve legacy queries, ambiguous fixed gains and
+the distinction between derived base HP, sheet HP and live HP.
+Keep multiclass chronology and additional benefits separate.
+
 **Advancement scores** · [Compare permanent increases](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_advances/plan.json).
 Compile permanent score improvements from earned selections
 and mandatory class features. Bind each to an allocation pattern,
