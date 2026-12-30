@@ -1,0 +1,14 @@
+{
+  "basis": {
+    "initial": "level_one_hp_table",
+    "fixed": "level_fixed_hp_table",
+    "gain": "level_class_and_hp",
+    "pool": "multiclass_hit_dice",
+    "start": "multiclass_hp",
+    "first_die": "sheet_hit_die",
+    "modifier": "modifier_table",
+    "change": "level_ability_update"
+  },
+  "heading": "Hit Point Die",
+  "attribute": "constitution"
+}
