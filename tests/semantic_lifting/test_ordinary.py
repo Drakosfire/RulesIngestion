@@ -107,3 +107,35 @@ def test_do_not_drop_obligations(field):
     g.nodes["talent"]["mechanics"][field] = True
     with pytest.raises(Review):
         build(g)
+
+
+def test_multi_provider_partition_only_separates_complete_forms():
+    from semantic_lifting.ordinary import form_providers
+
+    g = fixture()
+    form = next(e for e in g.edges if e.get("form") == "ward")
+    form["providers"] = ["budget", "effect"]
+    second = dict(
+        subject="step", predicate="uses_concept", role="provider.ward", object="budget"
+    )
+    g.edges.append(second)
+    assert form_providers(g, "step") == {"provider.ward"}
+    for bad in [
+        second,
+        dict(second, role="provider.orphan"),
+        dict(second, predicate="other"),
+        dict(second, role="provider.run", cost=1),
+    ]:
+        g.edges.append(bad)
+        with pytest.raises(Review):
+            form_providers(g, "step")
+        g.edges.pop()
+    g.edges.remove(form)
+    with pytest.raises(Review):
+        form_providers(g, "step")
+    g.edges.append(form)
+    g.edges.remove(second)
+    with pytest.raises(Review):
+        form_providers(g, "step")
+    with pytest.raises(Review):
+        build(g)
