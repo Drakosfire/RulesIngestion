@@ -22,6 +22,18 @@ matched 786,048 expected decisions on both runs. The 38 entries
 carry the replay evidence without changing completion status.
 Show the result on the exact sheet revision. Passing one prerequisite cannot establish a legal advancement.
 
+**Class and subclass applicability** · [Registered goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_branches/plan.json)
+under [DungeonOverMind #715](https://github.com/Drakosfire/DungeonOverMind/pull/715).
+Complete the seven missing choice roles. Retain the seven direct
+PDF locators on six feature records and verify the matching units
+before replay. Reuse the 413 existing support links and check all
+232 headings and 258 table occurrences. Test selected and unresolved
+branches for Fighter and Wizard, then all twelve tracks at every
+rank and across 25,080 ordered splits. Do not infer an actor choice
+from a single available option. Keep later mentions distinct without
+granting the underlying benefit again. Confirm in RulesEngine and on
+the shared sheet before counting a live projection.
+
 **Prepared list changes** · [Registered goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_changes/plan.json)
 under [the existing progression comparison](https://github.com/Drakosfire/DungeonOverMind/pull/709).
 Use Bard and Cleric, then transfer the same change policy to the other
