@@ -76,6 +76,10 @@ def run(out):
                 module = importlib.import_module(group)
                 module.extend(definitions, data, g.nodes)
                 module.cases(cases, data)
+        if (HERE / "duration.py").exists():
+            from duration import native
+
+            native(g, units, files["standard"].parent, cases)
         attach(g, definitions)
         src = json.loads(raw)["graph"]["sources"]
         rev = project_gold(
