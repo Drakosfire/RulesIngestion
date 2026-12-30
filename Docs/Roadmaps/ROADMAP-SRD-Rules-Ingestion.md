@@ -27,6 +27,12 @@ spell lists, branch ownership and alternatives. Preserve
 the four exceptional holds and test transfer through the
 unchanged Buddy transport.
 
+[The installed replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_feat_worker/README.md)
+matched all 17 candidates and 72 occurrences at 240 class and level
+positions. It exercised 669 windows, including repeats. Four exceptional
+sources remain held. Show the actual award, eligible choices and any
+missing observations at acquisition. Preserve benefit boundaries.
+
 **Additional training and Expertise** · [Compare grants](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_grant_choices/plan.json) after [starting skill execution](https://github.com/Drakosfire/RulesIngestion/pull/491).
 Compose additional skill or tool grants with upgrades that depend
 on previous training. Keep the grant, recipient and award occurrence
@@ -48,7 +54,9 @@ skill and tool triples with one worker. Keep elective ownership explicit.
 [Replay results](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_grant_worker/README.md)
 cover 240 single-class coordinates and 26,235 triples with explicit
 ownership. The single catalog links 44 sources. Keep mixed-class
-chronology, general elective eligibility and live editing separate.
+chronology, unverified elective ownership and mixed progression separate.
+[Players and Combat](https://github.com/Drakosfire/DungeonMindBuddy/pull/10283)
+now compare the reported training on a single class.
 
 **Starting skill training** · [Compare the existing choices](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_skills/plan.json) after
 [score execution](https://github.com/Drakosfire/RulesIngestion/pull/487).
