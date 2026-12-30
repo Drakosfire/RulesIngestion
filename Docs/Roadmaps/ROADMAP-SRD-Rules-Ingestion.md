@@ -27,7 +27,11 @@ Use the combined table only when multiple qualifying tracks contribute.
 Start with Ranger 4 and Sorcerer 3, then compare all single and paired
 ranks and mixed controls. Keep separate sources distinct and preserve
 any unresolved rounding choice. Slot capacity cannot grant a spell or
-establish the remaining balance.
+establish the remaining balance. The [source comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_pools/README.md)
+and [worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_pool_worker/README.md)
+agree on 53,769 inputs, including 7,275 rounding holds. The catalog
+marks eight class sources, scope, policy and the combined schedule.
+Use SRD_POOL_GOLD for the final graph alongside previous stage inputs.
 
 [Rank and total lookups](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_axes/plan.json)
 covered 240 class ranks and 25,080 ordered pairs against printed
