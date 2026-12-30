@@ -1146,7 +1146,8 @@ def render(
     advancement(result)
     features(result, os.environ.get("SRD_FEATURE_GOLD"))
     previous = rank_axes(graph_composition(action_host(equipment_host(host_coverage(locators(result, os.environ.get("SRD_LOCATOR_GOLD")))))))
-    return encode(rank_entry(previous, os.environ.get("SRD_ENTRY_GOLD")))
+    current = rank_entry(previous, os.environ.get("SRD_ENTRY_GOLD"))
+    return encode(rank_pools(current, os.environ.get("SRD_POOL_GOLD")))
 
 
 def definitions(result, path):
@@ -1456,6 +1457,33 @@ def action_host(result):
             row["buddy_evidence"] = labels[scope] + "|" + joined(evidence["observed"])
         else:
             row["buddy_evidence"] = ""
+    return result
+
+
+def rank_pools(result, path):
+    """Require both coverage receipts. A verified maximum does not admit a payment."""
+    from semantic_lifting.gold_space import read_gold
+    from semantic_lifting.progression import compile_ranks
+    from semantic_lifting.reviewed import canonical, digest
+    base = HERE.parent / "foundations"
+    proof = json.loads(verified(base / "rank_pools/summary.json",
+          "556a75f1e15407fabcafb221dd2ebaf108f37b065257f811a0a13697e4f1cbfa"))
+    replay = json.loads(verified(base / "rank_pool_worker/summary.json",
+          "5983d7ec412abaa1626a679421245edb7a33012f6209efac06f12bf9bf7aeb1b"))
+    check(path,"set SRD_POOL_GOLD to the verified capacity projection")
+    graph,_ = read_gold(verified(Path(path),proof["revision"]),proof["revision"])
+    check(proof["trace"] == replay["trace"] and
+          proof["program"] == replay["program"] == digest(canonical(compile_ranks(graph))),
+          "capacity mismatch")
+    roles = {e["object"]:e["predicate"][5:] for e in graph.edges
+             if e["predicate"] in {"pool_policy","pool_scope","pool_schedule",
+                                   "pool_contributes","pool_independent"}}
+    check(len(roles) == 3 + proof["stats"]["sources"], "capacity ownership")
+    for key, role in roles.items():
+        row = result[key]
+        check(not row.get("related_capability") and row["status"]=="unassessed",
+              "capacity claim collision")
+        row["related_capability"]="slot capacity replay / "+role
     return result
 
 
