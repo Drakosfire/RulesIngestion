@@ -4,6 +4,7 @@ import csv
 import json
 import os
 import sys
+import subprocess
 from pathlib import Path
 import gate
 from semantic_lifting.gold_space import read_gold, project_gold
@@ -99,6 +100,13 @@ def run(out):
             (len(party), len(entries), len(holds), total, len(rows))
             == (12, 64, 6, 11, 988),
             "baseline",
+        )
+        host = Path(e["U"])
+        subprocess.run(
+            [sys.executable, str(here / "host.py"), str(out)],
+            env=dict(e, PYTHONPATH=os.pathsep.join([str(host), str(host / "src")])),
+            cwd=host,
+            check=True,
         )
         return dict(
             party=len(party),

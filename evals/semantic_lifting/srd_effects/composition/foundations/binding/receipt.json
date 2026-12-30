@@ -1,0 +1,299 @@
+{
+  "actors": [
+    {
+      "choices": [
+        "equipment_weapon_dagger",
+        "equipment_weapon_handaxe",
+        "equipment_weapon_mace"
+      ],
+      "funded": 1,
+      "job": "Fighter",
+      "results": {},
+      "rows": 76
+    },
+    {
+      "choices": [
+        "equipment_weapon_dagger",
+        "equipment_weapon_shortbow"
+      ],
+      "funded": 0,
+      "job": "Rogue",
+      "results": {},
+      "rows": 78
+    },
+    {
+      "choices": [
+        "equipment_weapon_handaxe",
+        "equipment_weapon_mace"
+      ],
+      "funded": 1,
+      "job": "Barbarian",
+      "results": {},
+      "rows": 73
+    },
+    {
+      "choices": [],
+      "funded": 1,
+      "job": "Monk",
+      "results": {},
+      "rows": 70
+    },
+    {
+      "choices": [
+        "equipment_weapon_dagger",
+        "equipment_weapon_shortbow"
+      ],
+      "funded": 2,
+      "job": "Ranger",
+      "results": {
+        "bound": 2,
+        "funded": 1,
+        "held in Gold": 1
+      },
+      "rows": 88
+    },
+    {
+      "choices": [
+        "equipment_weapon_handaxe",
+        "equipment_weapon_mace"
+      ],
+      "funded": 0,
+      "job": "Paladin",
+      "results": {
+        "bound": 2
+      },
+      "rows": 84
+    },
+    {
+      "choices": [],
+      "funded": 0,
+      "job": "Wizard",
+      "results": {
+        "book only": 2,
+        "bound": 3,
+        "held in Gold": 3,
+        "inspection": 3
+      },
+      "rows": 91
+    },
+    {
+      "choices": [],
+      "funded": 4,
+      "job": "Cleric",
+      "results": {
+        "bound": 5,
+        "funded": 3,
+        "inspection": 2
+      },
+      "rows": 86
+    },
+    {
+      "choices": [],
+      "funded": 3,
+      "job": "Druid",
+      "results": {
+        "bound": 4,
+        "funded": 2,
+        "inspection": 3
+      },
+      "rows": 87
+    },
+    {
+      "choices": [],
+      "funded": 4,
+      "job": "Bard",
+      "results": {
+        "bound": 4,
+        "funded": 3,
+        "held in Gold": 1,
+        "inspection": 2
+      },
+      "rows": 88
+    },
+    {
+      "choices": [],
+      "funded": 4,
+      "job": "Sorcerer",
+      "results": {
+        "bound": 4,
+        "funded": 3,
+        "held in Gold": 1,
+        "inspection": 3
+      },
+      "rows": 85
+    },
+    {
+      "choices": [],
+      "funded": 4,
+      "job": "Warlock",
+      "results": {
+        "bound": 2,
+        "funded": 3,
+        "inspection": 2
+      },
+      "rows": 82
+    }
+  ],
+  "counts": {
+    "book only": 2,
+    "bound": 26,
+    "carry previous verdict": 913,
+    "funded": 15,
+    "held in Gold": 6,
+    "inspection": 15,
+    "selected strike replay": 11
+  },
+  "index": {
+    "equipment_weapon_dagger": [
+      "Fighter/strike",
+      "Rogue/strike",
+      "Ranger/strike"
+    ],
+    "equipment_weapon_handaxe": [
+      "Fighter/strike",
+      "Barbarian/strike",
+      "Paladin/strike"
+    ],
+    "equipment_weapon_mace": [
+      "Fighter/strike",
+      "Barbarian/strike",
+      "Paladin/strike"
+    ],
+    "equipment_weapon_shortbow": [
+      "Rogue/strike",
+      "Ranger/strike"
+    ],
+    "sleep": [
+      "Wizard/inspection/Wizard"
+    ],
+    "spell_acid_splash": [
+      "Sorcerer/class"
+    ],
+    "spell_bless": [
+      "Paladin/class",
+      "Cleric/class"
+    ],
+    "spell_burning_hands": [
+      "Wizard/book only/Wizard"
+    ],
+    "spell_chill_touch": [
+      "Warlock/class"
+    ],
+    "spell_cure_wounds": [
+      "Ranger/class",
+      "Paladin/class",
+      "Cleric/class",
+      "Druid/class",
+      "Bard/class"
+    ],
+    "spell_detect_magic": [
+      "Wizard/book only/Wizard"
+    ],
+    "spell_druidcraft": [
+      "Ranger/held in Gold/Wood Elf"
+    ],
+    "spell_eldritch_blast": [
+      "Warlock/class"
+    ],
+    "spell_faerie_fire": [
+      "Druid/inspection/Druid",
+      "Bard/inspection/Bard"
+    ],
+    "spell_fire_bolt": [
+      "Wizard/class",
+      "Cleric/funded/Magic Initiate",
+      "Sorcerer/inspection/Infernal Tiefling"
+    ],
+    "spell_guidance": [
+      "Cleric/inspection/Cleric",
+      "Druid/inspection/Druid",
+      "Bard/funded/Magic Initiate",
+      "Sorcerer/funded/Magic Initiate",
+      "Warlock/funded/Magic Initiate"
+    ],
+    "spell_guiding_bolt": [
+      "Cleric/class",
+      "Bard/funded/Magic Initiate",
+      "Sorcerer/funded/Magic Initiate",
+      "Warlock/funded/Magic Initiate"
+    ],
+    "spell_healing_word": [
+      "Cleric/class",
+      "Druid/class",
+      "Bard/class"
+    ],
+    "spell_hellish_rebuke": [
+      "Warlock/inspection/Warlock"
+    ],
+    "spell_hex": [
+      "Warlock/inspection/Warlock"
+    ],
+    "spell_hunters_mark": [
+      "Ranger/funded/Favored Enemy"
+    ],
+    "spell_light": [
+      "Wizard/inspection/Wizard",
+      "Cleric/funded/Magic Initiate",
+      "Bard/inspection/Bard",
+      "Sorcerer/inspection/Sorcerer"
+    ],
+    "spell_longstrider": [
+      "Ranger/class",
+      "Druid/class"
+    ],
+    "spell_mage_armor": [
+      "Wizard/inspection/Wizard",
+      "Cleric/funded/Magic Initiate",
+      "Sorcerer/inspection/Sorcerer"
+    ],
+    "spell_mending": [
+      "Wizard/held in Gold/Rock Gnome"
+    ],
+    "spell_minor_illusion": [
+      "Druid/inspection/Forest Gnome"
+    ],
+    "spell_poison_spray": [
+      "Druid/class"
+    ],
+    "spell_prestidigitation": [
+      "Wizard/held in Gold/Rock Gnome",
+      "Bard/held in Gold/High Elf"
+    ],
+    "spell_ray_of_frost": [
+      "Wizard/class",
+      "Sorcerer/class"
+    ],
+    "spell_sacred_flame": [
+      "Cleric/class",
+      "Bard/funded/Magic Initiate",
+      "Sorcerer/funded/Magic Initiate",
+      "Warlock/funded/Magic Initiate"
+    ],
+    "spell_shield": [
+      "Wizard/held in Gold/Wizard"
+    ],
+    "spell_shocking_grasp": [
+      "Sorcerer/class"
+    ],
+    "spell_spare_the_dying": [
+      "Cleric/inspection/Cleric"
+    ],
+    "spell_speak_with_animals": [
+      "Druid/funded/Forest Gnome",
+      "Druid/funded/Druidic"
+    ],
+    "spell_thaumaturgy": [
+      "Sorcerer/held in Gold/Infernal Tiefling"
+    ],
+    "spell_thunderwave": [
+      "Wizard/class",
+      "Bard/class",
+      "Sorcerer/class"
+    ],
+    "spell_vicious_mockery": [
+      "Bard/class"
+    ]
+  },
+  "rows": 988,
+  "trace": "08c34168168fc6a6e9a36340e38702087453b9f6b4d62b2b89e55d4e35cf83b0"
+}
