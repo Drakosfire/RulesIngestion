@@ -40,6 +40,9 @@ pins the windows, source graph and rollback release under
 matched all 312 windows in [RulesEngine #111](https://github.com/Drakosfire/RulesEngine/pull/111).
 Every one of 11,188 leveled option coordinates was proposed in a
 complete list. Keep the source clock separate from an actual event.
+The single catalog marks eight change clauses and eight summary
+witnesses under change replay, with no new execution credit.
+Set SRD_CHANGE_GOLD to the verified projection for a full rebuild.
 
 **Spell selection by source** · [Registered comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_selections/plan.json).
 Use the existing level-one candidate relationships and higher-tier
