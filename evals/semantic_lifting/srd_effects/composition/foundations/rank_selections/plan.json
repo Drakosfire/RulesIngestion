@@ -1,0 +1,23 @@
+{
+  "baseline": "h4-rank-pool-worker",
+  "evidence_sha256": "5983d7ec412abaa1626a679421245edb7a33012f6209efac06f12bf9bf7aeb1b",
+  "freeze": {
+    "gold": "79134f6d3ccd76a532772c5ca53619339de90e2571efdc1e0b2e7ee9b68d5a12",
+    "index": "424a63cc4e7afd76fd7ec2b31c47be5c332cfbdc1631f53ec068b8ea84fd5851",
+    "program": "efaee9509ebf20fdbf184ae1bc49242fdff9297f12c2b53456f63783245a1766",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87"
+  },
+  "mode": "comparison",
+  "question": "Can witnessed lists and rank-local schedules derive ordinary selection domains for every class without mistaking membership or higher shared slots for preparation?",
+  "prior_work": "First-level selection links and the class grant export already compare printed identities. Higher lists use several membership roles. The capacity worker verified local, weighted and independent schedules. A spellbook is a separate source.",
+  "decision": "Join existing list witnesses to owners and spell definitions, bind local selection limits and tier ceilings on the progression program. Compare class lists to spell headers and local limits to physical tables. Retain contradictions as holds. Keep external grants, acquisition history, payments and prior action programs unchanged.",
+  "success": "Account for every spell and ordinary list provider at ranks one through twenty, including split lists, cantrips, independent schedules, book constraints, multiclass disagreement and adverse mutations. Freeze after controls and check all remaining sources. No spell completion follows from membership.",
+  "inherit": [],
+  "changes": {
+    "choices": {
+      "to": "ranked",
+      "why": "Extend first-level domains through the existing progression relationships using each source rank."
+    }
+  },
+  "repeat_reason": "Retain failed controls and compare independent deterministic builds."
+}
