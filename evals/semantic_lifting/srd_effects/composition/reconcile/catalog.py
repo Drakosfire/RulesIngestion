@@ -114,6 +114,7 @@ FIELDS = [
     "first_level_scope",
     "shared_proof",
     "conditional_proof",
+    "binding_proof",
 ]
 
 
@@ -759,6 +760,19 @@ def shared(result):
         row["shared_proof"] = trace + "#" + "|".join(refs) if refs else ""
 
 
+def binding(result):
+    """Index the sealed twelve-actor observations, including inspection holds."""
+    path = HERE.parent / "foundations/binding/receipt.json"
+    pin = "b06a26299449753b12cffec9d92c90b1e88a0454e7de4276a727034e7d0f2d03"
+    receipt = json.loads(verified(path, pin))
+    refs = receipt["index"]
+    check(set(refs) <= result.keys()
+          and Counter(result[k]["kind"] for k in refs) == {"weapon": 4, "spell": 33}
+          and sum(map(len, refs.values())) == 75, "binding population")
+    for key, row in result.items():
+        row["binding_proof"] = receipt["trace"] + "#" + "|".join(refs[key]) if key in refs else ""
+
+
 def conditional(nodes, result):
     """Scope evidence only. Never change action or spell admission here."""
     root = HERE.parent / "foundations" / "conditional"
@@ -1109,6 +1123,7 @@ def render(
     first_level(nodes, result)
     shared(result)
     conditional(nodes, result)
+    binding(result)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
     out = io.StringIO()
     w = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")

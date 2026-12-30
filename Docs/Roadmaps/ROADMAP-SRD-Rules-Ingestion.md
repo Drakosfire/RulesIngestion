@@ -2,6 +2,15 @@
 
 ### H4 and H5 · Automatic capability binding
 
+**Measured** · All 12 builds replayed on frozen code. Of 64 spell occurrences,
+26 bind through class permission, including all six previous class holds, and
+15 match funded grants. Another 15 remain inspection only, six lack a complete
+Gold program and two are book entries. All 11 chosen weapon masteries resolved
+in isolated strike tests. We carried 913 other verdicts forward. The single
+catalog links these observations without promoting any spell.
+
+[Replay and limits](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/composition/foundations/binding)
+
 **Goal** · Starting from accepted character facts and supported Gold relationships,
 offer and execute existing mechanics through the same verified grant. Preserve
 the source, each independent price, the exact item and the current revision.

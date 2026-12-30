@@ -24,6 +24,19 @@ class Catalog(unittest.TestCase):
         }
         self.qualified = list(self.arms.values())[-1]["qualified"]
 
+    def test_binding_keeps_sources_and_holds(self):
+        prior = {k: {f: v for f,v in r.items() if f != "binding_proof"}
+                 for k,r in self.items.items()}
+        c.binding(prior)
+        self.assertEqual(prior,self.items)
+        self.assertIn("Druid/funded/Forest Gnome", prior["spell_speak_with_animals"]["binding_proof"])
+        self.assertIn("Druid/funded/Druidic", prior["spell_speak_with_animals"]["binding_proof"])
+        self.assertIn("Wizard/book only", prior["spell_burning_hands"]["binding_proof"])
+        self.assertEqual(prior["equipment_weapon_dagger"]["binding_proof"].count("/strike"),3)
+        del prior["spell_bless"]
+        with self.assertRaisesRegex(ValueError,"binding population"):
+            c.binding(prior)
+
     def test_conditional_proof_preserves_admission(self):
         prior = {k: {f: v for f, v in r.items() if f != "conditional_proof"}
                  for k, r in self.items.items()}
