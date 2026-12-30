@@ -1,56 +1,10 @@
 """Check that each progression coordinate comes from one printed cell."""
 
+from semantic_lifting.progression import grid, table as table
 from semantic_lifting.reviewed import canonical, digest, require
 from evals.semantic_lifting.srd_effects.composition.foundations.components.components import (
     page_index,
 )
-
-
-def grid(node, meta):
-    columns = meta["columns"]
-    require(len(set(columns)) == len(columns) and all(columns), "duplicate field")
-    require(node.get("columns", columns) == columns, "header mismatch")
-    data = node["rows"]
-    require(len(data) == meta["count"], "rank count")
-    blanks = {tuple(x) for x in meta["absent"]}
-    require(len(blanks) == len(meta["absent"]), "repeated absence")
-    rows = {}
-    for rank, stored in enumerate(data, 1):
-        if meta["layout"] == "vector":
-            require(
-                isinstance(stored, dict) and set(stored) == {"level", "slots"},
-                "slot shape",
-            )
-            values = [stored["level"], *stored["slots"]]
-            require(all(type(v) is int and v >= 0 for v in values), "invalid count")
-        else:
-            require(
-                meta["layout"] == "row"
-                and isinstance(stored, list)
-                and all(isinstance(v, str) and v for v in stored),
-                "row shape",
-            )
-            values = stored
-        require(
-            len(values) == len(columns) and str(values[0]) == str(rank), "rank or width"
-        )
-        cells = {}
-        for index, (column, value) in enumerate(zip(columns, values, strict=True)):
-            if (rank, index) in blanks:
-                require(value == meta["sentinel"], "unexpected absent value")
-                blanks.remove((rank, index))
-                value = None
-            cells[column] = value
-        rows[rank] = cells
-    require(not blanks, "unbound absence")
-    return rows
-
-
-def table(graph, key):
-    node = graph.nodes[key]
-    meta = node["progression_witness"]
-    require(digest(canonical(node["rows"])) == meta["rows_hash"], "row drift")
-    return grid(node, meta)
 
 
 def qualify(node, src, source):
