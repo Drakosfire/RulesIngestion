@@ -1,0 +1,34 @@
+{
+  "root": "ability_score",
+  "elective": {
+    "feat_ability_score_improvement": "self",
+    "grappler_ability_increase": "out",
+    "epic_boon_any_ability": "in",
+    "boon_offense_ability": "out",
+    "boon_recall_ability": "out"
+  },
+  "automatic": [
+    "barb_primal_champion",
+    "monk_body_and_mind"
+  ],
+  "supplement": {
+    "barb_primal_champion": {
+      "scores": [
+        "Strength",
+        "Constitution"
+      ],
+      "cap": 25,
+      "increase": 4
+    }
+  },
+  "unchanged": [
+    "feat_alert",
+    "feat_archery",
+    "feat_defense",
+    "feat_great_weapon_fighting",
+    "feat_savage_attacker",
+    "feat_skilled",
+    "feat_two_weapon_fighting",
+    "magic_initiate"
+  ]
+}
