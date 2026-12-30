@@ -44,7 +44,76 @@ def with_locations(graph):
     return Slice(graph.nodes, graph.edges, refs)
 
 
+def spell_view(graph):
+    """Keep heading coordinates and actor eligibility outside effect terms.
+
+    A definition heading is a locator. A candidate list cannot establish
+    preparation. Both stay available to their readers on the original graph.
+    """
+    nodes = graph.nodes.copy()
+    for k, node in graph.nodes.items():
+        if node.get("kind") != "Spell" or "definition_witness" not in node:
+            continue
+        h = node["definition_witness"]
+        require(
+            isinstance(h, dict)
+            and set(h) == {"family", "page", "source", "title", "x", "y"}
+            and h["family"] == "spell"
+            and type(h["page"]) is int
+            and h["page"] > 0
+            and all(type(h[c]) is int for c in ("x", "y"))
+            and all(isinstance(h[c], str) and h[c] for c in ("source", "title")),
+            "invalid spell heading",
+        )
+        nodes[k] = node.copy()
+        del nodes[k]["definition_witness"]
+
+    edges = []
+    seen = set()
+    index = indexed(graph)
+    for edge in graph.edges:
+        if edge["predicate"] != "candidate_from":
+            edges.append(edge)
+            continue
+        key, table = edge["subject"], edge["object"]
+        spell = nodes.get(key, {})
+        owners = index.links(table, "class_list_for")
+        require(
+            set(edge) == {"subject", "predicate", "object"}
+            and (key, table) not in seen
+            and spell.get("kind") == "Spell"
+            and len(owners) == 1
+            and owners <= set(spell.get("classes", []))
+            and type(spell.get("level")) is int
+            and table in nodes
+            and type(nodes[table].get("list_tier")) is int
+            and nodes[table]["list_tier"] == spell.get("level"),
+            "invalid spell candidate",
+        )
+        seen.add((key, table))
+    result = []
+    consumed = set()
+    for edge in edges:
+        pair = edge["subject"], edge["object"]
+        if (
+            pair in seen
+            and edge["predicate"] == "uses_concept"
+            and edge.get("role") == "spell_list_membership_preparation_not_asserted"
+        ):
+            require(
+                pair not in consumed
+                and set(edge) == {"subject", "predicate", "object", "role"},
+                "overloaded membership",
+            )
+            consumed.add(pair)
+        else:
+            result.append(edge)
+    require(seen == consumed, "missing membership")
+    return Slice(nodes, result, graph.evidence)
+
+
 def providers(graph, units):
+    graph = spell_view(graph)
     # Only derive's audit envelope needs the identifying metadata.
     meta = dict(revision=1, ruleset="srd", review={})
     g = indexed(graph)
