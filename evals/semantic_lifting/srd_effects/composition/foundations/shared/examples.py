@@ -380,4 +380,226 @@ def examples():
         (dict(disabled=True), dict(held=False)),
         (dict(release=True), dict(held=False, cost=0)),
     )
+    obs = dict(
+        active=[],
+        charmer=False,
+        fear_visible=False,
+        toward_fear=False,
+        willing=True,
+        observer_sees=False,
+        visual=True,
+        auditory=False,
+        harmful=False,
+        attack=True,
+        distance=5,
+        speed=31,
+        level=0,
+        weight=100,
+        concentrating=True,
+        prone_before=False,
+        ability="dexterity",
+    )
+    adv, dis, normal = "advantage", "disadvantage", "normal"
+
+    def status(line, states, want, *extra, **over):
+        test([line], "status", {**obs, "active": states, **over}, want, *extra)
+
+    status(
+        107,
+        ["blind"],
+        dict(auto_fail=True, incoming=adv, outgoing=dis),
+        (dict(visual=False), dict(auto_fail=False)),
+        (dict(active=["deaf"], auditory=True), dict(auto_fail=True)),
+        (dict(active=["deaf"]), dict(auto_fail=False)),
+        (dict(active=["other"]), None),
+    )
+    status(
+        108,
+        ["charm"],
+        dict(eligible=False, social=adv),
+        (dict(attack=False, harmful=True), dict(eligible=False)),
+        (dict(attack=False), dict(eligible=True)),
+        (dict(charmer=False), dict(eligible=True, social=normal)),
+        charmer=True,
+    )
+    status(
+        109,
+        ["fear"],
+        dict(approach=False, outgoing=dis, check=dis),
+        (dict(fear_visible=False), dict(approach=False, outgoing=normal, check=normal)),
+        (dict(willing=False), dict(approach=True)),
+        fear_visible=True,
+        toward_fear=True,
+    )
+    status(
+        110,
+        ["unable"],
+        dict(
+            act=False,
+            bonus=False,
+            react=False,
+            speak=False,
+            focus=False,
+            initiative=dis,
+        ),
+    )
+    rows[-1]["then"] = [
+        dict(
+            key="status",
+            facts=obs,
+            resume={"concentrating": "focus"},
+            expected=dict(act=True, focus=False),
+        )
+    ]
+    status(
+        111,
+        ["invisible"],
+        dict(
+            incoming=dis, outgoing=adv, targetable=False, concealed=True, initiative=adv
+        ),
+        (
+            dict(observer_sees=True),
+            dict(incoming=normal, outgoing=normal, targetable=True, initiative=adv),
+        ),
+        (
+            dict(active=["invisible", "blind", "unable"]),
+            dict(initiative=normal, outgoing=normal, incoming=normal),
+        ),
+    )
+    status(
+        112,
+        [],
+        dict(incoming=adv, outgoing=dis, stand=15, rightable=True),
+        (dict(distance=6), dict(incoming=dis)),
+        (dict(speed=0), dict(rightable=False)),
+        prone_before=True,
+    )
+    status(113, ["poison"], dict(poison=True, check=dis, outgoing=dis))
+    status(
+        114,
+        ["restrained"],
+        dict(motion=0, save=dis, incoming=adv, outgoing=dis),
+        (dict(ability="strength"), dict(save=normal)),
+    )
+    for i, key in enumerate(("stun", "paralysis", "stone", "out"), 115):
+        specific = dict(
+            stun=dict(motion=31),
+            paralysis=dict(crit=True, motion=0),
+            stone=dict(
+                load=1000,
+                ages=False,
+                changed_owned=True,
+                stone=True,
+                resists=True,
+                motion=0,
+                poison=False,
+            ),
+            out=dict(aware=False, drop=True, out=True, prone=True, motion=0, crit=True),
+        )
+        status(
+            i,
+            [key, "poison"] if key == "stone" else [key],
+            dict(act=False, focus=False, incoming=adv, failed=True, **specific[key]),
+            (dict(ability="strength", distance=6), dict(failed=True, crit=False)),
+            (dict(ability="wisdom"), dict(failed=False)),
+        )
+    effects = {"Unconscious": "out", "Prone": "prone"}
+    rows[-3].update(
+        effects=effects,
+        then=[
+            dict(
+                key="status",
+                facts=obs,
+                resume={"prone_before": "prone", "concentrating": "focus"},
+                effects=effects,
+                expected=dict(aware=True, prone=True, focus=False, out=False),
+            )
+        ],
+    )
+    status(
+        119,
+        [],
+        dict(penalty=4, motion=21, dead=False),
+        (dict(level=6, speed=25), dict(penalty=12, motion=0, dead=True)),
+        (dict(level=7), None),
+        level=2,
+    )
+    rows[-2]["patch"] = {"defeated": "dead"}
+    test(
+        [18],
+        "strike",
+        dict(
+            natural=20,
+            bonus=-10,
+            ac=30,
+            forced=False,
+            fixed=3,
+            qualifying=2,
+            dice=4,
+            total=14,
+        ),
+        dict(hit=True, critical=True, damage=17, required=4),
+        (
+            dict(natural=1, bonus=50, dice=0, total=0),
+            dict(hit=False, critical=False, damage=0),
+        ),
+        (
+            dict(natural=12, ac=12, bonus=0, dice=2, total=4, fixed=-5),
+            dict(hit=True, critical=False, damage=0),
+        ),
+        (dict(natural=15, ac=10, bonus=0, forced=True), dict(critical=True, damage=17)),
+        (dict(dice=2), None),
+    )
+    test(
+        [21],
+        "mercy",
+        dict(melee=True, final=0, maximum=22),
+        dict(hp=1, rest="short_rest", out=True, prone=True),
+        (dict(melee=False), None),
+        (dict(final=1), None),
+    )
+    aid = dict(
+        was_prone=True,
+        before=1,
+        maximum=22,
+        knocked=True,
+        action=True,
+        other_actor=True,
+        medicine=9,
+        other_cause=False,
+        finished=False,
+        amount=0,
+    )
+    rows[-3].update(
+        patch={"hp": "hp"},
+        effects=effects,
+        then=[
+            dict(
+                key="aid",
+                facts=aid,
+                resume={"before": "hp", "knocked": "out"},
+                expected=dict(out=True, remains=True),
+                patch={"hp": "hp"},
+            ),
+            dict(
+                key="aid",
+                facts=dict(aid, medicine=10),
+                resume={"before": "hp", "knocked": "remains"},
+                expected=dict(out=False, remains=False),
+                patch={"hp": "hp"},
+                effects={"Unconscious": "out", "Prone": "was_prone"},
+            ),
+        ],
+    )
+    test(
+        [21],
+        "aid",
+        aid,
+        dict(remains=True, out=True),
+        (dict(medicine=10, action=False), dict(out=True)),
+        (dict(medicine=10, other_actor=False), dict(out=True)),
+        (dict(finished=True), dict(out=False)),
+        (dict(amount=99), dict(hp=22, out=False)),
+        (dict(amount=1, other_cause=True), dict(out=True, remains=False)),
+    )
     return rows

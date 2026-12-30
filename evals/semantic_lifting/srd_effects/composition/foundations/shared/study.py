@@ -97,7 +97,9 @@ def run(out):
             if line.startswith("all|")
         }
         require(len(rules) == 45, "scope changed")
-        cases = examples()
+        from native import life
+
+        cases = examples() + life(files["standard"].parent, out)
         queries = []
         for c in cases:
             k = c["key"]
