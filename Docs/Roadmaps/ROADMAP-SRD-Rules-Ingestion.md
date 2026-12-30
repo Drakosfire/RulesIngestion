@@ -22,6 +22,18 @@ matched 786,048 expected decisions on both runs. The 38 entries
 carry the replay evidence without changing completion status.
 Show the result on the exact sheet revision. Passing one prerequisite cannot establish a legal advancement.
 
+**Growth by source** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_growth/plan.json)
+registered in [DungeonOverMind #725](https://github.com/Drakosfire/DungeonOverMind/pull/725).
+Use the aggregate first level for starting HP. Derive later fixed and
+observed increments and earned dice by type through the twelve existing
+class trait links. Compare Fighter and Wizard in both orders and
+transfer through Gold to ten other sources. Check all 240 single
+ranks and 25,080 ordered splits, all scores and every die face.
+Keep the ambiguity about a low fixed gain visible. Dice capacity is
+independent of score and starting order. Keep history, separate
+bonuses, current HP and remaining uses out of the base comparison.
+Replay through RulesEngine and surface only supported comparisons.
+
 **Class and subclass applicability** · [Registered goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_branches/plan.json)
 under [DungeonOverMind #715](https://github.com/Drakosfire/DungeonOverMind/pull/715).
 Complete the seven missing choice roles. Retain the seven direct
