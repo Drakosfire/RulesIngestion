@@ -20,6 +20,9 @@ registered in [DungeonOverMind #734](https://github.com/Drakosfire/DungeonOverMi
 Check the prior progression answers, restart, missing facts, rejected
 coordinates and source attribution before presenting class totals.
 [The replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_training_worker/README.md) with [RulesEngine #115](https://github.com/Drakosfire/RulesEngine/pull/115) matched all ranks, pairs and overlaps. Unobserved scores retain their sources.
+The [single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
+links fourteen more records without changing status. Preserve the
+other 38 dependencies and keep conditional actions distinct.
 
 **Character progression** · [The paired comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_axes/README.md#replay)
 matched every printed single and paired coordinate. The catalog marks

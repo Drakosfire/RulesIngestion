@@ -36,3 +36,14 @@ cmp "$OUT/trainingReplay17/observed.json" "$OUT/trainingReplay93/observed.json"
 ```
 
 Receipts dd76317467307c946d0795f6 and 2e24249fa276949a388eedbd.
+
+## Catalog
+
+Set `SRD_TRAINING_GOLD="$OUT/training73/projection.gold"` in the
+existing catalog build. To isolate this step, load the frozen
+training-start.csv with catalog.read, apply catalog.rank_training
+and compare catalog.encode against the maintained catalog at this
+revision. Removing just the fourteen links must reproduce the seed
+bytes. The 36 track, trait and joining records and two shared rules
+already have links. Keep those intact. The six axes, six remaining
+basis rules and two passive features gain links. No status changes.
