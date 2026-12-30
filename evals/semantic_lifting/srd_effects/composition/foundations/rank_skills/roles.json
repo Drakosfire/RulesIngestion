@@ -1,0 +1,8 @@
+{
+  "root": "sheet_skill_modifier",
+  "typical": "skill_typical_ability",
+  "trained": "skill_proficiency",
+  "unique": "proficiency_no_double",
+  "grant": "skill_sources",
+  "heading": "Skill Proficiencies"
+}
