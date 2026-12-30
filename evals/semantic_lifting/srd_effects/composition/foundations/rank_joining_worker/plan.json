@@ -1,0 +1,47 @@
+{
+  "baseline": "h4-rank-joining-training",
+  "evidence_sha256": "6d5b6dab37f772c0e6ffc9b08df5ad34ddbae56eb2384f0adb7a8dfc3e55a53b",
+  "freeze": {
+    "gold": "dfcaa9714c058e7f53f587e661c9da2574735ac78182785b4afa7f22ed080de2",
+    "index": "7d923612ecdc4ddeb00edbe5bc47e946791f97e46835a69760524f76d54712df",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "option": "97388bcec20ba61685872f71031d5bb1b472a55975da6a1de740412b155cb6ca",
+    "actor": "c7f432bf7efd67710694af641e88946409b3ea821fe8659863428eaf85a15146",
+    "allocation": "4b2f46aa7e9de9463e34b7be0a52e77bf93f0fd06b44823206976fb56e660a90",
+    "skills": "ba0d2379e267f2e46a9df71ff6e82192f075adae0c690da09c94a62908a6e48f",
+    "compiler": "210de5721e34c613492acfd762f07e810309ca391a8ebab81956f7630a2a1048",
+    "grants": "17186cd32ad4308fcaeaf3a58850e07e6ff63a5f2301e345a0d55c751e73fff1",
+    "elections": "e49fcd25b4f98c9573ed1cef3ca575ec9fcd7eee673756396fbd79c07003b472",
+    "compiled": "dd51ebdbcbc5f747e7642230102c9cd3e0106437192c40d0a6189ae3277866d3",
+    "adapter": "625071bfab7c34921a2d0cfe775c9f53d7dd95aad9d1a06329eb8c53fd77856a",
+    "history": "892f2497cb30ac5333315a87560c61103bb4115011397c043a58a87adc607a0b",
+    "catalog": "2e8c01ffea2eb6c2c91b72079fed7554565d5969e99a70422ff0cd5e82959e15",
+    "growth": "ed4330a7d9297e9c16a7d960086e5e88da19fe8b5ad2697082ac3b13f6670ce3",
+    "after": "7fd3b00a1bf12115869a497fada9a0b731f82db0b2b2e2da868312637de9ba52",
+    "entry": "6fc0aa7ae85958a01b777c73ef964a79937c6da2a048a7c1a67d31d671b76e18",
+    "progression": "3e3603372b052bafc2ee95e24b1effe4615abf20fe65e2a79dce727e61bf89d6",
+    "acquisition_index": "c2607b2a8b8a64abb0c1554e60624845d49ac069630a0fb0cbb01da4db1d9bdf",
+    "acquisition": "9a0911fb434390dbf88cc491fca5686c5a74f69044edaefd4223659b61fe2a47",
+    "branches": "b39c710c1cbbd0b2b552199de9f4a9e7910ad281a0d9f2f2f230fe76315883ea",
+    "award_index": "00be10ffe9c5c18568851b1df743f7f59711935eb86007f746f90c7190740717",
+    "history_index": "a48f2274bc3b27f72c5d4f43a3bb8f2894490e1a6444a656e180249a1a0f86bc",
+    "grant_compiler": "97075429d7b113029cee4206196793d8bbf9e346b350ad39b6b1bf34170049a7",
+    "joining": "49a13d8cd9237b6540b085f3d25d7b0678470e52a1deeb6c2223ab26280f72e0",
+    "joining_graph": "557708314b5866711c076ab4e8071f040d112f3acce5677fd908fb1a15ef16fa",
+    "joining_compiler": "30fd73c1afc8d91688908bd56d34ad9146eae51248051fa9b4c6b9f96983bc86"
+  },
+  "mode": "comparison",
+  "question": "Can the training reader use the same earned order to bind each grant, tool and upgrade once?",
+  "prior_work": "Gold joining scopes close the distinction between initial and later training. The prior resolver consumes a single rank track. Reuse the checked timing and branch occurrences that already drive awards and earned increases.",
+  "decision": "Compose the existing training reader with the new sealed joining terms only on mixed paths. Verify prior single-track responses, shared order, fixed grants, rejected stale decisions and a second configuration. Keep training independent of entry qualification.",
+  "success": "Distinguish initial training from first entry into a later track. Reuse the class skill domains, tool families and training grants. Bind every entry source, including explicit empty domains. Test Bard and Rogue, then freeze for Ranger and the nine other classes. On recorded order, apply a grant before an upgrade at the same level. Never borrow later training or award a returning class twice. Keep printed values, sources, elected training and earned totals distinct. No additional armor, weapon or tool use claims. Cross-check all twelve joining paragraphs against the print and all 174 existing action bodies. Test every two-track split, same-level upgrades, earlier and later opportunities, selected branches, repeated grants, malformed paths and unknown sources. Verify a second game and the existing single-owner trace.",
+  "changes": {
+    "construction": {
+      "to": "joining_worker",
+      "why": "The prior grants reader schedules only one track."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Check replay and evidence bytes across two hash seeds."
+}

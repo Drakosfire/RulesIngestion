@@ -6,6 +6,9 @@
 Five terms across three classes, nine reviewed empty scopes and
 174 unchanged programs. Bind these grants before upgrades in earned
 order and verify every mixed split before live projection.
+[Worker goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_joining_worker/plan.json)
+includes single-track parity, returns and a second configuration.
+
 **Mixed-class history** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mixed_history/plan.json).
 [Verified earned prefixes](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mixed_history/README.md)
 across 26,534 histories. The order determines entry comparisons
