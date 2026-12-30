@@ -22,6 +22,9 @@ The six transfers affect capacity only. No new action credit.
 registered in [DungeonOverMind #738](https://github.com/Drakosfire/DungeonOverMind/pull/738).
 Require the same trace through the host, include restarts and rejected
 inputs, and compare the earlier progression responses before adoption.
+[Both runs](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_allowance_worker/README.md)
+matched the printed limits and previous responses through the Buddy host.
+Payment and recovery are still separate.
 
 **Class save training** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_training/plan.json)
 registered in [DungeonOverMind #732](https://github.com/Drakosfire/DungeonOverMind/pull/732).
