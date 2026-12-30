@@ -20,6 +20,11 @@ covered ten grants and twelve awards. [Run the worker comparison](../../evals/se
 to test training at each award, repeated upgrades and all mixed
 skill and tool triples with one worker. Keep elective ownership explicit.
 
+[Replay results](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_grant_worker/README.md)
+cover 240 single-class coordinates and 26,235 triples with explicit
+ownership. The single catalog links 44 sources. Keep mixed-class
+chronology, general elective eligibility and live editing separate.
+
 **Starting skill training** · [Compare the existing choices](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_skills/plan.json) after
 [score execution](https://github.com/Drakosfire/RulesIngestion/pull/487).
 Derive training from selected class skills and fixed background
@@ -41,7 +46,7 @@ source retention, typical ability modifiers and the one-addition
 rule against each choice and each overlap in the existing worker.
 
 [Worker results](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_skill_worker/README.md)
-matched 90,576 core values with both owners preserved. Link 51
+matched 90,576 core values with both owners preserved. [Players and Combat](https://github.com/Drakosfire/DungeonMindBuddy/pull/10277) use this subtotal. Link 51
 dependencies in the catalog. Additional sources, replacements and
 complete skill checks remain open.
 
