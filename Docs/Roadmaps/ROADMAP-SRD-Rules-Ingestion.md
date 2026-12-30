@@ -2,6 +2,17 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Advancement scores** · [Compare permanent increases](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_advances/plan.json).
+Compile permanent score improvements from earned selections
+and mandatory class features. Bind each to an allocation pattern,
+eligible abilities, a cap and the exact award. Use Ability Score
+Improvement and Primal Champion first. Freeze the compiler, check
+all seventeen feats and twelve class schedules, and preserve the
+earlier programs. Then replay from starting values in order. Check
+prerequisites before applying each award. Preserve printed scores
+and explicitly separate temporary changes and multiclass history.
+An increase alone cannot establish an entire feat.
+
 **Feat eligibility** · [Compare the source domains](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_feat_choices/plan.json).
 Resolve the eligibility of all 17 feat definitions
 at an earned award. [The training replay](https://github.com/Drakosfire/RulesIngestion/pull/495) established the benefit

@@ -1,0 +1,30 @@
+{
+  "baseline": "h4-rank-feat-worker",
+  "evidence_sha256": "ba0fc0f1cff58c41255577f76d3d3910e0041d8cf93633082632dd13ff5d5113",
+  "freeze": {
+    "gold": "dfcaa9714c058e7f53f587e661c9da2574735ac78182785b4afa7f22ed080de2",
+    "index": "7d923612ecdc4ddeb00edbe5bc47e946791f97e46835a69760524f76d54712df",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "option": "97388bcec20ba61685872f71031d5bb1b472a55975da6a1de740412b155cb6ca",
+    "actor": "c7f432bf7efd67710694af641e88946409b3ea821fe8659863428eaf85a15146",
+    "allocation": "4b2f46aa7e9de9463e34b7be0a52e77bf93f0fd06b44823206976fb56e660a90",
+    "skills": "ba0d2379e267f2e46a9df71ff6e82192f075adae0c690da09c94a62908a6e48f",
+    "compiler": "210de5721e34c613492acfd762f07e810309ca391a8ebab81956f7630a2a1048",
+    "grants": "17186cd32ad4308fcaeaf3a58850e07e6ff63a5f2301e345a0d55c751e73fff1",
+    "elections": "e49fcd25b4f98c9573ed1cef3ca575ec9fcd7eee673756396fbd79c07003b472"
+  },
+  "mode": "comparison",
+  "question": "Can one allocation relationship carry score improvements from independently selected feats and mandatory class awards, with exact source, cap and affected axes?",
+  "prior_work": "The starting allocation constrains a background adjustment. The feat worker verifies acquisition but receives prerequisite scores as observations. Existing Gold has seven Boons and one shared unrestricted improvement, two restricted choices, different data formats for class increases and no reliable ownership rule from an ability mention.",
+  "decision": "Connect each adjustment to an earned selection or rank occurrence. Start with the repeatable improvement and a fixed class award. Freeze the compiler, transfer through Gold relationships, and compare every class and all seventeen feats against independent evidence. Preserve earlier executable ports.",
+  "success": "Account for all advancement score increases in the declared feat and class population. Prove selection domains, split patterns, automatic changes and caps. Reject missing owners, incorrect axes, altered edges and uncited facts. Separate temporary transformations, equipment, conditional replacement and multiclass sequencing. Count no whole feat from a score benefit.",
+  "changes": {
+    "construction": {
+      "to": "compiled",
+      "why": "The deployed choice contract identifies awards but contains no score deltas. Compile an additional relationship from witnessed grants and check transfer before changing the evaluator."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Require reproducible graph, program and summary bytes across hash seeds."
+}
