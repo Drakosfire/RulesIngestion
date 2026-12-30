@@ -17,6 +17,11 @@ checks and later entry need separate evidence.
 matched 5,032 starting combinations. Test all 1,628 overlaps through
 the worker before projecting any calculated value.
 
+[The starting skill comparison](https://github.com/Drakosfire/RulesIngestion/pull/489)
+covers 5,032 choices. [Run the host comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_skill_worker/plan.json) and verify
+source retention, typical ability modifiers and the one-addition
+rule against each choice and each overlap in the existing worker.
+
 **Starting ability scores** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_scores/plan.json)
 registered in [DungeonOverMind #748](https://github.com/Drakosfire/DungeonOverMind/pull/748) after
 [eligibility replay](https://github.com/Drakosfire/RulesIngestion/pull/483).

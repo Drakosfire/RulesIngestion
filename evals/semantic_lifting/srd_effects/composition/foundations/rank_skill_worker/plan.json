@@ -1,0 +1,28 @@
+{
+  "baseline": "h4-rank-skills",
+  "evidence_sha256": "7c39799de76c9ac0bec7896d916fc1b21922344bfa28d959a32611ea73947e26",
+  "freeze": {
+    "gold": "d0a00cae1faf5cacb9616bd83bf5f7e8f7562aa8c20b8fc3a3e5a5d3fb694b7e",
+    "index": "a9e10be0b8f0053e75357c0b46197a87ae7af4ffc07f06fc3a944ee9f11b3df0",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "option": "97388bcec20ba61685872f71031d5bb1b472a55975da6a1de740412b155cb6ca",
+    "actor": "c7f432bf7efd67710694af641e88946409b3ea821fe8659863428eaf85a15146",
+    "allocation": "4b2f46aa7e9de9463e34b7be0a52e77bf93f0fd06b44823206976fb56e660a90",
+    "compiled": "ba0d2379e267f2e46a9df71ff6e82192f075adae0c690da09c94a62908a6e48f",
+    "adapter": "625071bfab7c34921a2d0cfe775c9f53d7dd95aad9d1a06329eb8c53fd77856a"
+  },
+  "mode": "comparison",
+  "question": "Can the existing deterministic worker compute starting skill contributions with independent ownership, fixed grants and selected options, including all overlaps?",
+  "prior_work": "The compiled skill evidence covers 18 existing axes and all starting choices, with 1628 overlaps. RulesEngine already computes class training and level bonuses but has no port for these optional selections.",
+  "decision": "Bind the compiled port to the previously released assignment and progression artifacts. Compare using the existing printed-row reader and axis mapping, compute a baseline per skill and retain all sources. Keep the result separate from printed skill values.",
+  "success": "Check all 5032 combinations including 1628 overlaps through the Buddy pipe, every baseline, malformed choices and scores, restart and the previous program. Test transfer beyond Fighter and Wizard with one unchanged worker. No whole-character credit.",
+  "changes": {
+    "construction": {
+      "to": "worker",
+      "why": "Resolve selected and fixed awards and the single-addition rule in the admitted runtime."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Check identical traces in two separate runs."
+}
