@@ -1,0 +1,25 @@
+{
+  "baseline": "h4-rank-entry-evidence",
+  "freeze": {
+    "gold": "6fd0873f78bddf35bc7ca4c937008c9ebbf6cdaef6be42ea3185cf9d4216edfd",
+    "index": "f4fd4e1e1ae33c2829f27aaf1cff0b8f96c2f477371c5db8dcd2b339f9bda652",
+    "program": "8dea94f04dbc2bbb76f0ea1a946bb087a02fd5a9a39cb493ecc6558341adb76f",
+    "prior_program": "31703a00ee6a583bc355907eaaf820756daa630f70428d9722ad49fffd069ef5",
+    "host": "ac5229ad2eb592895254e9a200f24700a407be9d51f10cd0f1ac044bfa820425",
+    "engine_base": "cc46f8315fe1667efdf2aecd7a84736fcc43e32430575aa532d23ba374423228"
+  },
+  "evidence_sha256": "001cd8175049e7cda8d2afc27e629938d89c276267da2b0c52a4129c81194376",
+  "mode": "comparison",
+  "question": "Can a worker evaluate the conjunction across held and proposed sources with three-valued score groups?",
+  "prior_work": "The restored policy compiled to a single progression program. Both source replays produced an expected vector for every nonempty current subset and its missing tracks. The existing worker only resolves ranks and points.",
+  "decision": "Extend the existing rank request with a separate observed-score form. Evaluate every absent track in one request. Preserve the coordinate-only reply. No writes, grants, existing track restrictions or application of current observations to a past choice.",
+  "success": "Match the complete qualification digest over 786048 decisions, prove unknown handling and failure on invalid input, exercise alternate terms, verify old and new coordinates and wrong pin refusal.",
+  "inherit": [],
+  "changes": {
+    "consumer": {
+      "to": "worker",
+      "why": "Use the existing Buddy pipe against the sealed combined program instead of a printed score oracle."
+    }
+  },
+  "repeat_reason": "Retain failed attempts and repeat the exact comparison."
+}
