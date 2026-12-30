@@ -29,6 +29,9 @@ caster, freeze the compiler, then test every remaining source. Check
 all 339 spell headers and every local rank, including the independent
 schedule. A shared slot cannot add a higher-tier choice. A class list
 cannot establish a grant, a spellbook entry or a prepared selection.
+[Source replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_selections/README.md)
+covered 54,240 combinations. Seven of 879 header claims remain held.
+All 174 action bodies match. Replay through RulesEngine before admission.
 
 **Slot capacity** · [Registered comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_pools/plan.json).
 Use the combined table only when multiple qualifying tracks contribute.
