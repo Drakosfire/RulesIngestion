@@ -1,0 +1,23 @@
+{
+  "baseline": "h4-rank-observations",
+  "evidence_sha256": "e13134cc75f089057f4d3af10fc50afffc32093ab230928c18b6c55e6e076bed",
+  "freeze": {
+    "gold": "7c987df89a76cf1d2165878e74f5ba6dad9658430455396f9fafff6ec9d308d7",
+    "program": "31a43165ff56357ae394f8f5a5c86915759efc6e9850aba3ff6e96ecb773bea3",
+    "index": "ed92e9ff8cae7075278041617819d7ccef60d6dd9a6f44550fa39290dd4108f4",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87"
+  },
+  "mode": "comparison",
+  "question": "Can initial and later proficiency grants compose across multiple tracks while applying the shared bonus only once?",
+  "prior_work": "The first-level projection splits starting save labels. The progression graph already provides class traits, later entry sources, milestones, starting class, ability modifiers and total proficiency. It lacks a joint query for unconditional class save training.",
+  "decision": "Bind starting and later sources separately. Require entry evidence and explicit local feature links. Keep all contributors, union matching axes, and cap the bonus once. Hold missing starting order or scores. Preserve the observed sheet, situational bonuses and reroll choices separately.",
+  "success": "Compare the printed tables for Fighter and Wizard then ten transferred sources. Cover all six axes, 240 ranks, 25080 ordered splits, scores 1 to 30, Monk and Rogue thresholds, overlapping grants, damaged sources, prior progression and 174 action bodies. No claim of complete feature execution.",
+  "changes": {
+    "training": {
+      "to": "sources",
+      "why": "Compile the source, rank, axis and shared bonus relationships that a reusable worker needs."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Verify deterministic replay with independent seeds and preserve refusals."
+}

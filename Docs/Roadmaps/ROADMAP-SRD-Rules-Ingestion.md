@@ -2,6 +2,17 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Class save training** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_training/plan.json)
+registered in [DungeonOverMind #732](https://github.com/Drakosfire/DungeonOverMind/pull/732).
+Bind the starting table and later entry evidence separately. Include
+passive grants at their local ranks, preserving all origins when two
+sources train the same save. Apply the total proficiency bonus once.
+Derive class values for comparison on the revision. Keep the observed
+value independent. Hold absent evidence and separate conditional
+bonuses, aura effects and reroll decisions. Start with Fighter and
+Wizard and transfer to the ten remaining classes. Replay 240 ranks,
+25,080 ordered splits, all scores and the 174 original programs.
+
 **Character progression** · [The paired comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_axes/README.md#replay)
 matched every printed single and paired coordinate. The catalog marks
 13 tables and seven witnesses under `related_capability`. [The Rust worker](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_runtime/README.md)
