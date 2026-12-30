@@ -1,0 +1,28 @@
+{
+  "baseline": "h4-rank-funding",
+  "evidence_sha256": "ae08ab59a58e3869de89fd61d6954fb885b5fcc52b7e8725acb0b0281e25f7eb",
+  "freeze": {
+    "gold": "1f19aa05063618ab3d3e172c2ffe032ee74eef347a11ab2f8f72f63eda3a6706",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "index": "d794d64ae4025598839b61a623e0f45fcedccd7179849581a7bb4e34f01fed39",
+    "funding": "953de90bcfc8d44a6e88a865b7cd8778dd29645d200844abf44543c7c8ecdf49",
+    "economy": "d9917ff49b2eec8b4bbe53d53c0f4bd0effa2737499c1d4636db94da36b9a05b",
+    "standard": "6502add587ce5f62fc8193e5a53a11b86b6b1b74d9a52020f2970d0f35e13ff4",
+    "ranked": "2cfcdd1458f65eff2a49853daeef669743383a543fb1041a89d2701a8189ed30",
+    "engine_parent": "9ed1ca83f5b73ac39aed22facb70ca6c487890bd4bbd297d3ff5db3f6a0bfff1"
+  },
+  "mode": "comparison",
+  "question": "Can the installed evaluator specialize existing funding terms for validated ranks and reuse the same payment and recovery code?",
+  "prior_work": "The quantity replay tied three limits to local class schedules and two to combined proficiency. The old worker evaluates static accounts and first-level effect values. Buddy retains the ledger and witnesses. Keep admission decisions separate.",
+  "decision": "Use the current progression port for validated local coordinates and total proficiency. Apply only witnessed amounts to the existing funding program. Reuse the choices and payment path. Compare first-level answers and exercise bounded healing, temporary benefit amount, partial and full recovery, and invalid or unavailable balances. Do not widen live authorization here.",
+  "success": "Match 240 ranks and 25080 ordered pairs through the installed worker with Second Wind and Adrenaline Rush and all three transfers. Exercise depletion and recovery, invalid envelopes, exact program pairing, restart and unchanged first-level behavior. A pricing check alone earns no complete spell or action credit.",
+  "changes": {
+    "quantities": {
+      "to": "worker",
+      "why": "Verify the common payment path consumes program-linked quantities without caller-provided caps or effect values."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Compare traces on two seeds with the same worker."
+}

@@ -13,6 +13,11 @@ separate slot pools and existing receipts. Verify payment, depletion,
 recovery and bounded healing in RulesEngine before admitting complete
 routes in Buddy. Hold missing riders, ambiguous ownership and incomplete
 selection or timing rules. A correct amount alone earns no action credit.
+[The comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_funding/README.md)
+preserves all 18 payments. Five accounts and two amounts scale.
+[The worker plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_funding_worker/plan.json)
+is registered in [DungeonOverMind #741](https://github.com/Drakosfire/DungeonOverMind/pull/741).
+Verify payment, recovery, prior answers and restart before host adoption.
 
 **Resource limits from class rank** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_allowances/plan.json)
 registered in [DungeonOverMind #737](https://github.com/Drakosfire/DungeonOverMind/pull/737) after
