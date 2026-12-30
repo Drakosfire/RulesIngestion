@@ -2,6 +2,13 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Mastery choices** · [Printed comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mastery_domains/README.md)
+matched 3,800 coordinates. Fighter and Rogue transferred to Barbarian,
+Paladin and Ranger. The original 161 starting links cover up to 180
+pairs with independent training. Verify selections and exchanges on
+the worker before linking any capability evidence. Tactical execution
+and stock remain separate.
+
 **Equipment training** · [Printed comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_equipment_training/README.md)
 matched 541 positive and 785 negative coordinates. All ten classes
 after Fighter and Cleric transferred. [Worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_equipment_worker/README.md)

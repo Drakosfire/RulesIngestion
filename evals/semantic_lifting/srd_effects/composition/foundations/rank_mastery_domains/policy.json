@@ -1,0 +1,33 @@
+{
+  "barb_weapon_mastery": {
+    "column": "Weapon Mastery",
+    "traits": [
+      "Melee"
+    ],
+    "event": "long_rest",
+    "maximum": 1,
+    "change_page": 29
+  },
+  "fighter_weapon_mastery": {
+    "column": "Weapon Mastery",
+    "traits": [],
+    "event": "long_rest",
+    "maximum": 1,
+    "change_page": 48
+  },
+  "paladin_weapon_mastery": {
+    "count": "kind_count",
+    "event": "long_rest",
+    "change_page": 54
+  },
+  "ranger_weapon_mastery": {
+    "count": "weapon_kinds",
+    "event": "long_rest",
+    "change_page": 59
+  },
+  "rogue_weapon_mastery": {
+    "count": "weapon_kind_count",
+    "event": "long_rest",
+    "change_page": 62
+  }
+}
