@@ -1,0 +1,30 @@
+{
+  "baseline": "h4-shared-obligations",
+  "freeze": {
+    "gold": "cf17aaf0798304a8ad42696d101d25006e53fd8e817133cd913ed293a5f7f8bb",
+    "clauses": "180022ad4cd8f0b5a6d022ce06e2fbfabec0e1194aff148cc7c1ccaffeb54f2f",
+    "population": "985cb4601614f06c467c3b77bcf988d1630312acb4f8bd9f7284190c9b89b77d",
+    "catalog": "3fa7133324143eeb70f6b190046adaff6b909b98f4eb6a3b2648e3b3c3c04577",
+    "srd": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "standard": "6502add587ce5f62fc8193e5a53a11b86b6b1b74d9a52020f2970d0f35e13ff4",
+    "economy": "d9917ff49b2eec8b4bbe53d53c0f4bd0effa2737499c1d4636db94da36b9a05b",
+    "funding": "953de90bcfc8d44a6e88a865b7cd8778dd29645d200844abf44543c7c8ecdf49",
+    "party": "7b16cbba00adce22bcb102459121aaeaccb54d07f66893d281cb6169a70b4ec0",
+    "compiler": "6ce2ee337a6a1aa51fee2c8a36df990956a04fb97a8dca05ef2c1666d9cb3ea9",
+    "rust": "a1688e6386131c9f65344b384b48bcbe38d865d1a9ace338ce508566a2bbdefd"
+  },
+  "evidence_sha256": "07ba155a0f050d9c149b4a207c391ac0356c3b4d59db29e0c13f06d2ae1f4a32",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "verification": {
+      "to": "replay",
+      "why": "Link each requirement to checked behavior and replay durable consequences."
+    }
+  },
+  "question": "Which conditional rules survive authority, cost and time boundaries?",
+  "prior_work": "Shared replay proved only unconditional clauses. Native weapon, activation and funding controls are independent.",
+  "decision": "Credit only complete paths. Name unavailable consequences and source gaps.",
+  "success": "Eight conditional clauses with effect and resource replay, transfer under frozen execution, and explicit boundaries on incomplete spells.",
+  "repeat_reason": "Repeat independent runs for determinism and preserve corrected attempts separately."
+}
