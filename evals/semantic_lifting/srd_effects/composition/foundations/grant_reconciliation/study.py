@@ -88,6 +88,84 @@ def remove_one(graph, menu, funding, standard):
     return count
 
 
+def controls(
+    g, menu, funding, standard, current, candidate, records, out, bundle, frozen
+):
+    host = Path(os.environ["U"])
+    n = remove_one(g, menu, funding, standard)
+    require(n == 32, "role count")
+    for role in (
+        "shared_second_wind_resource",
+        "always_prepared_by_druidic_feature",
+        "alternative_slot_route",
+        "resource_limit_context",
+        "forest_gnome_spell_separate_trait_resource_context",
+    ):
+        edges = g.edges
+        g.edges = [e for e in edges if e.get("role") != role]
+        try:
+            funding(g)
+        except (Review, KeyError, ValueError):
+            n += 1
+        else:
+            raise ValueError(role)
+        finally:
+            g.edges = edges
+    require(standard(g) == current and funding(g) == candidate, "restoration drift")
+    build = out.parent / "worker"
+    subprocess.run(
+        [
+            "cargo",
+            "build",
+            "--offline",
+            "--locked",
+            "--features",
+            "controls",
+            "--bin",
+            "attacks",
+            "--target-dir",
+            str(build),
+        ],
+        cwd=os.environ["E"],
+        check=True,
+    )
+    env = dict(
+        os.environ,
+        BUDDY_ATTACK_WORKER=str(build / "debug/attacks"),
+        PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
+        PYTHONPATH=os.pathsep.join([str(host), str(host / "src")]),
+    )
+
+    def probe(script, destination):
+        subprocess.run(
+            [sys.executable, str(script), str(destination)],
+            cwd=host,
+            check=True,
+            env=env,
+        )
+
+    env["BASELINE"] = os.environ["GI"]
+    (out / "binding.json").write_bytes((bundle / "binding.json").read_bytes())
+    probe(here.parent / "binding/host.py", out)
+    require(gate.digest(out / "transfer.json") == frozen["sample"], "party drift")
+    probe(here.parent / "action_host/host.py", out / "host.json")
+    require(
+        gate.digest(out / "host.json")
+        == gate.load(here.parent / "action_host/summary.json")["observations"],
+        "provider drift",
+    )
+    p = current["ports"]["standard"]
+    stats = dict(
+        roots=len(p["roots"]),
+        forms=len(p["forms"]),
+        sources=len(records),
+        payments=len(candidate["program"]["ports"]["funding"]["choices"]),
+        actors=len(gate.load(out / "transfer.json")["actors"]),
+        negative=n,
+    )
+    return stats
+
+
 def run(out):
     frozen = freeze(here)
     paths = inputs(here)
@@ -243,76 +321,8 @@ def run(out):
             and set(current["ports"]["standard"]["roots"]) <= keys,
             "unindexed relationship",
         )
-        n = remove_one(g, menu, funding, standard)
-        require(n == 32, "role count")
-        for role in (
-            "shared_second_wind_resource",
-            "always_prepared_by_druidic_feature",
-            "alternative_slot_route",
-            "resource_limit_context",
-            "forest_gnome_spell_separate_trait_resource_context",
-        ):
-            edges = g.edges
-            g.edges = [e for e in edges if e.get("role") != role]
-            try:
-                funding(g)
-            except (Review, KeyError, ValueError):
-                n += 1
-            else:
-                raise ValueError(role)
-            finally:
-                g.edges = edges
-        require(standard(g) == current and funding(g) == candidate, "restoration drift")
-        build = out.parent / "worker"
-        subprocess.run(
-            [
-                "cargo",
-                "build",
-                "--offline",
-                "--locked",
-                "--features",
-                "controls",
-                "--bin",
-                "attacks",
-                "--target-dir",
-                str(build),
-            ],
-            cwd=os.environ["E"],
-            check=True,
-        )
-        env = dict(
-            os.environ,
-            BUDDY_ATTACK_WORKER=str(build / "debug/attacks"),
-            PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
-            PYTHONPATH=os.pathsep.join([str(host), str(host / "src")]),
-        )
-
-        def probe(script, destination):
-            subprocess.run(
-                [sys.executable, str(script), str(destination)],
-                cwd=host,
-                check=True,
-                env=env,
-            )
-
-        env["BASELINE"] = os.environ["GI"]
-        (out / "binding.json").write_bytes((bundle / "binding.json").read_bytes())
-        probe(here.parent / "binding/host.py", out)
-        require(gate.digest(out / "transfer.json") == frozen["sample"], "party drift")
-        probe(here.parent / "action_host/host.py", out / "host.json")
-        require(
-            gate.digest(out / "host.json")
-            == gate.load(here.parent / "action_host/summary.json")["observations"],
-            "provider drift",
-        )
-        p = current["ports"]["standard"]
-        stats = dict(
-            roots=len(p["roots"]),
-            forms=len(p["forms"]),
-            sources=len(records),
-            payments=len(candidate["program"]["ports"]["funding"]["choices"]),
-            actors=len(gate.load(out / "transfer.json")["actors"]),
-            negative=n,
+        stats = controls(
+            g, menu, funding, standard, current, candidate, records, out, bundle, frozen
         )
         require(freeze(here) == frozen, "release drift")
 
