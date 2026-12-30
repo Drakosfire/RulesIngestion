@@ -1,0 +1,397 @@
+{
+  "guidance": [
+    "monster_running_guidance",
+    "monster_senses_entry",
+    "monster_speed_entry",
+    "monster_traits_actions"
+  ],
+  "anchors": {
+    "Ammunition of Slaying": "magic_ammunition_slaying",
+    "Bag of Beans": "magic_bag_beans_inventory",
+    "Deck of Illusions": "magic_deck_illusions_inventory",
+    "Dragon Orb": "magic_dragon_orb_control",
+    "Efreeti Bottle": "magic_efreeti_bottle",
+    "Helm of Brilliance": "magic_helm_brilliance_gems",
+    "Luck Blade": "magic_luck_blade",
+    "Manual of Golems": "magic_manual_golems",
+    "Oil of Slipperiness": "magic_oil_slipperiness_creature",
+    "Potions of Healing": "magic_potions_healing",
+    "Ring of Elemental Command": "magic_ring_elemental_command",
+    "Shield, +1, +2, or +3": "magic_shield_plus",
+    "Staff of Fire": "magic_staff_fire",
+    "Staff of Frost": "magic_staff_frost",
+    "Staff of Healing": "magic_staff_healing",
+    "Staff of Power": "magic_staff_power_opening",
+    "Staff of the Magi": "magic_staff_magi_opening",
+    "Stone of Good Luck (Luckstone)": "magic_stone_good_luck",
+    "Wand of Binding": "magic_wand_binding",
+    "Wand of Enemy Detection": "magic_wand_enemy_detection",
+    "Wand of Fear": "magic_wand_fear",
+    "Wand of Fireballs": "magic_wand_fireballs_opening",
+    "Wand of Lightning Bolts": "magic_wand_lightning_bolts",
+    "Wand of Magic Missiles": "magic_wand_magic_missiles",
+    "Wand of Paralysis": "magic_wand_paralysis",
+    "Wand of Polymorph": "magic_wand_polymorph",
+    "Wand of Web": "magic_wand_web",
+    "Wand of Wonder": "magic_wand_wonder",
+    "Weapon, +1, +2, or +3": "magic_weapon_plus"
+  },
+  "parents": {
+    "action_attack": [
+      "glossary_attack_action_equipping"
+    ],
+    "action_help": [
+      "stabilize_check"
+    ],
+    "action_hide": [
+      "exploration_hiding"
+    ],
+    "action_utilize": [
+      "combat_object_additional"
+    ],
+    "barbarian": [
+      "rage_damage",
+      "rage_duration",
+      "rage_entry",
+      "rage_extend",
+      "rage_no_spells",
+      "rage_resistance",
+      "rage_strength_advantage",
+      "rage_uses"
+    ],
+    "bard": [
+      "bard_countercharm",
+      "bard_magical_secrets",
+      "bard_superior_inspiration",
+      "bard_words_creation"
+    ],
+    "berserker": [
+      "berserker_frenzy",
+      "berserker_intimidating_presence",
+      "berserker_mindless_rage",
+      "berserker_presence_recovery",
+      "berserker_retaliation"
+    ],
+    "boon_combat_prowess": [
+      "boon_peerless_aim"
+    ],
+    "boon_dimensional_travel": [
+      "boon_blink_steps"
+    ],
+    "boon_fate": [
+      "boon_improve_fate"
+    ],
+    "boon_irresistible_offense": [
+      "boon_offense_ability",
+      "boon_overcome_defenses",
+      "boon_overwhelming_strike"
+    ],
+    "boon_night_spirit": [
+      "boon_merge_shadows",
+      "boon_shadowy_form"
+    ],
+    "boon_spell_recall": [
+      "boon_free_casting",
+      "boon_recall_ability"
+    ],
+    "boon_truesight": [
+      "boon_truesight_benefit"
+    ],
+    "champion": [
+      "champion_additional_style",
+      "champion_defy_death",
+      "champion_heroic_rally",
+      "champion_heroic_warrior",
+      "champion_improved_critical",
+      "champion_remarkable_athlete",
+      "champion_superior_critical"
+    ],
+    "circle_land": [
+      "circle_land_aid",
+      "circle_land_spells",
+      "circle_natural_cast",
+      "circle_natural_slots",
+      "circle_natures_ward",
+      "circle_natures_ward_table",
+      "circle_sanctuary",
+      "circle_spells_arid",
+      "circle_spells_polar",
+      "circle_spells_temperate",
+      "circle_spells_tropical",
+      "circle_temperate_sleep"
+    ],
+    "cleric": [
+      "cleric_cantrip_initial",
+      "cleric_cantrip_replace",
+      "cleric_divine_intervention",
+      "cleric_divine_strike",
+      "cleric_greater_intervention",
+      "cleric_improved_blessed",
+      "cleric_improved_divine_strike",
+      "cleric_improved_potent",
+      "cleric_potent_spellcasting"
+    ],
+    "college_of_lore": [
+      "lore_bonus_proficiencies",
+      "lore_cutting_words",
+      "lore_magical_discoveries",
+      "lore_peerless_skill"
+    ],
+    "devotion_oath": [
+      "devotion_aura",
+      "devotion_holy_nimbus",
+      "devotion_holy_ward",
+      "devotion_nimbus_damage",
+      "devotion_nimbus_sunlight",
+      "devotion_sacred_weapon",
+      "devotion_smite_protection",
+      "devotion_spells"
+    ],
+    "draconic_sorcery": [
+      "draconic_companion",
+      "draconic_elemental_affinity",
+      "draconic_resilience_ac",
+      "draconic_resilience_hp",
+      "draconic_spells",
+      "draconic_wings"
+    ],
+    "dragonborn": [
+      "dragonborn_breath",
+      "dragonborn_flight"
+    ],
+    "druid": [
+      "druid_spellcasting_scope"
+    ],
+    "equipment_gear_antitoxin": [
+      "gear_antitoxin_use"
+    ],
+    "equipment_gear_ball_bearings": [
+      "gear_ball_bearings_use"
+    ],
+    "equipment_gear_caltrops": [
+      "gear_caltrops_use"
+    ],
+    "equipment_gear_chain": [
+      "gear_chain_use"
+    ],
+    "equipment_gear_grappling_hook": [
+      "gear_grappling_hook_use"
+    ],
+    "equipment_gear_healer_s_kit": [
+      "gear_healers_kit_use"
+    ],
+    "equipment_gear_hunting_trap": [
+      "gear_hunting_trap_setup"
+    ],
+    "equipment_gear_oil": [
+      "gear_oil_douse_space"
+    ],
+    "equipment_gear_potion_of_healing": [
+      "gear_healing_potion_use"
+    ],
+    "equipment_gear_spikes_iron": [
+      "gear_iron_spikes_use"
+    ],
+    "equipment_gear_torch": [
+      "gear_torch_use"
+    ],
+    "evoker": [
+      "evoker_empowered_evocation",
+      "evoker_overchannel",
+      "evoker_potent_cantrip",
+      "evoker_savant",
+      "evoker_sculpt_spells"
+    ],
+    "fiend_patron": [
+      "fiend_dark_blessing",
+      "fiend_dark_luck",
+      "fiend_hurl_through_hell",
+      "fiend_resilience",
+      "fiend_spells"
+    ],
+    "giant_insect_statblock": [
+      "giant_insect_venomous_spew"
+    ],
+    "goliath": [
+      "goliath_cloud_jaunt",
+      "goliath_stone_endurance",
+      "goliath_storm_thunder"
+    ],
+    "hunter": [
+      "hunter_colossus_slayer",
+      "hunter_defensive_tactics",
+      "hunter_escape_horde",
+      "hunter_horde_breaker",
+      "hunter_lore",
+      "hunter_multiattack_defense",
+      "hunter_prey_choice",
+      "hunter_superior_defense",
+      "hunter_superior_prey"
+    ],
+    "life_domain": [
+      "life_blessed_healer",
+      "life_disciple",
+      "life_domain_spells",
+      "life_preserve",
+      "life_supreme_healing"
+    ],
+    "magic_bead_force_opening": [
+      "magic_bead_force_move"
+    ],
+    "magic_cloak_invisibility_opening": [
+      "magic_cloak_invisibility_effect"
+    ],
+    "magic_feather_token_types": [
+      "magic_feather_tree"
+    ],
+    "magic_glamoured_studded_opening": [
+      "magic_glamoured_studded_appearance"
+    ],
+    "magic_lantern_revealing_opening": [
+      "magic_lantern_revealing_hood"
+    ],
+    "magic_oil_slipperiness_creature": [
+      "magic_oil_slipperiness_ground_opening"
+    ],
+    "magic_portable_hole_opening": [
+      "magic_portable_hole_escape_air"
+    ],
+    "magic_ring_shooting_stars": [
+      "magic_ring_shooting_stars_spheres_opening"
+    ],
+    "magic_rope_entanglement_opening": [
+      "magic_rope_entanglement_escape"
+    ],
+    "magic_sphere_annihilation": [
+      "magic_sphere_move"
+    ],
+    "magic_staff_charming": [
+      "magic_staff_charming_enchantment_reflect"
+    ],
+    "magic_staff_magi_opening": [
+      "magic_staff_magi_strike"
+    ],
+    "magic_staff_power_opening": [
+      "magic_staff_power_strike"
+    ],
+    "magic_staff_python_transform": [
+      "magic_staff_python_command",
+      "magic_staff_python_revert"
+    ],
+    "magic_staff_thunder_lightning_opening": [
+      "magic_staff_thunder_lightning_combined"
+    ],
+    "magic_sun_blade": [
+      "magic_sun_blade_light"
+    ],
+    "monster_bandit_captain_opening": [
+      "bandit_captain_parry"
+    ],
+    "open_hand": [
+      "open_hand_addle",
+      "open_hand_fleet_step",
+      "open_hand_push",
+      "open_hand_quivering_palm",
+      "open_hand_technique",
+      "open_hand_topple",
+      "open_hand_wholeness"
+    ],
+    "panther_358": [
+      "panther_escape_358"
+    ],
+    "ranger": [
+      "ranger_favored_enemy",
+      "ranger_prepare_initial",
+      "ranger_spell_slots",
+      "ranger_spellcasting"
+    ],
+    "remorhaz_open_319": [
+      "remorhaz_swallow_open_319"
+    ],
+    "rogue": [
+      "rogue_cunning_action",
+      "rogue_steady_aim"
+    ],
+    "saber_tiger_360": [
+      "saber_tiger_escape_360"
+    ],
+    "shadow_open_322": [
+      "shadow_stealth_323"
+    ],
+    "sorcerer": [
+      "sorcerer_cantrips",
+      "sorcerer_innate_sorcery",
+      "sorcerer_prepare_initial",
+      "sorcerer_spell_slots"
+    ],
+    "spy_329": [
+      "spy_cunning_329"
+    ],
+    "tarrasque_open_331": [
+      "tarrasque_swallow_332"
+    ],
+    "thief": [
+      "thief_attunement",
+      "thief_charges",
+      "thief_climber",
+      "thief_fast_hands_object",
+      "thief_fast_hands_sleight",
+      "thief_jumper",
+      "thief_reflexes",
+      "thief_scrolls",
+      "thief_stealth_attack"
+    ],
+    "vampire_familiar_334": [
+      "familiar_agility_334"
+    ],
+    "warlock": [
+      "invocation_agonizing_blast",
+      "invocation_armor_shadows",
+      "invocation_ascendant_step",
+      "invocation_chain_master",
+      "invocation_devils_sight",
+      "invocation_devouring_blade",
+      "invocation_eldritch_mind",
+      "invocation_eldritch_smite",
+      "invocation_eldritch_spear",
+      "invocation_fiendish_vigor",
+      "invocation_gaze_two_minds",
+      "invocation_gift_depths",
+      "invocation_gift_protectors",
+      "invocation_lessons_first_ones",
+      "invocation_lifedrinker",
+      "invocation_mask_many_faces",
+      "invocation_master_myriad_forms",
+      "invocation_misty_visions",
+      "invocation_one_shadows",
+      "invocation_otherworldly_leap",
+      "invocation_pact_blade",
+      "invocation_pact_chain",
+      "invocation_pact_tome",
+      "invocation_repelling_blast",
+      "invocation_thirsting_blade",
+      "invocation_visions_distant",
+      "invocation_whispers_grave",
+      "invocation_witch_sight",
+      "warlock_cantrips",
+      "warlock_invocation_prerequisites",
+      "warlock_invocation_progress",
+      "warlock_invocation_replace",
+      "warlock_invocation_unique",
+      "warlock_pact_slots",
+      "warlock_prepare_initial"
+    ],
+    "warrior_veteran_337": [
+      "veteran_parry_337"
+    ],
+    "wizard": [
+      "wizard_cantrips"
+    ]
+  },
+  "standalone": [
+    "mount_controlled_turn",
+    "spell_identify_ongoing",
+    "extra_attack_feature",
+    "opportunity_attack"
+  ]
+}
