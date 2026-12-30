@@ -1154,7 +1154,7 @@ def render(
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
-    return encode(rank_fixed(rank_free_changes(rank_roster(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))))))))))))
+    return encode(rank_collections(rank_fixed(rank_free_changes(rank_roster(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits))))))))))))))))
 
 
 def definitions(result, path):
@@ -1496,6 +1496,26 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_collections(result):
+    """Earned acquisition options supply no membership or action permission."""
+    root = HERE.parent / "foundations"
+    gold = json.loads(verified(root / "rank_collections/summary.json",
+        "02a77897340fe33fcc881d8ec869813b7f97bb7d3725a94712570b81310b56e3"))
+    run = json.loads(verified(root / "rank_collection_worker/summary.json",
+        "05d7f960fcc503fa5261c4676fb7f849b38c57b41a0a1a8476c3e2ef23df8f45"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "dcf0bd5929a5972897fa75b44729dde3fce747950647d69463d9467c1b7176ea", "collection baseline")
+    check(gold["stats"] == dict(prior=174,controls=2,transfer=2,ranks=20,options=2758,
+          bonus=176,refused=36,held=3) and run["stats"] == dict(gold["stats"],
+          selected=18,mixed=4180,valid=27,invalid=20), "collection counts")
+    check(len(gold["sources"])==4 and len(gold["holds"])==2,"collection scope")
+    for key in gold["sources"]:
+        row = result[key]
+        row["related_capability"] = " | ".join(filter(None, (
+            row["related_capability"], "collection acquisition windows")))
+    return result
 
 
 def rank_fixed(result):
