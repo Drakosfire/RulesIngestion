@@ -79,7 +79,13 @@ def life(bundle, out):
                 dict(
                     key="vitals",
                     facts=facts,
-                    expected=want,
+                    expected=dict(
+                        actor="b",
+                        policy="fc6134bb68518b64c4748c817650c0c0d8cdf6045deb33fc75037de8bf949678",
+                        current=current,
+                        maximum=22,
+                        **want,
+                    ),
                     patch=dict(
                         hp="hp", max_hp="maximum", temp_hp="temporary", defeated="dead"
                     ),

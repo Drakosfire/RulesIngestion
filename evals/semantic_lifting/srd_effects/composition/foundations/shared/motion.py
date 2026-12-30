@@ -10,9 +10,10 @@ def attach(bank):
     rule(
         "travel",
         "movement_budget movement_split movement_drop_prone movement_through_creature creature_space_terrain terrain_cost glossary_climbing_cost glossary_crawling_cost glossary_swimming_movement glossary_prone_effect",
-        "own:b speed:n extra:n used:n feet:n occupant:empty|ally|incapacitated|two_size_categories_apart|tiny_occupant|other terrain:b stand:b prone:b move:walk|swim|crawl|climb special:b requires_check:b passed:b",
+        "own:b speed:n extra:n used:n feet:n occupant:empty|ally|incapacitated|two_size_categories_apart|tiny_occupant|other terrain:b drop:b stand:b prone:b move:walk|swim|crawl|climb special:b requires_check:b passed:b",
         """? own and (not requires_check or passed)
 ? occupant=='empty' or occupant in '#movement_through_creature.mechanics.alternatives'
+? not drop or (speed>0 and not prone and not stand)
 ? not stand or (prone and speed>0)
 ? not prone or stand or move=='crawl'
 hard terrain or (occupant!='empty' and not occupant in '#creature_space_terrain.mechanics.exceptions')
@@ -22,7 +23,7 @@ step feet*(1+surface+mode_cost)+(speed//'#glossary_prone_effect.mechanics.righti
 spent used+step
 ? spent<=speed+extra
 left speed+extra-spent
-down prone and not stand""",
+down drop or (prone and not stand)""",
         "spent left down",
     )
     rule(
