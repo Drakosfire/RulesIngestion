@@ -1,0 +1,14 @@
+{
+  "policy": "multi_caster_level",
+  "scope": "multi_spell_scope",
+  "example": "multi_ranger_sorcerer_example",
+  "divisors": {
+    "full_classes": 1,
+    "half_classes": 2
+  },
+  "local_suffix": "_spell_slots",
+  "separate_suffix": "_pact_slots",
+  "separate_feature": "pact_magic",
+  "min": "minimum_spellcasting_classes",
+  "fallback": "use_class_spellcasting_rules"
+}
