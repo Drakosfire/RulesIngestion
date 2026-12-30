@@ -1,0 +1,23 @@
+{
+  "baseline": "h4-class-features",
+  "freeze": {
+    "gold": "f697237bb22305e3de69b68bdbcefde5c80e133d5c350d2b4c4b34cd34e46c0c",
+    "index": "03e84c26db74aba709c18eb796f1757a23ee8910cfb0d682b51eef5d16116146",
+    "reference": "3764c13a7dbd59f99ac3155310779b2a437bb9600750ca03be21c1f90ab06188",
+    "claims": "b584939017bd0a65ae6aa3450ef6bde9f4422516e15f725a553964250913be1b"
+  },
+  "evidence_sha256": "16ba1df2617bada84c428c0ebf914cfa6ff3d66654bf8b1354b91cef08daa258",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "claims": {
+      "to": "reviewed",
+      "why": "Trace every frozen release claim, link and source citation into current Gold. Account for differences without granting behavior."
+    }
+  },
+  "question": "Which parts of the original reviewed SRD source population are present or changed in the current projection?",
+  "prior_work": "PRIOR-WORK and GOLD-TO-RULESENGINE pin de2ab44 separately from f262116c. The 2N source proof and complete saved-unit ledger already establish page dispositions. The current index includes features and supporting records but does not check containment of every historical claim, reference or link.",
+  "decision": "Preserve all prior statuses. Enumerate any actual loss before restoring data. Treat source reconciliation separately from H4 or H5 admission.",
+  "success": "Check all 364 page dispositions, the replay identity set and links, all 5560 primary claims, retained and missing records, qualifiers and support, with independent repeatability and omission controls.",
+  "repeat_reason": "Retain first-pass gaps and reproduce under two seeds."
+}
