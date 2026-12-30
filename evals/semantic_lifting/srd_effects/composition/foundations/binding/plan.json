@@ -1,0 +1,35 @@
+{
+  "baseline": "h4-conditional-obligations",
+  "freeze": {
+    "gold": "cf17aaf0798304a8ad42696d101d25006e53fd8e817133cd913ed293a5f7f8bb",
+    "clauses": "180022ad4cd8f0b5a6d022ce06e2fbfabec0e1194aff148cc7c1ccaffeb54f2f",
+    "standard": "6502add587ce5f62fc8193e5a53a11b86b6b1b74d9a52020f2970d0f35e13ff4",
+    "economy": "d9917ff49b2eec8b4bbe53d53c0f4bd0effa2737499c1d4636db94da36b9a05b",
+    "funding": "953de90bcfc8d44a6e88a865b7cd8778dd29645d200844abf44543c7c8ecdf49",
+    "party": "7b16cbba00adce22bcb102459121aaeaccb54d07f66893d281cb6169a70b4ec0",
+    "items": "52f99c9b684a6582f3d8fa8a8c8590ea71869bdea6cac0c5cb3320cc4bf4e3ff",
+    "catalog": "8e80b57ce82693d960ec1b3caf0f2bf9e12c06d0bc3a3f6832df0f84f0fbcf03",
+    "saves": "304a2a2bc8d60aaf565b408b8a0e5f2250dbbdd90398451787a2751f44f87c79",
+    "roll_grants": "f5a39a103d9efff0f56af54bbdb76baa4a6e19ca2d8565f60f709d012cd4b00f",
+    "permissions": "268306a9986965d75452bc730059580685cf36e143da43d4aba2eb2c75e26e62",
+    "trace": "2451c3a3067157f025f35481fa2ad1dc244ecae34e4304785ec1288a1b0e0c00",
+    "actors": "f613f45537ddec1444f11838c2faa5b3cf0718adadcc9866d28311c62efe6e01",
+    "population": "de66f6335843d4db1d2a6a1ca6f65fd834169771cedd500c59c55311b8b35fbd",
+    "checks": "58bf3806253efebacd55786090f6facabf9b076285b9f52816f8c189f79c0632",
+    "index": "90f98ad51cf7fdf3d9b55a4e152cdb0b65dd0693b719880b23a3f99b0f4d894d"
+  },
+  "evidence_sha256": "f4033d066e85a3afc8963bdfa9311a622cefdbb2bfee814cafbfb4f5f76edc59",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "binding": {
+      "to": "joined",
+      "why": "Join the prior projections to installed permissions and selected weapon facts."
+    }
+  },
+  "question": "Can supported actions bind to individual grants without registering each source and action pair?",
+  "prior_work": "Conditional replay proved separate obligations. Twelve actor and population comparisons preserve six held class occurrences and no automatic weapon mastery.",
+  "decision": "Qualify only source-backed paths with installed consumers. Preserve unsupported entries.",
+  "success": "All twelve builds and 988 rows reconciled, six class holds addressed and 11 mastery choices qualified with controls.",
+  "repeat_reason": "Correct failed attempts and verify deterministic outputs with independent hash seeds."
+}
