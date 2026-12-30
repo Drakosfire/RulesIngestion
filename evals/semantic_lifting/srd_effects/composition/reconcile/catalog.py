@@ -1154,7 +1154,7 @@ def render(
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
-    return encode(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))
+    return encode(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits))))))
 
 
 def definitions(result, path):
@@ -1496,6 +1496,29 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_feat_choices(result):
+    """Attach evidence about eligibility without counting a benefit as executed."""
+    base = HERE.parent / "foundations"
+    profile = json.loads(verified(base/"rank_feat_choices/summary.json",
+        "ac89ff37cd9d208faa561de7e98fd0552cab6d8d0bd46d267b30f5ec62871365"))
+    run = json.loads(verified(base/"rank_feat_worker/summary.json",
+        "ba0fc0f1cff58c41255577f76d3d3910e0041d8cf93633082632dd13ff5d5113"))["stats"]
+    expected = profile["stats"]
+    check(run["ranks"]==240 and run["transfer"]==11 and run["awards"]==expected["occurrences"]==72
+          and run["candidates"]==expected["definitions"]==17 and run["refused"]==33
+          and run["variants"]==3 and run["accepted"]==5032 and run["unknown"]==2,"elective replay")
+    sources=set(profile["sources"])
+    pending=set(json.loads(verified(base/"rank_feat_choices/roles.json",
+        "95e4a9f1f7350a4ee351fdfc48364a9d8944123a436d98d994933eb988fbb568"))["conditional"])
+    check(len(sources)==64 and sources<=result.keys() and len(pending)==4 and pending<sources,"elective evidence")
+    for k in sources:
+        previous=result[k]["related_capability"]
+        link="elective replay / "+("exceptional source held" if k in pending else "qualification evidence")
+        check("elective replay / " not in previous,"repeated elective evidence")
+        result[k]["related_capability"]=f"{previous} | {link}" if previous else link
+    return result
 
 
 def rank_grant_choices(result):
