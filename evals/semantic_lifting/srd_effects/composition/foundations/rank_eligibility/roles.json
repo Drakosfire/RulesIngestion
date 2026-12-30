@@ -1,0 +1,10 @@
+{
+  "when_second_wind_activated_with_bonus_action": {
+    "trigger": "activate_second_wind",
+    "relation": "activation"
+  },
+  "use_resource_instead_of_healing_not_bonus_action_activation": {
+    "trigger": "failed_ability_check",
+    "relation": "alternative"
+  }
+}
