@@ -1137,7 +1137,8 @@ def render(
     binding(result)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
     definitions(result, os.environ.get("SRD_DEFINITION_GOLD"))
-    return encode(components(result, os.environ.get("SRD_COMPONENT_GOLD")))
+    components(result, os.environ.get("SRD_COMPONENT_GOLD"))
+    return encode(advancement(result))
 
 
 def definitions(result, path):
@@ -1266,6 +1267,29 @@ def components(result, path):
             locator_refs=joined(locations[k]),
         )
     shared({k: r for k, r in result.items() if r.get("reader") == "components"})
+    return result
+
+
+ADVANCEMENT_PROOF = "38ed8f7a7fed51921cefde78539aacd21b2a14067c880b1665c563e68d2f4417"
+
+
+def advancement(result):
+    """Link the reviewed, reproducible table receipt without publishing raw cells."""
+    path = HERE.parent / "foundations/advancement/summary.json"
+    proof = json.loads(verified(path, ADVANCEMENT_PROOF))
+    tables = proof["measurements"]
+    expected = {key for key, info in tables.items() if info["axis"] == "class"}
+    check({r["progression_table"] for r in result.values() if r.get("source_family") == "class"}
+          == expected and tables.keys() <= result.keys(), "progression coverage")
+    for key, info in tables.items():
+        row = result[key]
+        check(row["kind"] == "supporting record" and row["basis"] == "graph identity only",
+              "progression conflict")
+        row.update(
+            roles="progression|" + info["axis"],
+            basis="{ranks} ranks, {cells} verified cells, {absent} printed dashes".format(**info),
+            remaining="grant eligibility, composition and live proof",
+        )
     return result
 
 
