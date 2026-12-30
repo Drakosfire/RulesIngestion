@@ -2,9 +2,12 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
-**Equipment comparison** · [Reopen all 38 weapons and 82 gear entries](../../evals/semantic_lifting/srd_effects/composition/foundations/equipment_host/plan.json)
-against the installed item projection. Distinguish attack modes, stock,
-mastery and other effects. Preserve every held obligation.
+**Equipment comparison** · [The installed worker](../../evals/semantic_lifting/srd_effects/composition/foundations/equipment_host/README.md)
+reproduced 44 base modes on 38 weapons across 380 isolated drafts.
+Only 18 of 31 offline masteries projected. Slow (7), Push (4) and
+Cleave (2) have offline effects. Topple (5) and Graze (2) still need
+mechanics. Of 82 gear entries, one has restoration drafts, four have
+light definitions and 77 remain outside the port. No live stock proof.
 
 **Shared spell projection** · [Two identical replays](../../evals/semantic_lifting/srd_effects/composition/foundations/host_coverage/README.md)
 located 45 of the 165 constructed spells in the common casting route.

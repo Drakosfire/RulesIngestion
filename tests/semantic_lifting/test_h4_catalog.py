@@ -41,13 +41,20 @@ class Catalog(unittest.TestCase):
                          "c7f717bd7d63b99434f7aecbcfa2db3b63b46d7db9f382f8014b3e5ab1937661")
         draft = {k: {f: v for f, v in row.items() if f not in c.HOST_FIELDS}
                  for k, row in self.items.items()}
-        self.assertEqual(c.host_coverage(draft), self.items)
+        previous = c.host_coverage(draft)
+        self.assertEqual(sha256(c.encode(previous).encode()).hexdigest(),
+                         "f8706de36394d4b87e2d48e2bc1279721fe1d7b3f004f617ab613fb2b743ca33")
+        self.assertEqual(c.equipment_host(previous), self.items)
         self.assertEqual(sum("shared" in r["buddy_route"] for r in draft.values()), 45)
         self.assertEqual(sum("funding" in r["buddy_route"] for r in draft.values()), 9)
-        self.assertEqual(sum(bool(r["buddy_evidence"]) for r in draft.values()), 45)
-        self.assertTrue(all(bool(r["buddy_route"]) == (r["kind"] == "spell")
+        self.assertEqual(sum(bool(r["buddy_evidence"]) for r in draft.values()), 88)
+        self.assertTrue(all(bool(r["buddy_route"]) == (r["kind"] in ("spell", "weapon", "gear"))
                             for r in draft.values()))
-        key = next(k for k, r in draft.items() if r["buddy_evidence"])
+        self.assertEqual(sum(r["buddy_evidence"].endswith(" projected") for r in draft.values()), 18)
+        key = next(k for k, r in draft.items() if r["kind"] == "weapon")
+        with self.assertRaisesRegex(ValueError, "equipment scope drift"):
+            c.equipment_host({k: r for k, r in draft.items() if k != key})
+        key = next(k for k, r in draft.items() if "shared" in r["buddy_route"])
         draft[key]["status"] = "partial"
         with self.assertRaisesRegex(ValueError, "shared spell proof drift"):
             c.host_coverage(draft)
