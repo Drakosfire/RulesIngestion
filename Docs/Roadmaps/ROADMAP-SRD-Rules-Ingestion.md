@@ -18,6 +18,15 @@ cover 17 candidates and 72 occurrences across 33 sources.
 Four conditional sources remain outside the domain. Verify at
 acquisition against previous selections and actual feature grants.
 
+[Worker comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_feat_worker/plan.json).
+Verify all 240 class and level positions in one evaluator.
+Derive choices from the exact award and earlier selections.
+A missing score can leave a prerequisite unresolved. A later
+score cannot establish an earlier qualification. Check prior
+spell lists, branch ownership and alternatives. Preserve
+the four exceptional holds and test transfer through the
+unchanged Buddy transport.
+
 **Additional training and Expertise** · [Compare grants](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_grant_choices/plan.json) after [starting skill execution](https://github.com/Drakosfire/RulesIngestion/pull/491).
 Compose additional skill or tool grants with upgrades that depend
 on previous training. Keep the grant, recipient and award occurrence

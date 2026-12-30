@@ -1,0 +1,31 @@
+{
+  "baseline": "h4-rank-feat-choices",
+  "evidence_sha256": "ac89ff37cd9d208faa561de7e98fd0552cab6d8d0bd46d267b30f5ec62871365",
+  "freeze": {
+    "gold": "861f1773b4a9ce6fef4d9e586164e6b3dc9129a75804e6da766cff97dec29a54",
+    "index": "76d646ab202c3b6954e1f00094f1cbfe309925bb2b9f734acaadb1ebe13a282d",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "option": "97388bcec20ba61685872f71031d5bb1b472a55975da6a1de740412b155cb6ca",
+    "actor": "c7f432bf7efd67710694af641e88946409b3ea821fe8659863428eaf85a15146",
+    "allocation": "4b2f46aa7e9de9463e34b7be0a52e77bf93f0fd06b44823206976fb56e660a90",
+    "skills": "ba0d2379e267f2e46a9df71ff6e82192f075adae0c690da09c94a62908a6e48f",
+    "compiler": "97075429d7b113029cee4206196793d8bbf9e346b350ad39b6b1bf34170049a7",
+    "grants": "17186cd32ad4308fcaeaf3a58850e07e6ff63a5f2301e345a0d55c751e73fff1",
+    "compiled": "e49fcd25b4f98c9573ed1cef3ca575ec9fcd7eee673756396fbd79c07003b472",
+    "adapter": "625071bfab7c34921a2d0cfe775c9f53d7dd95aad9d1a06329eb8c53fd77856a"
+  },
+  "mode": "comparison",
+  "question": "Can one installed evaluator derive eligible electives at the point of a fixed, lineage or rank award without promoting them to completed benefits?",
+  "prior_work": "The compiled elective comparison identified 17 roots and 72 award occurrences with four conditional holds. The earlier award replay assumed ownership. The branch worker already distinguishes a pending choice from a selected subclass and the level-one reader excludes prior lists.",
+  "decision": "Evaluate ordered choices with observed scores at acquisition. Use the installed branch schedule and category, level, feature, score and repetition terms. Start with Human and Fighter. Exercise all remaining classes and definitions through the same frozen transport.",
+  "success": "Check the 240 single-class positions and every candidate, repeated awards, distinct spell lists, threshold boundaries, unknown facts, alternatives, stale or excess inputs, changed artifacts and restart. Preserve prior outputs. Keep mixed progression, exceptional sources, replacements and benefit execution separate.",
+  "changes": {
+    "construction": {
+      "to": "worker",
+      "why": "Compiled predicates alone cannot validate a sequence or distinguish unknown and disqualified choices at the occurrence."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Require identical observed traces and summary across hash seeds."
+}
