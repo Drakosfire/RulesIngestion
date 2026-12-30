@@ -1,0 +1,57 @@
+{
+  "anchors": {
+    "131@63,287": "otherworldly_steed_slam",
+    "166@313,252": "draconic_spirit_traits",
+    "166@313,351": "draconic_spirit_actions",
+    "166@313,392": "draconic_spirit_actions",
+    "232@313,459": "magic_avatar_death_incorporeal",
+    "258@63,302": "aboleth_restoration",
+    "262@63,562": "barbed_devil_hide",
+    "262@63,603": "barbed_devil_restoration",
+    "264@63,260": "black_wyrmling_breath",
+    "264@63,608": "young_black_breath",
+    "264@313,396": "adult_black_breath",
+    "265@63,396": "ancient_black_breath",
+    "265@313,346": "black_pudding_corrosive",
+    "267@313,541": "bone_devil_restoration",
+    "271@313,610": "bugbear_stalker_grapple",
+    "272@313,99": "bulette_leap",
+    "272@313,457": "centaur_trooper_charge",
+    "273@63,180": "chain_devil_restoration",
+    "273@63,308": "chain_devil_chain",
+    "273@63,503": "chain_devil_gaze",
+    "277@313,647": "couatl_spellcasting_open_277",
+    "278@63,401": "crawling_claw_swarm_trait_278",
+    "278@63,484": "crawling_claw_grasp_278",
+    "280@63,251": "djinni_restoration_280",
+    "280@63,304": "djinni_resistance_280",
+    "281@313,416": "drider_sunlight_281",
+    "282@63,656": "dryad_resistance_282",
+    "282@63,684": "dryad_speak_282",
+    "283@63,294": "efreeti_restoration_283",
+    "283@313,275": "erinyes_restoration_283",
+    "300@63,487": "hydra_heads_300",
+    "301@313,570": "stalker_invisible_301",
+    "310@63,391": "mummy_lord_glare_310",
+    "310@313,99": "mummy_lord_legendary_310",
+    "310@313,152": "mummy_lord_legendary_310",
+    "310@313,192": "mummy_lord_legendary_310",
+    "313@63,656": "otyugh_tentacle_313",
+    "318@313,40": "wyrmling_breath_318",
+    "331@313,687": "tarrasque_bite_open_331",
+    "335@63,208": "spawn_weakness_335",
+    "335@313,662": "vampire_bite_open_335",
+    "337@313,640": "werebear_bite_open_337",
+    "354@63,284": "giant_spider_web_354"
+  },
+  "shared": {
+    "draconic_spirit_actions": 3,
+    "mummy_lord_legendary_310": 3
+  },
+  "corrected": {
+    "succubus_incubus_331": [
+      "monster_incubus_301",
+      "succubus_331"
+    ]
+  }
+}
