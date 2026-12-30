@@ -6,7 +6,12 @@ import gate
 import pymupdf
 from semantic_lifting.gold_space import read_gold
 from semantic_lifting.reviewed import require, canonical
-from components import labels, align, apply, measure
+from evals.semantic_lifting.srd_effects.composition.foundations.components.components import (
+    labels,
+    align,
+    apply,
+    measure,
+)
 from collections import Counter
 from semantic_lifting.gold_space import project_gold
 from semantic_lifting.reviewed import digest
