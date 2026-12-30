@@ -1,0 +1,26 @@
+{
+  "baseline": "h4-source-containment",
+  "freeze": {
+    "gold": "f697237bb22305e3de69b68bdbcefde5c80e133d5c350d2b4c4b34cd34e46c0c",
+    "index": "03e84c26db74aba709c18eb796f1757a23ee8910cfb0d682b51eef5d16116146",
+    "reference": "3764c13a7dbd59f99ac3155310779b2a437bb9600750ca03be21c1f90ab06188",
+    "claims": "b584939017bd0a65ae6aa3450ef6bde9f4422516e15f725a553964250913be1b",
+    "source": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "binding": "11588529ca2c037db5d64da8b8a92f0da01ad51856d42bbfb3e5a5d1a81b8f63",
+    "sample": "b06a26299449753b12cffec9d92c90b1e88a0454e7de4276a727034e7d0f2d03"
+  },
+  "evidence_sha256": "9c10bb4ed22cf771f54cdfcf86e9c7c8a5192eec3601e5dd0da747c197b61abd",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "locators": {
+      "to": "verified",
+      "why": "Retain each displaced PDF locator without adding or changing active rule support."
+    }
+  },
+  "question": "Can we preserve every displaced printed anchor in the current projection without modifying active rules or bindings?",
+  "prior_work": "The containment report found 14 direct references with no edge and 14 previously retained as located_by. Physical bindings preserve a locator separately from decision evidence. Use the pinned release PDF verifier contract.",
+  "decision": "Only restore unique subject-bound direct PDF locators. Record transferred sources and changed mechanics separately. No active instruction or source eligibility change.",
+  "success": "Require exact edition, page, anchor digest, uniqueness and original subject. Compare every existing graph node and edge after reopen, prove binding parity, and require two identical replays.",
+  "repeat_reason": "Retain failed checks and repeat with independent seeds."
+}
