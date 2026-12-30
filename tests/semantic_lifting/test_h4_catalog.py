@@ -12,6 +12,9 @@ from evals.semantic_lifting.srd_effects.composition.reconcile import catalog as 
 class Catalog(unittest.TestCase):
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.acquisition = {k:dict(v) for k,v in self.items.items()}
+        for row in self.items.values():
+            row["related_capability"]=row["related_capability"].partition(" | acquisition replay / ")[0]
         self.history = {k:dict(v) for k,v in self.items.items()}
         for row in self.items.values():
             row["related_capability"]=row["related_capability"].partition(" | earned growth / ")[0]
@@ -69,6 +72,9 @@ class Catalog(unittest.TestCase):
         self.assertEqual(sha256(c.encode(self.elections).encode()).hexdigest(),
                          "7d923612ecdc4ddeb00edbe5bc47e946791f97e46835a69760524f76d54712df")
         self.assertEqual(sum("score advancement / " in row["related_capability"] for row in self.increments.values()),16)
+        self.assertEqual(sum("acquisition replay / " in row["related_capability"] for row in self.acquisition.values()),56)
+        self.assertEqual(sha256(c.encode(self.history).encode()).hexdigest(),
+                         "7fd3b00a1bf12115869a497fada9a0b731f82db0b2b2e2da868312637de9ba52")
         self.assertEqual(sum("earned growth / " in row["related_capability"] for row in self.history.values()),8)
         self.assertEqual(sha256(c.encode(self.increments).encode()).hexdigest(),
                          "2e8c01ffea2eb6c2c91b72079fed7554565d5969e99a70422ff0cd5e82959e15")
@@ -92,7 +98,7 @@ class Catalog(unittest.TestCase):
         self.assertEqual(linked,{"fighter_second_wind","rage_entry","orc_adrenaline_rush","ranger_favored_enemy","gnome_forest"})
         self.assertEqual(sha256(c.encode(actual).encode()).hexdigest(),
                          "d794d64ae4025598839b61a623e0f45fcedccd7179849581a7bb4e34f01fed39")
-        self.assertEqual(c.encode(c.rank_gain_history(c.rank_advances(c.rank_feat_choices(c.rank_grant_choices(c.rank_skills(c.rank_scores(c.rank_funding({k:dict(v) for k,v in actual.items()})))))))),c.CATALOG.read_text())
+        self.assertEqual(c.encode(c.rank_acquisition(c.rank_gain_history(c.rank_advances(c.rank_feat_choices(c.rank_grant_choices(c.rank_skills(c.rank_scores(c.rank_funding({k:dict(v) for k,v in actual.items()}))))))))),c.CATALOG.read_text())
         limits={}
         for key,row in actual.items():
             old,sep,column=row["related_capability"].partition("limit replay / ")

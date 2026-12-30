@@ -1154,7 +1154,7 @@ def render(
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
-    return encode(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits))))))))
+    return encode(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))))))
 
 
 def definitions(result, path):
@@ -1496,6 +1496,36 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_acquisition(result):
+    """Attach verified chronology only to entry and rank witnesses used by this comparison."""
+    path = HERE.parent / "foundations/rank_acquisition/summary.json"
+    run = json.loads(verified(path,
+        "993888be3c6977cf1cccf11ee8292958991c5e04d46ef5aa8dc8234cf64c76d0"))
+    check(run["stats"] == dict(single=240, pairs=25080, interleaved=25080,
+          thresholds=4224, triples=1320, unknown=132, refused=14, prior=240,
+          transfer=10), "acquisition counts")
+    witnesses = {
+        "entry score replay / group": 12, "entry score replay / traits": 12,
+        "entry score replay / source": 12, "entry score replay / overview": 1,
+        "entry score replay / threshold": 1, "rank coordinates / local lookup": 12,
+        "rank coordinates / total lookup": 1, "rank coordinates / basis local": 1,
+        "rank coordinates / basis acquisition": 1, "rank coordinates / basis aggregate": 1,
+        "rank coordinates / basis bonus": 1, "rank coordinates / basis update": 1,
+    }
+    for row in result.values():
+        fields = row["related_capability"].split(" | ")
+        used = witnesses.keys() & set(fields)
+        if used:
+            check(len(used) == 1 and "acquisition replay / " not in row["related_capability"],
+                  "overlapping acquisition")
+            role, = used
+            witnesses[role] -= 1
+            row["related_capability"] += " | acquisition replay / " + (
+                "pre-entry check" if role.startswith("entry ") else "coordinates")
+    check(not any(witnesses.values()), "acquisition evidence")
+    return result
 
 
 def rank_gain_history(result):

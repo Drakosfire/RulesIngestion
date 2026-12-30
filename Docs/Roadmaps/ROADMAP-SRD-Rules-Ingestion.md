@@ -3,14 +3,12 @@
 ### H4 and H5 · Complete deterministic combat from Gold
 
 **Class acquisition order** · [Goal and controls](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_acquisition/plan.json).
-Use the reported class at each level to recover local rank and total
-level in order. Test entry into a new track against the held tracks
-and the scores at that point only. Keep unknown, failed and satisfied
-requirements distinct. Test Fighter and Wizard in both orders and
-interleaved, freeze, then cover all ordered pairs, thresholds,
-three-track returns and an unrelated configuration. Keep the existing
-class totals, printed values and live resources unchanged. No claim
-of whole-build legality follows from an entry decision.
+[The worker](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_acquisition/README.md)
+verified two orders per split across all 25,080 ordered pairs of
+class ranks. It checks historical scores only at entry. Unknown
+and failed checks remain distinct. Compare reported order in Buddy
+before using local ranks for mixed-class awards. Keep the comparison
+separate from permission to advance.
 
 **Gains through advancement** · [Goal and controls](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_gain_history/plan.json).
 [Verified gain histories](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_gain_history/README.md)
