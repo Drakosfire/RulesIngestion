@@ -13,7 +13,7 @@ class Catalog(unittest.TestCase):
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
         for row in self.items.values():
-            if row["related_capability"].startswith(("rank coordinates / ","entry score replay / ","slot capacity replay / ","selection replay / ","change replay / ","milestone replay / ","growth replay / ")):
+            if row["related_capability"].startswith(("rank coordinates / ","entry score replay / ","slot capacity replay / ","selection replay / ","change replay / ","milestone replay / ","growth replay / ","option replay / ")):
                 row["related_capability"] = ""
         self.spells = {k: v for k, v in self.items.items() if v["kind"] == "spell"}
         self.held = {k: v for k, v in self.spells.items() if v["status"] == "held"}
@@ -34,6 +34,18 @@ class Catalog(unittest.TestCase):
                          "94b969ebf934edc1f2403904a8f8c15ccb42b0ca1ad687a92aed5ebc3445e7b9")
         restored = c.rank_axes(self.items)
         actual = c.read(c.CATALOG, "id")
+        offered=set()
+        for row in actual.values():
+            if row["related_capability"].startswith("option replay / "):
+                self.assertEqual((row["kind"],row["status"]),("subclass","unassessed"))
+                owner=row["related_capability"].split(" / ")[1]
+                self.assertEqual(row["name"].split()[0].lower(),owner)
+                self.assertTrue(row["related_capability"].endswith(" / due at 3"))
+                offered.add(owner)
+                row["related_capability"]=""
+        self.assertEqual(len(offered),12)
+        self.assertEqual(sha256(c.encode(actual).encode()).hexdigest(),
+                         "35fcd60ef85281cc525932a8ac0f89a1ec0be5105c5f5b4dbd1e375736351e4c")
         roles=json.loads((c.HERE.parent/"foundations/rank_growth/roles.json").read_bytes())["basis"]
         growth={}
         for key,row in actual.items():

@@ -30,6 +30,12 @@ ordered pair to the printed schedules and the twelve catalog records.
 Verify the existing worker accepts offered choices even when a table
 cell maps to multiple features. No default selection, new grant or
 balance. Separate delivery of revision observations follows in Buddy.
+[RulesEngine #114](https://github.com/Drakosfire/RulesEngine/pull/114)
+and the [domain replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_observations/README.md)
+matched all 25,080 ordered pairs. All 216 eligible singles returned
+at least two distinct headings at one position after selection. The
+single catalog now links all twelve subclass definitions to their
+owning track and first eligible rank. No action credit changed.
 
 **Growth by source** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_growth/plan.json)
 registered in [DungeonOverMind #725](https://github.com/Drakosfire/DungeonOverMind/pull/725).

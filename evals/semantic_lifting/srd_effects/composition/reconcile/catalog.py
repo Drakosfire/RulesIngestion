@@ -1491,6 +1491,26 @@ def rank_growth(result,path):
             refs.update(edge[k] for k in ("subject","object","source"))
     check(len(refs)==44 and refs<=result.keys()
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
+    return rank_options(result,program)
+
+
+def rank_options(result,program):
+    """Each reviewed option has a class-local rank. It is never an automatic grant."""
+    from semantic_lifting.reviewed import canonical, digest
+
+    report=json.loads(verified(HERE.parent / "foundations/rank_observations/summary.json",
+             "e13134cc75f089057f4d3af10fc50afffc32093ab230928c18b6c55e6e076bed"))
+    check(digest(canonical(program))==report["program"],"choice program")
+    options=set()
+    for owner,schedule in program["ports"]["progression"]["branches"].items():
+        for key,title in schedule["branches"].items():
+            row=result[key]
+            check(row["kind"]=="subclass" and row["name"]==title
+                  and not row.get("related_capability") and row["status"]=="unassessed","option scope")
+            row["related_capability"]=f"option replay / {owner} / due at {schedule['at']}"
+            options.add(key)
+    check(len(options)==12 and options=={key for key,row in result.items() if row["kind"]=="subclass"},
+          "option population")
     return result
 
 
