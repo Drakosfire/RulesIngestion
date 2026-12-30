@@ -112,6 +112,7 @@ FIELDS = [
     *TRIAL_FIELDS,
     *AREA_DIAGNOSTICS,
     "first_level_scope",
+    "shared_proof",
 ]
 
 
@@ -731,6 +732,32 @@ def equipped(directory):
     return attack, results
 
 
+def shared(result):
+    """Index the actor baseline separately from any grant or item verdict."""
+    root = HERE.parent / "foundations"
+    pin = "61ba63839b73a51c0e7a7c341243609a9aaa6908e668315b8e11c3ac64cd68e9"
+    hashes = verified(root / "shared/expected.sha256", pin).decode().splitlines()
+    trace = {name: h for h, name in (line.split() for line in hashes)}["trace.json"]
+    clauses = verified(
+        root / "party/clauses.txt",
+        "180022ad4cd8f0b5a6d022ce06e2fbfabec0e1194aff148cc7c1ccaffeb54f2f",
+    ).decode().splitlines()
+    direct = defaultdict(set)
+    scope = set()
+    for i, clause in enumerate(clauses, 1):
+        if clause.startswith("all|"):
+            scope.add(i)
+            for ref in clause.split("|")[2].split():
+                direct[ref].add(i)
+    check(scope == set(range(2, 28)) | set(range(103, 122)), "shared scope")
+    for key, row in result.items():
+        refs = []
+        if row["first_level_scope"]:
+            refs.append("actor:2-27,103-121")
+        refs.extend(f"source:{i}" for i in sorted(direct[key]))
+        row["shared_proof"] = trace + "#" + "|".join(refs) if refs else ""
+
+
 def first_level(nodes, result):
     """Index the first-level audit. A domain is not a grant or an execution verdict."""
     from semantic_lifting.first_level import (
@@ -1054,6 +1081,7 @@ def render(
     standard(result)
     funding(result)
     first_level(nodes, result)
+    shared(result)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
     out = io.StringIO()
     w = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
