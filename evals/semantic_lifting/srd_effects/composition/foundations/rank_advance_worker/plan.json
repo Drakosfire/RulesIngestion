@@ -1,0 +1,32 @@
+{
+  "baseline": "h4-rank-advances",
+  "evidence_sha256": "9d45714862d20c8c275813a9ac33fc0f8422397d487503617af473460e754728",
+  "freeze": {
+    "gold": "dfcaa9714c058e7f53f587e661c9da2574735ac78182785b4afa7f22ed080de2",
+    "index": "7d923612ecdc4ddeb00edbe5bc47e946791f97e46835a69760524f76d54712df",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "option": "97388bcec20ba61685872f71031d5bb1b472a55975da6a1de740412b155cb6ca",
+    "actor": "c7f432bf7efd67710694af641e88946409b3ea821fe8659863428eaf85a15146",
+    "allocation": "4b2f46aa7e9de9463e34b7be0a52e77bf93f0fd06b44823206976fb56e660a90",
+    "skills": "ba0d2379e267f2e46a9df71ff6e82192f075adae0c690da09c94a62908a6e48f",
+    "compiler": "210de5721e34c613492acfd762f07e810309ca391a8ebab81956f7630a2a1048",
+    "grants": "17186cd32ad4308fcaeaf3a58850e07e6ff63a5f2301e345a0d55c751e73fff1",
+    "elections": "e49fcd25b4f98c9573ed1cef3ca575ec9fcd7eee673756396fbd79c07003b472",
+    "compiled": "dd51ebdbcbc5f747e7642230102c9cd3e0106437192c40d0a6189ae3277866d3",
+    "adapter": "625071bfab7c34921a2d0cfe775c9f53d7dd95aad9d1a06329eb8c53fd77856a"
+  },
+  "mode": "comparison",
+  "question": "Can the existing assignment and award evaluators compose through permanent increments and establish later eligibility from earlier changes?",
+  "prior_work": "The two compiled controls and nine transfers cover all direct improvements in the registered population. Starting allocation validates methods and caps. The election worker validates each window with snapshots, but does not derive those snapshots from the prior awards.",
+  "decision": "Admit the sealed relationships. Fold each selection into a score timeline, validate eligibility first, then apply the selected allocation or fixed award. Keep unknown subclass and invalid selections distinct. Reuse the installed transport and rank schedule unchanged.",
+  "success": "Prove all 240 class ranks, all eleven improvement grants, repeated awards, split alternatives and award-specific caps. Check prerequisite order, reject forged changes and verify the original lookup. Recompute derived modifiers through the shared table. Verify unrelated axes. Preserve unselected alternatives and explicitly hold advancement effects outside this population.",
+  "changes": {
+    "construction": {
+      "to": "worker",
+      "why": "Compiled relationships establish the population only. Execute with the real sealed worker and independent expectations using the existing host adapter."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Require reproducible graph, program and summary bytes across hash seeds."
+}

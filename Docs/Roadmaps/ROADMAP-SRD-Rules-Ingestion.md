@@ -18,6 +18,14 @@ serve nine feat grants and two level-20 features. The two seeds
 preserved 174 earlier action programs. Verify score timelines
 and acquisition checks before using the results in a sheet.
 
+[Worker comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_advance_worker/plan.json).
+Verify the score at each earned award. Reuse the starting
+assignment and choice evaluators in the installed worker. Exercise
+all 240 class and level positions, nine selectable improvements and
+two automatic increases. Check split choices, caps, repeated grants
+and a later prerequisite satisfied by an earlier change. Preserve
+the previous behavior for revisions without a recorded history.
+
 **Feat eligibility** · [Compare the source domains](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_feat_choices/plan.json).
 Resolve the eligibility of all 17 feat definitions
 at an earned award. [The training replay](https://github.com/Drakosfire/RulesIngestion/pull/495) established the benefit
