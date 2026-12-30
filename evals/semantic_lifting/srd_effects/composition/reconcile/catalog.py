@@ -1153,7 +1153,8 @@ def render(
     branches = rank_branches(changes, os.environ.get("SRD_BRANCH_GOLD"))
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
-    return encode(rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD")))
+    limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
+    return encode(rank_funding(limits))
 
 
 def definitions(result, path):
@@ -1495,6 +1496,29 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_funding(result):
+    """A verified cost and benefit operand never upgrades a whole action."""
+    base = HERE.parent / "foundations"
+    spec = json.loads(verified(base/"rank_funding/summary.json",
+        "ae08ab59a58e3869de89fd61d6954fb885b5fcc52b7e8725acb0b0281e25f7eb"))
+    replay = json.loads(verified(base/"rank_funding_worker/summary.json",
+        "18a4d0307903a353c66b58665ee9987f4b23988f244d2035dae3e03fb6b09e13"))
+    check(spec["trace"]==replay["trace"] and replay["stats"]["depleted"]==100
+          and len(spec["bindings"])==5, "payment replay drift")
+    for pool,b in spec["bindings"].items():
+        row=result[b["source"]]
+        previous=row["related_capability"]
+        check("funding replay / " not in previous and pool in result, "funding link")
+        if b["basis"]=="limit":
+            check("limit replay / " in result[pool]["related_capability"],"unlinked capacity")
+        details=[pool,b["basis"]]
+        if b["benefit"]:
+            details.append(b["benefit"])
+        entry="funding replay / "+" / ".join(details)
+        row["related_capability"]=f"{previous} | {entry}" if previous else entry
+    return result
 
 
 def rank_allowances(result,path):
