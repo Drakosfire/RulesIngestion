@@ -1,0 +1,22 @@
+{
+  "baseline": "h4-component-coverage",
+  "freeze": {
+    "source": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "gold": "cd78e1e7ba3ff4066ad9b7e412e2d1842812f89d7cbb57d493a30525d36dd107",
+    "index": "643147954337e6f0f2cb97bb35b0ed67b5a3e7b0c24a5e019d9410a7d1f8bc2e"
+  },
+  "evidence_sha256": "4d4149136132bb41faded6b9ae37e5e5bed42eac60df660de8cb88af6dc327d0",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "progression": {
+      "to": "all_cells",
+      "why": "Check each scalar of the class and shared advancement tables against its physical source, including unavailable levels."
+    }
+  },
+  "question": "Are the 12 class progressions, character thresholds and combined spell slot table reliable enough for level-dependent derivation?",
+  "prior_work": "Definition coverage checked 240 level, proficiency and feature cells by row. Creature evidence and the full index are retained. First-level construction reads one class row. Advancement and resource columns lack independent controls.",
+  "decision": "Add verified progression provenance to Gold. Refuse missing values and conflicting cells. Defer grants, choice eligibility, multiclass arithmetic and runtime until separately proven.",
+  "success": "Compare every printed row and column, preserve distinctions between unavailable and zero, show disagreements, validate table lookup at every rank, retain existing proof cells and reproduce under two hash seeds.",
+  "repeat_reason": "Capture reader mismatches before corrections and replay under independent hash seeds."
+}
