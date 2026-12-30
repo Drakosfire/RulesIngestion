@@ -87,7 +87,7 @@ COMPONENT_FIELDS = [
 ]
 HOST_FIELDS = ["buddy_route", "buddy_evidence"]
 FEATURE_FIELDS = ["feature_owner", "feature_heading", "feature_anchor", "feature_ranks"]
-FIELDS = [
+PRE_JOINT_FIELDS = [
     "id",
     "name",
     "kind",
@@ -131,6 +131,7 @@ FIELDS = [
     *FEATURE_FIELDS,
     *HOST_FIELDS,
 ]
+FIELDS = [*PRE_JOINT_FIELDS, "joint_program_sha256"]
 
 
 def check(condition, reason):
@@ -1144,7 +1145,7 @@ def render(
     components(result, os.environ.get("SRD_COMPONENT_GOLD"))
     advancement(result)
     features(result, os.environ.get("SRD_FEATURE_GOLD"))
-    return encode(action_host(equipment_host(host_coverage(locators(result, os.environ.get("SRD_LOCATOR_GOLD"))))))
+    return encode(graph_composition(action_host(equipment_host(host_coverage(locators(result, os.environ.get("SRD_LOCATOR_GOLD")))))))
 
 
 def definitions(result, path):
@@ -1457,9 +1458,32 @@ def action_host(result):
     return result
 
 
-def encode(result):
+def graph_composition(result):
+    """Preserve prior proof identities alongside the frozen joint compilation."""
+    proof = json.loads(verified(HERE.parent / "foundations/graph_composition/summary.json",
+                                "6bc86b4ba15be148a65b990da69212b61f78e88b82c9ca241a9535b5d2138438"))
+    programs = proof["programs"]
+    check(programs.keys() <= result.keys(), "joint program scope")
+    check({k for k in programs if result[k]["status"] == "partial"} == set(proof["partial"]),
+          "joint partial scope")
+    check({k for k in programs if result[k]["program_sha256"] != programs[k]}
+          == set(proof["distinct_receipts"]), "joint receipt drift")
+    equipment = json.loads(verified(HERE.parent / "equipment/transfer-receipt.json",
+                                    EQUIPMENT_TRANSFER))
+    check(all(equipment["programs"][k] == programs[k] for k in proof["distinct_receipts"]),
+          "equipment receipt drift")
+    check({k for k, row in result.items() if row["kind"] == "spell"
+           and row["status"] == "constructed"} ==
+          {k for k in programs if result[k]["kind"] == "spell" and k not in proof["partial"]},
+          "joint spell population drift")
+    for k, row in result.items():
+        row["joint_program_sha256"] = programs.get(k, "")
+    return result
+
+
+def encode(result, *, fields=FIELDS):
     out = io.StringIO()
-    w = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
+    w = csv.DictWriter(out, fieldnames=fields, lineterminator="\n")
     w.writeheader()
     for v in sorted(
         result.values(),

@@ -94,7 +94,7 @@ c.components(rows, out / "cc17/projection.gold")
 c.advancement(rows)
 c.features(rows, out / "feature17/projection.gold")
 c.locators(rows, out / "sl17/projection.gold")
-assert c.encode(c.action_host(c.equipment_host(c.host_coverage(rows)))).encode() == c.CATALOG.read_bytes()
+assert c.encode(c.graph_composition(c.action_host(c.equipment_host(c.host_coverage(rows))))).encode() == c.CATALOG.read_bytes()
 PY
 ```
 

@@ -29,7 +29,7 @@ class Catalog(unittest.TestCase):
     def before_host(self, rows):
         historical = io.StringIO()
         writer = csv.DictWriter(
-            historical, [f for f in c.FIELDS if f not in c.HOST_FIELDS],
+            historical, [f for f in c.FIELDS if f not in c.HOST_FIELDS + ["joint_program_sha256"]],
             lineterminator="\n", extrasaction="ignore"
         )
         writer.writeheader()
@@ -39,10 +39,10 @@ class Catalog(unittest.TestCase):
     def test_host_evidence_preserves_every_offline_verdict(self):
         self.assertEqual(sha256(self.before_host(self.items)).hexdigest(),
                          "c7f717bd7d63b99434f7aecbcfa2db3b63b46d7db9f382f8014b3e5ab1937661")
-        draft = {k: {f: v for f, v in row.items() if f not in c.HOST_FIELDS}
+        draft = {k: {f: v for f, v in row.items() if f not in c.HOST_FIELDS + ["joint_program_sha256"]}
                  for k, row in self.items.items()}
         previous = c.host_coverage(draft)
-        self.assertEqual(sha256(c.encode(previous).encode()).hexdigest(),
+        self.assertEqual(sha256(c.encode(previous, fields=c.PRE_JOINT_FIELDS).encode()).hexdigest(),
                          "f8706de36394d4b87e2d48e2bc1279721fe1d7b3f004f617ab613fb2b743ca33")
         c.equipment_host(previous)
         self.assertEqual(sum("shared" in r["buddy_route"] for r in draft.values()), 45)
@@ -51,9 +51,13 @@ class Catalog(unittest.TestCase):
         self.assertTrue(all(bool(r["buddy_route"]) == (r["kind"] in ("spell", "weapon", "gear"))
                             for r in draft.values()))
         self.assertEqual(sum(r["buddy_evidence"].endswith(" projected") for r in draft.values()), 18)
-        self.assertEqual(sha256(c.encode(draft).encode()).hexdigest(),
+        self.assertEqual(sha256(c.encode(draft, fields=c.PRE_JOINT_FIELDS).encode()).hexdigest(),
                          "ffcc86919b3889a34215b888e33aa92a59cb0c61791ff062549683533948d3f4")
-        self.assertEqual(c.action_host(draft), self.items)
+        c.action_host(draft)
+        self.assertEqual(sha256(c.encode(draft, fields=c.PRE_JOINT_FIELDS).encode()).hexdigest(),
+                         "fbd8112529ddb125a597ca6e63dee15ae258fe49c00e802d8d8ace6579366227")
+        self.assertEqual(c.graph_composition(draft), self.items)
+        self.assertEqual(sum(bool(r["joint_program_sha256"]) for r in draft.values()), 174)
         claims = [r for r in draft.values() if r["status"] in ("constructed", "partial")]
         self.assertTrue(all(r["buddy_route"] for r in claims))
         self.assertEqual(len(claims), 235)
@@ -118,7 +122,7 @@ class Catalog(unittest.TestCase):
     def pre_features(self, rows):
         historical = io.StringIO()
         writer = csv.DictWriter(
-            historical, [f for f in c.FIELDS if f not in c.FEATURE_FIELDS + c.HOST_FIELDS],
+            historical, [f for f in c.FIELDS if f not in c.FEATURE_FIELDS + c.HOST_FIELDS + ["joint_program_sha256"]],
             lineterminator="\n", extrasaction="ignore"
         )
         writer.writeheader()
@@ -202,7 +206,7 @@ class Catalog(unittest.TestCase):
         row.update(definition_owner=old["id"], ownership_basis="context")
         historical = io.StringIO()
         writer = csv.DictWriter(
-            historical, [f for f in c.FIELDS if f not in c.COMPONENT_FIELDS + c.FEATURE_FIELDS + c.HOST_FIELDS],
+            historical, [f for f in c.FIELDS if f not in c.COMPONENT_FIELDS + c.FEATURE_FIELDS + c.HOST_FIELDS + ["joint_program_sha256"]],
             lineterminator="\n", extrasaction="ignore"
         )
         writer.writeheader()
@@ -218,7 +222,7 @@ class Catalog(unittest.TestCase):
         ))
         historical = io.StringIO()
         writer = csv.DictWriter(
-            historical, [f for f in c.FIELDS if f not in c.DEFINITION_FIELDS + c.COMPONENT_FIELDS + c.FEATURE_FIELDS + c.HOST_FIELDS],
+            historical, [f for f in c.FIELDS if f not in c.DEFINITION_FIELDS + c.COMPONENT_FIELDS + c.FEATURE_FIELDS + c.HOST_FIELDS + ["joint_program_sha256"]],
             lineterminator="\n", extrasaction="ignore"
         )
         writer.writeheader()
