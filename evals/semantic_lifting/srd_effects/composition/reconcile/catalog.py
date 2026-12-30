@@ -85,6 +85,7 @@ COMPONENT_FIELDS = [
     "graph_record", "component_owner", "printed_components", "component_state",
     "previous_owner", "related_records", "concept_refs", "locator_refs",
 ]
+HOST_FIELDS = ["buddy_route", "buddy_evidence"]
 FEATURE_FIELDS = ["feature_owner", "feature_heading", "feature_anchor", "feature_ranks"]
 FIELDS = [
     "id",
@@ -128,6 +129,7 @@ FIELDS = [
     *DEFINITION_FIELDS,
     *COMPONENT_FIELDS,
     *FEATURE_FIELDS,
+    *HOST_FIELDS,
 ]
 
 
@@ -1142,7 +1144,7 @@ def render(
     components(result, os.environ.get("SRD_COMPONENT_GOLD"))
     advancement(result)
     features(result, os.environ.get("SRD_FEATURE_GOLD"))
-    return encode(locators(result, os.environ.get("SRD_LOCATOR_GOLD")))
+    return encode(host_coverage(locators(result, os.environ.get("SRD_LOCATOR_GOLD"))))
 
 
 def definitions(result, path):
@@ -1360,6 +1362,39 @@ def locators(result, path):
         before[k].add(edge["object"])
         result[k]["locator_refs"] = joined(before[k])
     check(sum(map(len, before.values())) == proof["stats"]["validated"], "locator count")
+    return result
+
+
+HOST_PROOF = "a1a00f8d3efa3043480d61f4fd217760f81d679a74994b191ee97da566feabe5"
+
+
+def host_coverage(result):
+    """Join observed host paths. Payment presence does not constitute a cast."""
+    root = HERE.parent / "foundations/host_coverage"
+    proof = json.loads(verified(root / "actual.json", HOST_PROOF))
+    spells = {k for k, row in result.items() if row["kind"] == "spell"}
+    shared = proof["offers"]
+    funded = set(proof["funding"])
+    check(len(spells) == 339 and shared.keys() <= spells and funded <= result.keys(),
+          "host reference drift")
+    check(shared.keys() == proof["commits"].keys() == proof["sources"].keys()
+          == proof["proposals"].keys(), "host receipt scope")
+    for k, row in result.items():
+        row.update(buddy_route="", buddy_evidence="")
+        if k not in spells:
+            continue
+        routes = []
+        if k in shared:
+            sources = proof["sources"][k]
+            check(row["status"] == "constructed" and row["name"] == shared[k]["name"]
+                  and sources and proof["commits"][k] and proof["proposals"][k]
+                  and set(sources) <= {s for _, s, _ in shared[k]["checks"]},
+                  "shared spell proof drift")
+            routes.append("shared")
+            row["buddy_evidence"] = "isolated save|" + joined(sources)
+        if k in funded:
+            routes.append("funding")
+        row["buddy_route"] = joined(routes) or "outside sampled routes"
     return result
 
 

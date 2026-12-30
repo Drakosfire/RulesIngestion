@@ -26,6 +26,32 @@ class Catalog(unittest.TestCase):
         }
         self.qualified = list(self.arms.values())[-1]["qualified"]
 
+    def before_host(self, rows):
+        historical = io.StringIO()
+        writer = csv.DictWriter(
+            historical, [f for f in c.FIELDS if f not in c.HOST_FIELDS],
+            lineterminator="\n", extrasaction="ignore"
+        )
+        writer.writeheader()
+        writer.writerows(rows.values())
+        return historical.getvalue().encode()
+
+    def test_host_evidence_preserves_every_offline_verdict(self):
+        self.assertEqual(sha256(self.before_host(self.items)).hexdigest(),
+                         "c7f717bd7d63b99434f7aecbcfa2db3b63b46d7db9f382f8014b3e5ab1937661")
+        draft = {k: {f: v for f, v in row.items() if f not in c.HOST_FIELDS}
+                 for k, row in self.items.items()}
+        self.assertEqual(c.host_coverage(draft), self.items)
+        self.assertEqual(sum("shared" in r["buddy_route"] for r in draft.values()), 45)
+        self.assertEqual(sum("funding" in r["buddy_route"] for r in draft.values()), 9)
+        self.assertEqual(sum(bool(r["buddy_evidence"]) for r in draft.values()), 45)
+        self.assertTrue(all(bool(r["buddy_route"]) == (r["kind"] == "spell")
+                            for r in draft.values()))
+        key = next(k for k, r in draft.items() if r["buddy_evidence"])
+        draft[key]["status"] = "partial"
+        with self.assertRaisesRegex(ValueError, "shared spell proof drift"):
+            c.host_coverage(draft)
+
     def before_locator_repair(self, rows):
         # These twelve subjects had no locator column entries in the earlier index.
         subjects = {
@@ -40,7 +66,7 @@ class Catalog(unittest.TestCase):
 
     def test_only_the_missing_locators_changed(self):
         before = self.before_locator_repair(self.items)
-        self.assertEqual(sha256(c.encode(before).encode()).hexdigest(),
+        self.assertEqual(sha256(self.before_host(before)).hexdigest(),
                          "03e84c26db74aba709c18eb796f1757a23ee8910cfb0d682b51eef5d16116146")
         proof = json.loads(c.verified(
             c.HERE.parent / "foundations/source_locators/summary.json", c.LOCATOR_PROOF
@@ -78,7 +104,7 @@ class Catalog(unittest.TestCase):
     def pre_features(self, rows):
         historical = io.StringIO()
         writer = csv.DictWriter(
-            historical, [f for f in c.FIELDS if f not in c.FEATURE_FIELDS],
+            historical, [f for f in c.FIELDS if f not in c.FEATURE_FIELDS + c.HOST_FIELDS],
             lineterminator="\n", extrasaction="ignore"
         )
         writer.writeheader()
@@ -162,7 +188,7 @@ class Catalog(unittest.TestCase):
         row.update(definition_owner=old["id"], ownership_basis="context")
         historical = io.StringIO()
         writer = csv.DictWriter(
-            historical, [f for f in c.FIELDS if f not in c.COMPONENT_FIELDS + c.FEATURE_FIELDS],
+            historical, [f for f in c.FIELDS if f not in c.COMPONENT_FIELDS + c.FEATURE_FIELDS + c.HOST_FIELDS],
             lineterminator="\n", extrasaction="ignore"
         )
         writer.writeheader()
@@ -178,7 +204,7 @@ class Catalog(unittest.TestCase):
         ))
         historical = io.StringIO()
         writer = csv.DictWriter(
-            historical, [f for f in c.FIELDS if f not in c.DEFINITION_FIELDS + c.COMPONENT_FIELDS + c.FEATURE_FIELDS],
+            historical, [f for f in c.FIELDS if f not in c.DEFINITION_FIELDS + c.COMPONENT_FIELDS + c.FEATURE_FIELDS + c.HOST_FIELDS],
             lineterminator="\n", extrasaction="ignore"
         )
         writer.writeheader()

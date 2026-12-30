@@ -111,6 +111,12 @@ and export `SRD_FEATURE_GOLD="$OUT/feature17/projection.gold"`. Follow
 [locator recovery](../foundations/source_locators/README.md) and export
 `SRD_LOCATOR_GOLD="$OUT/sl17/projection.gold"`.
 
+The renderer attaches the [isolated Buddy comparison](../foundations/host_coverage/README.md)
+last. In spell rows, `buddy_route` records shared or separately funded
+presence. Other flows were outside this comparison. `buddy_evidence`
+lists sources that reached an in-memory save through the common handler.
+A blank cell is unproved. Never treat this as live or exhaustive coverage.
+
 Use the [single catalog](../../catalog.csv) for all actions, abilities and
 spells. Filter by kind and status. For held rows, basis retains earlier
 reviews plus the measured refusal for each attempted phase. A refusal is

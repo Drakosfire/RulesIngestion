@@ -2,10 +2,14 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
-**Next evidence check** · [Shared spell projection](../../evals/semantic_lifting/srd_effects/composition/foundations/host_coverage/plan.json)
-compares all 339 identities with the pinned Buddy route and each of
-its worker grants. Replay the twelve accepted sheets. Track alternate
-funding, execution and live persistence separately.
+**Shared spell projection** · [Two identical replays](../../evals/semantic_lifting/srd_effects/composition/foundations/host_coverage/README.md)
+located 45 of the 165 constructed spells in the common casting route.
+All 45 produced isolated saves across 54 spell and source pairs. Of the
+120 constructed outside it, five have separate funding entries. Other
+flows need independent proof. Preserve six working embedded grants that
+standalone worker permission checks could miss. See `buddy_route` and
+`buddy_evidence` in the [single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv).
+No new admissions or live checks.
 
 **Source reconciliation** · [All 364 source pages](../../evals/semantic_lifting/srd_effects/composition/foundations/source_scope/README.md)
 account for 7,483 distinct saved units. The [locator repair](../../evals/semantic_lifting/srd_effects/composition/foundations/source_locators/README.md)
