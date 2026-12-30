@@ -15,6 +15,9 @@ compile from the eight original grants. [Worker verification](../../evals/semant
 is registered in [DungeonOverMind #745](https://github.com/Drakosfire/DungeonOverMind/pull/745).
 Check all single and ordered pair inputs twice and enforce the
 decision again when a use is submitted.
+[Worker results](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_eligibility_worker/README.md)
+match 50,640 comparisons, including 1,544 simultaneous grants.
+Keep the six remaining grants within their existing boundaries.
 
 **Rank-based spending and recovery** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_funding/plan.json)
 registered in [DungeonOverMind #740](https://github.com/Drakosfire/DungeonOverMind/pull/740) after
