@@ -109,7 +109,9 @@ steps retain the earlier execution verdicts. Finally
 [verify class features](../foundations/class_features/README.md)
 and export `SRD_FEATURE_GOLD="$OUT/feature17/projection.gold"`. Follow
 [locator recovery](../foundations/source_locators/README.md) and export
-`SRD_LOCATOR_GOLD="$OUT/sl17/projection.gold"`.
+`SRD_LOCATOR_GOLD="$OUT/sl17/projection.gold"`. Follow the
+[entry comparison](../foundations/rank_entry/README.md) and export
+`SRD_ENTRY_GOLD="$OUT/et17/projection.gold"`.
 
 The renderer attaches the [isolated Buddy comparison](../foundations/host_coverage/README.md)
 and [equipment comparison](../foundations/equipment_host/README.md)

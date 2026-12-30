@@ -15,10 +15,10 @@ The initial comparison correctly rejected two PDF-only anchors.
 [Pin the two saved Stage B pages](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_entry/grounded.json)
 and retain the locators when supplying verified units. The page 24
 anchor covers a sentence inside a longer unit. Page 25 is a continuation.
-Bind primary abilities from both the overview and each core table to
-the new-and-current rule. Prove a single predicate over all twelve
-classes. Preserve coordinate lookup and distinguish future eligibility
-from evidence of a past advancement.
+[Compiler replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_entry/README.md)
+matched all twelve printed groups including ten transfers. The catalog
+marks 38 dependencies. The 786,048 expectations still require worker
+replay. Passing one prerequisite cannot establish a legal advancement.
 
 [Rank and total lookups](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_axes/plan.json)
 covered 240 class ranks and 25,080 ordered pairs against printed
