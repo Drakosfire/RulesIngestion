@@ -2,6 +2,16 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Class acquisition order** · [Goal and controls](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_acquisition/plan.json).
+Use the reported class at each level to recover local rank and total
+level in order. Test entry into a new track against the held tracks
+and the scores at that point only. Keep unknown, failed and satisfied
+requirements distinct. Test Fighter and Wizard in both orders and
+interleaved, freeze, then cover all ordered pairs, thresholds,
+three-track returns and an unrelated configuration. Keep the existing
+class totals, printed values and live resources unchanged. No claim
+of whole-build legality follows from an entry decision.
+
 **Gains through advancement** · [Goal and controls](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_gain_history/plan.json).
 [Verified gain histories](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_gain_history/README.md)
 cover fixed, observed and mixed gains at 240 class and level pairs.
