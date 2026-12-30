@@ -2,16 +2,10 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
-**Ordinary spell rosters** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_roster/plan.json).
-Check the complete ordinary choices for one source at a time.
-Keep cantrips separate from prepared spells. Require explicit
-collection evidence for book choices. Use Wizard and Sorcerer,
-then freeze for six more sources. Test all 160 source ranks and
-every eligible option, including mixed ranks, and reject held or
-over-tier choices. Reuse the printed comparison and preserve prior
-replacement checks. No new Gold semantics unless evidence is missing.
-Keep printed spells, independent grants and action authorization
-separate. No implicit rests, book acquisition or retraining.
+**Ordinary spell rosters** · [Replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_roster/README.md)
+covered 10,223 complete sets at all 160 source ranks. Seven
+source pairs remain held. Project observations without inventing
+a rest or granting casts. No change to spell execution counts.
 
 **Training on class entry** · [Gold scopes](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_joining_training/README.md)
 and [worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_joining_worker/README.md)

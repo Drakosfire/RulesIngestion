@@ -10,6 +10,13 @@ from evals.semantic_lifting.srd_effects.composition.reconcile import catalog as 
 
 
 class Catalog(unittest.TestCase):
+    def test_roster_evidence_only(self):
+        self.assertEqual(sha256(c.encode(self.before_roster).encode()).hexdigest(),
+                         "1e425b2b4d23e40d7de456304a0d617a0f1b10c4fc5b922caf2280eee76edd0e")
+        self.assertEqual(Counter(row["related_capability"].split("ordinary roster / ")[1]
+                         for row in self.rosters.values() if "ordinary roster / " in row["related_capability"]),
+                         {"membership tested":339,"complete sets tested":8})
+
     def test_joining_evidence_only(self):
         self.assertEqual(sha256(c.encode(self.earned).encode()).hexdigest(),
                          "a48f2274bc3b27f72c5d4f43a3bb8f2894490e1a6444a656e180249a1a0f86bc")
@@ -26,6 +33,12 @@ class Catalog(unittest.TestCase):
 
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.rosters = {k:dict(v) for k,v in self.items.items()}
+        for row in self.items.values():
+            text = row["related_capability"]
+            if "ordinary roster / " in text:
+                row["related_capability"] = text.partition("ordinary roster / ")[0].removesuffix(" | ")
+        self.before_roster = {k:dict(v) for k,v in self.items.items()}
         self.joined = {k:dict(v) for k,v in self.items.items()}
         for row in self.items.values():
             row["related_capability"]=row["related_capability"].partition(" | earned training / ")[0]
@@ -127,7 +140,7 @@ class Catalog(unittest.TestCase):
         self.assertEqual(linked,{"fighter_second_wind","rage_entry","orc_adrenaline_rush","ranger_favored_enemy","gnome_forest"})
         self.assertEqual(sha256(c.encode(actual).encode()).hexdigest(),
                          "d794d64ae4025598839b61a623e0f45fcedccd7179849581a7bb4e34f01fed39")
-        self.assertEqual(c.encode(c.rank_joining(c.rank_mixed_history(c.rank_mixed_awards(c.rank_acquisition(c.rank_gain_history(c.rank_advances(c.rank_feat_choices(c.rank_grant_choices(c.rank_skills(c.rank_scores(c.rank_funding({k:dict(v) for k,v in actual.items()})))))))))))),c.CATALOG.read_text())
+        self.assertEqual(c.encode(c.rank_roster(c.rank_joining(c.rank_mixed_history(c.rank_mixed_awards(c.rank_acquisition(c.rank_gain_history(c.rank_advances(c.rank_feat_choices(c.rank_grant_choices(c.rank_skills(c.rank_scores(c.rank_funding({k:dict(v) for k,v in actual.items()}))))))))))))),c.CATALOG.read_text())
         limits={}
         for key,row in actual.items():
             old,sep,column=row["related_capability"].partition("limit replay / ")

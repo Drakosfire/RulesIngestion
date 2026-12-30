@@ -1154,7 +1154,7 @@ def render(
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
-    return encode(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits))))))))))))
+    return encode(rank_roster(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))))))))))
 
 
 def definitions(result, path):
@@ -1496,6 +1496,25 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_roster(result):
+    """Mark comparisons only. A tested source choice may be ineligible."""
+    run = json.loads(verified(HERE.parent / "foundations/rank_roster/summary.json",
+        "9a3949d8d262b2a2a8e0c58524ae16b0d5ed83cf290d7c22d66f1b848cb872f2"))
+    check(run["stats"] == dict(cantrips=1320,collection=2758,complete_sets=10223,
+          controls=2,excluded=43052,higher_mixed=131,limits=160,mixed=152,
+          prepared=11188,refused=44423,transfer=6,prior=174), "roster replay counts")
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "1e425b2b4d23e40d7de456304a0d617a0f1b10c4fc5b922caf2280eee76edd0e", "roster baseline")
+    spells = [r for r in result.values() if r["kind"]=="spell"]
+    limits = [r for r in result.values() if r["related_capability"].startswith("selection replay / limits / ")]
+    check(len(spells)==339 and len(limits)==8, "roster scope")
+    for rows, label in [(spells, "membership tested"), (limits, "complete sets tested")]:
+        for row in rows:
+            row["related_capability"] = " | ".join(filter(None, (
+                row["related_capability"], "ordinary roster / "+label)))
+    return result
 
 
 def rank_joining(result):
