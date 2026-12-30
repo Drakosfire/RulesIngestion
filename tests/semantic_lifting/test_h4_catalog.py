@@ -24,6 +24,26 @@ class Catalog(unittest.TestCase):
         }
         self.qualified = list(self.arms.values())[-1]["qualified"]
 
+    def test_first_level_scope_is_not_execution(self):
+        scoped = {
+            k: v for k, v in self.items.items() if v["first_level_scope"]
+        }
+        spells = {k: v for k, v in scoped.items() if k in self.spells}
+        self.assertEqual(len(spells), 84)
+        self.assertEqual(sum(len(v["first_level_scope"].split("|")) for v in spells.values()), 211)
+        self.assertEqual(
+            Counter(v["status"] for v in spells.values()),
+            dict(constructed=60, held=23, partial=1),
+        )
+        self.assertEqual(spells["sleep"]["first_level_scope"], "Bard|Sorcerer|Wizard")
+        self.assertEqual(scoped["orc_adrenaline_rush"]["first_level_scope"], "Orc")
+        self.assertEqual(scoped["magic_initiate"]["first_level_scope"], "origin feat")
+        self.assertNotIn("rogue_cunning_action", scoped)
+        self.assertEqual(
+            Counter(v["kind"] for v in scoped.values() if v["kind"] in {"action", "weapon", "gear"}),
+            dict(action=12, weapon=38, gear=82),
+        )
+
     def test_activated(self):
         expected = {
             "ability_phb24_evasive_footwork": "constructed",

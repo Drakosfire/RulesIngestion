@@ -190,3 +190,15 @@ its `config` in `cases.jsonl` to `Projection(space).actor(config)` and
 the resulting actor to `Combat(projection).project(actor)`. Use
 `combat.json` for class permissions and `obligations.json` for joins.
 The single catalog remains the maintained inventory.
+
+### Read the maintained catalog
+
+In [catalog.csv](../../../catalog.csv), filter on `first_level_scope`.
+For spells the pipe-separated names index class lists only. Look up
+acquisition through a lineage, invocation or feat in the grant trace.
+For features the column names the relevant source family. Standard
+actions and the equipment review keep their whole denominators. This
+includes unaffordable equipment. An empty cell means no direct index
+entry. Use `status` and `remaining` for the actual reviewed verdict.
+The [existing renderer](../../reconcile/catalog.py) derives this column
+from Gold and the choice domains. Removing it preserves every prior cell.

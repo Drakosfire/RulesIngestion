@@ -111,6 +111,7 @@ FIELDS = [
     "source_refs",
     *TRIAL_FIELDS,
     *AREA_DIAGNOSTICS,
+    "first_level_scope",
 ]
 
 
@@ -730,6 +731,52 @@ def equipped(directory):
     return attack, results
 
 
+def first_level(nodes, result):
+    """Index the first-level audit. A domain is not a grant or an execution verdict."""
+    from semantic_lifting.first_level import (
+        BACKGROUND, FEATS, GIANTS, INVOCATIONS, STYLES, lists, norm,
+    )
+    from semantic_lifting.first_level_actor import FEATURES, TRAITS
+
+    origins = defaultdict(set)
+    names = {}
+    for key, row in result.items():
+        if row["kind"] in ("action", "weapon", "gear"):
+            origins[key].add("standard" if row["kind"] == "action" else "equipment review")
+        if row["kind"] == "spell" and nodes[key].get("level") in (0, 1):
+            name = norm(nodes[key]["name"])
+            check(name not in names, "ambiguous spell")
+            names[name] = key
+    found = set()
+    for (job, tier), pool in lists(nodes).items():
+        for name in pool:
+            key = names[name]
+            check(nodes[key]["level"] == tier, "list tier")
+            origins[key].add(job)
+            found.add(key)
+    check(set(names.values()) == found and len(found) == 84, "first-level list drift")
+    for job, sources in FEATURES.items():
+        for key in sources.split():
+            origins[key].add(job)
+    for kind, sources in TRAITS.items():
+        for suffix in sources.split():
+            origins[kind.lower() + "_" + suffix].add(kind)
+    for role, keys in [
+        ("background", BACKGROUND.values()),
+        ("origin feat", FEATS.values()),
+        ("Fighter", ["feat_" + k for k in STYLES]),
+        ("Warlock", ["invocation_" + k for k in INVOCATIONS]),
+        ("Goliath", ["goliath_" + k for k in GIANTS]),
+        ("Gnome", ["gnome_forest", "gnome_rock"]),
+        ("Cleric", nodes["cleric_divine_order"]["mechanics.options"]),
+        ("Druid", nodes["druid_primal_order"]["mechanics.options"]),
+    ]:
+        for key in keys:
+            origins[key].add(role)
+    for key, row in result.items():
+        row["first_level_scope"] = joined(origins[key])
+
+
 def funding(result):
     """Record host evidence after construction. Never supply these judgments to it."""
     result["spell_speak_with_animals"]["basis"] = "communication replay and first level dual grants"
@@ -1006,6 +1053,7 @@ def render(
     result.update(weapons)
     standard(result)
     funding(result)
+    first_level(nodes, result)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
     out = io.StringIO()
     w = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
