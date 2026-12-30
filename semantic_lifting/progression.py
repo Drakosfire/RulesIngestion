@@ -4,6 +4,7 @@ from semantic_lifting.common_program import SCHEMA
 from semantic_lifting.rank_entry import compile_entry
 from semantic_lifting.rank_pools import compile_pools
 from semantic_lifting.rank_selections import compile_choices
+from semantic_lifting.rank_changes import change_rules
 from semantic_lifting.reviewed import canonical, digest, require
 from semantic_lifting.srd_program import one
 
@@ -59,7 +60,8 @@ def compile_ranks(graph):
     root = one((k for k, n in graph.nodes.items() if "rank_policy" in n), "rank root")
     spec = graph.nodes[root]["rank_policy"]
     require(
-        set(spec) - {"entry", "pools", "selection"} == {"aggregate", "columns", "count"}
+        set(spec) - {"entry", "pools", "selection", "changes"}
+        == {"aggregate", "columns", "count"}
         and spec["aggregate"] == "sum"
         and type(spec["count"]) is int
         and spec["count"] > 0,
@@ -190,6 +192,9 @@ def compile_ranks(graph):
     if pools is not None:
         port["pools"] = pools
     choices = compile_choices(graph, root, port, cite)
+    changes = change_rules(graph, root, choices, cite)
+    if changes is not None:
+        choices["changes"] = changes
     if choices is not None:
         port["selection"] = choices
     evidence = dict(roles=roles, root=root, refs=refs)

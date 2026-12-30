@@ -30,6 +30,9 @@ rank against the printed summary. Separate a newly available place
 from replacing an existing choice. Preserve book constraints and
 independent grants. Verify proposed ordinary sets in RulesEngine
 before surfacing change windows in Buddy.
+[Both compiler runs](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_changes/README.md)
+matched 160 rest and 152 local advancement windows with no changes
+to prior options or action bodies. No roster or history claim.
 
 **Spell selection by source** · [Registered comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_selections/plan.json).
 Use the existing level-one candidate relationships and higher-tier

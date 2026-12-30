@@ -1,0 +1,5 @@
+{
+  "summary_prefix": "spell_preparation_summary_",
+  "rule_suffix": "_prepare_replace",
+  "predicate": "selection_change"
+}
