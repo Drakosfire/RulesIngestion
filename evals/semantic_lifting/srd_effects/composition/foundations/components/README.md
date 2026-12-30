@@ -76,5 +76,35 @@ cmp "$OUT/cc17/projection.gold" "$OUT/cc93/projection.gold"
 python -m pytest -q tests/semantic_lifting/test_h4_{components,definitions,catalog}.py
 ```
 
+For the [shared renderer](../../linked/README.md#refresh-the-shared-catalog)
+set `SRD_COMPONENT_GOLD="$OUT/cc17/projection.gold"` and export it
+alongside the preceding definitions projection. To verify both stages
+without replaying historical experiments, run from the repository root
+
+```bash
+export OUT
+python - <<'PY'
+from pathlib import Path
+from os import environ
+from evals.semantic_lifting.srd_effects.composition.reconcile import catalog as c
+out = Path(environ["OUT"])
+rows = c.read(out / "base.csv", "id")
+c.definitions(rows, out / "17/projection.gold")
+c.components(rows, out / "cc17/projection.gold")
+assert c.encode(rows).encode() == c.CATALOG.read_bytes()
+PY
+```
+
+Filter by `component_owner` across all kinds. The 1,332 records
+include 710 historical evidence rows, 98 action options and 524
+new rows. Use `printed_components` for section and location.
+`related_records` exposes graph predicates and targets, while
+`concept_refs` lists mentions. Resolve qualifiers in Gold before use.
+`locator_refs` keeps 14 page locators separate from node identities.
+17 abstract concepts have graph references only. 99 newly indexed
+records carry links to the earlier shared proof. None receives a new
+execution verdict. The three prior entries outside this projection
+remain visible with an empty `graph_record`.
+
 Both replays produced identical bytes. The graph and source stay private.
 RulesEngine, compiler behavior and Buddy are unchanged.

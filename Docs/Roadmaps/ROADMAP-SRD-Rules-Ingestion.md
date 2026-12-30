@@ -4,8 +4,13 @@
 
 **Population audit in progress** · [Source verification](../../evals/semantic_lifting/srd_effects/composition/foundations/definitions/README.md)
 found 1,186 definitions in 20 groups, including 330 standalone and six
-embedded creature blocks. The single catalog now has 2,573 rows including
-698 unassessed additions. All 1,292 historical evidence rows have owners.
+embedded creature blocks. All 1,292 historical evidence rows have owners.
+[Statblock verification](../../evals/semantic_lifting/srd_effects/composition/foundations/components/README.md)
+corrected the owner of Incubus Form. Of 1,336 printed action and trait
+labels, 1,330 have individual evidence anchors. Six remain bundled.
+The 5,605 catalog rows cover 5,602 graph identities and three retained
+controls outside that projection. Supporting records count separately
+from definitions. Existing execution verdicts are unchanged.
 240 progression rows agree on level, proficiency and feature labels.
 These counts measure identity and provenance. Component coverage, full
 scaling, executable behavior and live proof remain separate checks.

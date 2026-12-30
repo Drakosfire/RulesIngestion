@@ -102,8 +102,10 @@ licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 ## Refresh the shared catalog
 
 First [replay source ownership](../foundations/definitions/README.md)
-and export `SRD_DEFINITION_GOLD="$OUT/17/projection.gold"`. This final
-projection adds source witnesses without changing historical results.
+and export `SRD_DEFINITION_GOLD="$OUT/17/projection.gold"`. Then
+[replay creature components](../foundations/components/README.md)
+and export `SRD_COMPONENT_GOLD="$OUT/cc17/projection.gold"`. These
+steps retain the earlier execution verdicts.
 
 Use the [single catalog](../../catalog.csv) for all actions, abilities and
 spells. Filter by kind and status. For held rows, basis retains earlier

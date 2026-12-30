@@ -26,13 +26,78 @@ class Catalog(unittest.TestCase):
         }
         self.qualified = list(self.arms.values())[-1]["qualified"]
 
+    def test_graph_index_and_printed_owners(self):
+        proof = json.loads(c.verified(
+            c.HERE.parent / "foundations/components/summary.json", c.COMPONENT_PROOF
+        ))
+        new = Counter()
+        markers = set()
+        selected = {}
+        counts = Counter()
+        for k, row in self.items.items():
+            if row["reader"] == "components":
+                new[row["graph_record"]] += 1
+                self.assertEqual(row["status"], "unassessed")
+                self.assertFalse(row["program_sha256"] or row["binding_proof"])
+            for link in filter(None, row["related_records"].split("|")):
+                self.assertIn(link.split("=", 1)[1], self.items)
+            for ref in filter(None, row["concept_refs"].split("|")):
+                self.assertIn(ref, self.items)
+            owner = row["component_owner"]
+            if not owner:
+                self.assertFalse(row["printed_components"] or row["component_state"])
+                continue
+            self.assertIn(self.items[owner]["source_family"], {"monster", "embedded creature"})
+            self.assertIn("component_of=" + owner, row["related_records"].split("|"))
+            if row["definition_owner"]:
+                self.assertEqual(owner, row["definition_owner"])
+            marks = row["printed_components"].split("|")
+            self.assertEqual(row["component_state"], "individual" if len(marks)==1 else "bundled")
+            counts[row["component_state"]] += len(marks)
+            for mark in marks:
+                pos = mark.split(" ")[0]
+                self.assertNotIn(pos, markers)
+                markers.add(pos)
+            selected[k] = owner
+        self.assertEqual(new, proof["new_records"])
+        self.assertEqual(len(selected), proof["linked"])
+        self.assertEqual(len(markers), proof["stats"]["labels"])
+        self.assertEqual(counts, {"individual": 1330, "bundled": 6})
+        self.assertEqual(len(self.items), proof["stats"]["nodes"] + proof["outside"])
+        self.assertEqual(sum(bool(r["graph_record"]) for r in self.items.values()), 5602)
+        self.assertEqual(selected["wolf_bite_364"], "wolf_364")
+        self.assertEqual(selected["succubus_incubus_331"], "succubus_331")
+
+    def test_prior_projection_is_reversible(self):
+        records = {k: dict(r) for k, r in self.items.items() if r["reader"] != "components"}
+        changed = [r for r in records.values() if r["previous_owner"]]
+        self.assertEqual(len(changed), 1)
+        row = changed[0]
+        self.assertEqual(row["previous_owner"], "monster_incubus_301")
+        self.assertEqual(row["ownership_basis"], "statblock")
+        old, new = records[row["previous_owner"]], records[row["definition_owner"]]
+        old["evidence_members"] = c.joined([*filter(None, old["evidence_members"].split("|")), row["id"]])
+        new["evidence_members"] = c.joined(set(new["evidence_members"].split("|")) - {row["id"]})
+        row.update(definition_owner=old["id"], ownership_basis="context")
+        historical = io.StringIO()
+        writer = csv.DictWriter(
+            historical, [f for f in c.FIELDS if f not in c.COMPONENT_FIELDS],
+            lineterminator="\n", extrasaction="ignore"
+        )
+        writer.writeheader()
+        writer.writerows(records.values())
+        self.assertEqual(
+            sha256(historical.getvalue().encode()).hexdigest(),
+            "a745dac0452dd5ad74892342c04ba0ad5d5d1f4449f9448a28b58f93d66488e9"
+        )
+
     def test_definitions_are_citations_not_admissions(self):
         proof = json.loads(c.verified(
             c.HERE.parent / "foundations/definitions/summary.json", c.DEFINITION_PROOF
         ))
         historical = io.StringIO()
         writer = csv.DictWriter(
-            historical, [f for f in c.FIELDS if f not in c.DEFINITION_FIELDS],
+            historical, [f for f in c.FIELDS if f not in c.DEFINITION_FIELDS + c.COMPONENT_FIELDS],
             lineterminator="\n", extrasaction="ignore"
         )
         writer.writeheader()
@@ -44,7 +109,7 @@ class Catalog(unittest.TestCase):
                 self.assertEqual(row["status"], "unassessed")
                 self.assertTrue(row["source_family"])
                 self.assertFalse(row["program_sha256"] or row["binding_proof"])
-            else:
+            elif row["reader"] != "components":
                 writer.writerow(row)
             if row["source_family"]:
                 families[row["source_family"]] += 1
@@ -64,6 +129,8 @@ class Catalog(unittest.TestCase):
         for key, row in self.items.items():
             self.assertEqual(row["evidence_members"], c.joined(members.get(key, [])))
         self.assertEqual(families, proof["population"])
+        self.assertEqual(assignments.pop("statblock"), 1)
+        assignments["context"] += 1  # reconstruct the prior assignment counts
         self.assertEqual(assignments, proof["assignment"])
         self.assertEqual((extra, progressions, sum(assignments.values())), (698, 12, 1292))
         self.assertEqual(
@@ -272,7 +339,7 @@ class Catalog(unittest.TestCase):
         self.assertTrue(
             all(bool(v["program_sha256"]) == (v["status"] != "held") for v in gear)
         )
-        extras = [v for v in extras if v["kind"] != "gear" and v["reader"] != "definitions"]
+        extras = [v for v in extras if v["kind"] != "gear" and v["reader"] not in ("definitions", "components")]
         extras = [
             v for v in extras if v["id"] not in offers and v["reader"] != "equipment"
         ]

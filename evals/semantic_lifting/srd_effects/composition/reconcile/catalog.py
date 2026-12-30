@@ -80,6 +80,11 @@ REVIEW = ["gap_family", "related_capability", "remaining"]
 DEFINITION_PROOF = "f65eb12039b45bd023875880b674cb454ed0a90903dfedf3453b5ab4291ae6d7"
 DEFINITION_FIELDS = ["source_family", "source_title", "source_location", "definition_owner",
                      "ownership_basis", "evidence_members", "progression_table"]
+COMPONENT_PROOF = "4d4149136132bb41faded6b9ae37e5e5bed42eac60df660de8cb88af6dc327d0"
+COMPONENT_FIELDS = [
+    "graph_record", "component_owner", "printed_components", "component_state",
+    "previous_owner", "related_records", "concept_refs", "locator_refs",
+]
 FIELDS = [
     "id",
     "name",
@@ -120,6 +125,7 @@ FIELDS = [
     "conditional_proof",
     "binding_proof",
     *DEFINITION_FIELDS,
+    *COMPONENT_FIELDS,
 ]
 
 
@@ -1130,7 +1136,8 @@ def render(
     conditional(nodes, result)
     binding(result)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
-    return encode(definitions(result, os.environ.get("SRD_DEFINITION_GOLD")))
+    definitions(result, os.environ.get("SRD_DEFINITION_GOLD"))
+    return encode(components(result, os.environ.get("SRD_COMPONENT_GOLD")))
 
 
 def definitions(result, path):
@@ -1182,6 +1189,83 @@ def definitions(result, path):
         row.update(definition_owner=owner, ownership_basis=basis,
                    evidence_members=joined(components[k]), progression_table=joined(tables[k]))
         check(row["source_refs"],"missing citation")
+    return result
+
+
+def components(result, path):
+    """Index all graph relationships without inferring grants from references."""
+    from semantic_lifting.gold_space import read_gold
+    from semantic_lifting.reviewed import canonical, digest
+    from evals.semantic_lifting.srd_effects.composition.foundations.components.components import (
+        location, measure, page_index,
+    )
+
+    root = HERE.parent / "foundations/components"
+    proof = json.loads(verified(root / "summary.json", COMPONENT_PROOF))
+    check(path, "set SRD_COMPONENT_GOLD to the verified component projection")
+    graph, _ = read_gold(verified(Path(path), proof["revision"]), proof["revision"])
+    grouped = measure(graph)
+    check(digest(canonical(grouped)) == proof["assignments"], "component drift")
+    check(len(graph.nodes.keys() & result.keys()) == proof["indexed"]
+          and len(result.keys() - graph.nodes.keys()) == proof["outside"]
+          and len(grouped.keys() - result.keys()) == proof["new_components"],
+          "component index drift")
+    check(Counter(v["type"] for k, v in graph.nodes.items() if k not in result)
+          == proof["new_records"], "record coverage")
+    sources = {v["definition_witness"]["source"] for v in graph.nodes.values()
+               if "definition_witness" in v}
+    check(len(sources) == 1, "different component sources")
+    pages = page_index(graph, sources.pop())
+    related = defaultdict(set)
+    concepts = defaultdict(set)
+    locations = defaultdict(set)
+    cites = defaultdict(set)
+    corrected = {}
+    members = defaultdict(set)
+    for e in graph.edges:
+        k, p, v = e["subject"], e["predicate"], e["object"]
+        if p == "supported_by":
+            cites[k].add(v)
+            continue
+        if p == "located_by":
+            locations[k].add(v)
+            continue
+        if p == "uses_concept":
+            concepts[k].add(v)
+            continue
+        if p == "evidence_for":
+            members[v].add(k)
+            if "previous_owner" in e:
+                check(result[k]["definition_owner"] == e["previous_owner"], "prior owner")
+                corrected[k] = e["previous_owner"]
+                result[k].update(definition_owner=v, ownership_basis=e["basis"])
+        related[k].add(p + "=" + v)
+    check(len(corrected) == proof["corrected"], "missing correction")
+    for k, node in graph.nodes.items():
+        marks = grouped.get(k, [])
+        if k not in result:
+            check(cites[k] or node["type"] == "Concept", "unsupported graph rule")
+            result[k] = dict(
+                id=k, name=" / ".join(m["title"] for m in marks) or k.replace("_", " "),
+                kind="creature component" if marks else "supporting record",
+                status="unassessed", reader="components", first_level_scope="",
+                basis="printed component" if marks else "graph identity only",
+                remaining="mechanical obligations, execution and live proof",
+                source_refs=joined(cites[k]) or "gold:" + proof["revision"] + "#" + k,
+                pdf_pages=joined(pages[k]),
+            )
+        result[k].update(
+            graph_record=node["type"],
+            component_owner=marks[0]["owner"] if marks else "",
+            printed_components=joined(location(m) + " " + m["section"] + " " + m["title"]
+                                      for m in marks),
+            component_state=("bundled" if len(marks) > 1 else "individual") if marks else "",
+            previous_owner=corrected.get(k, ""),
+            evidence_members=joined(members[k]),
+            related_records=joined(related[k]), concept_refs=joined(concepts[k]),
+            locator_refs=joined(locations[k]),
+        )
+    shared({k: r for k, r in result.items() if r.get("reader") == "components"})
     return result
 
 
