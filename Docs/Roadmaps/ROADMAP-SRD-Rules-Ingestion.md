@@ -36,7 +36,10 @@ to prior options or action bodies. No roster or history claim.
 [Worker plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_change_worker/plan.json)
 pins the windows, source graph and rollback release under
 [DungeonOverMind #712](https://github.com/Drakosfire/DungeonOverMind/pull/712).
-Test complete ordinary sets, new capacity and collection membership.
+[The set replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_change_worker/README.md)
+matched all 312 windows in [RulesEngine #111](https://github.com/Drakosfire/RulesEngine/pull/111).
+Every one of 11,188 leveled option coordinates was proposed in a
+complete list. Keep the source clock separate from an actual event.
 
 **Spell selection by source** · [Registered comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_selections/plan.json).
 Use the existing level-one candidate relationships and higher-tier
