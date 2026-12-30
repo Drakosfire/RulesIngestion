@@ -1,0 +1,27 @@
+{
+  "baseline": "h4-source-locators",
+  "freeze": {
+    "gold": "27e5953cfd810b3cbe9940a01ec596c4853b0e9265d266d5a473e8faf0500b47",
+    "index": "c7f717bd7d63b99434f7aecbcfa2db3b63b46d7db9f382f8014b3e5ab1937661",
+    "bundle": "7fb3be1d1564c74d2872ae2df9f46c218d1ea817edb8121bf7133826fe549074",
+    "host": "5dccf66ec338c909d20a2e54f76645c88addd1a26aa5d3604f22bf9d77d95460",
+    "engine": "1f4e9ed53612bbfca458e4c7a2436744c84d0c2d9b4f97f8ab6cb9f12017b4b6",
+    "sample": "b06a26299449753b12cffec9d92c90b1e88a0454e7de4276a727034e7d0f2d03",
+    "party": "f613f45537ddec1444f11838c2faa5b3cf0718adadcc9866d28311c62efe6e01",
+    "trace": "2451c3a3067157f025f35481fa2ad1dc244ecae34e4304785ec1288a1b0e0c00"
+  },
+  "evidence_sha256": "f45e38a10deea1edce96b73f2df17b116d4b450c23a967d93deb33f7836acbbc",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "projection": {
+      "to": "probed",
+      "why": "Contrast every spell with the installed shared offer routes and test the actual permission boundary."
+    }
+  },
+  "question": "Which offline spells reach the common Buddy sheet offer inventory, which grant paths qualify, and what does existing accepted-sheet evidence actually cover?",
+  "prior_work": "The locator replay retained the binding release. The twelve-sheet replay sampled individual grants. It never enumerated the entire spell domain against the pinned shared Buddy route. Keep separately funded or legacy actions distinct.",
+  "decision": "Use uncovered transitions to prioritize work. Never infer a legal preparation, a paid cast or a saved outcome from registration or a worker grant.",
+  "success": "Reconcile all 339 spell IDs with the reopened graph, check every shared offer, test rejected alternatives and reproduce the twelve-character binding receipt. Require identical independent seeds. Separate prior isolated and production evidence, without promoting statuses.",
+  "repeat_reason": "Preserve failed runs and repeat independently."
+}

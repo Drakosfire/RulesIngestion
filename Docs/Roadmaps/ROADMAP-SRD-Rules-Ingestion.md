@@ -2,6 +2,11 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Next evidence check** · [Shared spell projection](../../evals/semantic_lifting/srd_effects/composition/foundations/host_coverage/plan.json)
+compares all 339 identities with the pinned Buddy route and each of
+its worker grants. Replay the twelve accepted sheets. Track alternate
+funding, execution and live persistence separately.
+
 **Source reconciliation** · [All 364 source pages](../../evals/semantic_lifting/srd_effects/composition/foundations/source_scope/README.md)
 account for 7,483 distinct saved units. The [locator repair](../../evals/semantic_lifting/srd_effects/composition/foundations/source_locators/README.md)
 restores 14 references on 12 records. The original 7,729 support pairs
