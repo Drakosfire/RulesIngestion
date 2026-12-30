@@ -2,6 +2,16 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Mixed-class awards** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mixed_awards/plan.json).
+Map class and subclass awards to the total level at which their
+local rank was acquired. Check feat level against the attained
+total and prerequisite features against the prefix of all held
+tracks. Preserve earlier choices, alternatives, repeat limits and
+pending branches. Never borrow a later feature. Start with Fighter
+and Wizard, then freeze and exercise every ordered pair, all
+seventeen feat roots and the represented awards. Keep historical
+eligibility separate from advancement permission and benefits.
+
 **Class acquisition order** · [Goal and controls](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_acquisition/plan.json).
 [The worker](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_acquisition/README.md)
 verified two orders per split across all 25,080 ordered pairs of
