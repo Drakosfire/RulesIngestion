@@ -1,0 +1,528 @@
+{
+  "light": [
+    "equipment_gear_lamp",
+    "equipment_gear_lantern_bullseye",
+    "equipment_gear_lantern_hooded",
+    "equipment_gear_torch"
+  ],
+  "restore": {
+    "equipment_gear_potion_of_healing": {
+      "Common": 2,
+      "Rare": 2,
+      "Uncommon": 2,
+      "Very Rare": 2
+    }
+  },
+  "trace": "a5a9ea5af8420646b0ed45832581ad8889948303943d423b5aacc62229aab787",
+  "weapons": {
+    "equipment_weapon_battleaxe": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": null,
+      "property": "Topple"
+    },
+    "equipment_weapon_blowgun": {
+      "domains": [
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "ranged": 1
+      },
+      "projected": "Vex",
+      "property": "Vex"
+    },
+    "equipment_weapon_club": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": null,
+      "property": "Slow"
+    },
+    "equipment_weapon_dagger": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "melee": 0,
+        "thrown": 1
+      },
+      "projected": "Nick",
+      "property": "Nick"
+    },
+    "equipment_weapon_dart": {
+      "domains": [
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "thrown": 1
+      },
+      "projected": "Vex",
+      "property": "Vex"
+    },
+    "equipment_weapon_flail": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": "Sap",
+      "property": "Sap"
+    },
+    "equipment_weapon_glaive": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": null,
+      "property": "Graze"
+    },
+    "equipment_weapon_greataxe": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": null,
+      "property": "Cleave"
+    },
+    "equipment_weapon_greatclub": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": null,
+      "property": "Push"
+    },
+    "equipment_weapon_greatsword": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": null,
+      "property": "Graze"
+    },
+    "equipment_weapon_halberd": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": null,
+      "property": "Cleave"
+    },
+    "equipment_weapon_hand_crossbow": {
+      "domains": [
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "ranged": 1
+      },
+      "projected": "Vex",
+      "property": "Vex"
+    },
+    "equipment_weapon_handaxe": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "melee": 0,
+        "thrown": 1
+      },
+      "projected": "Vex",
+      "property": "Vex"
+    },
+    "equipment_weapon_heavy_crossbow": {
+      "domains": [
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "ranged": 1
+      },
+      "projected": null,
+      "property": "Push"
+    },
+    "equipment_weapon_javelin": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "melee": 0,
+        "thrown": 1
+      },
+      "projected": null,
+      "property": "Slow"
+    },
+    "equipment_weapon_lance": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": null,
+      "property": "Topple"
+    },
+    "equipment_weapon_light_crossbow": {
+      "domains": [
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "ranged": 1
+      },
+      "projected": null,
+      "property": "Slow"
+    },
+    "equipment_weapon_light_hammer": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "melee": 0,
+        "thrown": 1
+      },
+      "projected": "Nick",
+      "property": "Nick"
+    },
+    "equipment_weapon_longbow": {
+      "domains": [
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "ranged": 1
+      },
+      "projected": null,
+      "property": "Slow"
+    },
+    "equipment_weapon_longsword": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": "Sap",
+      "property": "Sap"
+    },
+    "equipment_weapon_mace": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": "Sap",
+      "property": "Sap"
+    },
+    "equipment_weapon_maul": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": null,
+      "property": "Topple"
+    },
+    "equipment_weapon_morningstar": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": "Sap",
+      "property": "Sap"
+    },
+    "equipment_weapon_musket": {
+      "domains": [
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "ranged": 1
+      },
+      "projected": null,
+      "property": "Slow"
+    },
+    "equipment_weapon_pike": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": null,
+      "property": "Push"
+    },
+    "equipment_weapon_pistol": {
+      "domains": [
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "ranged": 1
+      },
+      "projected": "Vex",
+      "property": "Vex"
+    },
+    "equipment_weapon_quarterstaff": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": null,
+      "property": "Topple"
+    },
+    "equipment_weapon_rapier": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": "Vex",
+      "property": "Vex"
+    },
+    "equipment_weapon_scimitar": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": "Nick",
+      "property": "Nick"
+    },
+    "equipment_weapon_shortbow": {
+      "domains": [
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "ranged": 1
+      },
+      "projected": "Vex",
+      "property": "Vex"
+    },
+    "equipment_weapon_shortsword": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": "Vex",
+      "property": "Vex"
+    },
+    "equipment_weapon_sickle": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": "Nick",
+      "property": "Nick"
+    },
+    "equipment_weapon_sling": {
+      "domains": [
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "ranged": 1
+      },
+      "projected": null,
+      "property": "Slow"
+    },
+    "equipment_weapon_spear": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "melee": 0,
+        "thrown": 1
+      },
+      "projected": "Sap",
+      "property": "Sap"
+    },
+    "equipment_weapon_trident": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "melee": 0,
+        "thrown": 1
+      },
+      "projected": null,
+      "property": "Topple"
+    },
+    "equipment_weapon_war_pick": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": "Sap",
+      "property": "Sap"
+    },
+    "equipment_weapon_warhammer": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": null,
+      "property": "Push"
+    },
+    "equipment_weapon_whip": {
+      "domains": [
+        "barbarian",
+        "fighter",
+        "paladin",
+        "ranger",
+        "rogue"
+      ],
+      "modes": {
+        "melee": 0
+      },
+      "projected": null,
+      "property": "Slow"
+    }
+  }
+}
