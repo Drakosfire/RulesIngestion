@@ -1,0 +1,23 @@
+{
+  "baseline": "h4-rank-branch-worker",
+  "evidence_sha256": "0d564649f7e847932f955b0e012ef82c92b010ac63de93999a2673f359197ecb",
+  "freeze": {
+    "gold": "3f68fd28b80be6bb92f99159d67a9393518033ca2093cdc844c060fd53f788a4",
+    "program": "6de76a40e5d988ea7aef13138a6fb482c03b38fdd6243ed8b55257d598808cd4",
+    "index": "3d491c829308dc21dec9c8a5040fd8c742b591d30e753adfc3c260bfb0f4d214",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87"
+  },
+  "mode": "comparison",
+  "question": "Can independently bound starting, recurring and rolled increments compose across rank sources with recoverable dice grouped by type?",
+  "prior_work": "The shared vitality control and first-level actor projection handle one starting die. Entry traits already bind each class to its core table. Rank vectors alone cannot establish the initial class, advancement rolls or available dice.",
+  "decision": "Use the existing progression port. Join starting and later values with class dice, score bands, per-level policy and multiclass pooling. Compare fixed references under a constant score and observed rolls. Hold an ambiguous fixed gain below one, missing first source or missing score. Preserve earned capacity independently of remaining uses.",
+  "success": "Prove Fighter and Wizard then transfer to ten classes without compiler changes. Verify all 240 single ranks, 25080 ordered pairs using the first source as initial, scores 1–30 and every die face. Compare the printed tables and all prior progression fields and 174 bodies. No actor mutation, assumed roll history, subclass or species bonuses.",
+  "changes": {
+    "growth": {
+      "to": "sources",
+      "why": "Derive independently witnessed starting and recurring increments and capacity by type."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Preserve refusals and verify determinism across seeds."
+}
