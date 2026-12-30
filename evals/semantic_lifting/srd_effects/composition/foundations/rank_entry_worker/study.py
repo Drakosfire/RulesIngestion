@@ -44,6 +44,60 @@ def freeze():
     )
 
 
+def worker_replay(out, engine, build, host, program, script, frozen):
+    original = host / "apps/live_control_server/services/attack_bundle"
+    require(
+        gate.digest(original / "progression.json") == frozen["prior_program"],
+        "historical drift",
+    )
+    subprocess.run(
+        [
+            "cargo",
+            "build",
+            "--locked",
+            "--offline",
+            "--features",
+            "controls",
+            "--bin",
+            "attacks",
+            "--target-dir",
+            str(build),
+        ],
+        cwd=engine,
+        check=True,
+    )
+    binary = build / "debug/attacks"
+    bundle = out / "bundle"
+    shutil.copytree(original, bundle, ignore=shutil.ignore_patterns("progression.json"))
+    shutil.copytree(bundle, out / "empty")
+    shutil.copytree(original, out / "previous/bundle")
+    path = bundle / "progression.json"
+    path.write_bytes(Path(program).read_bytes() + b" ")
+    bad = subprocess.run(
+        [str(binary), str(bundle), "--stdio"],
+        input=b"",
+        capture_output=True,
+        timeout=20,
+    )
+    require(
+        bad.returncode and b"progression bundle mismatch" in bad.stderr,
+        "pin bypass",
+    )
+    shutil.copyfile(program, path)
+    env = dict(
+        os.environ,
+        PYTHONPATH=os.pathsep.join((str(host), str(host / "src"))),
+        BUDDY_ATTACK_WORKER=str(binary),
+    )
+    subprocess.run(
+        [sys.executable, str(script), str(out)],
+        env=env,
+        cwd=host,
+        check=True,
+    )
+    return gate.load(out / "observed.json")
+
+
 def run(out, check=False):
     frozen = freeze()
 
@@ -57,61 +111,15 @@ def run(out, check=False):
             "program drift",
         )
         engine = Path(os.environ["E"])
-        build = out.parent / "entry-engine"
-        host = Path(os.environ["ENTRYHOST"])
-        original = host / "apps/live_control_server/services/attack_bundle"
-        require(
-            gate.digest(original / "progression.json") == frozen["prior_program"],
-            "historical drift",
+        result = worker_replay(
+            out,
+            engine,
+            out.parent / "entry-engine",
+            Path(os.environ["ENTRYHOST"]),
+            os.environ["ENTRYPROGRAM"],
+            here / "host.py",
+            frozen,
         )
-        subprocess.run(
-            [
-                "cargo",
-                "build",
-                "--locked",
-                "--offline",
-                "--features",
-                "controls",
-                "--bin",
-                "attacks",
-                "--target-dir",
-                str(build),
-            ],
-            cwd=engine,
-            check=True,
-        )
-        binary = build / "debug/attacks"
-        bundle = out / "bundle"
-        shutil.copytree(
-            original, bundle, ignore=shutil.ignore_patterns("progression.json")
-        )
-        shutil.copytree(bundle, out / "empty")
-        shutil.copytree(original, out / "previous/bundle")
-        path = bundle / "progression.json"
-        path.write_bytes(Path(os.environ["ENTRYPROGRAM"]).read_bytes() + b" ")
-        bad = subprocess.run(
-            [str(binary), str(bundle), "--stdio"],
-            input=b"",
-            capture_output=True,
-            timeout=20,
-        )
-        require(
-            bad.returncode and b"progression bundle mismatch" in bad.stderr,
-            "pin bypass",
-        )
-        shutil.copyfile(os.environ["ENTRYPROGRAM"], path)
-        env = dict(
-            os.environ,
-            PYTHONPATH=os.pathsep.join((str(host), str(host / "src"))),
-            BUDDY_ATTACK_WORKER=str(binary),
-        )
-        subprocess.run(
-            [sys.executable, str(here / "host.py"), str(out)],
-            env=env,
-            cwd=host,
-            check=True,
-        )
-        result = gate.load(out / "observed.json")
         previous = gate.load(here.parent / "rank_runtime/summary.json")
         coords = result["coordinates"]
         require(

@@ -15,7 +15,7 @@ prior = runpy.run_path(
 canonical = prior["canonical"]
 
 
-def compare(out):
+def compare(out, *, prior_entry=False):
     old_bundle = worker.BUNDLE
     # Reuse the old missing-program control against a private stripped bundle.
     worker.BUNDLE = out / "empty"
@@ -26,7 +26,17 @@ def compare(out):
     invalid = {"status": "invalid"}
     sample = dict(ranks=[["fighter", 1]], total=1, scores={})
     worker.BUNDLE = old_bundle
-    assert worker.ask(dict(rank_lookup=sample)) == invalid
+    early = worker.ask(dict(rank_lookup=sample))
+    if prior_entry:
+        assert len(early["candidates"]) == 11
+        assert (
+            worker.ask(
+                dict(rank_lookup=dict(ranks=sample["ranks"], total=1, pools=True))
+            )
+            == invalid
+        )
+    else:
+        assert early == invalid
     worker.stop()
     worker.BUNDLE = out / "bundle"
     program = json.loads((worker.BUNDLE / "progression.json").read_bytes())["ports"][
