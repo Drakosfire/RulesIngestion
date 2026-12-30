@@ -10,6 +10,11 @@ activation rider would be lost. Check Second Wind before and after
 Tactical Shift and transfer to Adrenaline Rush. Keep separate spell
 routes, selections and manual effects at their previous scope.
 Require worker verification and revision-bound host tests before use.
+[Two windows](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_eligibility/README.md)
+compile from the eight original grants. [Worker verification](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_eligibility_worker/plan.json)
+is registered in [DungeonOverMind #745](https://github.com/Drakosfire/DungeonOverMind/pull/745).
+Check all single and ordered pair inputs twice and enforce the
+decision again when a use is submitted.
 
 **Rank-based spending and recovery** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_funding/plan.json)
 registered in [DungeonOverMind #740](https://github.com/Drakosfire/DungeonOverMind/pull/740) after
