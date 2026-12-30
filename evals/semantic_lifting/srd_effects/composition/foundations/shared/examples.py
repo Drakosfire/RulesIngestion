@@ -211,4 +211,173 @@ def examples():
         (dict(selected=["a", "a"]), None),
         (dict(chooser="GM"), None),
     )
+    walk = dict(
+        own=True,
+        speed=30,
+        extra=0,
+        used=5,
+        feet=5,
+        occupant="empty",
+        terrain=False,
+        stand=False,
+        prone=False,
+        move="walk",
+        special=False,
+        requires_check=False,
+        passed=False,
+    )
+    travel_start = len(rows)
+    test(
+        [15, 105],
+        "travel",
+        walk,
+        dict(spent=10, left=20, down=False),
+        (dict(terrain=True, occupant="incapacitated", move="swim"), dict(spent=20)),
+        (dict(occupant="ally", move="climb"), dict(spent=15)),
+        (dict(occupant="tiny_occupant", move="climb", special=True), dict(spent=10)),
+        (dict(occupant="other"), None),
+        (dict(own=False), None),
+        (dict(move="swim", requires_check=True), None),
+        (dict(move="crawl", terrain=True, prone=True), dict(spent=20, down=True)),
+        (dict(stand=True, prone=True), dict(spent=25, down=False)),
+        (dict(stand=True, prone=True, speed=0), None),
+        (dict(speed=8), None),
+    )
+    rows[travel_start]["then"] = [
+        dict(
+            key="travel",
+            facts=dict(walk, speed=20, move="swim"),
+            resume={"used": "spent"},
+            expected=dict(spent=20, left=0),
+        )
+    ]
+    test(
+        [106],
+        "jump",
+        dict(
+            run=10,
+            high=False,
+            strength=16,
+            distance=12,
+            left=15,
+            obstacle=3,
+            athletics=10,
+            check=True,
+            rough=True,
+            acrobatics=9,
+        ),
+        dict(limit=16, clear=True, down=True, remaining=3),
+        (dict(run=9), None),
+        (dict(athletics=9), dict(clear=False)),
+        (dict(acrobatics=10), dict(down=False)),
+        (
+            dict(high=True, obstacle=0, distance=6, rough=False),
+            dict(limit=6, remaining=9),
+        ),
+        (dict(high=True, obstacle=0, run=0, distance=3), dict(limit=3)),
+        (dict(left=11), None),
+    )
+    test(
+        [16],
+        "visibility",
+        dict(
+            degree="half",
+            see_attacker=False,
+            see_target=True,
+            sight_required=True,
+            reveal=True,
+        ),
+        dict(attack="advantage", bonus=2, blocked=False, revealed=True),
+        (
+            dict(degree="three_quarters", see_target=False),
+            dict(attack="normal", bonus=5, blocked=True, revealed=False),
+        ),
+        (dict(degree="total"), dict(blocked=True)),
+        (
+            dict(see_target=False, sight_required=False, see_attacker=True),
+            dict(attack="disadvantage", blocked=False),
+        ),
+    )
+    test(
+        [17],
+        "response",
+        dict(
+            trigger=True,
+            visible=True,
+            protected=False,
+            teleport=False,
+            forced=False,
+            ready=True,
+            method="melee_weapon",
+        ),
+        dict(permitted=True, cost=1, timing="immediately_before_leaving", resume=True),
+        *(
+            (x, dict(permitted=False, cost=0))
+            for x in [
+                dict(forced=True),
+                dict(teleport=True),
+                dict(protected=True),
+                dict(visible=False),
+                dict(method="ranged"),
+                dict(ready=False),
+            ]
+        ),
+    )
+    grip_start = len(rows)
+    test(
+        [25],
+        "unarmed",
+        dict(
+            strength=3,
+            bonus=2,
+            form="grapple",
+            larger=1,
+            free=True,
+            ability="strength",
+            total=12,
+            selected_by_target=True,
+        ),
+        dict(grabbed=True, dc=13, damage=0),
+        (dict(form="hit"), dict(damage=4)),
+        (dict(form="push", ability="dexterity", free=False), dict(push=5)),
+        (dict(form="prone"), dict(down=True)),
+        (dict(total=13), dict(grabbed=False)),
+        (dict(free=False), None),
+        (dict(larger=2), None),
+        (dict(selected_by_target=False), None),
+    )
+    grip = dict(
+        grabbed=True,
+        escape=False,
+        total=12,
+        dc=13,
+        separated=False,
+        disabled=False,
+        release=False,
+        speed=30,
+        tiny=False,
+        smaller=1,
+        feet=10,
+        other=True,
+    )
+    rows[grip_start]["then"] = [
+        dict(
+            key="grip",
+            facts=grip,
+            resume={"grabbed": "grabbed", "dc": "dc"},
+            expected=dict(held=True, current=0),
+        )
+    ]
+    test(
+        [26],
+        "grip",
+        grip,
+        dict(held=True, current=0, disadvantage=True, extra=10, cost=0),
+        (dict(smaller=2, other=False), dict(extra=0, disadvantage=False)),
+        (dict(tiny=True), dict(extra=0)),
+        (dict(escape=True, total=13), dict(held=False, current=30, cost=1)),
+        (dict(separated=True), dict(held=False)),
+        (dict(disabled=True), dict(held=False)),
+        (dict(release=True), dict(held=False, cost=0)),
+    )
     return rows
