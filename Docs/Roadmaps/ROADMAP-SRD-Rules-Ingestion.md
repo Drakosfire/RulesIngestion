@@ -17,10 +17,10 @@ and retain the locators when supplying verified units. The page 24
 anchor covers a sentence inside a longer unit. Page 25 is a continuation.
 [Compiler replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_entry/README.md)
 matched all twelve printed groups including ten transfers. The catalog
-marks 38 dependencies. The 786,048 expectations are frozen for the
-[worker comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_entry_worker/plan.json).
-Check all current tracks and each proposed addition in one query.
-Keep coordinate lookups and prior releases reproducible. Passing one prerequisite cannot establish a legal advancement.
+marks 38 dependencies. The [worker comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_entry_worker/README.md)
+matched 786,048 expected decisions on both runs. The 38 entries
+carry the replay evidence without changing completion status.
+Show the result on the exact sheet revision. Passing one prerequisite cannot establish a legal advancement.
 
 [Rank and total lookups](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_axes/plan.json)
 covered 240 class ranks and 25,080 ordered pairs against printed

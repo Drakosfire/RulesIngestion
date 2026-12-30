@@ -1467,6 +1467,10 @@ def rank_entry(result, path):
 
     proof = json.loads(verified(HERE.parent / "foundations/rank_entry/summary.json",
                                 "001cd8175049e7cda8d2afc27e629938d89c276267da2b0c52a4129c81194376"))
+    worker = json.loads(verified(HERE.parent / "foundations/rank_entry_worker/summary.json",
+                                 "30477cffbb56fd8869a962978738f50e2a083c2ae78de81528569b34841ff016"))
+    check(all(worker[k] == proof[k] for k in ("trace", "program"))
+          and worker["stats"]["decisions"] == proof["stats"]["decisions"], "entry replay mismatch")
     check(path, "set SRD_ENTRY_GOLD to the verified entry projection")
     graph, _ = read_gold(verified(Path(path), proof["revision"]), proof["revision"])
     program = compile_ranks(graph)
@@ -1488,7 +1492,7 @@ def rank_entry(result, path):
         row = result[key]
         check(not row.get("related_capability") and row["status"]=="unassessed",
               "entry claim collision")
-        row["related_capability"]="entry criterion / "+role
+        row["related_capability"]="entry score replay / "+role
     return result
 
 
