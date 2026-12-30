@@ -121,6 +121,18 @@ def run(out):
                 ]
             queries.append(item)
         save("cases.json", queries)
+        # Prevent a truthy case or a new field without an adjudicated expectation
+        # from silently expanding coverage. Native prefix tokens are structural.
+        exercised = {k: set() for k in definitions}
+        for case in cases:
+            for step in [case, *case.get("then", [])]:
+                if step["expected"] is not None:
+                    exercised[step["key"]].update(step["expected"])
+        for key, term in definitions.items():
+            require(
+                set(term["outputs"]) == exercised[key],
+                str((key, set(term["outputs"]) ^ exercised[key])),
+            )
         results = app(program, queries)
         save("actual.json", results)
         proof = {}
@@ -154,10 +166,13 @@ def run(out):
                     )
             passed += 1
             for line in case["clauses"]:
-                row = proof.setdefault(line, dict(sources=set(), terms=set(), checks=0))
+                row = proof.setdefault(
+                    line, dict(sources=set(), terms=set(), checks=0, tests=[])
+                )
                 row["sources"].update(definitions[k]["sources"])
                 row["terms"].add(k)
                 row["checks"] += 1
+                row["tests"].append(digest(canonical([case, result])))
         require(proof.keys() == rules.keys(), "incomplete shared scope")
         for line, row in proof.items():
             require(
@@ -173,6 +188,8 @@ def run(out):
             "trace.json",
             dict(
                 covered=proof,
+                tests=digest(canonical(cases)),
+                artifact=digest(canonical(program)),
                 remaining=sorted(rules.keys() - proof.keys()),
                 gold=digest(rev),
                 counts=dict(Counter(c["key"] for c in cases)),

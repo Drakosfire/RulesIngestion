@@ -38,11 +38,20 @@ def examples():
     test(
         [3],
         "assign",
-        dict(values=[8, 10, 12, 13, 14, 15], axis=0, increase=1, eligible=True),
-        dict(score=9, modifier=-1),
-        (dict(axis=5, increase=2), dict(score=17, modifier=3)),
+        dict(
+            values=[8, 10, 12, 13, 14, 15],
+            axis=0,
+            eligible=["str", "dex", "cha"],
+            selected=["str", "cha"],
+        ),
+        dict(stat="str", score=9, modifier=-1, increase=1),
+        (dict(axis=5), dict(stat="cha", score=17, modifier=3, increase=2)),
+        (dict(axis=3), dict(score=13, increase=0)),
+        (dict(selected=["str", "dex", "cha"], axis=5), dict(increase=1, score=16)),
         (dict(values=[8] * 6), None),
-        (dict(eligible=False), None),
+        (dict(selected=["str", "str"]), None),
+        (dict(selected=["con", "str"]), None),
+        (dict(selected=["cha"]), None),
     )
     test(
         [4],
@@ -181,6 +190,7 @@ def examples():
         [24],
         "purchase",
         dict(
+            funding=["background", "class"],
             cash=20500,
             price=500,
             coins=50,
@@ -194,6 +204,8 @@ def examples():
         (dict(coins=51), dict(can_carry=False)),
         (dict(carried=False, equipped=True), None),
         (dict(price=20501), None),
+        (dict(funding=["class"]), None),
+        (dict(carried=True, equipped=True), dict(equipped=True, can_carry=True)),
     )
     test(
         [103],
@@ -203,6 +215,23 @@ def examples():
         (dict(decider="attacker"), None),
         (dict(legal=False), dict(roll=False)),
     )
+    rows[-3]["then"] = [
+        dict(
+            key="check",
+            facts=dict(
+                a=7,
+                b=1,
+                advantage=0,
+                disadvantage=0,
+                modifier=3,
+                threshold=10,
+                replace=0,
+                replacement=1,
+                used=False,
+            ),
+            expected=dict(total=10, success=True),
+        )
+    ]
     test(
         [104],
         "order",
@@ -219,6 +248,7 @@ def examples():
         feet=5,
         occupant="empty",
         terrain=False,
+        drop=False,
         stand=False,
         prone=False,
         move="walk",
@@ -242,14 +272,28 @@ def examples():
         (dict(stand=True, prone=True), dict(spent=25, down=False)),
         (dict(stand=True, prone=True, speed=0), None),
         (dict(speed=8), None),
+        (dict(drop=True, feet=0), dict(spent=5, down=True)),
+        (dict(drop=True, speed=0, used=0, feet=0), None),
     )
     rows[travel_start]["then"] = [
+        dict(
+            key="allowance",
+            facts=dict(
+                own=True,
+                granted=False,
+                trigger=False,
+                refresh=False,
+                pool="action",
+                left=1,
+            ),
+            expected=dict(remaining=0),
+        ),
         dict(
             key="travel",
             facts=dict(walk, speed=20, move="swim"),
             resume={"used": "spent"},
             expected=dict(spent=20, left=0),
-        )
+        ),
     ]
     test(
         [106],
@@ -323,6 +367,21 @@ def examples():
             ]
         ),
     )
+    rows[-7]["then"] = [
+        dict(
+            key="allowance",
+            facts=dict(
+                own=False,
+                granted=False,
+                trigger=False,
+                refresh=False,
+                pool="reaction",
+                left=1,
+            ),
+            resume=dict(trigger="permitted"),
+            expected=dict(resume=True, remaining=0),
+        )
+    ]
     grip_start = len(rows)
     test(
         [25],
@@ -516,6 +575,15 @@ def examples():
             )
         ],
     )
+    rows[-3]["then"].append(
+        dict(
+            key="travel",
+            facts=dict(walk, used=0, feet=0, stand=True),
+            resume=dict(prone="prone", speed="motion"),
+            effects={"Prone": "down"},
+            expected=dict(spent=15, down=False),
+        )
+    )
     status(
         119,
         [],
@@ -595,7 +663,7 @@ def examples():
         [21],
         "aid",
         aid,
-        dict(remains=True, out=True),
+        dict(remains=True, out=True, was_prone=True),
         (dict(medicine=10, action=False), dict(out=True)),
         (dict(medicine=10, other_actor=False), dict(out=True)),
         (dict(finished=True), dict(out=False)),

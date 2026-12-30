@@ -20,13 +20,17 @@ xp '#creation_level_one_xp.mechanics.xp'""",
     rule(
         "assign",
         "array background_score_increases modifier_table",
-        "values:arr axis:0..5 increase:0..2 eligible:b",
+        "values:arr axis:0..5 eligible:ids selected:ids",
         """? set_equal(values,'#array.values')
-? eligible or increase==0
+? subset(eligible,['str','dex','con','int','wis','cha'],3)
+pattern choose('#background_score_increases.mechanics.patterns',1 if count(selected)==3 else 0)
+? subset(selected,eligible,count(pattern))
+stat choose(['str','dex','con','int','wis','cha'],axis)
+increase (choose(pattern,0) if stat==choose(selected,0) else choose(pattern,1)) if stat in selected else 0
 score choose(values,axis)+increase
 ? score<='#background_score_increases.mechanics.max_score'
 modifier range('#modifier_table.rows',score)""",
-        "score modifier",
+        "stat increase score modifier",
     )
     rule(
         "origin",
@@ -143,8 +147,9 @@ counted used+(1 if ordinary else 0)""",
     rule(
         "purchase",
         "glossary_carrying_capacity_table origin_starting_equipment coin_weight",
-        "cash:n price:n coins:n gear_oz:n strength:score size:Small|Medium|Tiny|Large|Huge|Gargantuan carried:b equipped:b",
-        """? price<=cash
+        "funding:ids cash:n price:n coins:n gear_oz:n strength:score size:Small|Medium|Tiny|Large|Huge|Gargantuan carried:b equipped:b",
+        """? set_equal(funding,'#origin_starting_equipment.mechanics.sources')
+? price<=cash
 ? carried or not equipped
 left cash-price
 factor lookup({'Tiny':15,'Small':30,'Medium':30,'Large':60,'Huge':120,'Gargantuan':240},size)
