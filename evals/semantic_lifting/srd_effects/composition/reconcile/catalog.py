@@ -1144,7 +1144,7 @@ def render(
     components(result, os.environ.get("SRD_COMPONENT_GOLD"))
     advancement(result)
     features(result, os.environ.get("SRD_FEATURE_GOLD"))
-    return encode(equipment_host(host_coverage(locators(result, os.environ.get("SRD_LOCATOR_GOLD")))))
+    return encode(action_host(equipment_host(host_coverage(locators(result, os.environ.get("SRD_LOCATOR_GOLD"))))))
 
 
 def definitions(result, path):
@@ -1427,6 +1427,33 @@ def equipment_host(result):
             row.update(buddy_route="light", buddy_evidence="definition only")
         else:
             row.update(buddy_route="outside item port", buddy_evidence="")
+    return result
+
+
+def action_host(result):
+    """Index provider observations including transfer-only and negative results."""
+    root = HERE.parent / "foundations/action_host"
+    proof = json.loads(verified(root / "summary.json",
+        "170311f82e9d634d3e01c81790ffd17a3a88c25fd1f246f798c215b739d9a5ff"))
+    verified(root / "actual.json", proof["observations"])
+    candidates = {k for k, r in result.items() if r["kind"] not in {"weapon", "gear", "spell"}
+                  and (r["status"] in {"constructed", "partial"} or r.get("reader") == "funding")}
+    check(candidates == proof["reconciliation"].keys(), "action host scope drift")
+    labels = {"standard": "isolated forms", "offers": "owner commit",
+              "activated": "activation", "interventions": "charge",
+              "payment": "funding event", "spent": "pool debit", "selection": "selection event"}
+    for key, evidence in proof["reconciliation"].items():
+        row = result[key]
+        scope = evidence.get("channel", row["reader"])
+        check(set(evidence["observed"]) <= set(evidence["members"]), "unknown provider")
+        if evidence["members"]:
+            row["buddy_route"] = row["reader"] + "|" + joined(evidence["members"])
+        else:
+            row["buddy_route"] = "outside installed grants"
+        if evidence["observed"]:
+            row["buddy_evidence"] = labels[scope] + "|" + joined(evidence["observed"])
+        else:
+            row["buddy_evidence"] = ""
     return result
 
 

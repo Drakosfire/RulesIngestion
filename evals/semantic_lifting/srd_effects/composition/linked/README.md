@@ -113,7 +113,10 @@ and export `SRD_FEATURE_GOLD="$OUT/feature17/projection.gold"`. Follow
 
 The renderer attaches the [isolated Buddy comparison](../foundations/host_coverage/README.md)
 and [equipment comparison](../foundations/equipment_host/README.md)
-last. Weapon rows separate confirmed delivery modes from the selected
+before checking the [remaining providers](../foundations/action_host/README.md).
+Read `buddy_evidence` at its stated scope. A funding event, observed
+form or item definition cannot establish full execution.
+Weapon rows separate confirmed delivery modes from the selected
 property. Gear rows distinguish a definition from observed restoration.
 In spell rows, `buddy_route` records shared or separately funded
 presence. Other flows were outside this comparison. `buddy_evidence`
