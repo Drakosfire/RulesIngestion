@@ -1154,7 +1154,7 @@ def render(
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
-    return encode(rank_skills(rank_scores(rank_funding(limits))))
+    return encode(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))
 
 
 def definitions(result, path):
@@ -1496,6 +1496,26 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_grant_choices(result):
+    """Link observed choices without promoting whole abilities or tools."""
+    base = HERE.parent / "foundations"
+    profile = json.loads(verified(base/"rank_grant_choices/summary.json",
+        "d3d9a703192570f5b853dd98c1917fb7b23ccbe7fdf8aa22af31f7644517570d"))
+    run = json.loads(verified(base/"rank_grant_worker/summary.json",
+        "de0de68bf564aadbb1e4fac5d51a921e756fe3b6ca846d2b98b72096bb3c5b4c"))["stats"]
+    expected = profile["stats"]
+    check(run["choices"]==26235 and run["mixed"]==17649 and run["ranks"]==240
+          and run["transfer"]==expected["transfers"]==8 and run["awards"]==expected["occurrences"]==12
+          and run["refused"]==24 and run["overlaps"]==5410, "grant replay")
+    check(len(set(profile["sources"]))==44 and set(profile["sources"])<=result.keys(),"grant evidence")
+    for k in profile["sources"]:
+        previous=result[k]["related_capability"]
+        link="training grant replay / observed awards"
+        check(link not in previous,"repeated award evidence")
+        result[k]["related_capability"]=f"{previous} | {link}" if previous else link
+    return result
 
 
 def rank_skills(result):
