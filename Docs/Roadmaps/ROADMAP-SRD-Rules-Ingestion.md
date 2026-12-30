@@ -2,6 +2,17 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Cantrip replacement** · Register h4-rank-cantrip-changes after
+[ordinary spell rosters](https://github.com/Drakosfire/RulesIngestion/pull/519).
+Compare Wizard and Cleric, then the other four ordinary sources
+against their printed clauses. Keep cantrip replacement separate
+from prepared spells, book evidence and additions due to growth.
+Exercise all six sources at all ranks on rest and adjacent class
+advancement. Reject wrong clocks, extra swaps, foreign choices
+and incomplete lists. Preserve current observations, all existing
+prepared comparisons and 174 action bodies. No inferred events
+or new cast permissions.
+
 **Ordinary spell rosters** · [Replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_roster/README.md)
 covered 10,223 complete sets at all 160 source ranks. Seven
 source pairs remain held. Project observations without inventing
