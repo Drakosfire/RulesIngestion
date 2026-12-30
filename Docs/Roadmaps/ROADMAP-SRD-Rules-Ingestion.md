@@ -6,8 +6,10 @@
 account for 7,483 distinct saved units. The [locator repair](../../evals/semantic_lifting/srd_effects/composition/foundations/source_locators/README.md)
 restores 14 references on 12 records. The original 7,729 support pairs
 now comprise 7,699 direct, 28 physical locators and two transferred
-references. Investigate 14 changed mechanics objects and the superseded
-Cloudkill upcast identity before claiming behavioral parity.
+references. The [field review](../../evals/semantic_lifting/srd_effects/composition/foundations/source_scope/README.md#review-of-the-changed-fields)
+accounts for seven continuous area records, six moving cloud records
+and Mage Armor. Cloudkill scaling moved to the save. Compare offline
+programs with Buddy admission, binding and actual execution separately.
 
 **Population audit in progress** · [Source verification](../../evals/semantic_lifting/srd_effects/composition/foundations/definitions/README.md)
 found 1,186 definitions in 20 groups, including 330 standalone and six
