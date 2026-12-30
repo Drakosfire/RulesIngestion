@@ -3,14 +3,12 @@
 ### H4 and H5 · Complete deterministic combat from Gold
 
 **Mixed-class awards** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mixed_awards/plan.json).
-Map class and subclass awards to the total level at which their
-local rank was acquired. Check feat level against the attained
-total and prerequisite features against the prefix of all held
-tracks. Preserve earlier choices, alternatives, repeat limits and
-pending branches. Never borrow a later feature. Start with Fighter
-and Wizard, then freeze and exercise every ordered pair, all
-seventeen feat roots and the represented awards. Keep historical
-eligibility separate from advancement permission and benefits.
+[Replayed 25,080 ordered splits](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mixed_awards/README.md)
+and 86,627 choice windows including focused controls. A local
+award uses the total level at acquisition and only features already
+held then. All 17 options were offered across the tested histories.
+Keep benefits and earned increases separate. Compare the same
+choices in Buddy before expanding the mixed score history.
 
 **Class acquisition order** · [Goal and controls](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_acquisition/plan.json).
 [The worker](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_acquisition/README.md)

@@ -1154,7 +1154,7 @@ def render(
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
-    return encode(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))))))
+    return encode(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits))))))))))
 
 
 def definitions(result, path):
@@ -1496,6 +1496,27 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_mixed_awards(result):
+    """Extend only the prior qualification witnesses. Do not promote a benefit."""
+    path = HERE.parent / "foundations/rank_mixed_awards/summary.json"
+    run = json.loads(verified(path,
+        "ee45bef6a71fca637fda6c39ac29f282836042aac0409d891f99e7112e8f049c"))
+    check(run["stats"] == dict(prior=240,pairs=25080,roots=17,occurrences=72,
+                               controls=2,transfer=10,refused=10)
+          and run["events"]["windows"] == 86592 + 35, "mixed award counts")
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "c2607b2a8b8a64abb0c1554e60624845d49ac069630a0fb0cbb01da4db1d9bdf",
+          "mixed award baseline")
+    added = 0
+    for row in result.values():
+        previous = row["related_capability"]
+        if "elective replay / qualification evidence" in previous.split(" | "):
+            row["related_capability"] = previous + " | mixed awards / historical qualification"
+            added += 1
+    check(added == 60, "mixed award evidence")
+    return result
 
 
 def rank_acquisition(result):
