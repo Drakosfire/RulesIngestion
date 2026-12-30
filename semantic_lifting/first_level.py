@@ -106,6 +106,19 @@ def packages(row):
     return result
 
 
+def mastery_domain(job, weapons):
+    return [
+        k
+        for k, v in weapons.items()
+        if (job != "Barbarian" or "Melee" in v["category"])
+        and (
+            job != "Rogue"
+            or "Simple" in v["category"]
+            or any(prop in v["properties"] for prop in ("Finesse", "Light"))
+        )
+    ]
+
+
 class Space:
     def __init__(self, nodes):
         self.n = n = nodes
@@ -435,16 +448,7 @@ class Space:
                 or m.get("weapon_kinds")
                 or m["weapon_kind_count"]
             )
-            filtered = [
-                k
-                for k, v in self.weapons.items()
-                if (job != "Barbarian" or "Melee" in v["category"])
-                and (
-                    job != "Rogue"
-                    or "Simple" in v["category"]
-                    or any(prop in v["properties"] for prop in ("Finesse", "Light"))
-                )
-            ]
+            filtered = mastery_domain(job, self.weapons)
             p.pick("mastery", key, filtered, int(count))
         self.magic(p, job, order)
         packages_by_id = packages(traits["Starting Equipment"])
