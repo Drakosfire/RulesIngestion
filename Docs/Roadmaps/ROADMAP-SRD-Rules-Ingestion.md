@@ -2,16 +2,16 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
-**Earned feature choices** · [Compiler comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_alternatives/README.md)
-matched eight alternatives across four existing groups and four
-choice-dependent upgrades. Check the earned selection and both
-local upgrade clocks in RulesEngine. Carry observations on
-sheet revisions. Keep both Hunter rest replacements separate.
+**Earned feature choices** · [Worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_alternative_worker/README.md)
+verified four decisions with eight options and four dependencies
+across 12,276 submissions on the two affected tracks. Carry
+observations on sheet revisions. Keep Hunter rest replacements
+and actual option benefits separate.
 
 **Recorded collections** · [Replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_observed_collections/README.md)
 covered 2,758 eligible pairs, 20 preparation changes and 296
 refusals with the existing worker. The compatible reader preserves
-unprepared observations. Verify revisions and editing in Players.
+unprepared observations. [Players revisions and editing](https://github.com/Drakosfire/DungeonBuddy/pull/10353) shipped.
 [Earned choices](https://github.com/Drakosfire/RulesIngestion/pull/525),
 book access, copying, replacement and cast authority stay independent.
 
