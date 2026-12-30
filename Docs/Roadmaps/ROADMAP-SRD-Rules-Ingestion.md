@@ -33,6 +33,9 @@ rank and across 25,080 ordered splits. Do not infer an actor choice
 from a single available option. Keep later mentions distinct without
 granting the underlying benefit again. Confirm in RulesEngine and on
 the shared sheet before counting a live projection.
+[Both compiler replays](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_branches/README.md)
+matched the source schedule. Preserve the earlier complete page 46
+table. The newer extraction lost a tier. No additional action credit.
 
 **Prepared list changes** · [Registered goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_changes/plan.json)
 under [the existing progression comparison](https://github.com/Drakosfire/DungeonOverMind/pull/709).
