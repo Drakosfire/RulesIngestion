@@ -8,7 +8,12 @@ Paladin and Ranger. The original 161 starting links cover up to 180
 pairs with independent training. The [worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mastery_worker/README.md)
 verified 3,220 selection witnesses, 161 exchanges and 25,080 class
 order and rank splits. Added 62 evidence links without promoting
-weapon execution. Verify accepted ownership in Buddy next.
+weapon execution. [Buddy 10374](https://github.com/Drakosfire/DungeonMindBuddy/pull/10374)
+and [serving 10377](https://github.com/Drakosfire/DungeonMindBuddy/pull/10377)
+qualify unambiguous accepted fields on the frozen worker. The signed-in
+Fighter and Rogue showed Nick and Vex. The Fighter also showed Sap.
+Next verify mixed ownership and exchange timing on the same program.
+No additional tactical property follows from a recorded selection.
 
 **Equipment training** · [Printed comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_equipment_training/README.md)
 matched 541 positive and 785 negative coordinates. All ten classes
