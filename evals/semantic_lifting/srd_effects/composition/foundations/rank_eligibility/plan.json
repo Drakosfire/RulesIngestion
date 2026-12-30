@@ -1,0 +1,29 @@
+{
+  "baseline": "h4-rank-funding-worker",
+  "evidence_sha256": "18a4d0307903a353c66b58665ee9987f4b23988f244d2035dae3e03fb6b09e13",
+  "freeze": {
+    "gold": "1f19aa05063618ab3d3e172c2ffe032ee74eef347a11ab2f8f72f63eda3a6706",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "index": "4ffa49330f709e65c2a57c0dae2636c90089b8b0d05072cd3f9f4523c4509bb5",
+    "funding": "953de90bcfc8d44a6e88a865b7cd8778dd29645d200844abf44543c7c8ecdf49",
+    "economy": "d9917ff49b2eec8b4bbe53d53c0f4bd0effa2737499c1d4636db94da36b9a05b",
+    "standard": "6502add587ce5f62fc8193e5a53a11b86b6b1b74d9a52020f2970d0f35e13ff4",
+    "ranked": "2cfcdd1458f65eff2a49853daeef669743383a543fb1041a89d2701a8189ed30",
+    "engine_parent": "c481df2cc86007c18e0c28794a1c2288ea45c81628518fc924f104a5a1fb9103",
+    "manifest": "5f5f8517f3a99541a3e0bb1773ab76b4ffecb2a1fafb4f97928a92044b7b2c0f"
+  },
+  "mode": "comparison",
+  "question": "When can a complete funded activation be offered beyond first rank without dropping an independent consequence?",
+  "prior_work": "Ranked funding proved prices, healing and temporary values against printed tables. The prior host recognizes only first-level sources. Tactical Mind spends from the same pool independently. Tactical Shift is an additional activation consequence from local rank five. Manual outcomes, spell alternatives and selected grants have separate dependencies.",
+  "decision": "Classify incoming activation dependencies by their evidence. Compile bounded class and origin grants from existing authorizations into the existing binding release. Check all eight sources, preserve the first-level terms and hold unsupported alternatives or incomplete outcomes. Require the same window during quote and settlement.",
+  "success": "Exercise Second Wind at the local transition and transfer to Adrenaline Rush through the same projection. Separate earlier independent spending and later activation riders. Preserve all 174 common programs and the price release, reject damaged joins, and require worker replay before deployment. No grant based on a printed name alone.",
+  "changes": {
+    "eligibility": {
+      "to": "window",
+      "why": "Require witnessed source identity and an interval of complete activation consequences."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Verify stable release serialization across seeds."
+}
