@@ -2,6 +2,12 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Earned feature choices** · [Compiler comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_alternatives/README.md)
+matched eight alternatives across four existing groups and four
+choice-dependent upgrades. Check the earned selection and both
+local upgrade clocks in RulesEngine. Carry observations on
+sheet revisions. Keep both Hunter rest replacements separate.
+
 **Recorded collections** · [Replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_observed_collections/README.md)
 covered 2,758 eligible pairs, 20 preparation changes and 296
 refusals with the existing worker. The compatible reader preserves
