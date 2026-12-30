@@ -2,9 +2,12 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
-**Remaining construction claims** · [Compare the action and feature readers](../../evals/semantic_lifting/srd_effects/composition/foundations/action_host/plan.json)
-against the installed Buddy release, including both linked funding holds.
-Separate isolated settlements from menu references and printed grants.
+**Construction claim reconciliation** · [Final provider comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/action_host/README.md)
+tracks all 235 constructed or partial rows at the observed boundary.
+The last 27 checks include two held payments. 24 have direct witnesses.
+Guided Strike and Patient Defense remain offline. Magic delegates to
+the spell route. The locator graph has no funding authorizations or
+ordinary menu overlay. Rebuild both together before extending grants.
 
 **Equipment comparison** · [The installed worker](../../evals/semantic_lifting/srd_effects/composition/foundations/equipment_host/README.md)
 reproduced 44 base modes on 38 weapons across 380 isolated drafts.
