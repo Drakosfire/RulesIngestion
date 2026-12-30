@@ -16,6 +16,10 @@ separate from this starting decision.
 cover all 28 background distributions and reject 42 broken links.
 Keep the progression pin unchanged and verify the generated allocation
 port in the existing worker before enabling controls.
+[Worker plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_score_worker/plan.json)
+registered in [DungeonOverMind #749](https://github.com/Drakosfire/DungeonOverMind/pull/749).
+Check exact modifiers and submitted observations, including mismatched
+dice and unaffordable assignments, through the installed interface.
 
 **Eligibility beyond first level** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_eligibility/plan.json) registered in [DungeonOverMind #744](https://github.com/Drakosfire/DungeonOverMind/pull/744)
 after [the payment checks](https://github.com/Drakosfire/RulesIngestion/pull/478).

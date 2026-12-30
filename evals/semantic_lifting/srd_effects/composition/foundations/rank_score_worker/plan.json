@@ -1,0 +1,28 @@
+{
+  "baseline": "h4-rank-scores",
+  "evidence_sha256": "3e7609abc8ff7a59d3c624b20f0df910c0cc4aa28cf45000a726bf1318d658c3",
+  "freeze": {
+    "gold": "0ca49301451f4221d67dabe3c8eef1ddbd3f04cc3ea9e11b4f6287df10eeca56",
+    "index": "4ffa49330f709e65c2a57c0dae2636c90089b8b0d05072cd3f9f4523c4509bb5",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "oracle": "16af58df646d9700902b0a2dd86aa44bc1504a99bbb759633bab8187031f20b7",
+    "option": "97388bcec20ba61685872f71031d5bb1b472a55975da6a1de740412b155cb6ca",
+    "population": "985cb4601614f06c467c3b77bcf988d1630312acb4f8bd9f7284190c9b89b77d",
+    "compiled": "4b2f46aa7e9de9463e34b7be0a52e77bf93f0fd06b44823206976fb56e660a90",
+    "adapter": "625071bfab7c34921a2d0cfe775c9f53d7dd95aad9d1a06329eb8c53fd77856a"
+  },
+  "mode": "comparison",
+  "question": "Will the installed worker construct exact initial values and modifiers across the complete assignment methods and eligible adjustment domains?",
+  "prior_work": "Compiled parameters and independent reference agree. The released worker only accepts final scores and has no assignment evaluator.",
+  "decision": "Reuse the pinned progression table for modifiers. Check three assignment methods, require full rolls when submitted, enforce selected eligibility and compare every resulting value. Keep dice observed and sheet changes explicit. Test the existing Buddy pipe on a private bundle.",
+  "success": "Compare all 262144 purchase vectors, 1296 four die outcomes and 720 permutations for all 28 legal adjustments. Exercise malformed observations, missing and altered input, exhausted limits, illegal allocations, all four backgrounds and restart. Preserve previous progression answers. No whole-character credit.",
+  "changes": {
+    "construction": {
+      "to": "worker",
+      "why": "Move the decision to the existing deterministic worker and replay the family on the host interface."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Require byte-identical outputs across two runs."
+}
