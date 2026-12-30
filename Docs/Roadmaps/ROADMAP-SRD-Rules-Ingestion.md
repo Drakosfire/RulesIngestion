@@ -2,22 +2,19 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
-**Require whole-program parity** · The [graph-only test](../../evals/semantic_lifting/srd_effects/composition/foundations/grant_reconciliation/README.md)
-lost Attack and found 15 earlier spell losses plus one changed body.
-[Compare seven saved revisions](../../evals/semantic_lifting/srd_effects/composition/foundations/graph_composition/plan.json)
-and require the 174 parent bodies along with the complete menu, grants
-and actor controls. Preserve installed pins.
-
-**Rejoin the reviewed relationships** · [Rebuild the ordinary menu and funding release](../../evals/semantic_lifting/srd_effects/composition/foundations/grant_reconciliation/plan.json)
-independently on their common parent. Then restore both on the current
-projection. Keep exact reproduction, proof revision and behavior distinct.
+**Program parity recovered** · [The joined graph](../../evals/semantic_lifting/srd_effects/composition/foundations/graph_composition/README.md)
+preserves 174 parent bodies, including six partial rows. The single
+catalog retains the historical program hash and now exposes the joint
+body hash separately. The class list, title index and ordinary providers
+coexist with the original effects. No new live actions or spell credits.
+Use the joined projection for subsequent progression work.
 
 **Construction claim reconciliation** · [Final provider comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/action_host/README.md)
 tracks all 235 constructed or partial rows at the observed boundary.
 The last 27 checks include two held payments. 24 have direct witnesses.
 Guided Strike and Patient Defense remain offline. Magic delegates to
 the spell route. The locator graph has no funding authorizations or
-ordinary menu overlay. Rebuild both together before extending grants.
+ordinary menu overlay. See the joint replay above for the repaired revision.
 
 **Equipment comparison** · [The installed worker](../../evals/semantic_lifting/srd_effects/composition/foundations/equipment_host/README.md)
 reproduced 44 base modes on 38 weapons across 380 isolated drafts.
