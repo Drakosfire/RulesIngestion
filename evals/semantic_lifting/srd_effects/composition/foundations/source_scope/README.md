@@ -39,6 +39,43 @@ All 6,404 joined units cited by the claims file retain their saved text.
   willingness field. A structural difference is not proof of a behavioral
   regression. Do not promote a spell from this comparison.
 
+## Review of the changed fields
+
+This is a structural crosswalk checked against the [difference receipt](summary.json)
+and existing experiments. No new execution was scored.
+
+- [Continuous areas](../../area_composition/README.md#frozen-transfer)
+  moved seven sets of values under the same effect. Black Tentacles and
+  Entangle retain terrain. Blade Barrier retains cover and terrain.
+  Fog Cloud retains obscurement and dispersal. Grease retains its ground
+  effect and negative flammability. Silence retains the entirely-inside
+  scopes of deafness and immunity. Stinking Cloud retains dispersal.
+  Check the continuous owner as well as the geometry before deciding a
+  source term is absent.
+- [Cloud normalization](../../area_composition/transfer/graph.py) covers
+  three changed Cloudkill records. The header retains 120 feet. Its area
+  retains obscurement and dispersal. Its save retains the four event
+  types, per-turn limit, base dice, damage type and the additional die
+  above the base slot. The former higher-slot record was detached after
+  its evidence and scaling moved. The four retired edges are listed in
+  the receipt. Keep one growth term.
+- The same conversion and [motion qualification](../../clouds/graph.py)
+  cover three Incendiary Cloud records. The area retains obscurement,
+  damage retains ten dice and four events, and movement retains the
+  caster turn boundary and relative direction. The [prior transfer
+  checks](../../clouds/README.md#cloudkill-transfer-and-findings)
+  include crossings without final occupancy.
+- [Ward normalization](../../context/enclosures.py) moves the willingness
+  requirement on Mage Armor to the common field. The previous predicate
+  must be true and the replacement must be absent before conversion.
+  See the [earlier transfer](../../context/README.md).
+
+The historical 14 PDF gaps were [repaired separately](../source_locators/README.md).
+Two subjects still differ from the old support pairs. Water Walk's second
+page is cited by its metadata continuation. The other is the Cloudkill
+transfer above. A replaced identity is not a second capability. Check
+the live consumer independently even where a prior offline replay exists.
+
 ## Reproduce
 
 First replay the [feature boundaries](../class_features/README.md).
