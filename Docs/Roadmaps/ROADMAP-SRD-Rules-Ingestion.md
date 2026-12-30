@@ -5,9 +5,10 @@
 **Mastery choices** · [Printed comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mastery_domains/README.md)
 matched 3,800 coordinates. Fighter and Rogue transferred to Barbarian,
 Paladin and Ranger. The original 161 starting links cover up to 180
-pairs with independent training. Verify selections and exchanges on
-the worker before linking any capability evidence. Tactical execution
-and stock remain separate.
+pairs with independent training. The [worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mastery_worker/README.md)
+verified 3,220 selection witnesses, 161 exchanges and 25,080 class
+order and rank splits. Added 62 evidence links without promoting
+weapon execution. Verify accepted ownership in Buddy next.
 
 **Equipment training** · [Printed comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_equipment_training/README.md)
 matched 541 positive and 785 negative coordinates. All ten classes

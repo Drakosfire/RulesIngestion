@@ -1155,7 +1155,7 @@ def render(
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
     prior = rank_alternatives(rank_observations(rank_collections(rank_fixed(rank_free_changes(rank_roster(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))))))))))))))
-    return encode(rank_equipment_training(rank_windows(prior)))
+    return encode(rank_mastery_domains(rank_equipment_training(rank_windows(prior))))
 
 
 def definitions(result, path):
@@ -1497,6 +1497,25 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_mastery_domains(result):
+    """Choice eligibility alone cannot apply an item effect."""
+    root = HERE.parent / "foundations"
+    definition = json.loads(verified(root / "rank_mastery_domains/summary.json",
+        "8030f90d4794f1592e6fb0400465da8bee1f21e0fdb9d139be4ddb31eda1ac3a"))
+    run = json.loads(verified(root / "rank_mastery_worker/summary.json",
+        "890657f29e8c5ec1211d57049e19771eb615f90dde89c265e1f3a8fb68d21b35"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "819076f6ee31079e321d1bd484783c3a430ba7a99b34185e88e794d270197568", "ranked choice baseline")
+    check(len(set(definition["sources"])) == 62 and definition["stats"]["coordinates"] == 3800 and
+          run["stats"] == dict(prior=174, ranks=100, members=3220, mixed=25080, changes=161,
+                               legacy=161, refused=802, overlaps=3), "ranked choices")
+    for key in definition["sources"]:
+        row = result[key]
+        row["related_capability"] = " | ".join(filter(None, (
+            row["related_capability"], "ranked item choices and exchange limits verified")))
+    return result
 
 
 def rank_equipment_training(result):
