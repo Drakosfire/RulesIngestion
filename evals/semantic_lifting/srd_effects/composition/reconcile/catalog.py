@@ -1154,7 +1154,7 @@ def render(
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
-    return encode(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))))))))
+    return encode(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits))))))))))))
 
 
 def definitions(result, path):
@@ -1496,6 +1496,30 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_joining(result):
+    """Link earned training evidence without qualifying a full feature."""
+    root = HERE.parent / "foundations"
+    gold = json.loads(verified(root / "rank_joining_training/summary.json",
+        "6d5b6dab37f772c0e6ffc9b08df5ad34ddbae56eb2384f0adb7a8dfc3e55a53b"))
+    run = json.loads(verified(root / "rank_joining_worker/summary.json",
+        "885487a1c53f044b5a5352dcde25ef8f2e5a6377b2ae76606caed183a68ce89f"))
+    check(run["stats"] == dict(prior=26235,singles=240,pairs=25080,returns=132,
+                               triples=1320,electives=1,controls=2,transfer=10,refused=17)
+          and run["events"] == dict(fixed=2322,insufficient=481,resolved=26294),
+          "joining replay counts")
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "a48f2274bc3b27f72c5d4f43a3bb8f2894490e1a6444a656e180249a1a0f86bc", "joining baseline")
+    sources = set(gold["sources"])
+    later = {"barb_primal_skill", "lore_bonus_proficiencies", "rogue_expertise",
+             "bard_expertise", "ranger_deft_expertise", "ranger_expertise", "wizard_scholar"}
+    check(len(sources | later) == 36 and (sources | later) <= result.keys(),
+          "joining witnesses")
+    for k in sorted(sources | later):
+        label = "local award timing" if k in later else "entry scope"
+        result[k]["related_capability"] += " | earned training / " + label
+    return result
 
 
 def rank_mixed_history(result):

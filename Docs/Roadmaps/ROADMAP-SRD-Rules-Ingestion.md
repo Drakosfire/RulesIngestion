@@ -2,12 +2,12 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
-**Training on class entry** · [Gold comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_joining_training/README.md).
-Five terms across three classes, nine reviewed empty scopes and
-174 unchanged programs. Bind these grants before upgrades in earned
-order and verify every mixed split before live projection.
-[Worker goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_joining_worker/plan.json)
-includes single-track parity, returns and a second configuration.
+**Training on class entry** · [Gold scopes](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_joining_training/README.md)
+and [worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_joining_worker/README.md)
+agree on earned order. Of 26,775 probes, 481 had insufficient
+eligible choices and 26,294 produced totals. All 26,235 earlier
+elective triples matched. Project in Buddy without changing
+printed skill values or awarding complete feature credit.
 
 **Mixed-class history** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mixed_history/plan.json).
 [Verified earned prefixes](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mixed_history/README.md)
