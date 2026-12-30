@@ -43,3 +43,27 @@ is restricted to the published SRD without optional non-SRD backgrounds,
 GM custom grants or later advancement.
 
 This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+## Composition checks
+
+`Projection(space).actor(validated_input)` revalidates without filling
+missing choices. It returns actor facts and per-occurrence access paths.
+A list member, book-only entry, prepared spell and conditional Tome grant
+are distinct. A free use belongs to one grant. A slot belongs to its
+progression. Pact and ordinary recovery are different. Do not deduct
+costs here. Only an admitted runtime and a fresh Combat turn can do that.
+The projection does not treat possession as proof of an equipped state.
+
+[Prior comparison](prior.py) adapts the original choices and compares
+the twelve sets of scores, HP, possible selected AC, initiative, speed,
+sight, purchase balances, saves, skills and spell occurrences including
+book-only entries, effective ability, attack and DC. Exact equipment
+identities matter. A suffix search for Leather Armor also matched Studded
+Leather Armor. Match the full slug under its equipment category and
+require one result. Keep arrow bundles distinct from their contents.
+
+[Composition checks](boundaries.py) include the same spell from two
+sources, two feat instances with no slots, two with a shared Pact slot,
+Tome access, conditional ritual access, order-specific training and
+lineage overrides. Reviewed configuration still supplies some prose
+qualifiers. These are research projections, not an accepted sheet.
