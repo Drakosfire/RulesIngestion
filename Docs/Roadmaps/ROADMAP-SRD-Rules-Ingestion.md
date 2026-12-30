@@ -19,6 +19,7 @@ Worker and host checks remain separate. No additional completed action.
 registered in [DungeonOverMind #734](https://github.com/Drakosfire/DungeonOverMind/pull/734).
 Check the prior progression answers, restart, missing facts, rejected
 coordinates and source attribution before presenting class totals.
+[The replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_training_worker/README.md) with [RulesEngine #115](https://github.com/Drakosfire/RulesEngine/pull/115) matched all ranks, pairs and overlaps. Unobserved scores retain their sources.
 
 **Character progression** · [The paired comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_axes/README.md#replay)
 matched every printed single and paired coordinate. The catalog marks
