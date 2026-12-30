@@ -12,6 +12,10 @@ Verify the common worker before offering opt-in construction in
 Players. Preserve existing recorded scores and the shared Combat
 reader. Keep later increases, whole-build legality and advancement
 separate from this starting decision.
+[Compiler results](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_scores/README.md)
+cover all 28 background distributions and reject 42 broken links.
+Keep the progression pin unchanged and verify the generated allocation
+port in the existing worker before enabling controls.
 
 **Eligibility beyond first level** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_eligibility/plan.json) registered in [DungeonOverMind #744](https://github.com/Drakosfire/DungeonOverMind/pull/744)
 after [the payment checks](https://github.com/Drakosfire/RulesIngestion/pull/478).
