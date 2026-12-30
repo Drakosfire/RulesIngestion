@@ -7,6 +7,33 @@ from .rank_skills import sole
 from .reviewed import canonical, digest, require
 
 
+def replacement_events(graph, units, key, owner, options, events):
+    links = graph.links(key, "uses_concept")
+    require({owner, *options} <= links, "missing owner or option reference")
+    origins = links - {owner, *options}
+    require(
+        type(events) is list
+        and events
+        and all(type(k) is str for k in events)
+        and len(events) == len(set(events))
+        and set(events) == {"finish_" + k for k in origins},
+        "unbound replacement event",
+    )
+    for origin in origins:
+        node = graph.nodes.get(origin, {})
+        require(
+            node.get("id") == origin and node.get("type") == "Concept", "event concept"
+        )
+        refs = graph.links(origin, "supported_by")
+        require(
+            refs
+            and refs <= graph.evidence.keys()
+            and all(isinstance(units.get(r), str) and units[r].strip() for r in refs),
+            "missing event evidence",
+        )
+    return {event: event.removeprefix("finish_") for event in sorted(events)}
+
+
 def rules(graph, units, port, tracks=None):
     """Use typed option references. The printed subheading is display text only."""
     origins = {}
@@ -43,28 +70,33 @@ def rules(graph, units, port, tracks=None):
         if "requires_choice" in m and type(m["requires_choice"]) is not bool:
             require(type(m["requires_choice"]) is str, "requirement type")
             dependent[key] = m["requires_choice"]
-        if "pick_count" not in m:
-            if "options" in m:
-                require(
-                    set(m) == {"choice_count", "options", "replace_events"}
-                    and m["replace_events"],
-                    "unclassified alternatives",
-                )
+        if not {"pick_count", "options", "replace_events"}.intersection(m):
             continue
         check_origin(key)
-        require(
-            set(m) <= {"pick_count", "options", "older_subclass_duplicate_policy"}
-            and m.get("older_subclass_duplicate_policy", "use_only_selected_option")
-            == "use_only_selected_option",
-            "unsupported option constraint",
-        )
+        change = "replace_events" in m
+        if change:
+            require(
+                set(m) == {"choice_count", "options", "replace_events"},
+                "unclassified alternative changes",
+            )
+            count = m["choice_count"]
+        else:
+            require(
+                "pick_count" in m
+                and set(m)
+                <= {"pick_count", "options", "older_subclass_duplicate_policy"}
+                and m.get("older_subclass_duplicate_policy", "use_only_selected_option")
+                == "use_only_selected_option",
+                "unsupported option constraint",
+            )
+            count = m["pick_count"]
         ids = m.get("options")
         require(
             type(ids) is list
             and all(type(x) is str and x for x in ids)
             and len(ids) == len(set(ids))
-            and type(m["pick_count"]) is int
-            and 0 < m["pick_count"] < len(ids),
+            and type(count) is int
+            and 0 < count < len(ids),
             "alternative cardinality",
         )
         options = {}
@@ -91,10 +123,17 @@ def rules(graph, units, port, tracks=None):
             owner=owner,
             anchor=anchor,
             rank=rank,
-            count=m["pick_count"],
+            count=count,
             options=options,
             consequences={},
         )
+        if change:
+            # A single observed option can be replaced at a named boundary.
+            # Larger sets need an explicit replacement allowance.
+            require(count == 1 and len(ids) == 2, "ambiguous replacement limit")
+            groups[key]["replace"] = replacement_events(
+                graph, units, key, owner, ids, m["replace_events"]
+            )
 
     require(
         groups
@@ -125,6 +164,7 @@ def compile_alternatives(graph, units):
     for group in groups.values():
         identities.update(group["options"])
         identities.update(group["consequences"])
+        identities.update(group.get("replace", {}).values())
     return dict(
         schema=SCHEMA,
         held=[],
