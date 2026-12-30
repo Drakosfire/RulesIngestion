@@ -4,7 +4,7 @@ import csv
 import io
 import json
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from hashlib import sha256
 
@@ -113,6 +113,7 @@ FIELDS = [
     *AREA_DIAGNOSTICS,
     "first_level_scope",
     "shared_proof",
+    "conditional_proof",
 ]
 
 
@@ -758,6 +759,31 @@ def shared(result):
         row["shared_proof"] = trace + "#" + "|".join(refs) if refs else ""
 
 
+def conditional(nodes, result):
+    """Scope evidence only. Never change action or spell admission here."""
+    root = HERE.parent / "foundations" / "conditional"
+    pin = "58bf3806253efebacd55786090f6facabf9b076285b9f52816f8c189f79c0632"
+    hashes = verified(root / "expected.sha256", pin).decode().splitlines()
+    trace = {name: h for h, name in (line.split() for line in hashes)}["trace.json"]
+    refs = {}
+    for key, row in result.items():
+        if row["kind"] == "weapon":
+            light = "Light" in nodes[key]["properties"].split(", ")
+            refs[key] = "light:99" if light else "excluded:99"
+        elif row["kind"] == "spell" and row["first_level_scope"]:
+            refs[key] = "header:28-32,122"
+    refs["magic_initiate"] = "source:38"
+    check(
+        set(refs) <= result.keys()
+        and Counter(refs.values()) == {
+            "header:28-32,122": 84, "source:38": 1, "light:99": 8, "excluded:99": 30,
+        },
+        "conditional population",
+    )
+    for key, row in result.items():
+        row["conditional_proof"] = trace + "#" + refs[key] if key in refs else ""
+
+
 def first_level(nodes, result):
     """Index the first-level audit. A domain is not a grant or an execution verdict."""
     from semantic_lifting.first_level import (
@@ -1082,6 +1108,7 @@ def render(
     funding(result)
     first_level(nodes, result)
     shared(result)
+    conditional(nodes, result)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
     out = io.StringIO()
     w = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
