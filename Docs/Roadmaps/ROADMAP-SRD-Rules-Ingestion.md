@@ -2,6 +2,11 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Equipment training** · [Printed comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_equipment_training/README.md)
+matched 541 positive and 785 negative coordinates. All ten classes
+after Fighter and Cleric transferred. Test overlapping and missing
+observations against the actual worker before projecting in Buddy.
+
 **Replaceable choices** · [Compiler replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_alternative_changes/README.md)
 verified Hunter’s Prey and Defensive Tactics. [Worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_alternative_change_worker/README.md)
 accepted 464 changes at two boundaries and refused 1,900 requests.
