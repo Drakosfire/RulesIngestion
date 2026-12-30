@@ -2,6 +2,10 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Equipment comparison** · [Reopen all 38 weapons and 82 gear entries](../../evals/semantic_lifting/srd_effects/composition/foundations/equipment_host/plan.json)
+against the installed item projection. Distinguish attack modes, stock,
+mastery and other effects. Preserve every held obligation.
+
 **Shared spell projection** · [Two identical replays](../../evals/semantic_lifting/srd_effects/composition/foundations/host_coverage/README.md)
 located 45 of the 165 constructed spells in the common casting route.
 All 45 produced isolated saves across 54 spell and source pairs. Of the

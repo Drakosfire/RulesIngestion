@@ -1,0 +1,28 @@
+{
+  "baseline": "h4-host-coverage",
+  "freeze": {
+    "gold": "27e5953cfd810b3cbe9940a01ec596c4853b0e9265d266d5a473e8faf0500b47",
+    "index": "f8706de36394d4b87e2d48e2bc1279721fe1d7b3f004f617ab613fb2b743ca33",
+    "bundle": "7fb3be1d1564c74d2872ae2df9f46c218d1ea817edb8121bf7133826fe549074",
+    "host": "66264ceb658447f98d8532650e728aac7db76f52c6cf52af72fae998cca51dcc",
+    "engine": "1f4e9ed53612bbfca458e4c7a2436744c84d0c2d9b4f97f8ab6cb9f12017b4b6",
+    "sample": "b06a26299449753b12cffec9d92c90b1e88a0454e7de4276a727034e7d0f2d03",
+    "party": "f613f45537ddec1444f11838c2faa5b3cf0718adadcc9866d28311c62efe6e01",
+    "trace": "2451c3a3067157f025f35481fa2ad1dc244ecae34e4304785ec1288a1b0e0c00",
+    "reference": "baaa501d58a457d9d81606216f2dbdba6d015af6df87715f2ffb0e64f4634247"
+  },
+  "evidence_sha256": "a1a00f8d3efa3043480d61f4fd217760f81d679a74994b191ee97da566feabe5",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "equipment": {
+      "to": "resolved",
+      "why": "Verify every base delivery mode, resource request and projected property against the installed release."
+    }
+  },
+  "question": "Which weapon and gear obligations survive projection through the installed item reader and worker, and which properties remain independent holds?",
+  "prior_work": "The 38-weapon H4 study distinguishes base attacks and 31 masteries. Buddy recognition checks ordinary and explicit inputs on one mode per weapon. The 82-gear screen found one full definition. The binding sample tested 11 selected strikes. None reconciles all host modes and the full item selection domain with those statuses.",
+  "decision": "Preserve every offline verdict and distinguish observed draft, undo, selected training, stock debit and exposure. Record declines without inferring a transaction, legal owner or spatial facts.",
+  "success": "Reopen Gold. Compare every weapon and gear identity. Require base hits and misses, supported modes and matched debits, exercise restoration and independently selected masteries, and compare isolated worker inputs and serialized drafts across seeds. Keep catalog holds.",
+  "repeat_reason": "Retain failures and repeat independently."
+}
