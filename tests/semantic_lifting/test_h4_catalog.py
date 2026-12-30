@@ -13,7 +13,7 @@ class Catalog(unittest.TestCase):
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
         for row in self.items.values():
-            if row["related_capability"].startswith(("rank coordinates / ","entry score replay / ","slot capacity replay / ","selection replay / ","change replay / ","milestone replay / ")):
+            if row["related_capability"].startswith(("rank coordinates / ","entry score replay / ","slot capacity replay / ","selection replay / ","change replay / ","milestone replay / ","growth replay / ")):
                 row["related_capability"] = ""
         self.spells = {k: v for k, v in self.items.items() if v["kind"] == "spell"}
         self.held = {k: v for k, v in self.spells.items() if v["status"] == "held"}
@@ -34,6 +34,16 @@ class Catalog(unittest.TestCase):
                          "94b969ebf934edc1f2403904a8f8c15ccb42b0ca1ad687a92aed5ebc3445e7b9")
         restored = c.rank_axes(self.items)
         actual = c.read(c.CATALOG, "id")
+        roles=json.loads((c.HERE.parent/"foundations/rank_growth/roles.json").read_bytes())["basis"]
+        growth={}
+        for key,row in actual.items():
+            if row["related_capability"].startswith("growth replay / "):
+                self.assertEqual(row["status"],"unassessed")
+                growth[key]=row["related_capability"].split(" / ")[1]
+                row["related_capability"]=""
+        self.assertEqual(growth,{key:role for role,key in roles.items()})
+        self.assertEqual(sha256(c.encode(actual).encode()).hexdigest(),
+                         "3d491c829308dc21dec9c8a5040fd8c742b591d30e753adfc3c260bfb0f4d214")
         schedules=set()
         for row in actual.values():
             if row["related_capability"].startswith("milestone replay / "):

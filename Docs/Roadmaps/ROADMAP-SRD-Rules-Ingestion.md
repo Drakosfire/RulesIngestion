@@ -33,6 +33,13 @@ Keep the ambiguity about a low fixed gain visible. Dice capacity is
 independent of score and starting order. Keep history, separate
 bonuses, current HP and remaining uses out of the base comparison.
 Replay through RulesEngine and surface only supported comparisons.
+[RulesEngine #113](https://github.com/Drakosfire/RulesEngine/pull/113)
+and the [worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_growth_worker/README.md)
+matched the printed reference, including twelve unresolved fixed gains.
+The catalog verifies 44 records and links the eight shared witnesses
+without changing execution credit. Set SRD_GROWTH_GOLD to the local
+rank_growth projection.gold when rebuilding. Roll history and bonuses
+remain separate from the fixed comparison.
 
 **Class and subclass applicability** · [Registered goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_branches/plan.json)
 under [DungeonOverMind #715](https://github.com/Drakosfire/DungeonOverMind/pull/715).

@@ -1150,7 +1150,8 @@ def render(
     capacities = rank_pools(current, os.environ.get("SRD_POOL_GOLD"))
     lists = rank_selection(capacities, os.environ.get("SRD_SELECTION_GOLD"))
     changes = rank_changes(lists, os.environ.get("SRD_CHANGE_GOLD"))
-    return encode(rank_branches(changes, os.environ.get("SRD_BRANCH_GOLD")))
+    branches = rank_branches(changes, os.environ.get("SRD_BRANCH_GOLD"))
+    return encode(rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD")))
 
 
 def definitions(result, path):
@@ -1460,6 +1461,36 @@ def action_host(result):
             row["buddy_evidence"] = labels[scope] + "|" + joined(evidence["observed"])
         else:
             row["buddy_evidence"] = ""
+    return result
+
+
+def rank_growth(result,path):
+    """Link the eight basis witnesses and verify all twelve source joins."""
+    from semantic_lifting.gold_space import read_gold
+    from semantic_lifting.progression import compile_ranks
+    from semantic_lifting.reviewed import canonical, digest
+
+    base = HERE.parent / "foundations"
+    proof = json.loads(verified(base / "rank_growth/summary.json",
+          "ecb4bd8040b8d2287f0ffdfa3ded105f3237335b4fe923479f420715e9fc6651"))
+    replay = json.loads(verified(base / "rank_growth_worker/summary.json",
+          "14352fd4bd1dda47ddeb4db688cd7b31c373f475aecd5da164dd940d24e01a71"))
+    check(path,"set SRD_GROWTH_GOLD to the verified local growth projection")
+    graph,_ = read_gold(verified(Path(path),proof["revision"]),proof["revision"])
+    program = compile_ranks(graph)
+    check(proof["program"]==replay["program"]==digest(canonical(program))
+          and proof["trace"]==replay["trace"], "growth mismatch")
+    refs=set()
+    for edge in graph.edges:
+        if edge["predicate"]=="growth_basis":
+            row=result[edge["object"]]
+            check(not row.get("related_capability") and row["status"]=="unassessed","growth collision")
+            row["related_capability"]="growth replay / "+edge["role"]
+            refs.add(edge["object"])
+        if edge["predicate"]=="growth_terms":
+            refs.update(edge[k] for k in ("subject","object","source"))
+    check(len(refs)==44 and refs<=result.keys()
+          and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return result
 
 
