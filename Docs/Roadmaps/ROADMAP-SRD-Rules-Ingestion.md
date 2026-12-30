@@ -12,6 +12,9 @@ value independent. Hold absent evidence and separate conditional
 bonuses, aura effects and reroll decisions. Start with Fighter and
 Wizard and transfer to the ten remaining classes. Replay 240 ranks,
 25,080 ordered splits, all scores and the 174 original programs.
+[The source replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_training/README.md)
+matched 25,080 ordered splits and 1,148 overlapping save values.
+Worker and host checks remain separate. No additional completed action.
 
 **Character progression** · [The paired comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_axes/README.md#replay)
 matched every printed single and paired coordinate. The catalog marks

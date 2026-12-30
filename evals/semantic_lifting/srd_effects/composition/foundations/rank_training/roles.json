@@ -1,0 +1,13 @@
+{
+  "basis": {
+    "modifier": "modifier_table",
+    "axis": "save_ability",
+    "proficiency": "save_proficiency",
+    "unique": "proficiency_no_double",
+    "match": "save_prof_sources",
+    "initial": "class_save_proficiencies",
+    "later": "multiclass_starting_proficiencies",
+    "total": "multiclass_proficiency_bonus"
+  },
+  "heading": "Saving Throw Proficiencies"
+}
