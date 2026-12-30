@@ -1,0 +1,1141 @@
+{
+  "commits": {
+    "spell_acid_arrow": [
+      "tests/test_paid_attack.py::test_delayed_transaction[True-15]",
+      "tests/test_paid_attack.py::test_delayed_transaction[True-1]",
+      "tests/test_paid_attack.py::test_delayed_transaction[True-20]"
+    ],
+    "spell_acid_splash": [
+      "replay/tests/test_live_attack.py::test_area_cantrip[False]"
+    ],
+    "spell_bane": [
+      "tests/test_roll_cast.py::test_grant[Bane-112-result1]",
+      "tests/test_roll_cast.py::test_grant[Bane-112-result2]"
+    ],
+    "spell_barkskin": [
+      "tests/test_derived_ac.py::test_armor[Barkskin-112-Druid-False-600]"
+    ],
+    "spell_bless": [
+      "tests/test_cast_permissions.py::test_first_level_transfer[Paladin-Bless-113]",
+      "tests/test_roll_cast.py::test_grant[Bless-113-result0]"
+    ],
+    "spell_blight": [
+      "tests/test_paid_attack.py::test_paid_save[True-4]"
+    ],
+    "spell_burning_hands": [
+      "tests/test_paid_attack.py::test_area_consequence_after_all_success[Burning Hands-114-cone-15-5]"
+    ],
+    "spell_chain_lightning": [
+      "tests/test_paid_attack.py::test_paid_save[False-9]"
+    ],
+    "spell_chill_touch": [
+      "replay/tests/test_graph_cast.py::test_timed_attack[Chill Touch-115-2d10 Necrotic-regain_hp-False-12-normal-34]"
+    ],
+    "spell_circle_of_death": [
+      "tests/test_paid_attack.py::test_paid_save[False-6]",
+      "tests/test_paid_attack.py::test_paid_save[False-7]"
+    ],
+    "spell_color_spray": [
+      "tests/test_paid_attack.py::test_condition_save_payment_and_later_attack[1-failed0-False-disadvantage]",
+      "tests/test_paid_attack.py::test_condition_save_payment_and_later_attack[1-failed2-False-normal]",
+      "tests/test_paid_attack.py::test_condition_save_payment_and_later_attack[1-failed4-False-normal]",
+      "tests/test_paid_attack.py::test_condition_save_payment_and_later_attack[2-failed1-False-advantage]",
+      "tests/test_paid_attack.py::test_condition_save_payment_and_later_attack[2-failed3-True-normal]"
+    ],
+    "spell_cone_of_cold": [
+      "tests/test_paid_attack.py::test_saved_lethal_marker"
+    ],
+    "spell_cure_wounds": [
+      "tests/test_cast_permissions.py::test_first_level_transfer[Druid-Cure Wounds-121]",
+      "tests/test_cast_permissions.py::test_first_level_transfer[Paladin-Cure Wounds-121]",
+      "tests/test_cast_permissions.py::test_ranger_heal",
+      "tests/test_paid_attack.py::test_recovery_replay[Cure Wounds-121-8-False-35]"
+    ],
+    "spell_darkvision": [
+      "tests/test_paid_attack.py::test_sight_transaction[Darkvision-122-2-150]"
+    ],
+    "spell_eldritch_blast": [
+      "replay/tests/test_live_attack.py::test_worker[True]"
+    ],
+    "spell_false_life": [
+      "tests/test_paid_attack.py::test_instant_buffer_transaction[1-0-None-7]",
+      "tests/test_paid_attack.py::test_instant_buffer_transaction[2-18-keep_old-18]",
+      "tests/test_paid_attack.py::test_instant_buffer_transaction[2-18-take_new-12]",
+      "tests/test_paid_attack.py::test_instant_buffer_transaction[3-1-keep_old-1]"
+    ],
+    "spell_fire_bolt": [
+      "tests/test_cast_permissions.py::test_origin_and_class_on_one_page"
+    ],
+    "spell_fire_storm": [
+      "tests/test_paid_attack.py::test_linked_union_fixed_pool[7]",
+      "tests/test_paid_attack.py::test_linked_union_fixed_pool[8]",
+      "tests/test_paid_attack.py::test_linked_union_fixed_pool[9]"
+    ],
+    "spell_fireball": [
+      "tests/test_paid_attack.py::test_area_consequence_after_all_success[Fireball-131-sphere-20-8]"
+    ],
+    "spell_flame_strike": [
+      "tests/test_paid_attack.py::test_mixed_save[Cleric-WIS-Flame Strike-275-5-5-kinds0]"
+    ],
+    "spell_guiding_bolt": [
+      "tests/test_paid_attack.py::test_next_roll_transaction[True-15]",
+      "tests/test_paid_attack.py::test_next_roll_transaction[True-1]"
+    ],
+    "spell_heal": [
+      "tests/test_paid_attack.py::test_condition_removal_transaction[False-True-False]",
+      "tests/test_paid_attack.py::test_condition_removal_transaction[False-True-True]",
+      "tests/test_paid_attack.py::test_condition_removal_transaction[True-True-False]",
+      "tests/test_paid_attack.py::test_condition_removal_transaction[True-True-True]"
+    ],
+    "spell_healing_word": [
+      "tests/test_cast_permissions.py::test_first_level_transfer[Druid-Healing Word-139]",
+      "tests/test_cast_permissions.py::test_mixed_healing",
+      "tests/test_paid_attack.py::test_recovery_replay[Healing Word-139-4-True-8]"
+    ],
+    "spell_hold_monster": [
+      "tests/test_recipient_cast.py::test_recipient[Hold Monster]"
+    ],
+    "spell_hold_person": [
+      "tests/test_recipient_cast.py::test_recipient[Hold Person]"
+    ],
+    "spell_ice_storm": [
+      "tests/test_paid_attack.py::test_cast_ground_once_after_success[4]",
+      "tests/test_paid_attack.py::test_cast_ground_once_after_success[5]",
+      "tests/test_paid_attack.py::test_cast_ground_once_after_success[9]"
+    ],
+    "spell_inflict_wounds": [
+      "tests/test_paid_attack.py::test_paid_save[True-1]",
+      "tests/test_paid_attack.py::test_paid_save[True-2]"
+    ],
+    "spell_lesser_restoration": [
+      "tests/test_paid_attack.py::test_condition_removal_transaction[False-False-True]",
+      "tests/test_paid_attack.py::test_condition_removal_transaction[True-False-True]"
+    ],
+    "spell_lightning_bolt": [
+      "tests/test_cast_permissions.py::test_transfer[Lightning Bolt-292-None-3]",
+      "tests/test_paid_attack.py::test_area_consequence_after_all_success[Lightning Bolt-144-line-100-8]"
+    ],
+    "spell_longstrider": [
+      "tests/test_cast_permissions.py::test_first_level_transfer[Druid-Longstrider-145]",
+      "tests/test_paid_attack.py::test_paid_touch"
+    ],
+    "spell_mass_cure_wounds": [
+      "tests/test_paid_attack.py::test_group_one_recipient"
+    ],
+    "spell_mass_healing_word": [
+      "tests/test_paid_attack.py::test_group_cast[individual]",
+      "tests/test_paid_attack.py::test_group_cast[shared]"
+    ],
+    "spell_meteor_swarm": [
+      "tests/test_paid_attack.py::test_mixed_save[Wizard-INT-Meteor Swarm-298-9-20-kinds1]"
+    ],
+    "spell_poison_spray": [
+      "tests/test_cast_permissions.py::test_first_level_transfer[Druid-Poison Spray-153]"
+    ],
+    "spell_ray_of_frost": [
+      "tests/test_cast_permissions.py::test_transfer[Ray of Frost-311-2d8 Cold-0]"
+    ],
+    "spell_ray_of_sickness": [
+      "tests/test_paid_attack.py::test_timed_hit_transaction[1-15-False-immunity]",
+      "tests/test_paid_attack.py::test_timed_hit_transaction[2-20-True-normal]",
+      "tests/test_paid_attack.py::test_timed_hit_transaction[3-1-False-normal]",
+      "tests/test_paid_attack.py::test_timed_hit_transaction[3-15-False-normal]"
+    ],
+    "spell_sacred_flame": [
+      "replay/tests/test_live_attack.py::test_direct_save[12-29-none]"
+    ],
+    "spell_scorching_ray": [
+      "tests/test_paid_attack.py::test_paid_worker_transaction[2-0]",
+      "tests/test_paid_attack.py::test_paid_worker_transaction[3-0]",
+      "tests/test_paid_attack.py::test_paid_worker_transaction[3-2]",
+      "tests/test_paid_attack.py::test_paid_worker_transaction[3-None]",
+      "tests/test_standard_actions.py::test_held_spell_prepaid_at_ready_only"
+    ],
+    "spell_shatter": [
+      "tests/test_paid_attack.py::test_paid_save[False-3]"
+    ],
+    "spell_shield_of_faith": [
+      "tests/test_derived_ac.py::test_armor[Shield of Faith-162-Cleric-True-100]"
+    ],
+    "spell_shocking_grasp": [
+      "tests/test_cast_permissions.py::test_transfer[Shocking Grasp-316-2d8 Lightning-0]"
+    ],
+    "spell_thunderwave": [
+      "tests/test_cast_permissions.py::test_transfer[Thunderwave-334-None-1]",
+      "tests/test_paid_attack.py::test_independent_consequences[False-False]",
+      "tests/test_paid_attack.py::test_independent_consequences[True-False]",
+      "tests/test_paid_attack.py::test_independent_consequences[True-True]"
+    ],
+    "spell_true_seeing": [
+      "tests/test_paid_attack.py::test_sight_transaction[True Seeing-171-6-120]"
+    ],
+    "spell_vicious_mockery": [
+      "tests/test_paid_attack.py::test_next_roll_transaction[False-1]",
+      "tests/test_paid_attack.py::test_next_roll_transaction[False-20]"
+    ],
+    "spell_vitriolic_sphere": [
+      "tests/test_paid_attack.py::test_delayed_transaction[False-1]",
+      "tests/test_paid_attack.py::test_delayed_transaction[False-20]"
+    ]
+  },
+  "funding": [
+    "fighter_second_wind",
+    "orc_adrenaline_rush",
+    "rage_entry",
+    "spell_fire_bolt",
+    "spell_guidance",
+    "spell_guiding_bolt",
+    "spell_hunters_mark",
+    "spell_light",
+    "spell_mage_armor",
+    "spell_poison_spray",
+    "spell_sacred_flame",
+    "spell_speak_with_animals"
+  ],
+  "offers": {
+    "spell_acid_arrow": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ]
+      ],
+      "name": "Acid Arrow"
+    },
+    "spell_acid_splash": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Acid Splash"
+    },
+    "spell_bane": {
+      "checks": [
+        [
+          "embedded",
+          "Cleric",
+          "source"
+        ],
+        [
+          "supplement",
+          "Bard",
+          "qualified"
+        ],
+        [
+          "supplement",
+          "Warlock",
+          "qualified"
+        ]
+      ],
+      "name": "Bane"
+    },
+    "spell_barkskin": {
+      "checks": [
+        [
+          "embedded",
+          "Druid",
+          "inspection"
+        ]
+      ],
+      "name": "Barkskin"
+    },
+    "spell_bless": {
+      "checks": [
+        [
+          "embedded",
+          "Cleric",
+          "source"
+        ],
+        [
+          "supplement",
+          "Paladin",
+          "qualified"
+        ]
+      ],
+      "name": "Bless"
+    },
+    "spell_blight": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Blight"
+    },
+    "spell_burning_hands": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Burning Hands"
+    },
+    "spell_chain_lightning": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Chain Lightning"
+    },
+    "spell_chill_touch": {
+      "checks": [
+        [
+          "embedded",
+          "Eldritch Invocations",
+          "qualified"
+        ],
+        [
+          "embedded",
+          "Warlock",
+          "qualified"
+        ],
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Fiendish Legacy Spells",
+          "qualified"
+        ]
+      ],
+      "name": "Chill Touch"
+    },
+    "spell_circle_of_death": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Circle of Death"
+    },
+    "spell_color_spray": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Bard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Color Spray"
+    },
+    "spell_cone_of_cold": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Cone of Cold"
+    },
+    "spell_cure_wounds": {
+      "checks": [
+        [
+          "embedded",
+          "Cleric",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Bard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Ranger",
+          "qualified"
+        ],
+        [
+          "supplement",
+          "Druid",
+          "qualified"
+        ],
+        [
+          "supplement",
+          "Paladin",
+          "qualified"
+        ]
+      ],
+      "name": "Cure Wounds"
+    },
+    "spell_darkvision": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Ranger",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Darkvision"
+    },
+    "spell_eldritch_blast": {
+      "checks": [
+        [
+          "embedded",
+          "Eldritch Invocations",
+          "qualified"
+        ],
+        [
+          "embedded",
+          "Warlock",
+          "qualified"
+        ]
+      ],
+      "name": "Eldritch Blast"
+    },
+    "spell_false_life": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "False Life"
+    },
+    "spell_fire_bolt": {
+      "checks": [
+        [
+          "embedded",
+          "Eldritch Invocations",
+          "qualified"
+        ],
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Fiendish Legacy Spells",
+          "qualified"
+        ]
+      ],
+      "name": "Fire Bolt"
+    },
+    "spell_fire_storm": {
+      "checks": [
+        [
+          "embedded",
+          "Cleric",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Fire Storm"
+    },
+    "spell_fireball": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Fireball"
+    },
+    "spell_flame_strike": {
+      "checks": [
+        [
+          "embedded",
+          "Cleric",
+          "qualified"
+        ]
+      ],
+      "name": "Flame Strike"
+    },
+    "spell_guiding_bolt": {
+      "checks": [
+        [
+          "embedded",
+          "Cleric",
+          "qualified"
+        ]
+      ],
+      "name": "Guiding Bolt"
+    },
+    "spell_heal": {
+      "checks": [
+        [
+          "embedded",
+          "Cleric",
+          "qualified"
+        ]
+      ],
+      "name": "Heal"
+    },
+    "spell_healing_word": {
+      "checks": [
+        [
+          "embedded",
+          "Cleric",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Bard",
+          "qualified"
+        ],
+        [
+          "supplement",
+          "Druid",
+          "qualified"
+        ]
+      ],
+      "name": "Healing Word"
+    },
+    "spell_hold_monster": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "inspection"
+        ]
+      ],
+      "name": "Hold Monster"
+    },
+    "spell_hold_person": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "inspection"
+        ]
+      ],
+      "name": "Hold Person"
+    },
+    "spell_ice_storm": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Ice Storm"
+    },
+    "spell_inflict_wounds": {
+      "checks": [
+        [
+          "embedded",
+          "Cleric",
+          "qualified"
+        ]
+      ],
+      "name": "Inflict Wounds"
+    },
+    "spell_lesser_restoration": {
+      "checks": [
+        [
+          "embedded",
+          "Cleric",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Bard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Ranger",
+          "qualified"
+        ]
+      ],
+      "name": "Lesser Restoration"
+    },
+    "spell_lightning_bolt": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Lightning Bolt"
+    },
+    "spell_longstrider": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Bard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Ranger",
+          "qualified"
+        ],
+        [
+          "supplement",
+          "Druid",
+          "qualified"
+        ]
+      ],
+      "name": "Longstrider"
+    },
+    "spell_mass_cure_wounds": {
+      "checks": [
+        [
+          "embedded",
+          "Cleric",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Bard",
+          "qualified"
+        ]
+      ],
+      "name": "Mass Cure Wounds"
+    },
+    "spell_mass_healing_word": {
+      "checks": [
+        [
+          "embedded",
+          "Cleric",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Bard",
+          "qualified"
+        ]
+      ],
+      "name": "Mass Healing Word"
+    },
+    "spell_meteor_swarm": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Meteor Swarm"
+    },
+    "spell_poison_spray": {
+      "checks": [
+        [
+          "embedded",
+          "Eldritch Invocations",
+          "qualified"
+        ],
+        [
+          "embedded",
+          "Warlock",
+          "qualified"
+        ],
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Fiendish Legacy Spells",
+          "qualified"
+        ],
+        [
+          "supplement",
+          "Druid",
+          "qualified"
+        ]
+      ],
+      "name": "Poison Spray"
+    },
+    "spell_ray_of_frost": {
+      "checks": [
+        [
+          "embedded",
+          "Eldritch Invocations",
+          "qualified"
+        ],
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Ray of Frost"
+    },
+    "spell_ray_of_sickness": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Ray of Sickness"
+    },
+    "spell_sacred_flame": {
+      "checks": [
+        [
+          "embedded",
+          "Cleric",
+          "qualified"
+        ]
+      ],
+      "name": "Sacred Flame"
+    },
+    "spell_scorching_ray": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Scorching Ray"
+    },
+    "spell_shatter": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Bard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Shatter"
+    },
+    "spell_shield_of_faith": {
+      "checks": [
+        [
+          "embedded",
+          "Cleric",
+          "source"
+        ],
+        [
+          "supplement",
+          "Paladin",
+          "qualified"
+        ]
+      ],
+      "name": "Shield of Faith"
+    },
+    "spell_shocking_grasp": {
+      "checks": [
+        [
+          "embedded",
+          "Eldritch Invocations",
+          "qualified"
+        ],
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Shocking Grasp"
+    },
+    "spell_thunderwave": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Bard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ],
+        [
+          "supplement",
+          "Druid",
+          "qualified"
+        ]
+      ],
+      "name": "Thunderwave"
+    },
+    "spell_true_seeing": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Bard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "True Seeing"
+    },
+    "spell_vicious_mockery": {
+      "checks": [
+        [
+          "embedded",
+          "Bard",
+          "qualified"
+        ]
+      ],
+      "name": "Vicious Mockery"
+    },
+    "spell_vitriolic_sphere": {
+      "checks": [
+        [
+          "embedded",
+          "Wizard",
+          "qualified"
+        ],
+        [
+          "permissions",
+          "Sorcerer",
+          "qualified"
+        ]
+      ],
+      "name": "Vitriolic Sphere"
+    }
+  },
+  "proposals": {
+    "spell_acid_arrow": 3,
+    "spell_acid_splash": 8,
+    "spell_bane": 2,
+    "spell_barkskin": 1,
+    "spell_bless": 2,
+    "spell_blight": 1,
+    "spell_burning_hands": 1,
+    "spell_chain_lightning": 1,
+    "spell_chill_touch": 13,
+    "spell_circle_of_death": 2,
+    "spell_color_spray": 5,
+    "spell_cone_of_cold": 1,
+    "spell_cure_wounds": 4,
+    "spell_darkvision": 1,
+    "spell_eldritch_blast": 5,
+    "spell_false_life": 4,
+    "spell_fire_bolt": 9,
+    "spell_fire_storm": 3,
+    "spell_fireball": 1,
+    "spell_flame_strike": 1,
+    "spell_guiding_bolt": 2,
+    "spell_heal": 4,
+    "spell_healing_word": 3,
+    "spell_hold_monster": 1,
+    "spell_hold_person": 1,
+    "spell_ice_storm": 3,
+    "spell_inflict_wounds": 2,
+    "spell_lesser_restoration": 2,
+    "spell_lightning_bolt": 2,
+    "spell_longstrider": 2,
+    "spell_mass_cure_wounds": 1,
+    "spell_mass_healing_word": 2,
+    "spell_meteor_swarm": 1,
+    "spell_poison_spray": 15,
+    "spell_ray_of_frost": 13,
+    "spell_ray_of_sickness": 4,
+    "spell_sacred_flame": 7,
+    "spell_scorching_ray": 5,
+    "spell_shatter": 1,
+    "spell_shield_of_faith": 1,
+    "spell_shocking_grasp": 13,
+    "spell_thunderwave": 4,
+    "spell_true_seeing": 1,
+    "spell_vicious_mockery": 2,
+    "spell_vitriolic_sphere": 2
+  },
+  "sources": {
+    "spell_acid_arrow": [
+      "Wizard"
+    ],
+    "spell_acid_splash": [
+      "Wizard"
+    ],
+    "spell_bane": [
+      "Cleric"
+    ],
+    "spell_barkskin": [
+      "Druid"
+    ],
+    "spell_bless": [
+      "Cleric",
+      "Paladin"
+    ],
+    "spell_blight": [
+      "Wizard"
+    ],
+    "spell_burning_hands": [
+      "Wizard"
+    ],
+    "spell_chain_lightning": [
+      "Wizard"
+    ],
+    "spell_chill_touch": [
+      "Wizard"
+    ],
+    "spell_circle_of_death": [
+      "Wizard"
+    ],
+    "spell_color_spray": [
+      "Wizard"
+    ],
+    "spell_cone_of_cold": [
+      "Wizard"
+    ],
+    "spell_cure_wounds": [
+      "Cleric",
+      "Druid",
+      "Paladin",
+      "Ranger"
+    ],
+    "spell_darkvision": [
+      "Wizard"
+    ],
+    "spell_eldritch_blast": [
+      "Warlock"
+    ],
+    "spell_false_life": [
+      "Wizard"
+    ],
+    "spell_fire_bolt": [
+      "Fiendish Legacy Spells"
+    ],
+    "spell_fire_storm": [
+      "Cleric"
+    ],
+    "spell_fireball": [
+      "Wizard"
+    ],
+    "spell_flame_strike": [
+      "Cleric"
+    ],
+    "spell_guiding_bolt": [
+      "Cleric"
+    ],
+    "spell_heal": [
+      "Cleric"
+    ],
+    "spell_healing_word": [
+      "Bard",
+      "Cleric",
+      "Druid"
+    ],
+    "spell_hold_monster": [
+      "Wizard"
+    ],
+    "spell_hold_person": [
+      "Wizard"
+    ],
+    "spell_ice_storm": [
+      "Wizard"
+    ],
+    "spell_inflict_wounds": [
+      "Cleric"
+    ],
+    "spell_lesser_restoration": [
+      "Cleric"
+    ],
+    "spell_lightning_bolt": [
+      "Sorcerer",
+      "Wizard"
+    ],
+    "spell_longstrider": [
+      "Druid",
+      "Wizard"
+    ],
+    "spell_mass_cure_wounds": [
+      "Cleric"
+    ],
+    "spell_mass_healing_word": [
+      "Cleric"
+    ],
+    "spell_meteor_swarm": [
+      "Wizard"
+    ],
+    "spell_poison_spray": [
+      "Druid"
+    ],
+    "spell_ray_of_frost": [
+      "Sorcerer"
+    ],
+    "spell_ray_of_sickness": [
+      "Wizard"
+    ],
+    "spell_sacred_flame": [
+      "Cleric"
+    ],
+    "spell_scorching_ray": [
+      "Wizard"
+    ],
+    "spell_shatter": [
+      "Wizard"
+    ],
+    "spell_shield_of_faith": [
+      "Cleric"
+    ],
+    "spell_shocking_grasp": [
+      "Sorcerer"
+    ],
+    "spell_thunderwave": [
+      "Sorcerer",
+      "Wizard"
+    ],
+    "spell_true_seeing": [
+      "Wizard"
+    ],
+    "spell_vicious_mockery": [
+      "Bard"
+    ],
+    "spell_vitriolic_sphere": [
+      "Wizard"
+    ]
+  },
+  "tests": 249
+}
