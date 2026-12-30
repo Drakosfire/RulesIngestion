@@ -22,6 +22,14 @@ matched 786,048 expected decisions on both runs. The 38 entries
 carry the replay evidence without changing completion status.
 Show the result on the exact sheet revision. Passing one prerequisite cannot establish a legal advancement.
 
+**Spell selection by source** · [Registered comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_selections/plan.json).
+Use the existing level-one candidate relationships and higher-tier
+list evidence. Start with an ordinary caster and a book-constrained
+caster, freeze the compiler, then test every remaining source. Check
+all 339 spell headers and every local rank, including the independent
+schedule. A shared slot cannot add a higher-tier choice. A class list
+cannot establish a grant, a spellbook entry or a prepared selection.
+
 **Slot capacity** · [Registered comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_pools/plan.json).
 Use the combined table only when multiple qualifying tracks contribute.
 Start with Ranger 4 and Sorcerer 3, then compare all single and paired
