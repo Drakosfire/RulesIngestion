@@ -12,6 +12,10 @@ from evals.semantic_lifting.srd_effects.composition.reconcile import catalog as 
 class Catalog(unittest.TestCase):
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.base = {k:dict(v) for k,v in self.items.items()}
+        for row in self.items.values():
+            if "starting score replay / " in row["related_capability"]:
+                row["related_capability"] = row["related_capability"].partition("starting score replay / ")[0].removesuffix(" | ")
         for row in self.items.values():
             if "funding replay / " in row["related_capability"]:
                 row["related_capability"] = row["related_capability"].partition("funding replay / ")[0].removesuffix(" | ")
@@ -37,7 +41,16 @@ class Catalog(unittest.TestCase):
         self.assertEqual(sha256(c.encode(self.items).encode()).hexdigest(),
                          "94b969ebf934edc1f2403904a8f8c15ccb42b0ca1ad687a92aed5ebc3445e7b9")
         restored = c.rank_axes(self.items)
-        actual = c.read(c.CATALOG, "id")
+        actual = self.base
+        evidence={}
+        for key,row in actual.items():
+            prev,sep,role=row["related_capability"].partition("starting score replay / ")
+            if sep:
+                evidence[key]=role
+                row["related_capability"]=prev.removesuffix(" | ")
+        self.assertEqual(Counter(evidence.values()),Counter(domain=4,assignment=1,dimensions=1,generate=1,adjust=1,lookup=1))
+        self.assertEqual(sha256(c.encode(actual).encode()).hexdigest(),
+                         "4ffa49330f709e65c2a57c0dae2636c90089b8b0d05072cd3f9f4523c4509bb5")
         from evals.semantic_lifting.srd_effects.composition.foundations.rank_allowances.oracle import COLUMNS
         linked=set()
         for key,row in actual.items():
@@ -48,7 +61,7 @@ class Catalog(unittest.TestCase):
         self.assertEqual(linked,{"fighter_second_wind","rage_entry","orc_adrenaline_rush","ranger_favored_enemy","gnome_forest"})
         self.assertEqual(sha256(c.encode(actual).encode()).hexdigest(),
                          "d794d64ae4025598839b61a623e0f45fcedccd7179849581a7bb4e34f01fed39")
-        self.assertEqual(c.encode(c.rank_funding({k:dict(v) for k,v in actual.items()})),c.CATALOG.read_text())
+        self.assertEqual(c.encode(c.rank_scores(c.rank_funding({k:dict(v) for k,v in actual.items()}))),c.CATALOG.read_text())
         limits={}
         for key,row in actual.items():
             old,sep,column=row["related_capability"].partition("limit replay / ")

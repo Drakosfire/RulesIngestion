@@ -1154,7 +1154,7 @@ def render(
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
-    return encode(rank_funding(limits))
+    return encode(rank_scores(rank_funding(limits)))
 
 
 def definitions(result, path):
@@ -1496,6 +1496,28 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_scores(result):
+    """Link the assignment proofs separately from whole character coverage."""
+    base = HERE.parent / "foundations"
+    roles = json.loads(verified(base/"rank_scores/roles.json",
+        "916af184c99de1feb9ff7c41ea1a4e865a45764490322da38c75bb757663dab2"))
+    profile = json.loads(verified(base/"rank_scores/summary.json",
+        "3e7609abc8ff7a59d3c624b20f0df910c0cc4aa28cf45000a726bf1318d658c3"))
+    stats = json.loads(verified(base/"rank_score_worker/summary.json",
+        "369678f039812b2dc9da7baa8d3f890faad5093cf05339a1d1c28b97f5ca61dc"))["stats"]
+    check(stats["array"] == profile["stats"]["array"]*stats["adjustments"]
+          and stats["affordable"]==191587 and stats["points"]==262144
+          and stats["rolls"]==1296 and stats["refused"]==185,"starting value replay")
+    check(set(profile["owners"])=={k for k,r in result.items() if r["kind"]==roles["family"]},
+          "incomplete allocation owners")
+    for k,role in [(v,k) for k,v in roles.items() if k!="family"]+[(k,"domain") for k in profile["owners"]]:
+        previous=result[k]["related_capability"]
+        check("starting score replay / " not in previous,"repeated allocation evidence")
+        link="starting score replay / "+role
+        result[k]["related_capability"]=f"{previous} | {link}" if previous else link
+    return result
 
 
 def rank_funding(result):

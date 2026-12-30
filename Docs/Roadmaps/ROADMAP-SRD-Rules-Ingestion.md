@@ -20,6 +20,10 @@ port in the existing worker before enabling controls.
 registered in [DungeonOverMind #749](https://github.com/Drakosfire/DungeonOverMind/pull/749).
 Check exact modifiers and submitted observations, including mismatched
 dice and unaffordable assignments, through the installed interface.
+[The worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_score_worker/README.md)
+accepted 191,587 of 262,144 purchase vectors. All 20,160 adjusted
+assignments and 1,296 roll patterns matched. Link nine dependencies
+in the single catalog. Live entry and saved evidence remain separate.
 
 **Eligibility beyond first level** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_eligibility/plan.json) registered in [DungeonOverMind #744](https://github.com/Drakosfire/DungeonOverMind/pull/744)
 after [the payment checks](https://github.com/Drakosfire/RulesIngestion/pull/478).
