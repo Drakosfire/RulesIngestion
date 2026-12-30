@@ -1,0 +1,35 @@
+{
+  "baseline": "h4-rank-advance-worker",
+  "evidence_sha256": "bea3782169a779d520775580c59b14d8be705386421522eb6f9994556c4d18d0",
+  "freeze": {
+    "gold": "dfcaa9714c058e7f53f587e661c9da2574735ac78182785b4afa7f22ed080de2",
+    "index": "7d923612ecdc4ddeb00edbe5bc47e946791f97e46835a69760524f76d54712df",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "option": "97388bcec20ba61685872f71031d5bb1b472a55975da6a1de740412b155cb6ca",
+    "actor": "c7f432bf7efd67710694af641e88946409b3ea821fe8659863428eaf85a15146",
+    "allocation": "4b2f46aa7e9de9463e34b7be0a52e77bf93f0fd06b44823206976fb56e660a90",
+    "skills": "ba0d2379e267f2e46a9df71ff6e82192f075adae0c690da09c94a62908a6e48f",
+    "compiler": "210de5721e34c613492acfd762f07e810309ca391a8ebab81956f7630a2a1048",
+    "grants": "17186cd32ad4308fcaeaf3a58850e07e6ff63a5f2301e345a0d55c751e73fff1",
+    "elections": "e49fcd25b4f98c9573ed1cef3ca575ec9fcd7eee673756396fbd79c07003b472",
+    "compiled": "dd51ebdbcbc5f747e7642230102c9cd3e0106437192c40d0a6189ae3277866d3",
+    "adapter": "625071bfab7c34921a2d0cfe775c9f53d7dd95aad9d1a06329eb8c53fd77856a",
+    "history": "892f2497cb30ac5333315a87560c61103bb4115011397c043a58a87adc607a0b",
+    "catalog": "2e8c01ffea2eb6c2c91b72079fed7554565d5969e99a70422ff0cd5e82959e15",
+    "growth": "ed4330a7d9297e9c16a7d960086e5e88da19fe8b5ad2697082ac3b13f6670ce3"
+  },
+  "mode": "comparison",
+  "question": "Can earned modifier changes and observed or fixed gains compose without reading a present score back into every rank?",
+  "prior_work": "The growth compiler already checks the attained-level basis and the minimum for each rolled gain. Its runtime sees one constant score. The advancement evaluator derives a sequence of earned scores but does not consume gains. A prior low roll at the minimum distinguishes chronological application from recalculation with the final score.",
+  "decision": "Reuse the verified growth basis and score histories. Apply each rank gain at the preceding modifier and credit later positive modifier changes over attained ranks. Require the exact observations for a reported sequence. Keep constant lookups and legacy history replies unchanged.",
+  "success": "Use Fighter and Wizard as controls. Freeze the worker and check every class through rank twenty, fixed and rolled gains, mixed observations, minimum crossings, automatic increases, zero modifier deltas, holds, malformed sequences and an unrelated profile. Replay prior decisions, including exact completion. Measure base growth only. Do not change balances or infer missing history, mixed class order or unrelated benefits.",
+  "changes": {
+    "construction": {
+      "to": "history",
+      "why": "Only the composed timeline can distinguish a previous minimum from an amount calculated with the final score."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Require reproducible graph, program and summary bytes across hash seeds."
+}
