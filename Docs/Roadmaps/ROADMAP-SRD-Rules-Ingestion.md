@@ -2,9 +2,14 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
-**Next character proof** · [Rank and total lookups](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_axes/plan.json)
-use the joined graph. Compare 240 class ranks and 25,080 ordered pairs
-against printed values. Reuse the existing mixed-rank slot control.
+**Character progression** · [The paired comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_axes/README.md#replay)
+matched every printed single and paired coordinate. The catalog marks
+13 tables and seven witnesses under `related_capability`. Verify the
+frozen program through RulesEngine before live permission changes.
+
+[Rank and total lookups](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_axes/plan.json)
+covered 240 class ranks and 25,080 ordered pairs against printed
+values, including 37 points of comparison with the mixed-rank control.
 The comparison determines progression values only. Build legality,
 combined slots and activation need separate evidence.
 

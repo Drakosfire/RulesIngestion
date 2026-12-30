@@ -1145,7 +1145,7 @@ def render(
     components(result, os.environ.get("SRD_COMPONENT_GOLD"))
     advancement(result)
     features(result, os.environ.get("SRD_FEATURE_GOLD"))
-    return encode(graph_composition(action_host(equipment_host(host_coverage(locators(result, os.environ.get("SRD_LOCATOR_GOLD")))))))
+    return encode(rank_axes(graph_composition(action_host(equipment_host(host_coverage(locators(result, os.environ.get("SRD_LOCATOR_GOLD"))))))))
 
 
 def definitions(result, path):
@@ -1455,6 +1455,30 @@ def action_host(result):
             row["buddy_evidence"] = labels[scope] + "|" + joined(evidence["observed"])
         else:
             row["buddy_evidence"] = ""
+    return result
+
+
+def rank_axes(result):
+    """Attach coordinate evidence without admitting any character or capability."""
+    base = HERE.parent / "foundations/rank_axes"
+    receipt = json.loads(verified(base / "summary.json",
+        "af61b481dd4f0fb6d5edce2e22f435eebf5092ce7fdb643a4f9deefd8423047d"))
+    spec = json.loads((base / "roles.json").read_bytes())
+    check(sha256(json.dumps(spec, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+          == receipt["policy"], "rank policy drift")
+    tracks = {r["progression_table"] for r in result.values() if r.get("source_family") == "class"}
+    check(len(tracks) + 1 == receipt["stats"]["tables"] and
+          tracks == {k for k, r in result.items() if r.get("roles") == "progression|class"},
+          "rank track drift")
+    roles = {k: "local lookup" for k in tracks}
+    roles[spec["root"]] = "total lookup"
+    roles.update({key: "basis " + role for role, key in spec["rules"].items()})
+    check(len(roles) == 20 and roles.keys() <= result.keys(), "rank ownership drift")
+    for key, role in roles.items():
+        row = result[key]
+        check(not row.get("related_capability") and row["status"] == "unassessed",
+              "rank claim collision")
+        row["related_capability"] = "rank coordinates / " + role
     return result
 
 

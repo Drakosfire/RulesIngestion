@@ -12,6 +12,9 @@ from evals.semantic_lifting.srd_effects.composition.reconcile import catalog as 
 class Catalog(unittest.TestCase):
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        for row in self.items.values():
+            if row["related_capability"].startswith("rank coordinates / "):
+                row["related_capability"] = ""
         self.spells = {k: v for k, v in self.items.items() if v["kind"] == "spell"}
         self.held = {k: v for k, v in self.spells.items() if v["status"] == "held"}
 
@@ -25,6 +28,14 @@ class Catalog(unittest.TestCase):
             for stage, pin in c.LINKED.items()
         }
         self.qualified = list(self.arms.values())[-1]["qualified"]
+
+    def test_rank_axes_preserve_prior_credits(self):
+        self.assertEqual(sha256(c.encode(self.items).encode()).hexdigest(),
+                         "94b969ebf934edc1f2403904a8f8c15ccb42b0ca1ad687a92aed5ebc3445e7b9")
+        restored = c.rank_axes(self.items)
+        self.assertEqual(restored, c.read(c.CATALOG, "id"))
+        self.assertEqual(sum(row["related_capability"].startswith("rank coordinates / ")
+                             for row in restored.values()), 20)
 
     def before_host(self, rows):
         historical = io.StringIO()
