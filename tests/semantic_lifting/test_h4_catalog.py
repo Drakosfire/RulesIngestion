@@ -13,7 +13,7 @@ class Catalog(unittest.TestCase):
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
         for row in self.items.values():
-            if row["related_capability"].startswith(("rank coordinates / ","entry score replay / ","slot capacity replay / ")):
+            if row["related_capability"].startswith(("rank coordinates / ","entry score replay / ","slot capacity replay / ","selection replay / ")):
                 row["related_capability"] = ""
         self.spells = {k: v for k, v in self.items.items() if v["kind"] == "spell"}
         self.held = {k: v for k, v in self.spells.items() if v["status"] == "held"}
@@ -34,6 +34,15 @@ class Catalog(unittest.TestCase):
                          "94b969ebf934edc1f2403904a8f8c15ccb42b0ca1ad687a92aed5ebc3445e7b9")
         restored = c.rank_axes(self.items)
         actual = c.read(c.CATALOG, "id")
+        selection=Counter()
+        for row in actual.values():
+            if row["related_capability"].startswith("selection replay / "):
+                selection[row["related_capability"].split(" / ")[1]]+=1
+                self.assertEqual(row["status"],"unassessed")
+                row["related_capability"]=""
+        self.assertEqual(selection,dict(list=74,limits=8,scope=1,higher=1))
+        self.assertEqual(sha256(c.encode(actual).encode()).hexdigest(),
+                         "424a63cc4e7afd76fd7ec2b31c47be5c332cfbdc1631f53ec068b8ea84fd5851")
         pool=Counter()
         for row in actual.values():
             if row["related_capability"].startswith("slot capacity replay / "):
