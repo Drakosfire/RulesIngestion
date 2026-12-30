@@ -1154,7 +1154,7 @@ def render(
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
-    return encode(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))))
+    return encode(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits))))))))
 
 
 def definitions(result, path):
@@ -1496,6 +1496,24 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_gain_history(result):
+    """The existing growth witnesses support an earned sequence, not all HP sources."""
+    path = HERE.parent/"foundations/rank_gain_history/summary.json"
+    run = json.loads(verified(path,
+        "9f32abc2ba590bfe0b4359beb56c5036bbb8bab05c351ce11e7db6c5841bb18a"))
+    stats = run["stats"]
+    check(stats == dict(ranks=240, prior=240, mixed=240, rolled=240, minimum=12,
+                       transfer=10, automatic=2, held=2, refused=12), "growth history counts")
+    keys = set(run["sources"])
+    check(len(keys)==8 and keys=={k for k,v in result.items()
+          if v["related_capability"].startswith("growth replay / ")}, "growth history roles")
+    for k in keys:
+        previous = result[k]["related_capability"]
+        check("earned growth / " not in previous, "duplicate growth history")
+        result[k]["related_capability"]=previous+" | earned growth / attained ranks"
+    return result
 
 
 def rank_advances(result):
