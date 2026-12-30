@@ -2,15 +2,10 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
-**Fixed spell grants** · Register h4-rank-fixed-grants after
-[choice replay](https://github.com/Drakosfire/RulesIngestion/pull/521).
-Derive fixed additions to a source list from earned features,
-selected branches and local rank. Start with Druidic and Life Domain,
-freeze for the other eight fixed sources. Compare six direct features
-and four cumulative tables against print and spell identities.
-Keep all 47 source relationships, including overlaps. Never charge
-ordinary capacity, infer a branch, award a free use or grant execution
-on that basis. Hold selectable, temporary and ambiguous grants.
+**Fixed spell grants** · [Worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_fixed_worker/README.md)
+matched 47 grants over 240 ranks, 216 observed branches and 25,080
+ordered splits. All 422 overlaps preserved both sources. Show them
+in the shared sheet separately from a paid or executable action.
 
 **Cantrip replacement** · [Worker comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_cantrip_worker/README.md)
 covered all 120 ranks, 114 adjacent advances and 1,320 eligible
