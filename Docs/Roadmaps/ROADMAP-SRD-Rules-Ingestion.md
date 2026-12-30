@@ -15,6 +15,10 @@ Wizard and transfer to the ten remaining classes. Replay 240 ranks,
 [The source replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_training/README.md)
 matched 25,080 ordered splits and 1,148 overlapping save values.
 Worker and host checks remain separate. No additional completed action.
+[Installed comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_training_worker/plan.json)
+registered in [DungeonOverMind #734](https://github.com/Drakosfire/DungeonOverMind/pull/734).
+Check the prior progression answers, restart, missing facts, rejected
+coordinates and source attribution before presenting class totals.
 
 **Character progression** · [The paired comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_axes/README.md#replay)
 matched every printed single and paired coordinate. The catalog marks
