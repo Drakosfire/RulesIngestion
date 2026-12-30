@@ -24,6 +24,28 @@ class Catalog(unittest.TestCase):
         }
         self.qualified = list(self.arms.values())[-1]["qualified"]
 
+    def test_conditional_proof_preserves_admission(self):
+        prior = {k: {f: v for f, v in r.items() if f != "conditional_proof"}
+                 for k, r in self.items.items()}
+        light = {"Club", "Dagger", "Hand Crossbow", "Handaxe", "Light Hammer",
+                 "Scimitar", "Shortsword", "Sickle"}
+        nodes = {
+            k: {"properties": "Light, Thrown" if row["name"] in light else "Loading"}
+            for k, row in prior.items() if row["kind"] == "weapon"
+        }
+        c.conditional(nodes, prior)
+        self.assertEqual(prior, self.items)
+        self.assertEqual(
+            {k for k, row in prior.items() if "#header:" in row["conditional_proof"]},
+            {k for k, row in self.spells.items() if row["first_level_scope"]},
+        )
+        self.assertTrue(prior["magic_initiate"]["conditional_proof"].endswith("#source:38"))
+        self.assertTrue(prior["equipment_weapon_dagger"]["conditional_proof"].endswith("#light:99"))
+        self.assertTrue(prior["equipment_weapon_mace"]["conditional_proof"].endswith("#excluded:99"))
+        nodes["equipment_weapon_mace"]["properties"] = "Light"
+        with self.assertRaisesRegex(ValueError, "conditional population"):
+            c.conditional(nodes, prior)
+
     def test_shared_proof_is_an_index_only(self):
         prior = {k: {f: v for f, v in r.items() if f != "shared_proof"}
                  for k, r in self.items.items()}
