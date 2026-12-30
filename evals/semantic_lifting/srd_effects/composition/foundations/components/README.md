@@ -91,6 +91,7 @@ out = Path(environ["OUT"])
 rows = c.read(out / "base.csv", "id")
 c.definitions(rows, out / "17/projection.gold")
 c.components(rows, out / "cc17/projection.gold")
+c.advancement(rows)
 assert c.encode(rows).encode() == c.CATALOG.read_bytes()
 PY
 ```

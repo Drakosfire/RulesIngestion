@@ -50,5 +50,11 @@ cmp "$OUT/lv17/projection.gold" "$OUT/lv93/projection.gold"
 python -m pytest -q tests/semantic_lifting/test_h4_{advancement,components,definitions,catalog}.py
 ```
 
+In the [single catalog](../../../catalog.csv), filter roles by
+`progression|`. Each of these 14 existing records shows its rank axis,
+cell count and printed dashes. The shared renderer checks the digest of
+this receipt. [Rebuild instructions](../components/README.md#reproduce)
+verify the prior projection and this update together.
+
 Both seeds produced identical output. Keep raw artifacts private.
 No compiler, engine or live behavior changed.

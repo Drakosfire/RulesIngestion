@@ -26,6 +26,28 @@ class Catalog(unittest.TestCase):
         }
         self.qualified = list(self.arms.values())[-1]["qualified"]
 
+    def test_advancement_is_table_proof_only(self):
+        proof = json.loads(c.verified(
+            c.HERE.parent / "foundations/advancement/summary.json", c.ADVANCEMENT_PROOF
+        ))
+        targets = {k for k, r in self.items.items() if r["roles"].startswith("progression|")}
+        self.assertEqual(targets, proof["measurements"].keys())
+        self.assertEqual(sum(i["cells"] for i in proof["measurements"].values()), 2720)
+        self.assertEqual(sum(i["absent"] for i in proof["measurements"].values()), 547)
+        draft = {k: dict(row) for k, row in self.items.items()}
+        for key in targets:
+            row = draft[key]
+            self.assertEqual(row["status"], "unassessed")
+            self.assertFalse(row["program_sha256"])
+            row.update(roles="", basis="graph identity only",
+                       remaining="mechanical obligations, execution and live proof")
+        self.assertEqual(sha256(c.encode(draft).encode()).hexdigest(),
+                         "643147954337e6f0f2cb97bb35b0ed67b5a3e7b0c24a5e019d9410a7d1f8bc2e")
+        self.assertEqual(c.advancement(draft), self.items)
+        del draft["multi_spell_slot_table"]
+        with self.assertRaisesRegex(ValueError, "progression coverage"):
+            c.advancement(draft)
+
     def test_graph_index_and_printed_owners(self):
         proof = json.loads(c.verified(
             c.HERE.parent / "foundations/components/summary.json", c.COMPONENT_PROOF

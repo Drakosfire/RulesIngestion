@@ -11,9 +11,11 @@ labels, 1,330 have individual evidence anchors. Six remain bundled.
 The 5,605 catalog rows cover 5,602 graph identities and three retained
 controls outside that projection. Supporting records count separately
 from definitions. Existing execution verdicts are unchanged.
-240 progression rows agree on level, proficiency and feature labels.
-These counts measure identity and provenance. Component coverage, full
-scaling, executable behavior and live proof remain separate checks.
+[Advancement](../../evals/semantic_lifting/srd_effects/composition/foundations/advancement/README.md)
+verified 2,720 cells across 240 class ranks, 20 XP thresholds and 20
+combined caster rows. Keep the three rank axes independent. Resolve
+actual grants, choices and replacements before treating a table label
+as a usable feature. Executable behavior and live proof remain separate.
 
 **Standing goal** · Derive every legal level 1–20 SRD 5.2.1 character,
 spell, ability, item and monster through one common executable representation
