@@ -2,6 +2,8 @@
 
 from collections import Counter
 import csv
+from hashlib import sha256
+import io
 import json
 import unittest
 from evals.semantic_lifting.srd_effects.composition.reconcile import catalog as c
@@ -23,6 +25,51 @@ class Catalog(unittest.TestCase):
             for stage, pin in c.LINKED.items()
         }
         self.qualified = list(self.arms.values())[-1]["qualified"]
+
+    def test_definitions_are_citations_not_admissions(self):
+        proof = json.loads(c.verified(
+            c.HERE.parent / "foundations/definitions/summary.json", c.DEFINITION_PROOF
+        ))
+        historical = io.StringIO()
+        writer = csv.DictWriter(
+            historical, [f for f in c.FIELDS if f not in c.DEFINITION_FIELDS],
+            lineterminator="\n", extrasaction="ignore"
+        )
+        writer.writeheader()
+        families, assignments, members = Counter(), Counter(), {}
+        extra = progressions = 0
+        for key, row in self.items.items():
+            if row["reader"] == "definitions":
+                extra += 1
+                self.assertEqual(row["status"], "unassessed")
+                self.assertTrue(row["source_family"])
+                self.assertFalse(row["program_sha256"] or row["binding_proof"])
+            else:
+                writer.writerow(row)
+            if row["source_family"]:
+                families[row["source_family"]] += 1
+                self.assertTrue(row["source_title"] and row["source_location"])
+            if row["source_family"] == "class":
+                self.assertEqual(row["progression_table"], key + "_progression")
+                progressions += 1
+            owner = row["definition_owner"]
+            self.assertEqual(bool(owner), row["kind"].endswith(" evidence"))
+            if owner:
+                self.assertIn(owner, self.items)
+                assignments[row["ownership_basis"]] += 1
+                if owner != key:
+                    members.setdefault(owner, []).append(key)
+                else:
+                    self.assertEqual(row["ownership_basis"], "root")
+        for key, row in self.items.items():
+            self.assertEqual(row["evidence_members"], c.joined(members.get(key, [])))
+        self.assertEqual(families, proof["population"])
+        self.assertEqual(assignments, proof["assignment"])
+        self.assertEqual((extra, progressions, sum(assignments.values())), (698, 12, 1292))
+        self.assertEqual(
+            sha256(historical.getvalue().encode()).hexdigest(),
+            "5ee1463f72406c145331e3a9892a3104cff630392fabeaf782d4c589a187e25d"
+        )
 
     def test_binding_keeps_sources_and_holds(self):
         prior = {k: {f: v for f,v in r.items() if f != "binding_proof"}
@@ -225,7 +272,7 @@ class Catalog(unittest.TestCase):
         self.assertTrue(
             all(bool(v["program_sha256"]) == (v["status"] != "held") for v in gear)
         )
-        extras = [v for v in extras if v["kind"] != "gear"]
+        extras = [v for v in extras if v["kind"] != "gear" and v["reader"] != "definitions"]
         extras = [
             v for v in extras if v["id"] not in offers and v["reader"] != "equipment"
         ]
