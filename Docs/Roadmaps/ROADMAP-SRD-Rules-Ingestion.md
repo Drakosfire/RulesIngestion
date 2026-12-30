@@ -33,6 +33,10 @@ before surfacing change windows in Buddy.
 [Both compiler runs](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_changes/README.md)
 matched 160 rest and 152 local advancement windows with no changes
 to prior options or action bodies. No roster or history claim.
+[Worker plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_change_worker/plan.json)
+pins the windows, source graph and rollback release under
+[DungeonOverMind #712](https://github.com/Drakosfire/DungeonOverMind/pull/712).
+Test complete ordinary sets, new capacity and collection membership.
 
 **Spell selection by source** · [Registered comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_selections/plan.json).
 Use the existing level-one candidate relationships and higher-tier
