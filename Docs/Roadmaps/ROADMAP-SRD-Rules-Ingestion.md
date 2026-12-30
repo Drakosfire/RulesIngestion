@@ -2,10 +2,18 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
-**Fixed spell grants** · [Worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_fixed_worker/README.md)
+**Fixed spell grants** · [Worker replay](https://github.com/Drakosfire/RulesIngestion/pull/523)
 matched 47 grants over 240 ranks, 216 observed branches and 25,080
-ordered splits. All 422 overlaps preserved both sources. Show them
-in the shared sheet separately from a paid or executable action.
+ordered splits. All 422 overlaps preserved both sources. Keep action and
+payment decisions independent of list membership.
+
+**Spellbook growth** · Register h4-rank-collections.
+Use the existing initial subset and growth rules to compile
+collection additions. Check Wizard at all 20 ranks against print.
+Freeze for Evoker choices filtered by school and local tier changes.
+Respect both missing list rows and conflicting schools. Report any
+same-rank trigger ambiguity. No automatic preparation, copied spells,
+lost books, payment, inferred history or cast admission.
 
 **Cantrip replacement** · [Worker comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_cantrip_worker/README.md)
 covered all 120 ranks, 114 adjacent advances and 1,320 eligible
