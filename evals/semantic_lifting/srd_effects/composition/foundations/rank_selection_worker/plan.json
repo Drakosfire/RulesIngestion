@@ -1,0 +1,26 @@
+{
+  "baseline": "h4-rank-selections-evidence",
+  "evidence_sha256": "2ae63cb278e281aa39f2203cac069b318eb7de5e96442b716019bb47c615682b",
+  "freeze": {
+    "gold": "8e3e582ced80e62aef6d4d4408c11465df0c99a54a2febf513829bdf880ce1f0",
+    "index": "424a63cc4e7afd76fd7ec2b31c47be5c332cfbdc1631f53ec068b8ea84fd5851",
+    "program": "fcc1bd36809a1579315d2f8f79c694d5cf92215027607f676ec0ce109725bc14",
+    "prior_program": "efaee9509ebf20fdbf184ae1bc49242fdff9297f12c2b53456f63783245a1766",
+    "entry": "8dea94f04dbc2bbb76f0ea1a946bb087a02fd5a9a39cb493ecc6558341adb76f",
+    "host": "ae2b1540f2b1a1488cb24bad888d15296805881e86cdcf4265d61325252b092a",
+    "engine_base": "50b18b8fdba8faeed1f160f3230103e72fa27bfd24d254fe6ace91f3b0db1d13"
+  },
+  "mode": "comparison",
+  "question": "Does the pinned worker return the full printed class-local domain independently of combined slot capacity and actual spell ownership?",
+  "prior_work": "Source comparison qualified 872 pairs and held 7. All 174 action bodies match. Buddy shows separate and shared capacity and never spends from this rank lookup.",
+  "decision": "Expose only the existing ordinary choice comparison on the progression request. Test independent local tiers, collection requirements, simultaneous tracks, non-providers and prior answers. Reject altered pins and invalid ranks. Preserve prior slot payments and grants.",
+  "success": "Match all 54240 decision coordinates from the source comparison. Replay prior capacity, entry and coordinate answers. Never promote held, higher-tier or book-dependent choices to prepared spells.",
+  "inherit": [],
+  "changes": {
+    "consumer": {
+      "to": "worker",
+      "why": "Replay a frozen program through the existing Buddy service process."
+    }
+  },
+  "repeat_reason": "Record failed comparisons and compare repeat worker builds."
+}
