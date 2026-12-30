@@ -6,7 +6,15 @@
 matched every printed single and paired coordinate. The catalog marks
 13 tables and seven witnesses under `related_capability`. [The Rust worker](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_runtime/README.md)
 matched the complete trace through the Buddy process boundary.
-Use it for sheet reconciliation. Live permissions remain unchanged.
+[Live reconciliation](https://github.com/Drakosfire/DungeonMindBuddy/pull/10208)
+retains discrepancies and leaves permissions unchanged.
+
+**New track entry** · [Registered comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_entry/plan.json)
+under [the existing progression goal](https://github.com/Drakosfire/DungeonOverMind/pull/694).
+Bind primary abilities from both the overview and each core table to
+the new-and-current rule. Prove a single predicate over all twelve
+classes. Preserve coordinate lookup and distinguish future eligibility
+from evidence of a past advancement.
 
 [Rank and total lookups](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_axes/plan.json)
 covered 240 class ranks and 25,080 ordered pairs against printed

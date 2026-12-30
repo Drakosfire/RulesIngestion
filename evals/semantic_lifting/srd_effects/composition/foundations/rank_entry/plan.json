@@ -1,0 +1,23 @@
+{
+  "baseline": "h4-rank-runtime",
+  "freeze": {
+    "gold": "5c4d59ce3a165500f9cfb3610cd68e7913b201de9bb19ca67ee1eb815c819d4c",
+    "index": "8ae51343e362fb39ea57362a189985a2552f3761550a28acb89a4d3dfdd98c6a",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "program": "31703a00ee6a583bc355907eaaf820756daa630f70428d9722ad49fffd069ef5"
+  },
+  "evidence_sha256": "7724fc486287eb5f5edf1ed6a0316b012ade46b2cf10b5adde5a2508b335cd2c",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "requirements": {
+      "to": "typed",
+      "why": "Bind source-backed all and any groups over independently identified scores. Preserve aggregate and local lookups."
+    }
+  },
+  "question": "Can the same progression port test the score prerequisite when adding a new track, including every existing track?",
+  "prior_work": "The current rank proof verifies coordinates but cannot decide entry. The class overview and twelve core tables print the primary requirements. The new-and-current rule points to the overview. A save or casting ability is a separate role.",
+  "decision": "Use the existing graph and common program. Resolve the overview against core rows and independent source evidence. Keep a first track and an additional rank on a held track outside this predicate. No conclusions about historical scores from current sheets.",
+  "success": "All twelve owners, every ordered distinct pair across boundary scores and every nonempty current subset against every new track. Reject missing, conflicting or unsupported evidence. Preserve the earlier coordinate program after removing just the new port. Cover unfamiliar labels and alternatives. No construction credits for a passing prerequisite.",
+  "repeat_reason": "Check independent replay and retain prior failures."
+}
