@@ -1148,7 +1148,8 @@ def render(
     previous = rank_axes(graph_composition(action_host(equipment_host(host_coverage(locators(result, os.environ.get("SRD_LOCATOR_GOLD")))))))
     current = rank_entry(previous, os.environ.get("SRD_ENTRY_GOLD"))
     capacities = rank_pools(current, os.environ.get("SRD_POOL_GOLD"))
-    return encode(rank_selection(capacities, os.environ.get("SRD_SELECTION_GOLD")))
+    lists = rank_selection(capacities, os.environ.get("SRD_SELECTION_GOLD"))
+    return encode(rank_changes(lists, os.environ.get("SRD_CHANGE_GOLD")))
 
 
 def definitions(result, path):
@@ -1458,6 +1459,41 @@ def action_host(result):
             row["buddy_evidence"] = labels[scope] + "|" + joined(evidence["observed"])
         else:
             row["buddy_evidence"] = ""
+    return result
+
+
+def rank_changes(result,path):
+    """Trace both witnesses without promoting ordinary choices to grants."""
+    from semantic_lifting.gold_space import read_gold
+    from semantic_lifting.progression import compile_ranks
+    from semantic_lifting.reviewed import canonical, digest
+
+    base = HERE.parent / "foundations"
+    proof = json.loads(verified(base / "rank_changes/summary.json",
+          "0d52a4a436681f5af196cebf10039b5044c48384d37cec67f544d76d189b768a"))
+    replay = json.loads(verified(base / "rank_change_worker/summary.json",
+          "b6ea11d3780fcb17ed532bad8cae6133e76370b19a6eb4ec60fd323386e1c2cd"))
+    check(path,"set SRD_CHANGE_GOLD to the verified local change projection")
+    graph,_ = read_gold(verified(Path(path),proof["revision"]),proof["revision"])
+    program = compile_ranks(graph)
+    check(proof["program"]==replay["program"]==digest(canonical(program)),
+          "change mismatch")
+    rules = program["ports"]["progression"]["selection"]["changes"]
+    seen=set()
+    for e in graph.edges:
+        if e["predicate"]!="selection_change":
+            continue
+        owner=e["subject"]
+        rule=rules[owner]
+        for field in ("object","summary"):
+            key=e[field]
+            row=result[key]
+            check(not row.get("related_capability") and row["status"]=="unassessed",
+                  "replacement claim collision")
+            seen.add(key)
+            row["related_capability"]=("change replay / "+field+" / "+owner+" / "+
+                                      rule["event"]+" / "+rule["limit"])
+    check(len(seen)==2*len(rules)==16, "change witnesses")
     return result
 
 
