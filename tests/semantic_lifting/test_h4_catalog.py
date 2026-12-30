@@ -13,7 +13,7 @@ class Catalog(unittest.TestCase):
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
         for row in self.items.values():
-            if row["related_capability"].startswith("rank coordinates / "):
+            if row["related_capability"].startswith(("rank coordinates / ","entry criterion / ")):
                 row["related_capability"] = ""
         self.spells = {k: v for k, v in self.items.items() if v["kind"] == "spell"}
         self.held = {k: v for k, v in self.spells.items() if v["status"] == "held"}
@@ -33,7 +33,17 @@ class Catalog(unittest.TestCase):
         self.assertEqual(sha256(c.encode(self.items).encode()).hexdigest(),
                          "94b969ebf934edc1f2403904a8f8c15ccb42b0ca1ad687a92aed5ebc3445e7b9")
         restored = c.rank_axes(self.items)
-        self.assertEqual(restored, c.read(c.CATALOG, "id"))
+        actual = c.read(c.CATALOG, "id")
+        counts=Counter()
+        for row in actual.values():
+            if row["related_capability"].startswith("entry criterion / "):
+                counts[row["related_capability"].split(" / ")[1]]+=1
+                self.assertEqual(row["status"],"unassessed")
+                row["related_capability"]=""
+        self.assertEqual(counts,dict(group=12,source=12,traits=12,threshold=1,overview=1))
+        self.assertEqual(sha256(c.encode(actual).encode()).hexdigest(),
+                         "8ae51343e362fb39ea57362a189985a2552f3761550a28acb89a4d3dfdd98c6a")
+        self.assertEqual(restored, actual)
         self.assertEqual(sum(row["related_capability"].startswith("rank coordinates / ")
                              for row in restored.values()), 20)
 

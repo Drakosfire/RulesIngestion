@@ -1145,7 +1145,8 @@ def render(
     components(result, os.environ.get("SRD_COMPONENT_GOLD"))
     advancement(result)
     features(result, os.environ.get("SRD_FEATURE_GOLD"))
-    return encode(rank_axes(graph_composition(action_host(equipment_host(host_coverage(locators(result, os.environ.get("SRD_LOCATOR_GOLD"))))))))
+    previous = rank_axes(graph_composition(action_host(equipment_host(host_coverage(locators(result, os.environ.get("SRD_LOCATOR_GOLD")))))))
+    return encode(rank_entry(previous, os.environ.get("SRD_ENTRY_GOLD")))
 
 
 def definitions(result, path):
@@ -1455,6 +1456,39 @@ def action_host(result):
             row["buddy_evidence"] = labels[scope] + "|" + joined(evidence["observed"])
         else:
             row["buddy_evidence"] = ""
+    return result
+
+
+def rank_entry(result, path):
+    """Join only reviewed dependencies. Source columns retain original provenance."""
+    from semantic_lifting.gold_space import read_gold
+    from semantic_lifting.progression import compile_ranks
+    from semantic_lifting.reviewed import canonical, digest
+
+    proof = json.loads(verified(HERE.parent / "foundations/rank_entry/summary.json",
+                                "001cd8175049e7cda8d2afc27e629938d89c276267da2b0c52a4129c81194376"))
+    check(path, "set SRD_ENTRY_GOLD to the verified entry projection")
+    graph, _ = read_gold(verified(Path(path), proof["revision"]), proof["revision"])
+    program = compile_ranks(graph)
+    check(digest(canonical(program)) == proof["program"], "entry program drift")
+    tracks = program["ports"]["progression"]["entry"]["clauses"]
+    check(set(tracks) == {k for k,r in result.items() if r.get("source_family") == "class"},
+          "entry ownership drift")
+    roles = {k:"group" for k in tracks}
+    for track in tracks:
+        for edge, role in (("entry_source", "source"), ("entry_traits", "traits")):
+            (key,) = graph.links(track, edge)
+            check(key not in roles, "overlapping entry owner")
+            roles[key] = role
+    (policy,) = [k for k,n in graph.nodes.items() if "entry_binding" in n]
+    roles[policy] = "threshold"
+    roles[graph.nodes[policy]["entry_binding"]["table"]] = "overview"
+    check(len(roles) == 3*proof["stats"]["tracks"]+2, "entry dependency count")
+    for key, role in roles.items():
+        row = result[key]
+        check(not row.get("related_capability") and row["status"]=="unassessed",
+              "entry claim collision")
+        row["related_capability"]="entry criterion / "+role
     return result
 
 
