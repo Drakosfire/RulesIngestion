@@ -1,0 +1,29 @@
+{
+  "baseline": "h4-rank-grant-worker",
+  "evidence_sha256": "de0de68bf564aadbb1e4fac5d51a921e756fe3b6ca846d2b98b72096bb3c5b4c",
+  "freeze": {
+    "gold": "861f1773b4a9ce6fef4d9e586164e6b3dc9129a75804e6da766cff97dec29a54",
+    "index": "76d646ab202c3b6954e1f00094f1cbfe309925bb2b9f734acaadb1ebe13a282d",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "option": "97388bcec20ba61685872f71031d5bb1b472a55975da6a1de740412b155cb6ca",
+    "actor": "c7f432bf7efd67710694af641e88946409b3ea821fe8659863428eaf85a15146",
+    "allocation": "4b2f46aa7e9de9463e34b7be0a52e77bf93f0fd06b44823206976fb56e660a90",
+    "skills": "ba0d2379e267f2e46a9df71ff6e82192f075adae0c690da09c94a62908a6e48f",
+    "compiler": "97075429d7b113029cee4206196793d8bbf9e346b350ad39b6b1bf34170049a7",
+    "grants": "17186cd32ad4308fcaeaf3a58850e07e6ff63a5f2301e345a0d55c751e73fff1"
+  },
+  "mode": "comparison",
+  "question": "Can the same Gold relationships determine which electives are available at an earned choice, including typed prerequisites and repeat restrictions?",
+  "prior_work": "The award worker accepts reported elective ownership. The level-one constructor in first_level.py names styles and origin feats and excludes repeated lists. The milestone worker knows the occurrences. None of these derives a general eligible domain from the category, current facts and earlier selections.",
+  "decision": "Compile evidence for award sources and candidate constraints separately. Start with Human and Fighter. Freeze the compiler and test every other SRD feat and source. Retain fixed choices, conditional alternatives and exceptional awards as distinct cases.",
+  "success": "Reconcile all seventeen definition witnesses and all grant sources against the single catalog and rank program. Compare origin and style domains to the level-one constructor. Reject ambiguous, missing or altered constraints. Preserve prior action and training projections. List unsupported awards and distinguish available choices from completed feat benefits.",
+  "changes": {
+    "construction": {
+      "to": "compiled",
+      "why": "The installed grant evaluator accepts observations and cannot establish eligibility. Compare the upstream graph relationships needed for a frozen evaluator."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Require reproducible graph, program and summary bytes across hash seeds."
+}
