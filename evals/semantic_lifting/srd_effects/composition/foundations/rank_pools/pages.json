@@ -1,0 +1,30 @@
+[
+  {
+    "page": 25,
+    "units": [
+      "9e79a7a52865ad165df6440a3f8c455292e84ced535258612f3647f780be32a3"
+    ],
+    "fingerprint": "05df8897bc5f7cec45f669eebcc97497cb4dac1db3b7b30f373c7c538e8736d9",
+    "anchor": "f48ac738a4f3efe281c63c25a9c1f3bc2f9323496f01176c3f902a46e9d4ac78",
+    "locator": "e438eea3d818b8f8a6d47d47c6d2f9569aceacbb87f7fb59600f2f3fc508fd1b",
+    "offset": 101,
+    "unit_text": "",
+    "printed": "- ",
+    "stage_b": "f2c8b717ced383de9385f7e9282408b833e8fad6a046a9810cf8c220bbebe475",
+    "image": "7198a9d5f16e368a7006d2b4a33fa14c829f70a53cd8e5fc9968e086310fde9f"
+  },
+  {
+    "page": 26,
+    "units": [
+      "f46fd27ccc2b45e1161ea8685336deb2b34de6443c295447d28f752763be4502"
+    ],
+    "fingerprint": "492b608d8bd94f3f25298ecd704187cf773cad60b8b68ff47ae384a73c1bb312",
+    "anchor": "10ef8615ffff17eaa95f88b52274b4946c54f79ce9b3a5d757dc0fcfa914659f",
+    "locator": "3ede9070208bc076fd71803ff55d678c15d5da56e512b4b148ff54829c2485ff",
+    "offset": 132,
+    "unit_text": "'",
+    "printed": "’",
+    "stage_b": "7948fcfce55fe8d0c8d8c4fddc02128ef480a03ee0f126c32784787881497960",
+    "image": "50ed92e74c5093735427dc57e4a6b35683174cb7e4d6f7ee3c374e9190af2731"
+  }
+]

@@ -1,4 +1,4 @@
-"""Rebind just the exact policy anchors to the two frozen Stage B units."""
+"""Rebind only verified PDF anchors to their frozen Stage B units."""
 
 from pathlib import Path
 import json
@@ -16,9 +16,30 @@ def files(page):
     }
 
 
+def original_span(row, text):
+    start, n = row["start"], row["length"]
+    require(
+        type(start) is int
+        and type(n) is int
+        and start >= 0
+        and n > 0
+        and start + n <= len(text),
+        "bounds",
+    )
+    passage = text[start : start + n]
+    require(
+        text.count(passage) == 1 and digest(passage.encode()) == row["locator"],
+        "span",
+    )
+
+
 def bind(g, u, policy, book, pages):
     original = g.links(policy, "supported_by")
     require(len(original) == 2 and [r["page"] for r in pages] == [24, 25], "span scope")
+    bind_verified(g, u, policy, book, pages, original_span)
+
+
+def bind_verified(g, u, policy, book, pages, verify):
     staged = []
     for row in pages:
         p = row["page"]
@@ -31,20 +52,7 @@ def bind(g, u, policy, book, pages):
         (key,) = verified
         (unit,) = [item for item in json.loads(raw)["units"] if item["unit_id"] == key]
         text = unit["text"]
-        start, n = row["start"], row["length"]
-        require(
-            type(start) is int
-            and type(n) is int
-            and start >= 0
-            and n > 0
-            and start + n <= len(text),
-            "bounds",
-        )
-        passage = text[start : start + n]
-        require(
-            text.count(passage) == 1 and digest(passage.encode()) == row["locator"],
-            "span",
-        )
+        verify(row, text)
         locator = f"pdf:{book}:{p}:" + row["locator"]
         matches = [
             e
