@@ -1,0 +1,22 @@
+{
+  "41@313,279": [
+    "druid_spellcasting_intro",
+    "druid_spellcasting_scope"
+  ],
+  "42@313,209": [
+    "druid_beast_shapes"
+  ],
+  "46@313,391": [
+    "circle_natures_ward_table"
+  ],
+  "46@63,166": [
+    "circle_spells_arid",
+    "circle_spells_polar",
+    "circle_spells_temperate",
+    "circle_spells_tropical"
+  ],
+  "50@313,464": [
+    "monk_patient_defense_focus",
+    "monk_patient_defense_free"
+  ]
+}
