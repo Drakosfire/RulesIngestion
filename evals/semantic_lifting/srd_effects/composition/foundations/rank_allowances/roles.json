@@ -1,0 +1,27 @@
+{
+  "fighter_second_wind_uses": [
+    "column"
+  ],
+  "rage_uses": [
+    "count_basis"
+  ],
+  "cleric_channel_uses": [
+    "column"
+  ],
+  "druid_wild_shape_uses": [
+    "column"
+  ],
+  "monk_focus_points": [
+    "column"
+  ],
+  "paladin_channel_uses": [
+    "count_column"
+  ],
+  "ranger_favored_enemy": [
+    "cast_without_slot",
+    "uses_column"
+  ],
+  "sorcerer_font_magic": [
+    "point_cap_column"
+  ]
+}

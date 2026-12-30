@@ -8,6 +8,7 @@ from semantic_lifting.rank_changes import change_rules
 from semantic_lifting.rank_branches import compile_branches
 from semantic_lifting.rank_growth import growth
 from semantic_lifting.rank_training import training
+from semantic_lifting.rank_allowances import allowances
 from semantic_lifting.reviewed import canonical, digest, require
 from semantic_lifting.srd_program import one
 
@@ -64,7 +65,16 @@ def compile_ranks(graph):
     spec = graph.nodes[root]["rank_policy"]
     require(
         set(spec)
-        - {"entry", "pools", "selection", "changes", "branches", "growth", "training"}
+        - {
+            "entry",
+            "pools",
+            "selection",
+            "changes",
+            "branches",
+            "growth",
+            "training",
+            "allowances",
+        }
         == {"aggregate", "columns", "count"}
         and spec["aggregate"] == "sum"
         and type(spec["count"]) is int
@@ -210,6 +220,9 @@ def compile_ranks(graph):
     saves = training(graph, root, tracks, cite)
     if saves is not None:
         port["training"] = saves
+    limits = allowances(graph, root, tracks, cite)
+    if limits is not None:
+        port["allowances"] = limits
     evidence = dict(roles=roles, root=root, refs=refs)
     return dict(
         schema=SCHEMA,
