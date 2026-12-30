@@ -2,6 +2,16 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Mixed-class history** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mixed_history/plan.json).
+Replay the starting assignment and earned increases in the
+recorded class order. Compare each new track against the scores
+held immediately before entry. Keep reported observations separate.
+Use the source earned at each step for fixed and rolled gains,
+preserving floors, retroactive credits and pools by die size.
+Try Fighter and Wizard first, then freeze and exercise all
+25,080 ordered rank splits, returns and third-track entry.
+No inferred order, unconditional advancement or current HP edits.
+
 **Mixed-class awards** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mixed_awards/plan.json).
 [Replayed 25,080 ordered splits](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mixed_awards/README.md)
 and 86,627 choice windows including focused controls. A local
