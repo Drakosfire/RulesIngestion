@@ -1147,7 +1147,8 @@ def render(
     features(result, os.environ.get("SRD_FEATURE_GOLD"))
     previous = rank_axes(graph_composition(action_host(equipment_host(host_coverage(locators(result, os.environ.get("SRD_LOCATOR_GOLD")))))))
     current = rank_entry(previous, os.environ.get("SRD_ENTRY_GOLD"))
-    return encode(rank_pools(current, os.environ.get("SRD_POOL_GOLD")))
+    capacities = rank_pools(current, os.environ.get("SRD_POOL_GOLD"))
+    return encode(rank_selection(capacities, os.environ.get("SRD_SELECTION_GOLD")))
 
 
 def definitions(result, path):
@@ -1457,6 +1458,49 @@ def action_host(result):
             row["buddy_evidence"] = labels[scope] + "|" + joined(evidence["observed"])
         else:
             row["buddy_evidence"] = ""
+    return result
+
+
+def rank_selection(result,path):
+    """Attach comparison evidence to source relationships without changing credits."""
+    from semantic_lifting.gold_space import read_gold
+    from semantic_lifting.progression import compile_ranks
+    from semantic_lifting.reviewed import canonical, digest
+
+    base = HERE.parent / "foundations"
+    proof = json.loads(verified(base / "rank_selections/summary.json",
+          "2ae63cb278e281aa39f2203cac069b318eb7de5e96442b716019bb47c615682b"))
+    replay = json.loads(verified(base / "rank_selection_worker/summary.json",
+          "85cd500084971dc0f03476c148c1cc4a745aae01b4d425b47c7e4efe1a2adbe4"))
+    check(path,"set SRD_SELECTION_GOLD to the verified local selection projection")
+    graph,_ = read_gold(verified(Path(path),proof["revision"]),proof["revision"])
+    program = compile_ranks(graph)
+    check(proof["trace"] == replay["trace"] and
+          proof["program"] == replay["program"] == digest(canonical(program)),
+          "selection mismatch")
+    choices = program["ports"]["progression"]["selection"]
+    check(set(choices["labels"]) == {k for k,v in result.items() if v["kind"] == "spell"},
+          "choice definition drift")
+    roles = {}
+    for key,node in graph.nodes.items():
+        if "selection_witness" in node:
+            owner, = graph.links(key,"class_list_for")
+            roles[key] = f"list / {owner} / tier {node['list_tier']}"
+        spec = node.get("rank_policy",{}).get("selection")
+        if spec:
+            roles[spec["scope"]] = "scope"
+            roles[spec["higher"]] = "higher"
+    for e in graph.edges:
+        if e["predicate"] == "selection_limits":
+            group = choices["sources"][e["subject"]]
+            roles[e["object"]] = (f"limits / {len(group['options'])} aligned / "
+                                  f"{len(group['holds'])} unresolved")
+    check(len(roles)==84, "selection ownership")
+    for key,role in roles.items():
+        row = result[key]
+        check(not row.get("related_capability") and row["status"]=="unassessed",
+              "selection claim collision")
+        row["related_capability"]="selection replay / "+role
     return result
 
 

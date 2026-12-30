@@ -35,6 +35,9 @@ All 174 action bodies match. [RulesEngine #110](https://github.com/Drakosfire/Ru
 [matched every comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_selection_worker/README.md)
 and all earlier coordinate, score and capacity traces. Keep book
 membership unresolved and independent grants separate.
+The single catalog marks 74 list fragments, eight choice rules and
+two scope rules under selection replay. Set SRD_SELECTION_GOLD to
+the verified graph when rebuilding. All execution credits stay unchanged.
 
 **Slot capacity** · [Registered comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_pools/plan.json).
 Use the combined table only when multiple qualifying tracks contribute.
