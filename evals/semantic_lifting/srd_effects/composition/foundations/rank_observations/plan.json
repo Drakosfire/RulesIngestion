@@ -1,0 +1,31 @@
+{
+  "baseline": "h4-rank-growth-worker",
+  "evidence_sha256": "14352fd4bd1dda47ddeb4db688cd7b31c373f475aecd5da164dd940d24e01a71",
+  "freeze": {
+    "gold": "7c987df89a76cf1d2165878e74f5ba6dad9658430455396f9fafff6ec9d308d7",
+    "program": "31a43165ff56357ae394f8f5a5c86915759efc6e9850aba3ff6e96ecb773bea3",
+    "prior_program": "fcc1bd36809a1579315d2f8f79c694d5cf92215027607f676ec0ce109725bc14",
+    "entry": "8dea94f04dbc2bbb76f0ea1a946bb087a02fd5a9a39cb493ecc6558341adb76f",
+    "rollback": "efaee9509ebf20fdbf184ae1bc49242fdff9297f12c2b53456f63783245a1766",
+    "engine_base": "b75f1775b7e74ab39a4d48a9e642ac5bf085d45bea60c89332aa6aad61137143",
+    "host": "f6db36175f8dfc7bb2dbad7f7285abe9fec118802bf407e9d8dbb0471ef02029",
+    "changes": "09a667bc28dc0e5716e0e1ffe775b3d13e46bfdfabe1ed1e054e6c9a328cd166",
+    "windows": "c8e04a27b6efc99f15ac0a657626fb3367ff5343b5157fef284d02a90f7b81b7",
+    "branches": "6de76a40e5d988ea7aef13138a6fb482c03b38fdd6243ed8b55257d598808cd4",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "catalog": "35fcd60ef85281cc525932a8ac0f89a1ec0be5105c5f5b4dbd1e375736351e4c"
+  },
+  "mode": "comparison",
+  "question": "Can an editor discover only the choices due at each local rank and round-trip them without maintaining a second list?",
+  "prior_work": "The schedule resolves known option keys and growth accepts an explicit starting source. The worker exposes no option labels. Players stores class ranks as text. A display order and a single printed option prove neither selection.",
+  "decision": "Read due domains from the same sealed schedules. Submit choices through the existing occurrence lookup. Never default a branch or a first source in a mixed build. Preserve prior traces. Save observations only on an explicit revision after a compatible reader ships.",
+  "success": "Compare 240 single and 25080 ordered split menus, including empty domains, to printed milestones and the single catalog. Round-trip all 216 eligible singles. Verify rejection of foreign and premature values, repeated features, restart and prior growth.",
+  "inherit": [],
+  "changes": {
+    "choices": {
+      "to": "offered",
+      "why": "Allow a host to request valid observations without reading the bundle or inventing option identifiers."
+    }
+  },
+  "repeat_reason": "Repeat at independent hash seeds and preserve unsuccessful stops."
+}
