@@ -22,6 +22,15 @@ matched 786,048 expected decisions on both runs. The 38 entries
 carry the replay evidence without changing completion status.
 Show the result on the exact sheet revision. Passing one prerequisite cannot establish a legal advancement.
 
+**Starting and subclass choices** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_observations/plan.json)
+registered in [DungeonOverMind #729](https://github.com/Drakosfire/DungeonOverMind/pull/729).
+Hold the compiler, graph, program and host fixed. Offer eligible
+branch keys and labels through RulesEngine. Compare every rank and
+ordered pair to the printed schedules and the twelve catalog records.
+Verify the existing worker accepts offered choices even when a table
+cell maps to multiple features. No default selection, new grant or
+balance. Separate delivery of revision observations follows in Buddy.
+
 **Growth by source** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_growth/plan.json)
 registered in [DungeonOverMind #725](https://github.com/Drakosfire/DungeonOverMind/pull/725).
 Use the aggregate first level for starting HP. Derive later fixed and
