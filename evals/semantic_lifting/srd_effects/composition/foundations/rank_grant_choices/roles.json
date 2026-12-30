@@ -1,0 +1,99 @@
+{
+  "root": "glossary_expertise",
+  "factor": 2,
+  "variants": {
+    "equipment_tool_gaming_set": [
+      "Dice",
+      "Dragonchess",
+      "Playing Cards",
+      "Three-Dragon Ante"
+    ],
+    "equipment_tool_musical_instrument": [
+      "Bagpipes",
+      "Drum",
+      "Dulcimer",
+      "Flute",
+      "Horn",
+      "Lute",
+      "Lyre",
+      "Pan Flute",
+      "Shawm",
+      "Viol"
+    ]
+  },
+  "grants": {
+    "human_skillful": {
+      "type": "lineage",
+      "domain": "any",
+      "count": [
+        "skill_choices"
+      ]
+    },
+    "elf_keen_senses": {
+      "type": "lineage",
+      "domain": [
+        "choices"
+      ],
+      "count": [
+        "count"
+      ]
+    },
+    "feat_skilled": {
+      "type": "elective",
+      "domain": "mixed",
+      "count": [
+        "choices"
+      ]
+    },
+    "barb_primal_skill": {
+      "type": "award",
+      "domain": "initial",
+      "count": 1
+    },
+    "lore_bonus_proficiencies": {
+      "type": "award",
+      "domain": "any",
+      "count": 3
+    },
+    "rogue_expertise": {
+      "type": "upgrade",
+      "domain": "any",
+      "by_rank": [
+        "choices_by_rogue_level"
+      ]
+    },
+    "bard_expertise": {
+      "type": "upgrade",
+      "domain": "any",
+      "ranks": [
+        "at_bard_levels"
+      ],
+      "count": [
+        "skill_count"
+      ]
+    },
+    "ranger_deft_expertise": {
+      "type": "upgrade",
+      "domain": "any",
+      "count": [
+        "count"
+      ]
+    },
+    "ranger_expertise": {
+      "type": "upgrade",
+      "domain": "any",
+      "count": [
+        "count"
+      ]
+    },
+    "wizard_scholar": {
+      "type": "upgrade",
+      "domain": [
+        "eligible_skills"
+      ],
+      "count": [
+        "choice_count"
+      ]
+    }
+  }
+}
