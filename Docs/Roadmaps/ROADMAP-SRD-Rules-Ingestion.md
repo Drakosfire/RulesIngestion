@@ -2,6 +2,17 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Starting ability scores** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_scores/plan.json)
+registered in [DungeonOverMind #748](https://github.com/Drakosfire/DungeonOverMind/pull/748) after
+[eligibility replay](https://github.com/Drakosfire/RulesIngestion/pull/483).
+Reuse the [level-one comparison](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/composition/foundations/population)
+as a reference. Compile assignment by permutation, point cost and
+observed dice. Derive eligible increases for every background.
+Verify the common worker before offering opt-in construction in
+Players. Preserve existing recorded scores and the shared Combat
+reader. Keep later increases, whole-build legality and advancement
+separate from this starting decision.
+
 **Eligibility beyond first level** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_eligibility/plan.json) registered in [DungeonOverMind #744](https://github.com/Drakosfire/DungeonOverMind/pull/744)
 after [the payment checks](https://github.com/Drakosfire/RulesIngestion/pull/478).
 Use origin or local class rank and audited dependencies. A shared
