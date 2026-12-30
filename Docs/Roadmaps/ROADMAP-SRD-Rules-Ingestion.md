@@ -36,6 +36,12 @@ the shared sheet before counting a live projection.
 [Both compiler replays](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_branches/README.md)
 matched the source schedule. Preserve the earlier complete page 46
 table. The newer extraction lost a tier. No additional action credit.
+[RulesEngine #112](https://github.com/Drakosfire/RulesEngine/pull/112)
+and the [worker comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_branch_worker/README.md)
+matched every ordered split. Set SRD_BRANCH_GOLD to the verified
+projection.gold from rank_branches when rebuilding the single catalog.
+The twelve choice rules carry replay evidence. The existing 413 feature
+links retain their own claims and execution status.
 
 **Prepared list changes** · [Registered goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_changes/plan.json)
 under [the existing progression comparison](https://github.com/Drakosfire/DungeonOverMind/pull/709).
