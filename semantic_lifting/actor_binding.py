@@ -38,6 +38,8 @@ def relationships(g):
             }
         require(len(values) == 1, provider)
         ability = values.pop()
+        table = cls + "_progression"
+        link(cls, "uses_progression", table)
         link(cls, "casting_ability_rule", provider)
         link(provider, "casting_ability", ability)
         link(provider, "uses_concept", ability)
@@ -140,7 +142,24 @@ def compile_bindings(g, bundles):
                 generated = permissions(
                     g, dict(row, grants=[p for p in existing if "caster" in p])
                 )
-                additions[k] = [dict(a, rank=1) for a in generated]
+                additions[k] = []
+                for a in generated:
+                    (table,) = tables[a["caster"], "uses_progression"]
+                    t = g.nodes[table]
+                    first = dict(zip(t["columns"], t["rows"][0], strict=True))
+                    pact = "Slot Level" in first
+                    cap = first["Spell Slots" if pact else "Spell Slots Level 1"]
+                    require(not pact or first["Slot Level"] == "1", table)
+                    additions[k].append(
+                        dict(
+                            a,
+                            rank=1,
+                            progression_table=table,
+                            proficiency=int(first["Proficiency Bonus"]),
+                            capacities={"1": int(cap)},
+                            pact=pact,
+                        )
+                    )
     gear = bundles["items"]
     kinds = {}
     for definition, b in gear["bindings"].items():
@@ -185,7 +204,13 @@ def compile_bindings(g, bundles):
             allowed[item["key"]] = dict(
                 name=v["name"], effect=effect, property=v["mastery"]
             )
-        selection[cls] = dict(source=source, limit=int(cap), allowed=allowed, rank=1)
+        selection[cls] = dict(
+            source=source,
+            limit=int(cap),
+            allowed=allowed,
+            rank=1,
+            proficiency=int(first["Proficiency Bonus"]),
+        )
     return dict(
         classes=additions, selection=selection, evidence=digest(canonical(proof))
     )
