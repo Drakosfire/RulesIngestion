@@ -1,6 +1,6 @@
 # First-level character construction
 
-[Goal](../../../../../Docs/Roadmaps/ROADMAP-SRD-Rules-Ingestion.md) · [Single catalog](../../../catalog.csv) · [Prior grant replay](../capabilities/README.md)
+[Goal](../../../../../../Docs/Roadmaps/ROADMAP-SRD-Rules-Ingestion.md) · [Single catalog](../../../catalog.csv) · [Prior grant replay](../capabilities/README.md)
 
 `semantic_lifting.selections` owns finite subsets, point budgets, score
 observations and adjustments. Its independent fixture uses two scores,
