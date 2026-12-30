@@ -2,12 +2,16 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Replaceable choices** · [Compiler replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_alternative_changes/README.md)
+bound both observed rest windows for Hunter’s Prey and transferred
+to Defensive Tactics with unchanged Gold and compiler. Verify the
+branch and before/after observations in the worker before credit.
+
 **Earned feature choices** · [Derivation](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_alternatives/README.md)
 used the existing Gold graph. [Worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_alternative_worker/README.md)
 verified four decisions with eight options and four dependencies
-across 12,276 submissions on the two affected tracks. Carry
-observations on sheet revisions. Keep Hunter rest replacements
-and actual option benefits separate.
+across 12,276 submissions on the two affected tracks. [Players recording](https://github.com/Drakosfire/DungeonMindBuddy/pull/10360)
+shipped. Actual option benefits remain separate.
 
 **Recorded collections** · [Replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_observed_collections/README.md)
 covered 2,758 eligible pairs, 20 preparation changes and 296
