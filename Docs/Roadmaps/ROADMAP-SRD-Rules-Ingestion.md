@@ -2,6 +2,18 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Rank-based spending and recovery** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_funding/plan.json)
+registered in [DungeonOverMind #740](https://github.com/Drakosfire/DungeonOverMind/pull/740) after
+[the resource replay](https://github.com/Drakosfire/RulesIngestion/pull/473).
+Check all eight installed authorizations and eighteen routes. Derive
+limits and benefit amounts independently. Use Second Wind and Adrenaline
+Rush as controls, then Rage, Favored Enemy and Forest Gnome. Compare
+240 ranks and 25,080 ordered splits. Preserve first-level choices,
+separate slot pools and existing receipts. Verify payment, depletion,
+recovery and bounded healing in RulesEngine before admitting complete
+routes in Buddy. Hold missing riders, ambiguous ownership and incomplete
+selection or timing rules. A correct amount alone earns no action credit.
+
 **Resource limits from class rank** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_allowances/plan.json)
 registered in [DungeonOverMind #737](https://github.com/Drakosfire/DungeonOverMind/pull/737) after
 [the class save replay](https://github.com/Drakosfire/RulesIngestion/pull/468).

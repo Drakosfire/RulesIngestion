@@ -1,0 +1,26 @@
+{
+  "baseline": "h4-rank-allowance-worker",
+  "evidence_sha256": "3dc7f7c330136d30af47c45e7f5efafbe4cbc6795a2768db6f3f80ca3444401c",
+  "freeze": {
+    "gold": "1f19aa05063618ab3d3e172c2ffe032ee74eef347a11ab2f8f72f63eda3a6706",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "index": "d794d64ae4025598839b61a623e0f45fcedccd7179849581a7bb4e34f01fed39",
+    "funding": "953de90bcfc8d44a6e88a865b7cd8778dd29645d200844abf44543c7c8ecdf49",
+    "economy": "d9917ff49b2eec8b4bbe53d53c0f4bd0effa2737499c1d4636db94da36b9a05b",
+    "standard": "6502add587ce5f62fc8193e5a53a11b86b6b1b74d9a52020f2970d0f35e13ff4"
+  },
+  "mode": "comparison",
+  "question": "Which existing grants can derive variable payment limits and effect quantities from independently compiled rank facts?",
+  "prior_work": "The installed profile uses the first table row and first proficiency band. The new limit query covers eight class columns. The funding graph names three class accounts and two proficiency accounts. Other routes use a slot or selected spell. Replay all eight grants and keep source identity.",
+  "decision": "Bind account capacity and amount independently. Use Second Wind and Adrenaline Rush to exercise local and aggregate inputs. Transfer to Rage, Favored Enemy and Forest Gnome through the same relationships. Do not infer whole action eligibility or balances. Keep existing slots, selection and other dependencies separate.",
+  "success": "Check all eight authorizations, eighteen routes and the 174 prior action bodies. Compare linked quantities with the printed class and total advancement rows for 240 ranks and 25080 ordered pairs. Reject altered joins. Require rank-one parity and keep unsupported consumers closed. No new live action credit from a quantity.",
+  "changes": {
+    "quantities": {
+      "to": "linked",
+      "why": "Replace first-row constants with explicit sources for reviewed quantities."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Compare serialized outputs and source agreement on different seeds."
+}
