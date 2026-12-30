@@ -56,3 +56,9 @@ cmp "$OUT/fundingWorker17/observed.json" "$OUT/fundingWorker93/observed.json"
 ```
 
 Final receipts d17052568217046c3f71cd39 and db4c2aaaea9b432fe3628c8a.
+
+The [single catalog](../../../catalog.csv) appends funding replay
+links to the five sources. To reproduce this stage, call
+catalog.rank_funding on catalog.read of RFI and compare catalog.encode
+with the checked-in file. Removing these links restores all previous
+5,605 rows including earlier funding and capacity references.
