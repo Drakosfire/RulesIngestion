@@ -1,0 +1,27 @@
+{
+  "baseline": "h4-rank-entry-worker",
+  "evidence_sha256": "30477cffbb56fd8869a962978738f50e2a083c2ae78de81528569b34841ff016",
+  "freeze": {
+    "gold": "6fd0873f78bddf35bc7ca4c937008c9ebbf6cdaef6be42ea3185cf9d4216edfd",
+    "index": "e0df6bd79cae39d247495192438a1b9771730307b9dc2a99942dcad4cb1c4f48",
+    "program": "8dea94f04dbc2bbb76f0ea1a946bb087a02fd5a9a39cb493ecc6558341adb76f",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "image25": "7198a9d5f16e368a7006d2b4a33fa14c829f70a53cd8e5fc9968e086310fde9f",
+    "stage25": "f2c8b717ced383de9385f7e9282408b833e8fad6a046a9810cf8c220bbebe475",
+    "image26": "50ed92e74c5093735427dc57e4a6b35683174cb7e4d6f7ee3c374e9190af2731",
+    "stage26": "7948fcfce55fe8d0c8d8c4fddc02128ef480a03ee0f126c32784787881497960"
+  },
+  "mode": "comparison",
+  "question": "Can independent local, shared and separate pool capacities be derived from the existing progression graph without assigning spells or a balance?",
+  "prior_work": "All 2720 cells were matched to physical tables. Class and aggregate ranks and prerequisites are verified independently through the worker. The combined axis is unused. The graph identifies the contributor sets and a rounding ambiguity. The example includes two PDF-only anchors. The host reads paid slots from a printed sheet.",
+  "decision": "Bind the threshold, contributions, ordinary local columns, combined table and independent uniform-tier schedule in the progression program. Compare to the printed tables including the worked example. Refuse divergent rounding results without suppressing unrelated local schedules. Preserve class rank, entry, preparation boundaries, resources and grants.",
+  "success": "All twelve classes at all ranks and all ordered positive pairs to total twenty. Generated mixed ranks include simultaneous half progressions and separate schedules. Validate adverse inputs, compare earlier coordinates and 174 program bodies. No simulated payment, qualification or new completions.",
+  "inherit": [],
+  "changes": {
+    "pools": {
+      "to": "compiled",
+      "why": "Resolve capacity from typed relationships in the same progression program. Keep the production worker and host frozen for this source comparison."
+    }
+  },
+  "repeat_reason": "Retain failed controls and compare independent deterministic builds."
+}

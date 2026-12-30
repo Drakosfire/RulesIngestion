@@ -22,6 +22,13 @@ matched 786,048 expected decisions on both runs. The 38 entries
 carry the replay evidence without changing completion status.
 Show the result on the exact sheet revision. Passing one prerequisite cannot establish a legal advancement.
 
+**Slot capacity** · [Registered comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_pools/plan.json).
+Use the combined table only when multiple qualifying tracks contribute.
+Start with Ranger 4 and Sorcerer 3, then compare all single and paired
+ranks and mixed controls. Keep separate sources distinct and preserve
+any unresolved rounding choice. Slot capacity cannot grant a spell or
+establish the remaining balance.
+
 [Rank and total lookups](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_axes/plan.json)
 covered 240 class ranks and 25,080 ordered pairs against printed
 values, including 37 points of comparison with the mixed-rank control.
