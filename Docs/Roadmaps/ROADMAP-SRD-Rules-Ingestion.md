@@ -2,6 +2,15 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Eligibility beyond first level** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_eligibility/plan.json) registered in [DungeonOverMind #744](https://github.com/Drakosfire/DungeonOverMind/pull/744)
+after [the payment checks](https://github.com/Drakosfire/RulesIngestion/pull/478).
+Use origin or local class rank and audited dependencies. A shared
+resource does not imply a shared trigger. Hold a grant when a later
+activation rider would be lost. Check Second Wind before and after
+Tactical Shift and transfer to Adrenaline Rush. Keep separate spell
+routes, selections and manual effects at their previous scope.
+Require worker verification and revision-bound host tests before use.
+
 **Rank-based spending and recovery** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_funding/plan.json)
 registered in [DungeonOverMind #740](https://github.com/Drakosfire/DungeonOverMind/pull/740) after
 [the resource replay](https://github.com/Drakosfire/RulesIngestion/pull/473).
