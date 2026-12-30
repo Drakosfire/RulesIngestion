@@ -53,7 +53,12 @@ def run(out):
         )
         graph, _ = read_gold(release, digest(release))
         result = compile_bindings(graph, data)
-        for predicate in ("casting_ability_rule", "may_master", "candidate_from"):
+        for predicate in (
+            "casting_ability_rule",
+            "may_master",
+            "candidate_from",
+            "uses_progression",
+        ):
             edge = next(e for e in graph.edges if e["predicate"] == predicate)
             edge["predicate"] = "missing"
             try:

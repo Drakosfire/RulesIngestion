@@ -20,3 +20,9 @@ Seeds 5 and 93 yielded identical bindings
 `ef49270c898c081657ea60248096e6e34a1e6e3d58153b9b1a30f1f1aab98e85`.
 Ten additional permission pairs cover the six previous class holds. The
 eleven selections fit the five domains. These are construction checks only.
+
+Review reproduced a level-one cast from a ninth-level slot. Version two
+therefore links the class progression table to every supplemental grant.
+Check proficiency and the entire slot header set against this release.
+Keep Pact payment separate from ordinary slots. Equipment choices also
+carry proficiency. Install only `11588529ca2c037db5d64da8b8a92f0da01ad51856d42bbfb3e5a5d1a81b8f63`.
