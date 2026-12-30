@@ -13,7 +13,7 @@ class Catalog(unittest.TestCase):
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
         for row in self.items.values():
-            if row["related_capability"].startswith(("rank coordinates / ","entry score replay / ","slot capacity replay / ","selection replay / ","change replay / ","milestone replay / ","growth replay / ","option replay / ")):
+            if row["related_capability"].startswith(("rank coordinates / ","entry score replay / ","slot capacity replay / ","selection replay / ","change replay / ","milestone replay / ","growth replay / ","option replay / ","class save replay / ")):
                 row["related_capability"] = ""
         self.spells = {k: v for k, v in self.items.items() if v["kind"] == "spell"}
         self.held = {k: v for k, v in self.spells.items() if v["status"] == "held"}
@@ -34,6 +34,19 @@ class Catalog(unittest.TestCase):
                          "94b969ebf934edc1f2403904a8f8c15ccb42b0ca1ad687a92aed5ebc3445e7b9")
         restored = c.rank_axes(self.items)
         actual = c.read(c.CATALOG, "id")
+        training={}
+        for key,row in actual.items():
+            if row["related_capability"].startswith("class save replay / "):
+                self.assertEqual(row["status"],"unassessed")
+                training[key]=row["related_capability"].split(" / ")[1]
+                row["related_capability"]=""
+        basis=json.loads((c.HERE.parent/"foundations/rank_training/roles.json").read_bytes())["basis"]
+        expected={v:k for k,v in basis.items() if k not in ("total","modifier")}
+        expected.update({k:"axis" for k in "strength dexterity constitution intelligence wisdom charisma".split()})
+        expected.update(rogue_slippery_mind="passive",monk_disciplined_survivor="passive")
+        self.assertEqual(training,expected)
+        self.assertEqual(sha256(c.encode(actual).encode()).hexdigest(),
+                         "ed92e9ff8cae7075278041617819d7ccef60d6dd9a6f44550fa39290dd4108f4")
         offered=set()
         for row in actual.values():
             if row["related_capability"].startswith("option replay / "):

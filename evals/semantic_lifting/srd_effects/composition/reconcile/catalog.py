@@ -1151,7 +1151,8 @@ def render(
     lists = rank_selection(capacities, os.environ.get("SRD_SELECTION_GOLD"))
     changes = rank_changes(lists, os.environ.get("SRD_CHANGE_GOLD"))
     branches = rank_branches(changes, os.environ.get("SRD_BRANCH_GOLD"))
-    return encode(rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD")))
+    growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
+    return encode(rank_training(growth, os.environ.get("SRD_TRAINING_GOLD")))
 
 
 def definitions(result, path):
@@ -1492,6 +1493,46 @@ def rank_growth(result,path):
     check(len(refs)==44 and refs<=result.keys()
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
+
+
+
+def rank_training(result,path):
+    """Verify every dependency without replacing earlier entry and growth links."""
+    from semantic_lifting.gold_space import read_gold
+    from semantic_lifting.progression import compile_ranks
+    from semantic_lifting.reviewed import canonical, digest
+
+    base = HERE.parent / "foundations"
+    proof=json.loads(verified(base/"rank_training/summary.json",
+        "bce0f2735dad8d468af02e688cc3cd5a06ecc97521441fb75693827439d6bebd"))
+    replay=json.loads(verified(base/"rank_training_worker/summary.json",
+        "d597c417c42acb13f26bb0825d61ada401f3c1507ca50e09b5588457a887ebee"))
+    check(path,"set SRD_TRAINING_GOLD to the local verified training graph")
+    graph,_=read_gold(verified(Path(path),proof["revision"]),proof["revision"])
+    program=compile_ranks(graph)
+    check(proof["program"]==replay["program"]==digest(canonical(program))
+          and proof["trace"]==replay["trace"],"training mismatch")
+    refs=set()
+    changed=set()
+    for e in graph.edges:
+        p=e["predicate"]
+        if not p.startswith("training_"):
+            continue
+        key=e["object"]
+        refs.add(key)
+        if p=="training_initial":
+            refs.update([e["subject"],e["entry"]])
+            continue
+        if p=="training_basis" and e["role"] in ("total","modifier"):
+            continue
+        label={"training_basis":e.get("role"),"training_axis":"axis","training_gain":"passive"}[p]
+        row=result[key]
+        check(not row.get("related_capability") and row["status"]=="unassessed","training collision")
+        row["related_capability"]="class save replay / "+label
+        changed.add(key)
+    check(len(changed)==14 and len(refs)==52 and refs<=result.keys()
+          and len(program["ports"]["progression"]["training"]["initial"])==12,"training population")
+    return result
 
 
 def rank_options(result,program):
