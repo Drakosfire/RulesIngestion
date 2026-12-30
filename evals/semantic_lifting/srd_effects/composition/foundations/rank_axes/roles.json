@@ -1,0 +1,17 @@
+{
+  "root": "level_advancement_table",
+  "columns": {
+    "threshold": "Experience Points",
+    "bonus": "Proficiency Bonus"
+  },
+  "rules": {
+    "aggregate": "multiclass_option",
+    "threshold": "multiclass_xp",
+    "bonus": "multiclass_proficiency_bonus",
+    "inclusive": "level_xp_threshold",
+    "local": "level_features",
+    "acquisition": "multiclass_features",
+    "update": "level_proficiency_update"
+  },
+  "aggregate": "sum"
+}
