@@ -24,7 +24,9 @@ Require the same trace through the host, include restarts and rejected
 inputs, and compare the earlier progression responses before adoption.
 [Both runs](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_allowance_worker/README.md)
 matched the printed limits and previous responses through the Buddy host.
-Payment and recovery are still separate.
+Payment and recovery are still separate. The [single catalog](../../evals/semantic_lifting/srd_effects/catalog.csv)
+links all eight rules to their columns while retaining the three
+level-one funding links and every prior status.
 
 **Class save training** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_training/plan.json)
 registered in [DungeonOverMind #732](https://github.com/Drakosfire/DungeonOverMind/pull/732).

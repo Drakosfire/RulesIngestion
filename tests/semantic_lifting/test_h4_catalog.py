@@ -13,6 +13,8 @@ class Catalog(unittest.TestCase):
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
         for row in self.items.values():
+            if "limit replay / " in row["related_capability"]:
+                row["related_capability"] = row["related_capability"].partition("limit replay / ")[0].removesuffix(" | ")
             if row["related_capability"].startswith(("rank coordinates / ","entry score replay / ","slot capacity replay / ","selection replay / ","change replay / ","milestone replay / ","growth replay / ","option replay / ","class save replay / ")):
                 row["related_capability"] = ""
         self.spells = {k: v for k, v in self.items.items() if v["kind"] == "spell"}
@@ -34,6 +36,16 @@ class Catalog(unittest.TestCase):
                          "94b969ebf934edc1f2403904a8f8c15ccb42b0ca1ad687a92aed5ebc3445e7b9")
         restored = c.rank_axes(self.items)
         actual = c.read(c.CATALOG, "id")
+        from evals.semantic_lifting.srd_effects.composition.foundations.rank_allowances.oracle import COLUMNS
+        limits={}
+        for key,row in actual.items():
+            old,sep,column=row["related_capability"].partition("limit replay / ")
+            if sep:
+                limits[row["feature_owner"]]=(column,key)
+                row["related_capability"]=old.removesuffix(" | ")
+        self.assertEqual(limits,COLUMNS)
+        self.assertEqual(sha256(c.encode(actual).encode()).hexdigest(),
+                         "9f4c744e25809f5055c5153ec14d243d57f097362110a8fc409bfea7ca71c2e2")
         training={}
         for key,row in actual.items():
             if row["related_capability"].startswith("class save replay / "):

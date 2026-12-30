@@ -33,3 +33,10 @@ cmp "$OUT/allowanceReplay17/observed.json" "$OUT/allowanceReplay93/observed.json
 ```
 
 Receipts bcedb3ae4a9ed92ae20f5b5b and 023bc436d44b092bd8fc4eda matched.
+
+Set `SRD_ALLOWANCE_GOLD="$OUT/allowances93/projection.gold"` in the
+catalog build. To replay this stage alone, call catalog.rank_allowances
+on catalog.read of RCI and compare catalog.encode with catalog.csv.
+All eight related capability fields point at the verified column.
+Three retain their earlier first-level funding link. Removing the
+new links restores all 5,605 original rows byte for byte.

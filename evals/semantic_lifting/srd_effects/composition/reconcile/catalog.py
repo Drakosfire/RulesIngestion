@@ -1152,7 +1152,8 @@ def render(
     changes = rank_changes(lists, os.environ.get("SRD_CHANGE_GOLD"))
     branches = rank_branches(changes, os.environ.get("SRD_BRANCH_GOLD"))
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
-    return encode(rank_training(growth, os.environ.get("SRD_TRAINING_GOLD")))
+    saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
+    return encode(rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD")))
 
 
 def definitions(result, path):
@@ -1494,6 +1495,34 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_allowances(result,path):
+    """Keep each earlier funded-action link alongside the source-owned limit."""
+    from semantic_lifting.gold_space import read_gold
+    from semantic_lifting.progression import compile_ranks
+    from semantic_lifting.reviewed import canonical, digest
+
+    base = HERE.parent / "foundations"
+    proof=json.loads(verified(base/"rank_allowances/summary.json",
+        "0b71cd452041243d0c7ee9f49e6fbfdc651aff78fcc9941e5ee893e5faecfd6d"))
+    replay=json.loads(verified(base/"rank_allowance_worker/summary.json",
+        "3dc7f7c330136d30af47c45e7f5efafbe4cbc6795a2768db6f3f80ca3444401c"))
+    check(path,"set SRD_ALLOWANCE_GOLD to the verified allowance graph")
+    graph,_=read_gold(verified(Path(path),proof["revision"]),proof["revision"])
+    program=compile_ranks(graph)
+    check(proof["program"]==replay["program"]==digest(canonical(program))
+          and proof["trace"]==replay["trace"],"limit mismatch")
+    limits=program["ports"]["progression"]["allowances"]
+    check(len(limits)==8,"limit population")
+    for key,term in limits.items():
+        row=result[key]
+        old=row.get("related_capability")
+        check(old in ("","level one funded actions") and row["feature_owner"]==term["owner"]
+              and row["feature_ranks"]==str(term["rank"]),"limit owner")
+        link=f"limit replay / {term['column']}"
+        row["related_capability"]=f"{old} | {link}" if old else link
+    return result
 
 
 def rank_training(result,path):
