@@ -1154,7 +1154,8 @@ def render(
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
-    return encode(rank_alternatives(rank_observations(rank_collections(rank_fixed(rank_free_changes(rank_roster(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits))))))))))))))))))
+    prior = rank_alternatives(rank_observations(rank_collections(rank_fixed(rank_free_changes(rank_roster(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))))))))))))))
+    return encode(rank_windows(prior))
 
 
 def definitions(result, path):
@@ -1496,6 +1497,25 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_windows(result):
+    """Audit eligibility and witnessed exchanges separately from tactical benefits."""
+    root = HERE.parent / "foundations"
+    definition = json.loads(verified(root / "rank_alternative_changes/summary.json",
+        "6e9edeed1728cb299cfebe206f391f0805c20c83d55dd8bd68933241255af147"))
+    run = json.loads(verified(root / "rank_alternative_change_worker/summary.json",
+        "f369f32a5818e7fe95bff71d5602da4e018ad9fcb38cdc3af0752f37f64f4f09"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "f63b2dc6686acb2382422a12319e4e6e8ad0ec610d09dcdc35c873dcce17bae6", "replacement baseline")
+    check(len(set(definition["sources"])) == 6 and
+          run["stats"] == dict(prior=174, ranks=20, mixed=4180, single=140, control=184,
+                               transfer=168, both=112, refused=1900, events=2), "replacement windows")
+    for key in definition["sources"]:
+        row = result[key]
+        row["related_capability"] = " | ".join(filter(None, (
+            row["related_capability"], "branch option with verified replacement window")))
+    return result
 
 
 def rank_alternatives(result):

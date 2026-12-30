@@ -3,9 +3,10 @@
 ### H4 and H5 · Complete deterministic combat from Gold
 
 **Replaceable choices** · [Compiler replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_alternative_changes/README.md)
-bound both observed rest windows for Hunter’s Prey and transferred
-to Defensive Tactics with unchanged Gold and compiler. Verify the
-branch and before/after observations in the worker before credit.
+verified Hunter’s Prey and Defensive Tactics. [Worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_alternative_change_worker/README.md)
+accepted 464 changes at two boundaries and refused 1,900 requests.
+Six catalog evidence rows changed. Project the earned branch and
+comparison separately from corrections. All four benefits remain open.
 
 **Earned feature choices** · [Derivation](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_alternatives/README.md)
 used the existing Gold graph. [Worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_alternative_worker/README.md)
