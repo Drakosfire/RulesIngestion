@@ -14,6 +14,11 @@ Replay through RulesEngine before extending any live authorization.
 Capacity alone establishes neither a remaining balance nor a right to
 spend. Preserve the observed ledger on revision changes.
 
+[The compiler comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_allowances/README.md)
+matched 160 cells including six unavailable entries. All 272 ordered
+splits with both Channel Divinity accounts kept their own source.
+The six transfers affect capacity only. No new action credit.
+
 **Class save training** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_training/plan.json)
 registered in [DungeonOverMind #732](https://github.com/Drakosfire/DungeonOverMind/pull/732).
 Bind the starting table and later entry evidence separately. Include
