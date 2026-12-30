@@ -72,14 +72,12 @@ def run(out):
         definitions = {}
         cases = []
         for group in ("applicability", "admission", "duration", "sources", "followup"):
-            if (HERE / (group + ".py")).exists():
-                module = importlib.import_module(group)
-                module.extend(definitions, data, g.nodes)
-                module.cases(cases, data)
-        if (HERE / "duration.py").exists():
-            from duration import native
+            module = importlib.import_module(group)
+            module.extend(definitions, data, g.nodes)
+            module.cases(cases, data)
+        from duration import native
 
-            native(g, units, files["standard"].parent, cases)
+        native(g, units, files["standard"].parent, cases)
         attach(g, definitions)
         src = json.loads(raw)["graph"]["sources"]
         rev = project_gold(
@@ -126,7 +124,8 @@ def run(out):
         save("results.json", answers)
         counts = Counter()
         checks = {}
-        sources = set()
+        sources = {i: set() for i in rules}
+        exercised = set()
         for case, actual in zip(cases, answers, strict=True):
             for q, r in zip(case["steps"], actual, strict=True):
                 k = q["key"]
@@ -142,7 +141,9 @@ def run(out):
                     require(canonical(want) == canonical(r["result"][key]), str((q, r)))
                 if "balance" in q:
                     require(q["balance"] == r["balances"], str((q, r)))
-                sources.update(definitions[k]["sources"])
+                exercised.add(k)
+                for i in case["lines"]:
+                    sources[i].update(definitions[k]["sources"])
                 counts["decisions"] += 1
                 counts["reloads"] += 1
                 counts["paid"] += bool(q.get("write"))
@@ -150,13 +151,18 @@ def run(out):
             for i in case["lines"]:
                 require(i in rules, i)
                 checks.setdefault(i, []).append(digest(canonical([case, actual])))
+        require(
+            checks.keys() == rules.keys() and exercised == definitions.keys(),
+            "coverage",
+        )
         for i in checks:
-            require(rules[i] <= sources, str((i, rules[i] - sources)))
+            require(rules[i] <= sources[i], str((i, rules[i] - sources[i])))
         save(
             "trace.json",
             dict(
                 gold=digest(rev),
                 checks=checks,
+                sources={str(i): sorted(sources[i]) for i in rules},
                 unclaimed=sorted(rules.keys() - checks.keys()),
                 cases=digest(canonical(cases)),
                 program=digest(canonical(program)),
