@@ -1,0 +1,70 @@
+{
+  "root": "feat",
+  "category_rule": "feat_category",
+  "prerequisite_rule": "feat_prerequisites",
+  "repeat_rule": "feat_repeatability",
+  "groups": {
+    "Origin": [
+      "feat_alert",
+      "magic_initiate",
+      "feat_savage_attacker",
+      "feat_skilled"
+    ],
+    "General": [
+      "feat_ability_score_improvement",
+      "feat_grappler"
+    ],
+    "Fighting Style": [
+      "feat_archery",
+      "feat_defense",
+      "feat_great_weapon_fighting",
+      "feat_two_weapon_fighting"
+    ],
+    "Epic Boon": [
+      "boon_combat_prowess",
+      "boon_dimensional_travel",
+      "boon_fate",
+      "boon_irresistible_offense",
+      "boon_night_spirit",
+      "boon_spell_recall",
+      "boon_truesight"
+    ]
+  },
+  "qualified": {
+    "magic_initiate": [
+      "initiate_repeat",
+      "initiate_cantrips"
+    ]
+  },
+  "fixed": {
+    "source": "origin_feat",
+    "category": "Origin"
+  },
+  "lineage": {
+    "human_versatile": "Origin"
+  },
+  "milestones": {
+    "Ability Score Improvement": {
+      "category": null
+    },
+    "Epic Boon": {
+      "category": null
+    },
+    "Fighting Style": {
+      "category": "Fighting Style",
+      "alternatives": {
+        "paladin": "paladin_blessed_warrior",
+        "ranger": "ranger_druidic_warrior"
+      }
+    },
+    "Additional Fighting Style": {
+      "category": "Fighting Style"
+    }
+  },
+  "conditional": {
+    "invocation_lessons_first_ones": "requires an observed invocation choice and prior choices from this source",
+    "level_twenty_bonus_feat": "requires the optional XP rule and an observed award",
+    "spell_wish_feat": "replacement requires a dependency check",
+    "toolbox_background_origin_feat": "requires a custom background decision"
+  }
+}
