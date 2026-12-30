@@ -2,6 +2,12 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Require whole-program parity** · The [graph-only test](../../evals/semantic_lifting/srd_effects/composition/foundations/grant_reconciliation/README.md)
+lost Attack and found 15 earlier spell losses plus one changed body.
+[Compare seven saved revisions](../../evals/semantic_lifting/srd_effects/composition/foundations/graph_composition/plan.json)
+and require the 174 parent bodies along with the complete menu, grants
+and actor controls. Preserve installed pins.
+
 **Rejoin the reviewed relationships** · [Rebuild the ordinary menu and funding release](../../evals/semantic_lifting/srd_effects/composition/foundations/grant_reconciliation/plan.json)
 independently on their common parent. Then restore both on the current
 projection. Keep exact reproduction, proof revision and behavior distinct.
