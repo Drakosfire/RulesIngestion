@@ -1154,7 +1154,7 @@ def render(
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
-    return encode(rank_scores(rank_funding(limits)))
+    return encode(rank_skills(rank_scores(rank_funding(limits))))
 
 
 def definitions(result, path):
@@ -1496,6 +1496,26 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_skills(result):
+    """Preserve construction status and link the verified core contributions."""
+    base = HERE.parent / "foundations"
+    profile = json.loads(verified(base/"rank_skills/summary.json",
+        "7c39799de76c9ac0bec7896d916fc1b21922344bfa28d959a32611ea73947e26"))
+    replay = json.loads(verified(base/"rank_skill_worker/summary.json",
+        "dca05c1efe106704ad48cfb17d9e9e4465299a6d3bfe2fb991d18ab8b5cd02dd"))["stats"]
+    expected = profile["stats"]
+    check(replay["choices"]==expected["choices"]==5032 and replay["overlaps"]==expected["overlaps"]==1628
+          and replay["values"]==expected["axes"]*replay["choices"] and replay["refused"]==120
+          and replay["transfer"]==expected["transfers"]==10, "skill replay")
+    check(len(set(profile["sources"]))==51 and set(profile["sources"])<=result.keys(),"training evidence")
+    for k in profile["sources"]:
+        previous=result[k]["related_capability"]
+        link="starting skill replay / core contributions"
+        check(link not in previous,"repeated skill evidence")
+        result[k]["related_capability"]=f"{previous} | {link}" if previous else link
+    return result
 
 
 def rank_scores(result):

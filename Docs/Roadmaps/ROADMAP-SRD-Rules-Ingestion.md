@@ -22,6 +22,11 @@ covers 5,032 choices. [Run the host comparison](../../evals/semantic_lifting/srd
 source retention, typical ability modifiers and the one-addition
 rule against each choice and each overlap in the existing worker.
 
+[Worker results](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_skill_worker/README.md)
+matched 90,576 core values with both owners preserved. Link 51
+dependencies in the catalog. Additional sources, replacements and
+complete skill checks remain open.
+
 **Starting ability scores** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_scores/plan.json)
 registered in [DungeonOverMind #748](https://github.com/Drakosfire/DungeonOverMind/pull/748) after
 [eligibility replay](https://github.com/Drakosfire/RulesIngestion/pull/483).
@@ -43,7 +48,8 @@ dice and unaffordable assignments, through the installed interface.
 [The worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_score_worker/README.md)
 accepted 191,587 of 262,144 purchase vectors. All 20,160 adjusted
 assignments and 1,296 roll patterns matched. Link nine dependencies
-in the single catalog. Live entry and saved evidence remain separate.
+in the single catalog. [Players entry](https://github.com/Drakosfire/DungeonMindBuddy/pull/10270)
+ships separately from the calculation proof.
 
 **Eligibility beyond first level** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_eligibility/plan.json) registered in [DungeonOverMind #744](https://github.com/Drakosfire/DungeonOverMind/pull/744)
 after [the payment checks](https://github.com/Drakosfire/RulesIngestion/pull/478).
