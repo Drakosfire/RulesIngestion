@@ -2,6 +2,15 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Additional training and Expertise** · [Compare grants](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_grant_choices/plan.json) after [starting skill execution](https://github.com/Drakosfire/RulesIngestion/pull/491).
+Compose additional skill or tool grants with upgrades that depend
+on previous training. Keep the grant, recipient and award occurrence
+distinct. Develop on Human and Rogue. Freeze the compiler and test the
+other eligible owners against the same relationships. Verify rank
+boundaries, mixed selections, overlap and rejected upgrades. Preserve
+printed values and the previous program. Track entitlement, situational
+modifiers and unproved combinations separately.
+
 **Starting skill training** · [Compare the existing choices](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_skills/plan.json) after
 [score execution](https://github.com/Drakosfire/RulesIngestion/pull/487).
 Derive training from selected class skills and fixed background

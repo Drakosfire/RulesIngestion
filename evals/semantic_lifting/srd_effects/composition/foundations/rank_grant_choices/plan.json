@@ -1,0 +1,28 @@
+{
+  "baseline": "h4-rank-skill-worker",
+  "evidence_sha256": "dca05c1efe106704ad48cfb17d9e9e4465299a6d3bfe2fb991d18ab8b5cd02dd",
+  "freeze": {
+    "gold": "7bc422d785f184507a36ed6c11fc8aa2178da8539fc50ddd941cf03b6c84ce1d",
+    "index": "0e437f5eab8a0d9c1290f6b9e68d4be7b02927c6ed5605fff0bf47fb12eae918",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "option": "97388bcec20ba61685872f71031d5bb1b472a55975da6a1de740412b155cb6ca",
+    "actor": "c7f432bf7efd67710694af641e88946409b3ea821fe8659863428eaf85a15146",
+    "allocation": "4b2f46aa7e9de9463e34b7be0a52e77bf93f0fd06b44823206976fb56e660a90",
+    "skills": "ba0d2379e267f2e46a9df71ff6e82192f075adae0c690da09c94a62908a6e48f",
+    "compiler": "3c3595656b2249eb9067ec023b0bb0401273efba197a74103180b1e41ac0a1c9"
+  },
+  "mode": "comparison",
+  "question": "Can additional grants and prerequisite-bound upgrades compose with core training from one reviewed program?",
+  "prior_work": "The core worker has one fixed set and one selection. First-level witnesses branch on specific grants, mix tool labels and skill names, and materialize only first-rank Expertise. Gold contains different owner and rank encodings for the same constraint.",
+  "decision": "Bind qualified choice relationships to source evidence, skill and tool dimensions, rank occurrences and prerequisites. Retain a distinct grant per occurrence. Compare the known starting domains against the prior constructor. Use Human and Rogue first, then add all other applicable sources without tuning.",
+  "success": "Reconcile the single catalog, all direct species skill offers, Skilled and all class Expertise awards with the previous skill program and action projections. Verify mixed skill and tool choices, prior training, rank boundaries and duplicate exclusions. Record missing owners explicitly. Exclude general feat entitlement, broad check modifiers and complete characters.",
+  "changes": {
+    "construction": {
+      "to": "compiled",
+      "why": "Compare independent Gold grant relationships joined to the pinned skill port. Existing class and fixed awards alone cannot express a prerequisite-bound upgrade."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Compare graph, program and summary bytes across independent hash seeds."
+}
