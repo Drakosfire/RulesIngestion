@@ -31,7 +31,10 @@ schedule. A shared slot cannot add a higher-tier choice. A class list
 cannot establish a grant, a spellbook entry or a prepared selection.
 [Source replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_selections/README.md)
 covered 54,240 combinations. Seven of 879 header claims remain held.
-All 174 action bodies match. Replay through RulesEngine before admission.
+All 174 action bodies match. [RulesEngine #110](https://github.com/Drakosfire/RulesEngine/pull/110)
+[matched every comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_selection_worker/README.md)
+and all earlier coordinate, score and capacity traces. Keep book
+membership unresolved and independent grants separate.
 
 **Slot capacity** · [Registered comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_pools/plan.json).
 Use the combined table only when multiple qualifying tracks contribute.
