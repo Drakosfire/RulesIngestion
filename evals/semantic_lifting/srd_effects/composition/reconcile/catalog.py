@@ -1144,7 +1144,7 @@ def render(
     components(result, os.environ.get("SRD_COMPONENT_GOLD"))
     advancement(result)
     features(result, os.environ.get("SRD_FEATURE_GOLD"))
-    return encode(host_coverage(locators(result, os.environ.get("SRD_LOCATOR_GOLD"))))
+    return encode(equipment_host(host_coverage(locators(result, os.environ.get("SRD_LOCATOR_GOLD")))))
 
 
 def definitions(result, path):
@@ -1395,6 +1395,38 @@ def host_coverage(result):
         if k in funded:
             routes.append("funding")
         row["buddy_route"] = joined(routes) or "outside sampled routes"
+    return result
+
+
+def equipment_host(result):
+    """Attach observed drafts without conferring authority or changing offline status."""
+    root = HERE.parent / "foundations/equipment_host"
+    summary = json.loads(verified(root / "summary.json",
+        "7417bc7c95d590f888688cc4088fc2f9cccca9a96999fc932dd143813b00e0ae"))
+    proof = json.loads(verified(root / "results.json", summary["results"]))
+    weapons = {k for k, r in result.items() if r["kind"] == "weapon"}
+    gear = {k for k, r in result.items() if r["kind"] == "gear"}
+    check(weapons == proof["weapons"].keys() and len(gear) == summary["stats"]["gear"],
+          "equipment scope drift")
+    check({k for k in gear if result[k]["status"] == "constructed"} == proof["restore"].keys()
+          and {k for k in gear if result[k]["status"] == "partial"} == set(proof["light"]),
+          "item eligibility drift")
+    for key, attack in proof["weapons"].items():
+        row = result[key]
+        check(row["status"] in ("constructed", "partial")
+              and (not attack["projected"] or row["status"] == "constructed"),
+              "unsupported mastery")
+        suffix = " projected" if attack["projected"] else " unprojected"
+        row["buddy_route"] = joined(attack["modes"])
+        row["buddy_evidence"] = "isolated hit, miss and undo|" + attack["property"] + suffix
+    for key in gear:
+        row = result[key]
+        if key in proof["restore"]:
+            row.update(buddy_route="administer|drink", buddy_evidence="isolated restore and undo")
+        elif key in proof["light"]:
+            row.update(buddy_route="light", buddy_evidence="definition only")
+        else:
+            row.update(buddy_route="outside item port", buddy_evidence="")
     return result
 
 
