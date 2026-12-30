@@ -2,6 +2,13 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Selected benefits** · [Compiler comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_option_contributions/README.md)
+reused the existing graph. Thaumaturge transferred to Magician
+across 40 ranks, 360 list memberships and 720 skill comparisons.
+Next verify actual picks, independent list limits, qualified checks
+and recovery on the worker. Overlapping Arcana bonuses, cross-list
+grants and cast authority require separate evidence.
+
 **Mastery choices** · [Printed comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mastery_domains/README.md)
 matched 3,800 coordinates. Fighter and Rogue transferred to Barbarian,
 Paladin and Ranger. The original 161 starting links cover up to 180
@@ -12,7 +19,9 @@ weapon execution. [Buddy 10374](https://github.com/Drakosfire/DungeonMindBuddy/p
 and [serving 10377](https://github.com/Drakosfire/DungeonMindBuddy/pull/10377)
 qualify unambiguous accepted fields on the frozen worker. The signed-in
 Fighter and Rogue showed Nick and Vex. The Fighter also showed Sap.
-Next verify mixed ownership and exchange timing on the same program.
+[Revision choices](https://github.com/Drakosfire/DungeonMindBuddy/pull/10385)
+and [mixed attacks](https://github.com/Drakosfire/DungeonMindBuddy/pull/10387)
+preserve each contributing owner. Keep comparisons separate from rests.
 No additional tactical property follows from a recorded selection.
 
 **Equipment training** · [Printed comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_equipment_training/README.md)
