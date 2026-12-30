@@ -1,6 +1,7 @@
 """Lower witnessed advancement tables to independent aggregate and local lookups."""
 
 from semantic_lifting.common_program import SCHEMA
+from semantic_lifting.rank_entry import compile_entry
 from semantic_lifting.reviewed import canonical, digest, require
 from semantic_lifting.srd_program import one
 
@@ -56,7 +57,7 @@ def compile_ranks(graph):
     root = one((k for k, n in graph.nodes.items() if "rank_policy" in n), "rank root")
     spec = graph.nodes[root]["rank_policy"]
     require(
-        set(spec) == {"aggregate", "columns", "count"}
+        set(spec) - {"entry"} == {"aggregate", "columns", "count"}
         and spec["aggregate"] == "sum"
         and type(spec["count"]) is int
         and spec["count"] > 0,
@@ -180,6 +181,9 @@ def compile_ranks(graph):
             rows.append({c: row[c] for c in header["columns"][2:]})
         tracks[key] = dict(table=k, rows=rows)
     port = dict(aggregate=spec["aggregate"], levels=levels, tracks=tracks)
+    entry = compile_entry(graph, root, tracks, cite)
+    if entry is not None:
+        port["entry"] = entry
     evidence = dict(roles=roles, root=root, refs=refs)
     return dict(
         schema=SCHEMA,
