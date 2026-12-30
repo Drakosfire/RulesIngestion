@@ -1,0 +1,9 @@
+{
+  "policy": "multiclass_prerequisite",
+  "heading": "Primary Ability",
+  "source_suffix": "_multiclass",
+  "operators": {
+    "and": "all",
+    "or": "any"
+  }
+}
