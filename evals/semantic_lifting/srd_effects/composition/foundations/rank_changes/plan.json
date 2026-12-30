@@ -1,0 +1,23 @@
+{
+  "baseline": "h4-rank-selection-worker",
+  "evidence_sha256": "85cd500084971dc0f03476c148c1cc4a745aae01b4d425b47c7e4efe1a2adbe4",
+  "freeze": {
+    "gold": "8e3e582ced80e62aef6d4d4408c11465df0c99a54a2febf513829bdf880ce1f0",
+    "index": "424a63cc4e7afd76fd7ec2b31c47be5c332cfbdc1631f53ec068b8ea84fd5851",
+    "program": "fcc1bd36809a1579315d2f8f79c694d5cf92215027607f676ec0ce109725bc14",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87"
+  },
+  "mode": "comparison",
+  "question": "Can two existing witnesses establish ordinary leveled choice changes by source and event without authorizing an acquisition?",
+  "prior_work": "The worker matched all 54240 class and tier comparisons. The level-one constructor draws a distinct subset and handles a starting book. The grant binder distinguishes independent options. None proves changes to an existing list.",
+  "decision": "Compile the class change trigger and replacement count into the existing source policy. Check independently against the printed preparation table and the previous local limits. Growth adds room without consuming a replacement. Keep other grants and cantrip changes outside this comparison.",
+  "success": "Match every printed source across ranks 1 to 20 including rest and adjacent local advancement projections. Preserve every choice and all 174 action programs. Reject altered evidence or contradictory rules. Start with Bard and Cleric, then transfer to all six other sources with the same compiler.",
+  "inherit": [],
+  "changes": {
+    "change": {
+      "to": "transition",
+      "why": "Add a change budget to an existing ordinary source."
+    }
+  },
+  "repeat_reason": "Reproduce the source cross-check and record failed builds."
+}

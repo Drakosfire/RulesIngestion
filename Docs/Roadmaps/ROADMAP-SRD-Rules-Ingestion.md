@@ -22,6 +22,15 @@ matched 786,048 expected decisions on both runs. The 38 entries
 carry the replay evidence without changing completion status.
 Show the result on the exact sheet revision. Passing one prerequisite cannot establish a legal advancement.
 
+**Prepared list changes** · [Registered goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_changes/plan.json)
+under [the existing progression comparison](https://github.com/Drakosfire/DungeonOverMind/pull/709).
+Use Bard and Cleric, then transfer the same change policy to the other
+six ordinary sources. Test the rest boundary and each adjacent local
+rank against the printed summary. Separate a newly available place
+from replacing an existing choice. Preserve book constraints and
+independent grants. Verify proposed ordinary sets in RulesEngine
+before surfacing change windows in Buddy.
+
 **Spell selection by source** · [Registered comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_selections/plan.json).
 Use the existing level-one candidate relationships and higher-tier
 list evidence. Start with an ordinary caster and a book-constrained
