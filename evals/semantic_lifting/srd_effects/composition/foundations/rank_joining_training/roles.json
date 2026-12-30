@@ -1,0 +1,42 @@
+{
+  "barbarian_multiclass": {},
+  "bard_multiclass": {
+    "skill": {
+      "domain": "initial",
+      "count": "skill_proficiency_choices",
+      "label": "Skill"
+    },
+    "instrument": {
+      "domain": "equipment_tool_musical_instrument",
+      "count": "instrument_proficiency_choices",
+      "label": "Instrument"
+    }
+  },
+  "cleric_multiclass": {},
+  "druid_multiclass": {},
+  "fighter_multiclass": {},
+  "monk_multiclass": {},
+  "paladin_multiclass": {},
+  "ranger_multiclass": {
+    "skill": {
+      "domain": "initial",
+      "count": "skill_count",
+      "label": "Skill"
+    }
+  },
+  "rogue_multiclass": {
+    "skill": {
+      "domain": "initial",
+      "count": "skill_choices",
+      "label": "Skill"
+    },
+    "tools": {
+      "domain": "equipment_tool_thieves_tools",
+      "count": "fixed",
+      "label": "Tools"
+    }
+  },
+  "sorcerer_multiclass": {},
+  "warlock_multiclass": {},
+  "wizard_multiclass": {}
+}

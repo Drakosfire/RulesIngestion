@@ -2,16 +2,10 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
-**Training on class entry** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_joining_training/plan.json).
-Distinguish initial training from first entry into a later track.
-Reuse the class skill domains, tool families and training grants.
-Bind every entry source, including explicit empty domains. Test
-Bard and Rogue, then freeze for Ranger and the nine other classes.
-On recorded order, apply a grant before an upgrade at the same
-level. Never borrow later training or award a returning class twice.
-Keep printed values, sources, elected training and earned totals
-distinct. No additional armor, weapon or tool use claims.
-
+**Training on class entry** · [Gold comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_joining_training/README.md).
+Five terms across three classes, nine reviewed empty scopes and
+174 unchanged programs. Bind these grants before upgrades in earned
+order and verify every mixed split before live projection.
 **Mixed-class history** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mixed_history/plan.json).
 [Verified earned prefixes](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mixed_history/README.md)
 across 26,534 histories. The order determines entry comparisons
