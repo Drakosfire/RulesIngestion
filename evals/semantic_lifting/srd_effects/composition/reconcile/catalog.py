@@ -1154,7 +1154,7 @@ def render(
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
-    return encode(rank_roster(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))))))))))
+    return encode(rank_free_changes(rank_roster(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits))))))))))))))
 
 
 def definitions(result, path):
@@ -1496,6 +1496,28 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_free_changes(result):
+    """Verify comparisons without changing the execution status of a feature."""
+    root = HERE.parent / "foundations"
+    gold = json.loads(verified(root / "rank_cantrip_changes/summary.json",
+        "96882e0d94bccc6fca3983b87350b8dfe25e67946635007fe700226df9f5be40"))
+    run = json.loads(verified(root / "rank_cantrip_worker/summary.json",
+        "fedac5ed137d1554730e72ee40ef841afb306b8de6f377a781175fa6fecffbfd"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "fd7a31ac24f1a180ba89dbe9165b1126286c2c98748195bc44df41342f0401bc", "choice baseline")
+    check(run["stats"] == dict(prior=174,allowed=676,over=1280,refused=1440,controls=2,
+          transfer=4,limits=120,initial=6,refresh=120,advance=114,growth=12,mixed=228,
+          outside=2,cantrips=1320), "choice counts")
+    refs = [result[k] for k in gold["sources"]]
+    labels = {"class":"local window","ability evidence":"replacement clause","supporting record":"eligible pool"}
+    check(all(sum(row["kind"]==kind for row in refs)==6 for kind in labels)
+          and len(refs)==18, "choice scope")
+    for row in refs:
+        row["related_capability"] = " | ".join(filter(None, (
+            row["related_capability"], "cantrip change / "+labels[row["kind"]])))
+    return result
 
 
 def rank_roster(result):
