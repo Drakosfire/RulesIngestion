@@ -1154,7 +1154,7 @@ def render(
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
-    return encode(rank_free_changes(rank_roster(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits))))))))))))))
+    return encode(rank_fixed(rank_free_changes(rank_roster(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))))))))))))
 
 
 def definitions(result, path):
@@ -1496,6 +1496,27 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_fixed(result):
+    """Fixed grants are evidence of source eligibility, independent of payment."""
+    root = HERE.parent / "foundations"
+    gold = json.loads(verified(root / "rank_fixed_grants/summary.json",
+        "37cb5f2d3c349a63143f8f81c9f441493daa4a595b54e2e923786077765fc3aa"))
+    run = json.loads(verified(root / "rank_fixed_worker/summary.json",
+        "1da86ecda75f65fa95f520666fd744872b706388f76c93561ed3e9561a02e0a3"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "40ffdf40c00d029d5b32f12f509f7a148e0b1ce6c578171047b811ed60dffbb4", "fixed baseline")
+    check(gold["stats"] == dict(prior=174,controls=2,transfer=8,direct=6,tables=4,links=47,
+          refused=235,overlap=2) and run["stats"] == dict(gold["stats"],selected=216,pending=240,
+          mixed=25080,shared=422,invalid=48), "fixed counts")
+    refs = [result[k] for k in gold["sources"]]
+    check(len(refs)==62 and sum(r["kind"]=="spell" for r in refs)==45, "fixed scope")
+    for row in refs:
+        role = "addition" if row["kind"]=="spell" else "source evidence"
+        row["related_capability"] = " | ".join(filter(None, (
+            row["related_capability"], "earned list / "+role)))
+    return result
 
 
 def rank_free_changes(result):
