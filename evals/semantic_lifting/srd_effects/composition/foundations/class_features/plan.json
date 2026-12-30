@@ -1,0 +1,22 @@
+{
+  "baseline": "h4-advancement-tables",
+  "freeze": {
+    "source": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "gold": "1400ebcb23dc85d134c2fea973f8a718aefa5ce0ed31da37639cb7649905fea2",
+    "index": "2685ed3345c2bf99897adaef69499381af308ceafda1b1b732ed544ebfc05c0f"
+  },
+  "evidence_sha256": "38ed8f7a7fed51921cefde78539aacd21b2a14067c880b1665c563e68d2f4417",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "features": {
+      "to": "boundaries",
+      "why": "Reconcile every printed class and subclass level heading with the rank cells and identity-level evidence."
+    }
+  },
+  "question": "Which progression features have explicit, correct ownership and rank evidence, including subclass choices and later occurrences?",
+  "prior_work": "240 verified class ranks describe display labels. Prior first-level grants are reviewed joins. Class-level tags alone mix related clauses, and a subclass row can denote multiple headings.",
+  "decision": "Attach source-backed feature boundaries and occurrence evidence only. Preserve unresolved and conditional branches without granting them from labels.",
+  "success": "Check all 12 classes and subclasses across 240 rows. Account for printed level headings, repeated references and branch points, reconcile existing evidence, replay deterministically.",
+  "repeat_reason": "Inspect initial discrepancies before corrections, then reproduce qualification under two hash seeds."
+}
