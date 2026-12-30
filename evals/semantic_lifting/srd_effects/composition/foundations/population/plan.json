@@ -1,0 +1,28 @@
+{
+  "baseline": "h4-capability-construction",
+  "freeze": {
+    "gold": "cf17aaf0798304a8ad42696d101d25006e53fd8e817133cd913ed293a5f7f8bb",
+    "srd": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "catalog": "d25f759d67c6ed295258ecd918a54aa1287869d7179a6d61043c37997e9b3f10",
+    "choices": "7b16cbba00adce22bcb102459121aaeaccb54d07f66893d281cb6169a70b4ec0",
+    "funding": "953de90bcfc8d44a6e88a865b7cd8778dd29645d200844abf44543c7c8ecdf49",
+    "standard": "6502add587ce5f62fc8193e5a53a11b86b6b1b74d9a52020f2970d0f35e13ff4",
+    "economy": "d9917ff49b2eec8b4bbe53d53c0f4bd0effa2737499c1d4636db94da36b9a05b",
+    "sources": "f703b73d41cc00c04f44157cee4216aa8fc4dbb7a440ec61057585664ed859d9",
+    "transfer": "f61eda20fd35db3957db3b511f4735af1672a8c188485a6defd5044444f29aee"
+  },
+  "evidence_sha256": "dfe53505742946b1098bd7e23798b5a8341bf78ed02f528657a8b838ffcf95e9",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "population": {
+      "to": "legal",
+      "why": "Replace twelve authored builds with dependent domains and verified witnesses."
+    }
+  },
+  "question": "Which legal first-level configurations have complete mechanics?",
+  "prior_work": "The twelve-sheet trace recorded 988 obligations. Frozen grant replay covered thirteen spell occurrences and one compound ability but its selection tables name four classes.",
+  "decision": "Distinguish legal choices from fully executable builds and locate missing evidence at each boundary.",
+  "success": "Exhaust class, species, background and standard arrays. Exercise alternative methods, interactions, legal and illegal choices, reconcile controls, catalog and Buddy projections. No partial certification.",
+  "repeat_reason": "Compare deterministic outputs across hash seeds and retain corrected runs separately."
+}
