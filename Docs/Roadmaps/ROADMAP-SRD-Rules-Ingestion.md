@@ -2,6 +2,17 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Starting skill training** · [Compare the existing choices](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_skills/plan.json) after
+[score execution](https://github.com/Drakosfire/RulesIngestion/pull/487).
+Derive training from selected class skills and fixed background
+awards. Compare the 18 existing typical ability links against the
+independent level-one reader. Preserve both owners on overlap and
+count the proficiency bonus once. Use Fighter and Wizard to develop,
+then test every remaining class against all four backgrounds. Verify
+the worker before offering explicit selections on the shared sheet.
+Keep printed skills distinct. Expertise, species, feats, situational
+checks and later entry need separate evidence.
+
 **Starting ability scores** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_scores/plan.json)
 registered in [DungeonOverMind #748](https://github.com/Drakosfire/DungeonOverMind/pull/748) after
 [eligibility replay](https://github.com/Drakosfire/RulesIngestion/pull/483).

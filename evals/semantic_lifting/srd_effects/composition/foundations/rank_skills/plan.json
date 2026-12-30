@@ -1,0 +1,26 @@
+{
+  "baseline": "h4-rank-score-worker",
+  "evidence_sha256": "369678f039812b2dc9da7baa8d3f890faad5093cf05339a1d1c28b97f5ca61dc",
+  "freeze": {
+    "gold": "d0a00cae1faf5cacb9616bd83bf5f7e8f7562aa8c20b8fc3a3e5a5d3fb694b7e",
+    "index": "a9e10be0b8f0053e75357c0b46197a87ae7af4ffc07f06fc3a944ee9f11b3df0",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "option": "97388bcec20ba61685872f71031d5bb1b472a55975da6a1de740412b155cb6ca",
+    "actor": "c7f432bf7efd67710694af641e88946409b3ea821fe8659863428eaf85a15146",
+    "allocation": "4b2f46aa7e9de9463e34b7be0a52e77bf93f0fd06b44823206976fb56e660a90"
+  },
+  "mode": "comparison",
+  "question": "Do starting grants, fixed awards and the existing typical ability relationships suffice to construct skill training across every class and background?",
+  "prior_work": "First-level witnesses read printed class rows and copy a skill-to-ability map. Their values include later layers such as Expertise. The released worker handles scores and save training but takes no starting skill choices.",
+  "decision": "Use reviewed choice counts and domains on their Gold source rows, fixed grants on all origins, typical axes and the single-addition rule. Compile one training port with source ownership. Compare every class choice against the existing generator, independently compare axes and cover duplicate grants without treating core values as final.",
+  "success": "Check 18 skills, 12 starting tracks and four origins, all fixed and selected skill combinations, overlap, broken relationships, prior assignment and rank bytes and action parity. Develop on Fighter and Wizard and test the remaining classes without changing the compiler. Exclude later entry, species, feats, expertise, optional checks and whole characters.",
+  "changes": {
+    "construction": {
+      "to": "compiled",
+      "why": "Derive allowed selections and skill axes from reviewed Gold relationships instead of the old constructor."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Compare projected graph, program and summary bytes across independent hash seeds."
+}
