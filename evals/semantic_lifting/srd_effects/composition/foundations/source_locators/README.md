@@ -45,5 +45,10 @@ cmp "$OUT/sl17/projection.gold" "$OUT/sl93/projection.gold"
 python -m pytest -q tests/semantic_lifting/test_h4_{source_scope,source_locators}.py
 ```
 
+The [catalog renderer](../../linked/README.md#refresh-the-shared-catalog)
+uses the locator projection for the `locator_refs` column. Only 12
+records change. The [short rebuild](../components/README.md#reproduce)
+checks all stages from the historical CSV.
+
 Both replays produced the same bytes. Keep the book, anchors and raw
 projection in the private output location.

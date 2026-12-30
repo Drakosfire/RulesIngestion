@@ -26,6 +26,35 @@ class Catalog(unittest.TestCase):
         }
         self.qualified = list(self.arms.values())[-1]["qualified"]
 
+    def before_locator_repair(self, rows):
+        # These twelve subjects had no locator column entries in the earlier index.
+        subjects = {
+            "spell_" + suffix for suffix in (
+                "animal_friendship_damage_end", "animal_friendship_effect_partial",
+                "charm_monster", "charm_monster_effect", "dancing_lights", "demiplane",
+                "heat_metal", "knock", "message", "moonbeam", "planar_binding", "shield_effect",
+            )
+        }
+        return {k: dict(row, locator_refs="" if k in subjects else row["locator_refs"])
+                for k, row in rows.items()}
+
+    def test_only_the_missing_locators_changed(self):
+        before = self.before_locator_repair(self.items)
+        self.assertEqual(sha256(c.encode(before).encode()).hexdigest(),
+                         "03e84c26db74aba709c18eb796f1757a23ee8910cfb0d682b51eef5d16116146")
+        proof = json.loads(c.verified(
+            c.HERE.parent / "foundations/source_locators/summary.json", c.LOCATOR_PROOF
+        ))
+        total = 0
+        for k, row in self.items.items():
+            if row == before[k]:
+                continue
+            refs = row["locator_refs"].split("|")
+            self.assertTrue(all(v.startswith("pdf:") for v in refs))
+            self.assertEqual(set(refs).intersection(row["source_refs"].split("|")), set())
+            total += len(refs)
+        self.assertEqual(total, proof["stats"]["restored"])
+
     def test_class_feature_occurrences_are_indexed_as_evidence(self):
         proof = json.loads(c.verified(
             c.HERE.parent / "foundations/class_features/summary.json", c.FEATURE_PROOF
@@ -53,7 +82,7 @@ class Catalog(unittest.TestCase):
             lineterminator="\n", extrasaction="ignore"
         )
         writer.writeheader()
-        writer.writerows(rows.values())
+        writer.writerows(self.before_locator_repair(rows).values())
         return historical.getvalue().encode()
 
     def test_advancement_is_table_proof_only(self):

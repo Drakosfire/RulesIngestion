@@ -1141,7 +1141,8 @@ def render(
     definitions(result, os.environ.get("SRD_DEFINITION_GOLD"))
     components(result, os.environ.get("SRD_COMPONENT_GOLD"))
     advancement(result)
-    return encode(features(result, os.environ.get("SRD_FEATURE_GOLD")))
+    features(result, os.environ.get("SRD_FEATURE_GOLD"))
+    return encode(locators(result, os.environ.get("SRD_LOCATOR_GOLD")))
 
 
 def definitions(result, path):
@@ -1328,6 +1329,37 @@ def features(result, path):
         check(row.get("definition_owner", "") in ("", head["owner"]), "feature owner")
         row.update(feature_owner=head["owner"], feature_heading=head["title"],
                    feature_anchor=pos, feature_ranks="|".join(ranks[pos]))
+    return result
+
+
+LOCATOR_PROOF = "f45e38a10deea1edce96b73f2df17b116d4b450c23a967d93deb33f7836acbbc"
+
+
+def locators(result, path):
+    """Restore verified historical routes without altering direct rule support."""
+    from semantic_lifting.gold_space import read_gold
+    from semantic_lifting.reviewed import canonical, digest
+
+    root = HERE.parent / "foundations/source_locators"
+    proof = json.loads(verified(root / "summary.json", LOCATOR_PROOF))
+    check(path, "set SRD_LOCATOR_GOLD to the verified locator projection")
+    graph, _ = read_gold(verified(Path(path), proof["revision"]), proof["revision"])
+    count = proof["stats"]["restored"]
+    additions = graph.edges[-count:]
+    check(digest(canonical(additions)) == proof["restored_hash"], "locator change")
+    before = defaultdict(set)
+    for edge in graph.edges[:-count]:
+        if edge["predicate"] == "located_by":
+            before[edge["subject"]].add(edge["object"])
+    check(all(row.get("locator_refs", "") == joined(before[key])
+              for key, row in result.items()), "prior locator mismatch")
+    for edge in additions:
+        k = edge["subject"]
+        check(edge["predicate"] == "located_by" and edge["object"] not in before[k],
+              "duplicate or active locator")
+        before[k].add(edge["object"])
+        result[k]["locator_refs"] = joined(before[k])
+    check(sum(map(len, before.values())) == proof["stats"]["validated"], "locator count")
     return result
 
 
