@@ -2,6 +2,12 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Next character proof** · [Rank and total lookups](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_axes/plan.json)
+use the joined graph. Compare 240 class ranks and 25,080 ordered pairs
+against printed values. Reuse the existing mixed-rank slot control.
+The comparison determines progression values only. Build legality,
+combined slots and activation need separate evidence.
+
 **Program parity recovered** · [The joined graph](../../evals/semantic_lifting/srd_effects/composition/foundations/graph_composition/README.md)
 preserves 174 parent bodies, including six partial rows. The single
 catalog retains the historical program hash and now exposes the joint
