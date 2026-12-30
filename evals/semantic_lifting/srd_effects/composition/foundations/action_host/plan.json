@@ -1,0 +1,28 @@
+{
+  "baseline": "h4-equipment-host",
+  "freeze": {
+    "gold": "27e5953cfd810b3cbe9940a01ec596c4853b0e9265d266d5a473e8faf0500b47",
+    "index": "ffcc86919b3889a34215b888e33aa92a59cb0c61791ff062549683533948d3f4",
+    "bundle": "7fb3be1d1564c74d2872ae2df9f46c218d1ea817edb8121bf7133826fe549074",
+    "host": "66264ceb658447f98d8532650e728aac7db76f52c6cf52af72fae998cca51dcc",
+    "engine": "1f4e9ed53612bbfca458e4c7a2436744c84d0c2d9b4f97f8ab6cb9f12017b4b6",
+    "sample": "b06a26299449753b12cffec9d92c90b1e88a0454e7de4276a727034e7d0f2d03",
+    "party": "f613f45537ddec1444f11838c2faa5b3cf0718adadcc9866d28311c62efe6e01",
+    "trace": "2451c3a3067157f025f35481fa2ad1dc244ecae34e4304785ec1288a1b0e0c00",
+    "reference": "baaa501d58a457d9d81606216f2dbdba6d015af6df87715f2ffb0e64f4634247"
+  },
+  "evidence_sha256": "7417bc7c95d590f888688cc4088fc2f9cccca9a96999fc932dd143813b00e0ae",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "actions": {
+      "to": "tested",
+      "why": "Check the remaining action and grant evidence against actual installed providers and observed isolated settlements."
+    }
+  },
+  "question": "Which of the remaining construction claims have witnesses from installed Buddy action, grant and resource providers?",
+  "prior_work": "The standard projection identified twelve roots, payment alternatives and holds. Separate grant, activation, reaction and intervention reports mix synthetic transfer and installed behavior. The equipment and spell comparisons leave these rows unclassified.",
+  "decision": "Retain every offline verdict. Record source predicates, projected forms, observed settlement and absent controls separately. Never infer paid use from access or menu presence.",
+  "success": "Cover every remaining constructed and partial identity and the two linked funding holds, reconcile all installed standard roots and forms, exercise existing tests using the pinned worker and compare independent seeds.",
+  "repeat_reason": "Preserve failed checks and repeat a second seed."
+}

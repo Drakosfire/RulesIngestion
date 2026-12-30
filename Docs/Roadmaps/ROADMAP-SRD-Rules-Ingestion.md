@@ -2,6 +2,10 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Remaining construction claims** · [Compare the action and feature readers](../../evals/semantic_lifting/srd_effects/composition/foundations/action_host/plan.json)
+against the installed Buddy release, including both linked funding holds.
+Separate isolated settlements from menu references and printed grants.
+
 **Equipment comparison** · [The installed worker](../../evals/semantic_lifting/srd_effects/composition/foundations/equipment_host/README.md)
 reproduced 44 base modes on 38 weapons across 380 isolated drafts.
 Only 18 of 31 offline masteries projected. Slow (7), Push (4) and
