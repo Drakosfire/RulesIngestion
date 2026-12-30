@@ -1,0 +1,8 @@
+{
+  "assignment": "score_assign",
+  "dimensions": "six_abilities",
+  "generate": "score_generation_methods",
+  "adjust": "score_background_adjustment",
+  "lookup": "score_modifier_record",
+  "family": "background"
+}
