@@ -1154,7 +1154,7 @@ def render(
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
-    return encode(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits))))))
+    return encode(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))))
 
 
 def definitions(result, path):
@@ -1496,6 +1496,28 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_advances(result):
+    """Keep the advancement evidence separate from whole-feature execution."""
+    base = HERE.parent / "foundations"
+    profile = json.loads(verified(base/"rank_advances/summary.json",
+        "9d45714862d20c8c275813a9ac33fc0f8422397d487503617af473460e754728"))
+    run = json.loads(verified(base/"rank_advance_worker/summary.json",
+        "d3b6bce50ed8d90c9caf30ccaaec67005a5b03392e2d71b28bfd9223655208ca"))["stats"]
+    expected = profile["stats"]
+    check(run["ranks"]==240 and run["transfer"]==expected["transfers"]==9
+          and run["fixed"]==expected["fixed"]==2 and run["selectable"]==expected["selectable"]==9
+          and run["splits"]==21 and run["ordering"]==2 and run["boon_axes"]==35
+          and run["refused"]==22 and run["prior"]==5,"score advancement replay")
+    sources=set(profile["sources"])
+    check(len(sources)==16 and sources<=result.keys(),"score advancement evidence")
+    for k in sources:
+        previous=result[k]["related_capability"]
+        link="score advancement / capped increase replay"
+        check(link not in previous,"repeated advancement reference")
+        result[k]["related_capability"]=f"{previous} | {link}" if previous else link
+    return result
 
 
 def rank_feat_choices(result):

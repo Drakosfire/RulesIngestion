@@ -12,6 +12,9 @@ from evals.semantic_lifting.srd_effects.composition.reconcile import catalog as 
 class Catalog(unittest.TestCase):
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.increments = {k:dict(v) for k,v in self.items.items()}
+        for row in self.items.values():
+            row["related_capability"]=row["related_capability"].partition("score advancement / ")[0].removesuffix(" | ")
         self.elections = {k:dict(v) for k,v in self.items.items()}
         for row in self.items.values():
             row["related_capability"]=row["related_capability"].partition("elective replay / ")[0].removesuffix(" | ")
@@ -60,6 +63,9 @@ class Catalog(unittest.TestCase):
                          "76d646ab202c3b6954e1f00094f1cbfe309925bb2b9f734acaadb1ebe13a282d")
         self.assertEqual(sum("elective replay / " in row["related_capability"] for row in self.elections.values()),64)
         self.assertEqual(sum("elective replay / exceptional source held" in row["related_capability"] for row in self.elections.values()),4)
+        self.assertEqual(sha256(c.encode(self.elections).encode()).hexdigest(),
+                         "7d923612ecdc4ddeb00edbe5bc47e946791f97e46835a69760524f76d54712df")
+        self.assertEqual(sum("score advancement / " in row["related_capability"] for row in self.increments.values()),16)
         actual = self.base
         evidence={}
         for key,row in actual.items():
@@ -80,7 +86,7 @@ class Catalog(unittest.TestCase):
         self.assertEqual(linked,{"fighter_second_wind","rage_entry","orc_adrenaline_rush","ranger_favored_enemy","gnome_forest"})
         self.assertEqual(sha256(c.encode(actual).encode()).hexdigest(),
                          "d794d64ae4025598839b61a623e0f45fcedccd7179849581a7bb4e34f01fed39")
-        self.assertEqual(c.encode(c.rank_feat_choices(c.rank_grant_choices(c.rank_skills(c.rank_scores(c.rank_funding({k:dict(v) for k,v in actual.items()})))))),c.CATALOG.read_text())
+        self.assertEqual(c.encode(c.rank_advances(c.rank_feat_choices(c.rank_grant_choices(c.rank_skills(c.rank_scores(c.rank_funding({k:dict(v) for k,v in actual.items()}))))))),c.CATALOG.read_text())
         limits={}
         for key,row in actual.items():
             old,sep,column=row["related_capability"].partition("limit replay / ")

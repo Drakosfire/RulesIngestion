@@ -26,6 +26,12 @@ two automatic increases. Check split choices, caps, repeated grants
 and a later prerequisite satisfied by an earlier change. Preserve
 the previous behavior for revisions without a recorded history.
 
+[Worker evidence](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_advance_worker/README.md)
+verified eleven grants in 240 rank checks, all 21 ordinary splits
+and 35 permitted Boon choices. Preserve the first-level assignment
+when projecting later choices. Compare derived and printed values
+independently. Keep exceptional awards and mixed histories held.
+
 **Feat eligibility** · [Compare the source domains](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_feat_choices/plan.json).
 Resolve the eligibility of all 17 feat definitions
 at an earned award. [The training replay](https://github.com/Drakosfire/RulesIngestion/pull/495) established the benefit
