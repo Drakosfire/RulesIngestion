@@ -1155,7 +1155,7 @@ def render(
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
     prior = rank_alternatives(rank_observations(rank_collections(rank_fixed(rank_free_changes(rank_roster(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))))))))))))))
-    return encode(rank_windows(prior))
+    return encode(rank_equipment_training(rank_windows(prior)))
 
 
 def definitions(result, path):
@@ -1497,6 +1497,25 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_equipment_training(result):
+    """Positive training only. Preserve ownership, mastery and execution status."""
+    root = HERE.parent / "foundations"
+    definition = json.loads(verified(root / "rank_equipment_training/summary.json",
+        "dc52c5c303922f2fa70cf60e5c2c74567af4450f85a8521edba01c8b2812a970"))
+    run = json.loads(verified(root / "rank_equipment_worker/summary.json",
+        "f7104a70a6695a3d28311bb7686359ff4724ab1c16195b9885732a8f002fb4d1"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "81fd770a1ab1cb0288e91f75a16509e71f6b9c487d975957850ae1f637bb0b91", "training baseline")
+    check(len(set(definition["sources"])) == 93 and definition["memberships"] == 541 and
+          run["stats"] == dict(prior=174, single=240, pairs=25080, options=3420,
+                               unresolved=1710, refused=14, overlaps=151277), "equipment training")
+    for key in definition["sources"]:
+        row = result[key]
+        row["related_capability"] = " | ".join(filter(None, (
+            row["related_capability"], "equipment training sources verified across class order and choices")))
+    return result
 
 
 def rank_windows(result):

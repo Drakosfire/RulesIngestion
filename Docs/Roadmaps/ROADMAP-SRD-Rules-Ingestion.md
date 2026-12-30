@@ -4,14 +4,16 @@
 
 **Equipment training** · [Printed comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_equipment_training/README.md)
 matched 541 positive and 785 negative coordinates. All ten classes
-after Fighter and Cleric transferred. Test overlapping and missing
-observations against the actual worker before projecting in Buddy.
+after Fighter and Cleric transferred. [Worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_equipment_worker/README.md)
+matched all 240 single levels, 25,080 ordered pairs and 5,130 additional
+choice and class order checks. Added evidence on 93 rows. Buddy should
+show only confirmed grants. Ownership, mastery and use remain separate.
 
 **Replaceable choices** · [Compiler replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_alternative_changes/README.md)
 verified Hunter’s Prey and Defensive Tactics. [Worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_alternative_change_worker/README.md)
 accepted 464 changes at two boundaries and refused 1,900 requests.
-Six catalog evidence rows changed. Project the earned branch and
-comparison separately from corrections. All four benefits remain open.
+Six catalog evidence rows changed. [Buddy 10365](https://github.com/Drakosfire/DungeonMindBuddy/pull/10365)
+verified both rest comparisons. All four tactical benefits remain open.
 
 **Earned feature choices** · [Derivation](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_alternatives/README.md)
 used the existing Gold graph. [Worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_alternative_worker/README.md)
