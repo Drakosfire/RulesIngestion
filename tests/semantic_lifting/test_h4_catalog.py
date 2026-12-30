@@ -12,6 +12,9 @@ from evals.semantic_lifting.srd_effects.composition.reconcile import catalog as 
 class Catalog(unittest.TestCase):
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.current = {k:dict(v) for k,v in self.items.items()}
+        for row in self.items.values():
+            row["related_capability"]=row["related_capability"].partition("starting skill replay / ")[0].removesuffix(" | ")
         self.base = {k:dict(v) for k,v in self.items.items()}
         for row in self.items.values():
             if "starting score replay / " in row["related_capability"]:
@@ -41,6 +44,9 @@ class Catalog(unittest.TestCase):
         self.assertEqual(sha256(c.encode(self.items).encode()).hexdigest(),
                          "94b969ebf934edc1f2403904a8f8c15ccb42b0ca1ad687a92aed5ebc3445e7b9")
         restored = c.rank_axes(self.items)
+        self.assertEqual(sha256(c.encode(self.base).encode()).hexdigest(),
+                         "a9e10be0b8f0053e75357c0b46197a87ae7af4ffc07f06fc3a944ee9f11b3df0")
+        self.assertEqual(sum("starting skill replay / " in r["related_capability"] for r in self.current.values()),51)
         actual = self.base
         evidence={}
         for key,row in actual.items():
@@ -61,7 +67,7 @@ class Catalog(unittest.TestCase):
         self.assertEqual(linked,{"fighter_second_wind","rage_entry","orc_adrenaline_rush","ranger_favored_enemy","gnome_forest"})
         self.assertEqual(sha256(c.encode(actual).encode()).hexdigest(),
                          "d794d64ae4025598839b61a623e0f45fcedccd7179849581a7bb4e34f01fed39")
-        self.assertEqual(c.encode(c.rank_scores(c.rank_funding({k:dict(v) for k,v in actual.items()}))),c.CATALOG.read_text())
+        self.assertEqual(c.encode(c.rank_skills(c.rank_scores(c.rank_funding({k:dict(v) for k,v in actual.items()})))),c.CATALOG.read_text())
         limits={}
         for key,row in actual.items():
             old,sep,column=row["related_capability"].partition("limit replay / ")
