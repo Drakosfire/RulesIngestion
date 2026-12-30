@@ -1,0 +1,25 @@
+{
+  "baseline": "h4-rank-pools",
+  "evidence_sha256": "556a75f1e15407fabcafb221dd2ebaf108f37b065257f811a0a13697e4f1cbfa",
+  "freeze": {
+    "gold": "79134f6d3ccd76a532772c5ca53619339de90e2571efdc1e0b2e7ee9b68d5a12",
+    "index": "e0df6bd79cae39d247495192438a1b9771730307b9dc2a99942dcad4cb1c4f48",
+    "program": "efaee9509ebf20fdbf184ae1bc49242fdff9297f12c2b53456f63783245a1766",
+    "prior_program": "8dea94f04dbc2bbb76f0ea1a946bb087a02fd5a9a39cb493ecc6558341adb76f",
+    "host": "d20e4bd7597baa3d0400f406ed35ef9a4f212a98eed903d7017b124e551ed764",
+    "engine_base": "167bc6892d6e1b24b786a0c540334fc61e468998b5c18b03dc0cf2ee42163d54"
+  },
+  "mode": "comparison",
+  "question": "Can the existing worker reproduce combined, local and separate schedules without changing coordinate or score decisions?",
+  "prior_work": "The source comparison recorded every single and ordered rank pair and 28449 larger inputs. The worker still accepts only coordinate and entry requests. Live rank projection is read only.",
+  "decision": "Add an explicit capacity observation request on the same rank port. No spell grants, balance changes or allocation. Refuse unsupported terms and return a local hold where rounding changes the effective rank.",
+  "success": "Match every source answer and reproduce prior coordinate and qualification traces. Reject altered pins and malformed facts. Repeat under distinct seeds.",
+  "inherit": [],
+  "changes": {
+    "consumer": {
+      "to": "worker",
+      "why": "Compare the exact production pipe and frozen worker build to the independent expectations."
+    }
+  },
+  "repeat_reason": "Keep failed attempts and compare independent repeat builds."
+}
