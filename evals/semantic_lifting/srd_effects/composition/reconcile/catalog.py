@@ -1154,7 +1154,7 @@ def render(
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
-    return encode(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits))))))))))
+    return encode(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))))))))
 
 
 def definitions(result, path):
@@ -1496,6 +1496,36 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_mixed_history(result):
+    """Keep individual entry findings separate from whole character legality."""
+    path = HERE.parent / "foundations/rank_mixed_history/summary.json"
+    run = json.loads(verified(path,
+        "c7e6ab6fa0cff63adc8760e3048267ac79115426079b3f25bf41306332ba9cdf"))
+    check(run["stats"] == dict(prior=240,pairs=25080,returns=132,triples=1320,
+                               controls=2,transfer=10,refused=10)
+          and run["events"] == dict(changes=76100,credits=41494,gains=339116,
+                                   met=6703,short=21151), "ordered history counts")
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "00be10ffe9c5c18568851b1df743f7f59711935eb86007f746f90c7190740717",
+          "mixed history baseline")
+    attached = 0
+    for k,row in result.items():
+        fields = row["related_capability"].split(" | ")
+        if "acquisition replay / pre-entry check" in fields:
+            label = "earned entry comparison"
+        elif "earned growth / attained ranks" in fields:
+            label = "gain attribution"
+        elif k in {"feat_ability_score_improvement", "boon_fate"}:
+            check("score advancement / capped increase replay" in fields, "missing allocation")
+            label = "prior increase"
+        else:
+            continue
+        row["related_capability"] += " | mixed history / " + label
+        attached += 1
+    check(attached == 48, "earned history witnesses")
+    return result
 
 
 def rank_mixed_awards(result):

@@ -10,8 +10,18 @@ from evals.semantic_lifting.srd_effects.composition.reconcile import catalog as 
 
 
 class Catalog(unittest.TestCase):
+    def test_mixed_history_evidence_only(self):
+        self.assertEqual(sha256(c.encode(self.mixed).encode()).hexdigest(),
+                         "00be10ffe9c5c18568851b1df743f7f59711935eb86007f746f90c7190740717")
+        self.assertEqual(Counter(row["related_capability"].split(" | mixed history / ")[1]
+                         for row in self.earned.values() if " | mixed history / " in row["related_capability"]),
+                         {"earned entry comparison":38,"prior increase":2,"gain attribution":8})
+
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.earned = {k:dict(v) for k,v in self.items.items()}
+        for row in self.items.values():
+            row["related_capability"]=row["related_capability"].partition(" | mixed history / ")[0]
         self.mixed = {k:dict(v) for k,v in self.items.items()}
         for row in self.items.values():
             row["related_capability"]=row["related_capability"].partition(" | mixed awards / ")[0]
@@ -107,7 +117,7 @@ class Catalog(unittest.TestCase):
         self.assertEqual(linked,{"fighter_second_wind","rage_entry","orc_adrenaline_rush","ranger_favored_enemy","gnome_forest"})
         self.assertEqual(sha256(c.encode(actual).encode()).hexdigest(),
                          "d794d64ae4025598839b61a623e0f45fcedccd7179849581a7bb4e34f01fed39")
-        self.assertEqual(c.encode(c.rank_mixed_awards(c.rank_acquisition(c.rank_gain_history(c.rank_advances(c.rank_feat_choices(c.rank_grant_choices(c.rank_skills(c.rank_scores(c.rank_funding({k:dict(v) for k,v in actual.items()})))))))))),c.CATALOG.read_text())
+        self.assertEqual(c.encode(c.rank_mixed_history(c.rank_mixed_awards(c.rank_acquisition(c.rank_gain_history(c.rank_advances(c.rank_feat_choices(c.rank_grant_choices(c.rank_skills(c.rank_scores(c.rank_funding({k:dict(v) for k,v in actual.items()}))))))))))),c.CATALOG.read_text())
         limits={}
         for key,row in actual.items():
             old,sep,column=row["related_capability"].partition("limit replay / ")
