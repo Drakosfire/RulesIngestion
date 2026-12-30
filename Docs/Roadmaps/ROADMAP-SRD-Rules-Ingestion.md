@@ -2,6 +2,10 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Rejoin the reviewed relationships** · [Rebuild the ordinary menu and funding release](../../evals/semantic_lifting/srd_effects/composition/foundations/grant_reconciliation/plan.json)
+independently on their common parent. Then restore both on the current
+projection. Keep exact reproduction, proof revision and behavior distinct.
+
 **Construction claim reconciliation** · [Final provider comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/action_host/README.md)
 tracks all 235 constructed or partial rows at the observed boundary.
 The last 27 checks include two held payments. 24 have direct witnesses.

@@ -1,0 +1,34 @@
+{
+  "baseline": "h4-action-host",
+  "freeze": {
+    "gold": "27e5953cfd810b3cbe9940a01ec596c4853b0e9265d266d5a473e8faf0500b47",
+    "index": "fbd8112529ddb125a597ca6e63dee15ae258fe49c00e802d8d8ace6579366227",
+    "bundle": "7fb3be1d1564c74d2872ae2df9f46c218d1ea817edb8121bf7133826fe549074",
+    "host": "66264ceb658447f98d8532650e728aac7db76f52c6cf52af72fae998cca51dcc",
+    "engine": "1f4e9ed53612bbfca458e4c7a2436744c84d0c2d9b4f97f8ab6cb9f12017b4b6",
+    "sample": "b06a26299449753b12cffec9d92c90b1e88a0454e7de4276a727034e7d0f2d03",
+    "party": "f613f45537ddec1444f11838c2faa5b3cf0718adadcc9866d28311c62efe6e01",
+    "trace": "2451c3a3067157f025f35481fa2ad1dc244ecae34e4304785ec1288a1b0e0c00",
+    "reference": "baaa501d58a457d9d81606216f2dbdba6d015af6df87715f2ffb0e64f4634247",
+    "parent": "cf17aaf0798304a8ad42696d101d25006e53fd8e817133cd913ed293a5f7f8bb",
+    "relationships": "b9afb3998a3a318f168b6db9b69ddd26121f3309e659970178a3c6930efe7b27",
+    "sources": "f703b73d41cc00c04f44157cee4216aa8fc4dbb7a440ec61057585664ed859d9",
+    "transfer": "f61eda20fd35db3957db3b511f4735af1672a8c188485a6defd5044444f29aee",
+    "programs": "8a795638f20f50b5410a63e0ccf1ab76e98c3f6ce409c3b00bc248ae1b7597af",
+    "evidence": "1c24c71efc313ff5891f435ef929e7cbfa61b74af7450cc50de5d7bbe2f7dbcb"
+  },
+  "evidence_sha256": "170311f82e9d634d3e01c81790ffd17a3a88c25fd1f246f798c215b739d9a5ff",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "lineage": {
+      "to": "joined",
+      "why": "Restore independently reviewed inputs in the same graph after proving their common parent."
+    }
+  },
+  "question": "Can one reopened current graph reproduce the standard menu and all installed funding options using the existing compilation path?",
+  "prior_work": "The actor binding release was based on the item transfer graph. The menu and funding studies also started there and supplied distinct overlays. The action host comparison found zero current authorizing edges despite 18 working payment routes.",
+  "decision": "Require exact historical reproduction. Reuse original attachments without edits. Distinguish executable equality from evidence rebasing. Preserve all old controls, graph claims and holds. Do not change the runtime, the frozen compiler or live pins.",
+  "success": "Prove both historical bytes on the parent. Reopen the combined graph, check complete semantic bodies and account for every proof difference. Replay all twelve actors, grant alternatives and worker contracts, include dropped-role refusals and compare independent seeds.",
+  "repeat_reason": "Retain failed runs. Repeat with an independent seed."
+}
