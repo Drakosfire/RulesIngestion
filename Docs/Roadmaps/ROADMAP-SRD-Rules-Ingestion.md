@@ -2,6 +2,19 @@
 
 ### H4 and H5 · Every legal first-level configuration
 
+**Verified offline** · [Findings and reproduction](https://github.com/Drakosfire/RulesIngestion/tree/main/evals/semantic_lifting/srd_effects/composition/foundations/population).
+All 432 class, species and background combinations and 2,177,280 adjusted
+standard arrays checked. Strict reconstruction covered 10,571 distinct
+configurations and every encountered option. Two deterministic runs
+matched. These checks sample interactions across dependent domains.
+No whole character is certified.
+
+The single catalog now indexes first-level scope. Of 84 distinct spells,
+60 produced common programs, 23 remain held and one is partial. The
+2,582 traced requirements include both selection and play. Keep direct
+class permissions separate from complete execution and preserve the
+independent costs and clocks of coincident grants.
+
 **Goal** · Given any legal SRD 5.2.1 first-level selection, construct
 its choices, capabilities and obligations from Gold. Verify what the
 engine and Combat can resolve. Keep missing semantics visible in the
