@@ -1,0 +1,18 @@
+{
+  "scope": "multi_preparation",
+  "higher": "multi_higher_slots",
+  "rule_suffix": "_prepare_progress",
+  "legend_suffix": "_spell_list_legend",
+  "prepared": "Prepared Spells",
+  "cantrips": "Cantrips",
+  "columns": [
+    "Spell",
+    "School"
+  ],
+  "listed": [
+    "listed_in_not_prepared",
+    "spell_list_membership_preparation_not_asserted",
+    "cleric_list_membership_preparation_not_asserted"
+  ],
+  "continuation": "earlier_rows_same_class_and_spell_level"
+}
