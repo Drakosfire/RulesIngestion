@@ -24,6 +24,19 @@ class Catalog(unittest.TestCase):
         }
         self.qualified = list(self.arms.values())[-1]["qualified"]
 
+    def test_shared_proof_is_an_index_only(self):
+        prior = {k: {f: v for f, v in r.items() if f != "shared_proof"}
+                 for k, r in self.items.items()}
+        c.shared(prior)
+        self.assertEqual(prior, self.items)
+        self.assertEqual(
+            {k for k, row in prior.items() if "#actor:" in row["shared_proof"]},
+            {k for k, row in prior.items() if row["first_level_scope"]},
+        )
+        self.assertTrue(prior["sleep"]["shared_proof"].endswith("#actor:2-27,103-121"))
+        self.assertTrue(prior["opportunity_attack"]["shared_proof"].endswith("source:17"))
+        self.assertFalse(prior["rogue_cunning_action"]["shared_proof"])
+
     def test_first_level_scope_is_not_execution(self):
         scoped = {
             k: v for k, v in self.items.items() if v["first_level_scope"]
