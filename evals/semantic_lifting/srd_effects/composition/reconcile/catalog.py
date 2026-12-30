@@ -1154,7 +1154,7 @@ def render(
     growth = rank_growth(branches, os.environ.get("SRD_GROWTH_GOLD"))
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
-    return encode(rank_collections(rank_fixed(rank_free_changes(rank_roster(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits))))))))))))))))
+    return encode(rank_observations(rank_collections(rank_fixed(rank_free_changes(rank_roster(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))))))))))))))
 
 
 def definitions(result, path):
@@ -1496,6 +1496,22 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_observations(result):
+    """Read evidence independently of acquired, prepared and castable sets."""
+    root = HERE.parent / "foundations"
+    run = json.loads(verified(root / "rank_observed_collections/summary.json",
+        "84f74bb0edee0f45668541f25a851cf02889e6e74054c76d6c1fab137c9159fb"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "4bf625cf5d57b48935116acdf3533079f42c995aa1e8e2848d141d390b5e62ed", "observation baseline")
+    check(run["stats"] == dict(prior=174, ranks=20, eligible=2758, additional=2464,
+          changes=20, invalid=296, legacy=160, mixed=38, other=140), "observed membership")
+    for key in ("spellbook", "wizard_prepare", "wizard_prepare_progress", "wizard_prepare_replace"):
+        row = result[key]
+        row["related_capability"] = " | ".join(filter(None, (
+            row["related_capability"], "observed collection subset")))
+    return result
 
 
 def rank_collections(result):
