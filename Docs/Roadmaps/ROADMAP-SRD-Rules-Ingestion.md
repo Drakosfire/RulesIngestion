@@ -11,6 +11,10 @@ boundaries, mixed selections, overlap and rejected upgrades. Preserve
 printed values and the previous program. Track entitlement, situational
 modifiers and unproved combinations separately.
 
+[The compiled relationships](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_grant_choices/README.md)
+preserve twelve occurrences from ten sources. Check eligibility at
+the time of each award and verify contributions through the worker.
+
 **Starting skill training** · [Compare the existing choices](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_skills/plan.json) after
 [score execution](https://github.com/Drakosfire/RulesIngestion/pull/487).
 Derive training from selected class skills and fixed background
