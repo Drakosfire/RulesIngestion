@@ -1,0 +1,22 @@
+{
+  "baseline": "h4-definition-coverage",
+  "freeze": {
+    "source": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "gold": "0519cf01bec7f97a946d0abf61194e4dde19f8a47728ee38b20c9c19fe64b1e0",
+    "index": "a745dac0452dd5ad74892342c04ba0ad5d5d1f4449f9448a28b58f93d66488e9"
+  },
+  "evidence_sha256": "f65eb12039b45bd023875880b674cb454ed0a90903dfedf3453b5ab4291ae6d7",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "components": {
+      "to": "audited",
+      "why": "Check components within each source boundary independently of prior heuristic evidence membership."
+    }
+  },
+  "question": "Which printed creature actions or traits lack specific owned Gold evidence, and which Gold nodes are outside the maintained index?",
+  "prior_work": "Definition coverage verified 1186 roots and historical evidence ownership. Prefix filtering missed entire creature groups. A uses_concept reference alone does not establish an action grant.",
+  "decision": "Index audit-only ownership and unresolved components in the existing catalog. Defer runtime grants until the relationships are executable.",
+  "success": "Partition every graph identity, compare 336 creature blocks to their independently counted component labels, preserve duplicates and gaps, retain prior behavior, verify two reproducible replays.",
+  "repeat_reason": "Inspect conflicts and repeat qualification across independent hash seeds."
+}
