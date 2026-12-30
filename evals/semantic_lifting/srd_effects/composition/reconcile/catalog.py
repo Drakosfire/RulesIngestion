@@ -1149,7 +1149,8 @@ def render(
     current = rank_entry(previous, os.environ.get("SRD_ENTRY_GOLD"))
     capacities = rank_pools(current, os.environ.get("SRD_POOL_GOLD"))
     lists = rank_selection(capacities, os.environ.get("SRD_SELECTION_GOLD"))
-    return encode(rank_changes(lists, os.environ.get("SRD_CHANGE_GOLD")))
+    changes = rank_changes(lists, os.environ.get("SRD_CHANGE_GOLD"))
+    return encode(rank_branches(changes, os.environ.get("SRD_BRANCH_GOLD")))
 
 
 def definitions(result, path):
@@ -1459,6 +1460,39 @@ def action_host(result):
             row["buddy_evidence"] = labels[scope] + "|" + joined(evidence["observed"])
         else:
             row["buddy_evidence"] = ""
+    return result
+
+
+def rank_branches(result,path):
+    """Index the twelve choice rules. Existing per-record heading links remain authoritative."""
+    from semantic_lifting.gold_space import read_gold
+    from semantic_lifting.progression import compile_ranks
+    from semantic_lifting.reviewed import canonical, digest
+
+    base = HERE.parent / "foundations"
+    proof = json.loads(verified(base / "rank_branches/summary.json",
+          "46c6760df25b23e389fba1ea1fd2ff2cd4ebff10311bf1cf57e686c83a4883df"))
+    replay = json.loads(verified(base / "rank_branch_worker/summary.json",
+          "0d564649f7e847932f955b0e012ef82c92b010ac63de93999a2673f359197ecb"))
+    check(path,"set SRD_BRANCH_GOLD to the verified local schedule projection")
+    graph,_ = read_gold(verified(Path(path),proof["revision"]),proof["revision"])
+    program = compile_ranks(graph)
+    check(proof["program"]==replay["program"]==digest(canonical(program))
+          and proof["trace"]==replay["trace"], "schedule mismatch")
+    schedules=program["ports"]["progression"]["branches"]
+    records={}
+    for key,schedule in schedules.items():
+        row=result[schedule["choice"]]
+        check(not row.get("related_capability") and row["status"]=="unassessed"
+              and row["feature_owner"]==key, "choice collision")
+        row["related_capability"]=f"milestone replay / {key} / choice at {schedule['at']}"
+        for anchor,definition in schedule["definitions"].items():
+            for ref in definition["refs"]:
+                check(ref not in records,"duplicate feature binding")
+                records[ref]=anchor
+    check(len(schedules)==12 and len(records)==413
+          and records=={k:r["feature_anchor"] for k,r in result.items() if r.get("feature_anchor")},
+          "schedule coverage")
     return result
 
 

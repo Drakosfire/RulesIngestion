@@ -13,7 +13,7 @@ class Catalog(unittest.TestCase):
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
         for row in self.items.values():
-            if row["related_capability"].startswith(("rank coordinates / ","entry score replay / ","slot capacity replay / ","selection replay / ","change replay / ")):
+            if row["related_capability"].startswith(("rank coordinates / ","entry score replay / ","slot capacity replay / ","selection replay / ","change replay / ","milestone replay / ")):
                 row["related_capability"] = ""
         self.spells = {k: v for k, v in self.items.items() if v["kind"] == "spell"}
         self.held = {k: v for k, v in self.spells.items() if v["status"] == "held"}
@@ -34,6 +34,16 @@ class Catalog(unittest.TestCase):
                          "94b969ebf934edc1f2403904a8f8c15ccb42b0ca1ad687a92aed5ebc3445e7b9")
         restored = c.rank_axes(self.items)
         actual = c.read(c.CATALOG, "id")
+        schedules=set()
+        for row in actual.values():
+            if row["related_capability"].startswith("milestone replay / "):
+                self.assertEqual(row["status"],"unassessed")
+                self.assertEqual(row["related_capability"],"milestone replay / "+row["feature_owner"]+" / choice at 3")
+                schedules.add(row["feature_owner"])
+                row["related_capability"]=""
+        self.assertEqual(len(schedules),12)
+        self.assertEqual(sha256(c.encode(actual).encode()).hexdigest(),
+                         "b03550451a6b3cf0efa94dcfa515bb0de617dd7e329cb3e64b70430ea18548a8")
         changes=Counter()
         for row in actual.values():
             if row["related_capability"].startswith("change replay / "):
