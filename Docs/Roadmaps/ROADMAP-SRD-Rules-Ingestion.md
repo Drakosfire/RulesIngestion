@@ -13,6 +13,11 @@ prerequisites before applying each award. Preserve printed scores
 and explicitly separate temporary changes and multiclass history.
 An increase alone cannot establish an entire feat.
 
+[Seven compiled increases](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_advances/README.md)
+serve nine feat grants and two level-20 features. The two seeds
+preserved 174 earlier action programs. Verify score timelines
+and acquisition checks before using the results in a sheet.
+
 **Feat eligibility** · [Compare the source domains](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_feat_choices/plan.json).
 Resolve the eligibility of all 17 feat definitions
 at an earned award. [The training replay](https://github.com/Drakosfire/RulesIngestion/pull/495) established the benefit
