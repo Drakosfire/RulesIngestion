@@ -2,6 +2,7 @@
 
 import csv
 import io
+import os
 import json
 import sys
 from collections import Counter, defaultdict
@@ -76,6 +77,9 @@ HISTORICAL = {
     "spells": "47e924d12c6936edc9d7e73fe8b2496b588a32343506ff2bb1efb8d01ec8e67c",
 }
 REVIEW = ["gap_family", "related_capability", "remaining"]
+DEFINITION_PROOF = "f65eb12039b45bd023875880b674cb454ed0a90903dfedf3453b5ab4291ae6d7"
+DEFINITION_FIELDS = ["source_family", "source_title", "source_location", "definition_owner",
+                     "ownership_basis", "evidence_members", "progression_table"]
 FIELDS = [
     "id",
     "name",
@@ -115,6 +119,7 @@ FIELDS = [
     "shared_proof",
     "conditional_proof",
     "binding_proof",
+    *DEFINITION_FIELDS,
 ]
 
 
@@ -1125,6 +1130,62 @@ def render(
     conditional(nodes, result)
     binding(result)
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
+    return encode(definitions(result, os.environ.get("SRD_DEFINITION_GOLD")))
+
+
+def definitions(result, path):
+    """Consume only the exact reopened audit artifact. Never qualify a runtime action."""
+    from semantic_lifting.gold_space import read_gold
+    from semantic_lifting.reviewed import canonical, digest
+    from evals.semantic_lifting.srd_effects.composition.foundations.definitions.projection import measure
+
+    root = HERE.parent / "foundations/definitions"
+    proof = json.loads(verified(root / "summary.json", DEFINITION_PROOF))
+    check(path, "set SRD_DEFINITION_GOLD to the verified definitions projection")
+    raw = verified(Path(path), proof["revision"])
+    graph, _ = read_gold(raw, proof["revision"])
+    families, members = measure(graph)
+    check(Counter(families.values()) == proof["population"], "source population")
+    check(digest(canonical(members)) == proof["assignments"], "assignment drift")
+    check(len(result) == proof["stats"]["prior"]
+          and len(families.keys() & result.keys()) == proof["stats"]["existing"],
+          "historical overlap")
+    check({k for k,r in result.items() if r["kind"].endswith(" evidence")} == members.keys(),
+          "missing evidence assignments")
+    citations = defaultdict(set)
+    tables = defaultdict(set)
+    components = defaultdict(set)
+    for edge in graph.edges:
+        k,p,v = edge["subject"],edge["predicate"],edge["object"]
+        if p == "supported_by":
+            citations[k].add(v)
+        elif p == "uses_progression":
+            tables[k].add(v)
+        elif p == "evidence_for":
+            components[v].add(k)
+    for k,family in families.items():
+        title = graph.nodes[k]["definition_witness"]
+        if k not in result:
+            result[k] = dict(
+                id=k, name=title["title"], kind=family, status="unassessed",
+                reader="definitions", basis="source witness only",
+                remaining="component coverage, execution and live proof",
+                source_refs=joined(citations[k]), pdf_pages=str(title["page"]),
+            )
+        result[k].update(
+            source_family=family, source_title=title["title"],
+            source_location=f'{title["page"]}@{title["x"]},{title["y"]}',
+        )
+    for k,row in result.items():
+        owner,basis = members.get(k, ("",""))
+        check(not owner or owner in result, "orphan evidence")
+        row.update(definition_owner=owner, ownership_basis=basis,
+                   evidence_members=joined(components[k]), progression_table=joined(tables[k]))
+        check(row["source_refs"],"missing citation")
+    return result
+
+
+def encode(result):
     out = io.StringIO()
     w = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
     w.writeheader()

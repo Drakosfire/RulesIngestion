@@ -7,7 +7,7 @@
 Record which printed definitions the existing evidence describes before
 assigning mechanical behavior. The population comparison found 1,186
 headings and equipment table entries across 20 groups. 488 already have
-a catalog identity and 698 need a row. This is a count of definitions.
+a catalog identity and 698 gained an unassessed row. This is a count of definitions.
 One heading can have multiple variants, benefits and independent costs.
 
 The PDF supplies 330 statblocks in Monsters A–Z and Animals and another
@@ -68,6 +68,14 @@ done
 cmp "$OUT/17/projection.gold" "$OUT/93/projection.gold"
 python -m pytest -q tests/semantic_lifting/test_h4_{definitions,catalog}.py
 ```
+
+To [refresh the catalog](../../linked/README.md#refresh-the-shared-catalog),
+export `SRD_DEFINITION_GOLD="$OUT/17/projection.gold"` first. Filter
+`source_family` for printed definitions. Follow `definition_owner` from
+an evidence row, or `evidence_members` for the inverse child list. A
+self-owned record is its own witness and has no self edge. The earlier
+owner column remains a record of the original heuristic. The public
+test reconstructs the exact prior CSV from all historical cells.
 
 Keep source, compiled graph and raw traces private. This slice neither
 executes new mechanics nor promotes any prior status. Open work includes

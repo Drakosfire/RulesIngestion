@@ -2,6 +2,14 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Population audit in progress** · [Source verification](../../evals/semantic_lifting/srd_effects/composition/foundations/definitions/README.md)
+found 1,186 definitions in 20 groups, including 330 standalone and six
+embedded creature blocks. The single catalog now has 2,573 rows including
+698 unassessed additions. All 1,292 historical evidence rows have owners.
+240 progression rows agree on level, proficiency and feature labels.
+These counts measure identity and provenance. Component coverage, full
+scaling, executable behavior and live proof remain separate checks.
+
 **Standing goal** · Derive every legal level 1–20 SRD 5.2.1 character,
 spell, ability, item and monster through one common executable representation
 and one deterministic RulesEngine. Buddy projects the same accepted facts into
