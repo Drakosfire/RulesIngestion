@@ -13,7 +13,7 @@ class Catalog(unittest.TestCase):
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
         for row in self.items.values():
-            if row["related_capability"].startswith(("rank coordinates / ","entry criterion / ")):
+            if row["related_capability"].startswith(("rank coordinates / ","entry score replay / ")):
                 row["related_capability"] = ""
         self.spells = {k: v for k, v in self.items.items() if v["kind"] == "spell"}
         self.held = {k: v for k, v in self.spells.items() if v["status"] == "held"}
@@ -36,7 +36,7 @@ class Catalog(unittest.TestCase):
         actual = c.read(c.CATALOG, "id")
         counts=Counter()
         for row in actual.values():
-            if row["related_capability"].startswith("entry criterion / "):
+            if row["related_capability"].startswith("entry score replay / "):
                 counts[row["related_capability"].split(" / ")[1]]+=1
                 self.assertEqual(row["status"],"unassessed")
                 row["related_capability"]=""
