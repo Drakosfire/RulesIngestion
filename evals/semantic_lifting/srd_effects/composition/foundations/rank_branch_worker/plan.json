@@ -1,0 +1,28 @@
+{
+  "baseline": "h4-rank-branches",
+  "evidence_sha256": "46c6760df25b23e389fba1ea1fd2ff2cd4ebff10311bf1cf57e686c83a4883df",
+  "freeze": {
+    "gold": "3f68fd28b80be6bb92f99159d67a9393518033ca2093cdc844c060fd53f788a4",
+    "program": "6de76a40e5d988ea7aef13138a6fb482c03b38fdd6243ed8b55257d598808cd4",
+    "prior_program": "fcc1bd36809a1579315d2f8f79c694d5cf92215027607f676ec0ce109725bc14",
+    "entry": "8dea94f04dbc2bbb76f0ea1a946bb087a02fd5a9a39cb493ecc6558341adb76f",
+    "rollback": "efaee9509ebf20fdbf184ae1bc49242fdff9297f12c2b53456f63783245a1766",
+    "engine_base": "1307e564bdd477db1d44bdc13a969cbf81cb1331447988b521671070c726e8a1",
+    "host": "204f191f19d723a5a8ddd05822d2a6486e31582495ba43616d0673af15bac801",
+    "changes": "09a667bc28dc0e5716e0e1ffe775b3d13e46bfdfabe1ed1e054e6c9a328cd166",
+    "windows": "c8e04a27b6efc99f15ac0a657626fb3367ff5343b5157fef284d02a90f7b81b7"
+  },
+  "mode": "comparison",
+  "question": "Can the shared worker resolve local milestones from an observed rank vector and optional explicit choices without inferring a subclass?",
+  "prior_work": "The schedule compiler reconciled 232 headings with 413 evidence bindings and 258 occurrences. The worker cannot evaluate conditional entries yet.",
+  "decision": "Admit the witnessed schedule on the existing progression port. Compare Fighter and Wizard then ten more sources through Buddy. Preserve occurrences and separate unresolved branches from explicit picks.",
+  "success": "Reproduce the source trace across 240 local ranks and 25080 ordered pairs. Reject premature, wrong, foreign or conflicting observations. Retain prior change, option, pool, entry and coordinate comparisons and rollback.",
+  "inherit": [],
+  "changes": {
+    "consumer": {
+      "to": "worker",
+      "why": "Test the compiled program at the production worker boundary before exposing schedule information on sheets."
+    }
+  },
+  "repeat_reason": "Preserve refused inputs and compare two builds."
+}
