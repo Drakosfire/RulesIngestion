@@ -1,0 +1,30 @@
+{
+  "baseline": "h4-rank-axes",
+  "freeze": {
+    "gold": "5c4d59ce3a165500f9cfb3610cd68e7913b201de9bb19ca67ee1eb815c819d4c",
+    "index": "8ae51343e362fb39ea57362a189985a2552f3761550a28acb89a4d3dfdd98c6a",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "advancement": "38ed8f7a7fed51921cefde78539aacd21b2a14067c880b1665c563e68d2f4417",
+    "permissions": "268306a9986965d75452bc730059580685cf36e143da43d4aba2eb2c75e26e62",
+    "bundle": "7fb3be1d1564c74d2872ae2df9f46c218d1ea817edb8121bf7133826fe549074",
+    "host": "66264ceb658447f98d8532650e728aac7db76f52c6cf52af72fae998cca51dcc",
+    "party": "f613f45537ddec1444f11838c2faa5b3cf0718adadcc9866d28311c62efe6e01",
+    "trace": "2451c3a3067157f025f35481fa2ad1dc244ecae34e4304785ec1288a1b0e0c00",
+    "engine_base": "1f4e9ed53612bbfca458e4c7a2436744c84d0c2d9b4f97f8ab6cb9f12017b4b6",
+    "program": "31703a00ee6a583bc355907eaaf820756daa630f70428d9722ad49fffd069ef5"
+  },
+  "evidence_sha256": "af61b481dd4f0fb6d5edce2e22f435eebf5092ce7fdb643a4f9deefd8423047d",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "consumer": {
+      "to": "rust",
+      "why": "Replay the same printed-coordinate oracle through the existing deterministic worker and a private copy of the pinned bundle."
+    }
+  },
+  "question": "Can the existing worker evaluate aggregate and per-source advancement with no game or class identity dispatch?",
+  "prior_work": "Earlier mixed progression verifies class slots separately from total proficiency. The coordinate comparison covers all two-track rank splits but lives outside the Rust worker. The current worker cannot consume that port.",
+  "decision": "Admit the sealed artifact only in the optional worker path. Retain the older bundle, host, book, party, compiler output and rank trace. Never approve grants or writes from coordinates. Record the engine change against the pinned parent.",
+  "success": "Match the full trace on all 25320 inputs, all prior mixed controls and inclusive thresholds. Verify missing and invalid requests, deterministic replay, opaque labels, alternate numeric schedules and the existing host provider tests unchanged.",
+  "repeat_reason": "Retain failures and independently replay the same release."
+}

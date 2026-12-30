@@ -4,8 +4,8 @@
 
 **Character progression** · [The paired comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_axes/README.md#replay)
 matched every printed single and paired coordinate. The catalog marks
-13 tables and seven witnesses under `related_capability`. Verify the
-frozen program through RulesEngine before live permission changes.
+13 tables and seven witnesses under `related_capability`. [Replay the frozen program](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_runtime/plan.json)
+through the existing Rust worker before live permission changes.
 
 [Rank and total lookups](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_axes/plan.json)
 covered 240 class ranks and 25,080 ordered pairs against printed
