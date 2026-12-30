@@ -67,3 +67,126 @@ sources, two feat instances with no slots, two with a shared Pact slot,
 Tome access, conditional ritual access, order-specific training and
 lineage overrides. Reviewed configuration still supplies some prose
 qualifiers. These are research projections, not an accepted sheet.
+
+## Outcome
+
+[Research registration](https://github.com/Drakosfire/DungeonOverMind/pull/660)
+· [Preflight](plan.json) · [Output checksums](expected.sha256)
+
+All twelve controls round-tripped. No whole character is certified. The
+shared rules alone contain 45 obligations for which this comparison has
+component evidence without an end-to-end proof. No inference about failure
+of an existing implementation follows from missing proof.
+
+| Measurement | Result | Meaning |
+| --- | ---: | --- |
+| Class × species × background | 432 | 12 × 9 × 4 |
+| Standard array | 2,177,280 | 720 assignments × 7 increases for every base |
+| Point buy | 191,587 | Legal ordered vectors of 262,144 tested, including unspent points |
+| Rolled score | 1,296 | All four-die outcomes checked, then low and high six-score witnesses |
+| Distinct reconstructed configurations | 10,571 | Strict revalidation of each generated choice set |
+| Observed option identities | 1,049 | Every encountered source, input field and option exercised |
+| Rejected mutations | 956 | Includes illegal dependent choices |
+| Gold requirements | 2,582 | All referenced keys have evidence links |
+| Combat projections | 10,931 | Configurations plus 36 installed selections and 324 species cross-checks |
+
+[Score checks](witnesses.py) evaluate every adjusted standard vector and
+its modifiers once per background, then evaluate HP across every class
+and species. They do not call Combat two million times. The larger space
+uses dependent domains. We exercised each encountered option with valid
+parents, rotating subsets, varying ancestry, orders, selections, resources,
+books, equipment, budget and score boundaries. This does not exhaust the
+Cartesian product of every subset, assignment and purchase. Coverage can
+only detect missing choices inside the reviewed domains. Fourteen of
+207 priced entries exceeded the largest initial purse of 205 GP.
+Equipment review includes them regardless of affordability.
+
+### What transfers
+
+The [obligation trace](obligations.py) has 53 shared or conditional
+clauses, 60 dependencies, 12 standard actions, 120 equipment reviews,
+207 purchasing units, 211 list memberships, 239 sources, 161 mastery
+pairings, 80 training facts, 25 account variants and 1,414 grant variants.
+A key can participate in multiple obligations. Counts describe distinct
+questions, not independent rules. Use the source, condition and payment
+when reading a grant. The trace keeps graph references, catalog verdict,
+common program digest if present, the existing Rust and host ports, limits
+and the strongest projection observed. See [the original clause map](../party/clauses.txt)
+for clause numbers. Reused operations do not impose the sample's choices.
+
+* All 84 distinct list spells and cantrips had witnesses. Exactly the 60
+  constructed catalog entries produced common programs. One partial and
+  23 held entries stayed outside. No change to the 339-spell verdicts.
+* Of 211 class memberships, 24 matched a direct class row and the real
+  worker qualified 18 more. It held 10. The other 159 were outside the
+  inspected attack and save lists. Other casting paths were not assessed
+  by that screen. Eligibility does not prove targeting or resolution.
+* All projections exposed 12 roots, 24 forms, one initial attack and the
+  correct Dash distance. The [host probe](projection.py) verified all eight
+  source predicates, 18 payment alternatives and 21 distinct source,
+  action and cost combinations across 12 action identities. A route can
+  have several owners. Rage in this count is entry only.
+* All 36 installed Magic Initiate combinations retained their four routes
+  for each species, including Humans with a second independently chosen
+  feat. Acolyte covers Bard, Sorcerer and Warlock. Sage covers Cleric.
+  These are restrictions in the installed selection profile. Legal choices
+  extend well beyond it. Of 1,414 grant variants, 46 matched an observed
+  source, action and price. That match does not certify every ability,
+  class or condition variant. The other 1,368 lack that match on this
+  funding path, including ordinary class spells served by other readers.
+
+### What to preserve
+
+Checking only the first legal subset missed five Rogue Expertise options.
+Vary the proficiency parent before varying Expertise. An absent resource
+pool can also mean a ritual. The first adapter misread the Forest Gnome
+ritual as an ordinary free cast. Keep time and price independent. Rebuild
+the funding profile and compare canonical bytes since JSON normalizes
+sequence types. The first in-memory comparison rejected an identical file.
+
+The largest practical separation is between a legal grant and its host
+binding. Feed the complete selected set, source, casting ability and
+available account routes to the reader. Do not grant a list by membership
+alone. Preserve separate training, equipment possession, loadout and
+mastery. The existing weapon path still needs evidence of an eligible
+loadout and does not execute every mastery. Additional gaps include
+resource recovery in context, triggered traits and conditional actions.
+
+These are isolated service projections using synthetic field evidence,
+the existing sheet and encounter fixtures and the installed worker.
+No persisted character, UI, PDF ingestion, live World or release was
+changed. The prior commit and undo controls remain separate execution
+proofs. Neither a matching menu nor a linked component certifies play.
+
+### Reproduce
+
+From RulesIngestion use Python 3.13, the Buddy test dependencies and
+the pinned private inputs. Set `GOLD` and `SRD` to the files in the
+[plan](plan.json), `F` to the [party outputs](../party/expected.sha256),
+`E` to RulesEngine ca566eb, `U` to Buddy d9333cf0, `M` to DungeonOverMind
+53f6655a and `OUT` to a private scratch directory. Build the worker with
+the controls feature. The catalog used for comparison predates this report.
+
+```sh
+export AB="$U/apps/live_control_server/services/attack_bundle"
+export PYTHONPATH="$U:$U/src:$PWD:$M/Research/preflight"
+export BUDDY_ATTACK_WORKER="$E/target/debug/attacks"
+export BASELINE="$OUT/baseline.csv"
+git show 936636d:evals/semantic_lifting/srd_effects/catalog.csv > "$BASELINE"
+here=evals/semantic_lifting/srd_effects/composition/foundations/population
+for seed in 17 93; do
+  PYTHONHASHSEED=$seed python "$here/study.py" "$OUT/$seed"
+  (cd "$OUT/$seed" && sha256sum -c "$OLDPWD/$here/expected.sha256")
+done
+diff -qr "$OUT/17" "$OUT/93"
+python "$here/../capabilities/replay.py" "$BUDDY_ATTACK_WORKER" "$AB" "$AB/funding.json"
+python "$here/../capabilities/host_replay.py" "$AB/funding.json" "$F/characters.json"
+```
+
+Both scored runs produced identical files. Gate receipts were
+`26f9d8e6c0fd0f4ad52836c6` and `a77723bab65556f9e9c62e2d`.
+Keep generated evidence private. To investigate an individual case, feed
+its `config` in `cases.jsonl` to `Projection(space).actor(config)` and
+the resulting actor to `Combat(projection).project(actor)`. Use
+`combat.json` for class permissions and `obligations.json` for joins.
+The single catalog remains the maintained inventory.

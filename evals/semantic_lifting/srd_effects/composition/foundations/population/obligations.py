@@ -22,6 +22,10 @@ class Trace:
     def __init__(self, graph, programs, pr, catalog, engine, services):
         self.graph, self.rows, self.pr, self.catalog = graph, programs, pr, catalog
         self.entries = {}
+        self.outcomes = {}
+        self.unproved = set()
+        self.events = Counter()
+        self.grant_cost = {}
         for rust, fn, host, defn, _ in ROUTES.values():
             require(fn in (engine / "src" / rust).read_text(), fn)
             require(defn in (services / host).read_text(), defn)
@@ -46,6 +50,49 @@ class Trace:
             self.add(
                 "market", k, "inventory", [k.split("/")[0]], "purchase", "choose pay"
             )
+        for key in graph.nodes:
+            if key.startswith(
+                ("mastery_", "armor_", "glossary_long_rest_", "glossary_short_rest_")
+            ) or key in {
+                "weapon_ammunition",
+                "weapon_heavy",
+                "weapon_loading",
+                "weapon_finesse",
+                "weapon_reach",
+                "weapon_thrown",
+                "weapon_two_handed",
+                "weapon_versatile",
+                "pact_blade_attack",
+                "pact_blade_end",
+                "warlock_invocation_unique",
+            }:
+                route = (
+                    "rest"
+                    if "rest_" in key
+                    else "mastery"
+                    if key.startswith("mastery_")
+                    else "weapon"
+                    if key.startswith("weapon_")
+                    else "feature"
+                )
+                self.add(
+                    "dependency", key, route, [key], "when applicable", "guard resolve"
+                )
+        for job, tier in pr.s.spells:
+            suffixes = (
+                ("cantrip_initial", "cantrips")
+                if not tier
+                else ("always_prepared", "prepare_initial", "prepare_replace")
+            )
+            for suffix in suffixes:
+                key = job.lower() + "_" + suffix
+                if key in graph.nodes and (
+                    suffix != "prepare_replace"
+                    or "Long Rest" in graph.nodes[key].get("claim", "")
+                ):
+                    self.add(
+                        "dependency", key, "casting", [key], job, "select maintain"
+                    )
         self.spells = set()
         for (job, tier), pool in pr.s.spells.items():
             for title, (source, _) in pool.items():
@@ -61,6 +108,7 @@ class Trace:
     def add(self, family, key, route, ids, when, ops):
         require(ids, "no evidence keys for " + key)
         token = (family, key, when, ops)
+        self.events[token] += 1
         if token in self.entries:
             return
         rust, _, host, _, limit = ROUTES[route]
@@ -90,7 +138,6 @@ class Trace:
             engine=rust,
             buddy=host,
             limit=limit,
-            certified=False,
         )
 
     def observe(self, a):
@@ -101,7 +148,11 @@ class Trace:
                 "mastery",
                 key,
                 "mastery",
-                [key, *[i for i in a["sources"] if i.endswith("_weapon_mastery")]],
+                [
+                    key,
+                    "mastery_" + self.pr.s.weapons[key]["mastery"].lower(),
+                    *[i for i in a["sources"] if i.endswith("_weapon_mastery")],
+                ],
                 a["job"],
                 "guard apply",
             )
@@ -125,16 +176,11 @@ class Trace:
             for method in g["routes"] or ["book only"]:
                 if method not in ("book only", "no slot", "ritual", "read book ritual"):
                     require(method in a["accounts"], method)
-                self.add(
-                    "grant",
-                    key,
-                    "casting",
-                    [key, g["via"]],
-                    g["via"],
-                    str(
-                        (method, g["ability"], g["condition"], g["book"], g["prepared"])
-                    ),
+                variant = str(
+                    (method, g["ability"], g["condition"], g["book"], g["prepared"])
                 )
+                self.grant_cost[("grant", key, g["via"], variant)] = method
+                self.add("grant", key, "casting", [key, g["via"]], g["via"], variant)
         for name in ("skills", "saves", "tools", "languages"):
             for choice in a[name]:
                 self.add(
@@ -150,11 +196,53 @@ class Trace:
                     "derive",
                 )
 
+    def link(self, host):
+        # Cross-reference projected routes without treating a menu as a mutation.
+        for token, entry in self.entries.items():
+            family, key, when, _ = token
+            verdict = None
+            if family == "list":
+                verdict = host.cast[when + "/" + key]
+            if family == "standard":
+                verdict = "menu and worker speed" if key == "action_dash" else "menu"
+            if family == "source" and key in host.funded:
+                verdict = "funding predicate"
+            if family == "grant":
+                verdict = "outside measured funding paths"
+                for owner, action, cost in host.paths:
+                    if (
+                        owner == when
+                        and action == key
+                        and self.grant_cost[token] == cost
+                    ):
+                        verdict = "funding path observed for source and cost"
+                        break
+            entry["observed"] = verdict or "port only"
+            entry["occurrences"] = self.events[token]
+            # No extrapolation from a related port or display route to all consequences.
+            if family == "clause" and when == "all" and not verdict:
+                self.unproved.add(key)
+        self.outcomes = Counter(v["observed"] for v in self.entries.values())
+        require(
+            self.spells & self.rows.keys()
+            == {
+                key
+                for key in self.spells
+                if self.catalog[key]["status"] == "constructed"
+            },
+            "spell identity mismatch",
+        )
+        require(
+            not (self.spells - {k[1] for k in self.entries if k[0] == "grant"}),
+            "unwitnessed list member",
+        )
+
     def report(self):
         return dict(
             counts=dict(Counter(k[0] for k in self.entries)),
             missing=sorted({k for v in self.entries.values() for k in v["missing"]}),
             spell_status=dict(Counter(self.catalog[k]["status"] for k in self.spells)),
             spells_with_program=len(self.spells & self.rows.keys()),
-            certified=0,
+            observations=dict(self.outcomes),
+            unverified_shared_clauses=len(self.unproved),
         )
