@@ -1,0 +1,30 @@
+{
+  "baseline": "h4-rank-eligibility",
+  "evidence_sha256": "9bdf3d98f1bf730853a09fe8be94919d233b9b1ae57c2dc9091f4b690a95eead",
+  "freeze": {
+    "gold": "1f19aa05063618ab3d3e172c2ffe032ee74eef347a11ab2f8f72f63eda3a6706",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "index": "4ffa49330f709e65c2a57c0dae2636c90089b8b0d05072cd3f9f4523c4509bb5",
+    "funding": "953de90bcfc8d44a6e88a865b7cd8778dd29645d200844abf44543c7c8ecdf49",
+    "economy": "d9917ff49b2eec8b4bbe53d53c0f4bd0effa2737499c1d4636db94da36b9a05b",
+    "standard": "6502add587ce5f62fc8193e5a53a11b86b6b1b74d9a52020f2970d0f35e13ff4",
+    "ranked": "2cfcdd1458f65eff2a49853daeef669743383a543fb1041a89d2701a8189ed30",
+    "engine_parent": "c481df2cc86007c18e0c28794a1c2288ea45c81628518fc924f104a5a1fb9103",
+    "manifest": "5f5f8517f3a99541a3e0bb1773ab76b4ffecb2a1fafb4f97928a92044b7b2c0f",
+    "windows": "4efd8eeb424bbf79243857e524df1ba94cc0ab567c2f25c9291a1f78c0c46cee"
+  },
+  "mode": "comparison",
+  "question": "Does the worker apply the same source and activation limits to discovery, pricing and spending?",
+  "prior_work": "Window comparison preserves the price release and first-level grants. The existing worker only verifies costs for sources asserted by the host. It cannot reject an unsupported higher-rank source on its own.",
+  "decision": "Use the paired manifest to qualify grants against validated ranks and origin. Require agreement again when spending. Retain first-level source validation with Buddy, disallow new activation when inputs are missing, and preserve saved continuations.",
+  "success": "Replay all 240 singles and 25080 ordered pairs with and without the transfer origin. Check exact cutoff, coexisting grants, restart, prior single-level offers and bypass attempts. Hold incomplete configurations. Keep balances and private sheets out of research.",
+  "changes": {
+    "eligibility": {
+      "to": "worker",
+      "why": "Exercise the source conditions at the actual pricing and settlement boundary."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Compare reproducible answers across two seeds."
+}
