@@ -1,0 +1,24 @@
+{
+  "baseline": "h4-actor-binding",
+  "freeze": {
+    "source": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "gold": "79e5d9fc900444191789f5106e3fc9d359c196bf3a4ab803e75b5e07cd17e60e",
+    "index": "5ee1463f72406c145331e3a9892a3104cff630392fabeaf782d4c589a187e25d",
+    "sample": "b06a26299449753b12cffec9d92c90b1e88a0454e7de4276a727034e7d0f2d03",
+    "binding": "11588529ca2c037db5d64da8b8a92f0da01ad51856d42bbfb3e5a5d1a81b8f63"
+  },
+  "evidence_sha256": "460c1730089423bbe44b618028693b9d41d0ebfd7f8a938713328e17de581b0b",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "population": {
+      "to": "reconciled",
+      "why": "Compare the prior selected definitions against independently enumerated source witnesses and explicit Gold owner relations."
+    }
+  },
+  "question": "What SRD population and ownership obligations remain outside the current executable proofs?",
+  "prior_work": "The 1875-row catalog and 12-actor binding replay describe paths, not all owning definitions. The earlier reconciliation used role and identifier filters and preserved partial results.",
+  "decision": "Extend only the single coverage index. Require separate evidence of admission and live execution before promoting anything.",
+  "success": "Preserve each prior row and verdict, account for 1292 evidence rows, compare the source and graph populations, disclose missing owners and reproduce the same result across seeds.",
+  "repeat_reason": "Retain first pass gaps and replay corrections with independent hash seeds."
+}
