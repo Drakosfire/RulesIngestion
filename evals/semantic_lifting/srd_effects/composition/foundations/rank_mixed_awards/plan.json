@@ -1,0 +1,41 @@
+{
+  "baseline": "h4-rank-acquisition",
+  "evidence_sha256": "993888be3c6977cf1cccf11ee8292958991c5e04d46ef5aa8dc8234cf64c76d0",
+  "freeze": {
+    "gold": "dfcaa9714c058e7f53f587e661c9da2574735ac78182785b4afa7f22ed080de2",
+    "index": "7d923612ecdc4ddeb00edbe5bc47e946791f97e46835a69760524f76d54712df",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "option": "97388bcec20ba61685872f71031d5bb1b472a55975da6a1de740412b155cb6ca",
+    "actor": "c7f432bf7efd67710694af641e88946409b3ea821fe8659863428eaf85a15146",
+    "allocation": "4b2f46aa7e9de9463e34b7be0a52e77bf93f0fd06b44823206976fb56e660a90",
+    "skills": "ba0d2379e267f2e46a9df71ff6e82192f075adae0c690da09c94a62908a6e48f",
+    "compiler": "210de5721e34c613492acfd762f07e810309ca391a8ebab81956f7630a2a1048",
+    "grants": "17186cd32ad4308fcaeaf3a58850e07e6ff63a5f2301e345a0d55c751e73fff1",
+    "elections": "e49fcd25b4f98c9573ed1cef3ca575ec9fcd7eee673756396fbd79c07003b472",
+    "compiled": "dd51ebdbcbc5f747e7642230102c9cd3e0106437192c40d0a6189ae3277866d3",
+    "adapter": "625071bfab7c34921a2d0cfe775c9f53d7dd95aad9d1a06329eb8c53fd77856a",
+    "history": "892f2497cb30ac5333315a87560c61103bb4115011397c043a58a87adc607a0b",
+    "catalog": "2e8c01ffea2eb6c2c91b72079fed7554565d5969e99a70422ff0cd5e82959e15",
+    "growth": "ed4330a7d9297e9c16a7d960086e5e88da19fe8b5ad2697082ac3b13f6670ce3",
+    "after": "7fd3b00a1bf12115869a497fada9a0b731f82db0b2b2e2da868312637de9ba52",
+    "entry": "6fc0aa7ae85958a01b777c73ef964a79937c6da2a048a7c1a67d31d671b76e18",
+    "progression": "3e3603372b052bafc2ee95e24b1effe4615abf20fe65e2a79dce727e61bf89d6",
+    "acquisition_index": "c2607b2a8b8a64abb0c1554e60624845d49ac069630a0fb0cbb01da4db1d9bdf",
+    "acquisition": "9a0911fb434390dbf88cc491fca5686c5a74f69044edaefd4223659b61fe2a47",
+    "branches": "b39c710c1cbbd0b2b552199de9f4a9e7910ad281a0d9f2f2f230fe76315883ea"
+  },
+  "mode": "comparison",
+  "question": "Can the same award and candidate policies qualify choices from different tracks without losing total or local level, temporal scope or previous selections?",
+  "prior_work": "Rank acquisition verifies the path. Branch schedules retain source anchors and repeated occurrences. Election windows assume a single owner, so eligibility by level and held features sees only that track. The earlier 669 windows cannot test a prerequisite gained on another track.",
+  "decision": "Use the observed path and the existing schedules to align windows and prerequisites in one global prefix. Keep the owner and local coordinate. Unknown branches and missing score observations must not expand eligibility. No inferred choices or identity switches.",
+  "success": "Map class and subclass awards to the total level at which their local rank was acquired. Check feat level against the attained total and prerequisite features against the prefix of all held tracks. Preserve earlier choices, alternatives, repeat limits and pending branches. Never borrow a later feature. Start with Fighter and Wizard, then freeze and exercise every ordered pair, all seventeen feat roots and the represented awards. Keep historical eligibility separate from advancement permission and benefits. Compare 240 legacy rank cases, 25,080 ordered splits, later and earlier features, repeated selections, premature and missing branches, alternative paths and invalid requests. Check replay and existing action bodies.",
+  "changes": {
+    "construction": {
+      "to": "mixed_awards",
+      "why": "A local-only window cannot see the level or qualifying features earned in other tracks."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Check replay and evidence bytes across two hash seeds."
+}
