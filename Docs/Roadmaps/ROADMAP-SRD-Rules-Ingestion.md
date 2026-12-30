@@ -13,6 +13,10 @@ the worker before offering explicit selections on the shared sheet.
 Keep printed skills distinct. Expertise, species, feats, situational
 checks and later entry need separate evidence.
 
+[The compiled comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_skills/README.md)
+matched 5,032 starting combinations. Test all 1,628 overlaps through
+the worker before projecting any calculated value.
+
 **Starting ability scores** · [Plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_scores/plan.json)
 registered in [DungeonOverMind #748](https://github.com/Drakosfire/DungeonOverMind/pull/748) after
 [eligibility replay](https://github.com/Drakosfire/RulesIngestion/pull/483).
