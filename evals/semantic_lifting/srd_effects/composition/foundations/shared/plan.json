@@ -1,0 +1,27 @@
+{
+  "baseline": "h4-level-one-space",
+  "freeze": {
+    "gold": "cf17aaf0798304a8ad42696d101d25006e53fd8e817133cd913ed293a5f7f8bb",
+    "clauses": "180022ad4cd8f0b5a6d022ce06e2fbfabec0e1194aff148cc7c1ccaffeb54f2f",
+    "population": "985cb4601614f06c467c3b77bcf988d1630312acb4f8bd9f7284190c9b89b77d",
+    "catalog": "de09a78d8c6dfef3d7613b56b5b30800b6cf7d37eb2be60affbe47d961ecb34d",
+    "srd": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "standard": "6502add587ce5f62fc8193e5a53a11b86b6b1b74d9a52020f2970d0f35e13ff4",
+    "economy": "d9917ff49b2eec8b4bbe53d53c0f4bd0effa2737499c1d4636db94da36b9a05b",
+    "funding": "953de90bcfc8d44a6e88a865b7cd8778dd29645d200844abf44543c7c8ecdf49"
+  },
+  "evidence_sha256": "2ce6821034d2c591e2af233b8ecc8aec3bd4003d4edb51bb45fbdeebe4c832ea",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "verification": {
+      "to": "replay",
+      "why": "Link each requirement to checked behavior and replay durable consequences."
+    }
+  },
+  "question": "Which of the 45 shared requirements can be proved through Combat?",
+  "prior_work": "The population study verified grants and Dash but no clause could receive a verdict. Preserve the installed standard, life and recovery controls.",
+  "decision": "Credit only complete paths. Name unavailable consequences and source gaps.",
+  "success": "45 shared requirements, broken-edge controls, Rust and host outcomes, durable replay, retry and undo for writes. No whole character promotion.",
+  "repeat_reason": "Repeat independent runs for determinism and preserve corrected attempts separately."
+}
