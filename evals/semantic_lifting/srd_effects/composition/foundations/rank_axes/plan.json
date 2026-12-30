@@ -1,0 +1,29 @@
+{
+  "baseline": "h4-graph-composition",
+  "freeze": {
+    "gold": "b4cbf1963cd27d6bbd8b524e65dff741562410344393b964e040f0c34bc31f31",
+    "index": "94b969ebf934edc1f2403904a8f8c15ccb42b0ca1ad687a92aed5ebc3445e7b9",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "advancement": "38ed8f7a7fed51921cefde78539aacd21b2a14067c880b1665c563e68d2f4417",
+    "permissions": "268306a9986965d75452bc730059580685cf36e143da43d4aba2eb2c75e26e62",
+    "bundle": "7fb3be1d1564c74d2872ae2df9f46c218d1ea817edb8121bf7133826fe549074",
+    "host": "66264ceb658447f98d8532650e728aac7db76f52c6cf52af72fae998cca51dcc",
+    "engine": "1f4e9ed53612bbfca458e4c7a2436744c84d0c2d9b4f97f8ab6cb9f12017b4b6",
+    "party": "f613f45537ddec1444f11838c2faa5b3cf0718adadcc9866d28311c62efe6e01",
+    "trace": "2451c3a3067157f025f35481fa2ad1dc244ecae34e4304785ec1288a1b0e0c00"
+  },
+  "evidence_sha256": "6bc86b4ba15be148a65b990da69212b61f78e88b82c9ca241a9535b5d2138438",
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "advancement": {
+      "to": "rank_program",
+      "why": "Turn verified table coordinates into independent aggregate and per-source lookups. Require a source-backed aggregate rule and existing program parity."
+    }
+  },
+  "question": "Can the same graph derive total proficiency, XP thresholds and each class progression for every single and paired class rank without inferring build legality or current balances?",
+  "prior_work": "The advancement study validated 2720 cells. The prior mixed rank release separates a single slot progression from total proficiency for one class pair. Existing sheet recognition uses reported class ranks.",
+  "decision": "Compile the independently supported axes into the common schema. Compare the complete saved program set, direct printed tables, accepted rank parsing and prior mixed progression. Keep caster combination, qualification, feature activation and live changes outside this comparison.",
+  "success": "Exhaust 240 single ranks and 25080 ordered positive pair configurations with total at most 20. Verify distinct inputs, absent cells, ranks, boundaries, opaque labels, alternative rules and failure cases. Reopen the graph and retain all 174 earlier programs. Require repeatable paired outputs.",
+  "repeat_reason": "Preserve diagnostics and replicate the sealed result under independent seeds."
+}
