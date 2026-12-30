@@ -1,0 +1,38 @@
+{
+  "baseline": "h4-rank-change-worker",
+  "evidence_sha256": "b6ea11d3780fcb17ed532bad8cae6133e76370b19a6eb4ec60fd323386e1c2cd",
+  "freeze": {
+    "gold": "b4ba8de582ab47624125c45c549ada2c46b2678410b9b3812e66933c83938e49",
+    "program": "09a667bc28dc0e5716e0e1ffe775b3d13e46bfdfabe1ed1e054e6c9a328cd166",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "index": "b03550451a6b3cf0efa94dcfa515bb0de617dd7e329cb3e64b70430ea18548a8",
+    "features": "16ba1df2617bada84c428c0ebf914cfa6ff3d66654bf8b1354b91cef08daa258",
+    "stage41": "874fe34ca1066beddc1647200535b21308fe40e7be51d6ad42079405210921da",
+    "image41": "7147652a706fc89e7020027dff82b5df789be81954e4873f75e98bc20a462a8f",
+    "stage42": "5fad5a1003b8ce32041fc4bdf4ddf2c91e6799825f706ba0d7ed3dc95f2cb642",
+    "image42": "907ca5ba403fb6bf98670e568f2a6b24ccf72f484d5808196679e39616d15763",
+    "stage46": "1fef1966022a24d30690cddef8dc96156578fcab87b8713c815334cb7abd679b",
+    "image46": "a57e52b3982e899afc14c3574b868f8ce16b0540a793253610cef356c3880f3f",
+    "stage50": "eb2e716481a2fb88f037d9da59466ec3a8733945cfa1115864bed54f0d7f068d",
+    "image50": "94f59e0f8dbce24e3636c894d59a93f4c934c60530e793023ca56ef5ed9d6344",
+    "stage51": "9e3c078341dbbb2b2373d9b0264ec602b9384da6ac9f2f5a6e17e0fdbee2f8a6",
+    "image51": "ef8f3a31ce57ef3df3a0dff8ff7d3d1eaf52dc4d642b7f23efd1c831f03f54fe",
+    "stage61": "aff7ed2a12d76a8e7ec33f5208a7ab1aec299597788c35b9ba4c56224a937f3c",
+    "image61": "e40522d6a01a97144640a79a7ded93ca439f815b4beed6aca627cea41ba756f1",
+    "stage62": "5382e3a2005b5042c75cf2ebc874bf1b892153d00cc1cdbdd3802684f60bd28b",
+    "image62": "7a6a74332f440530d8b942d334260ef1469fb198844a37faad47c5316cbf74b2"
+  },
+  "mode": "comparison",
+  "question": "Can witnessed source progression and an explicit branch choice determine the eligible class and branch feature occurrences at each local rank?",
+  "prior_work": "The class heading comparison established 232 headings and 258 table occurrences but deliberately excluded eligibility. Only five of twelve subclass instructions carry structured choice and threshold semantics. Rank vectors do not record a choice.",
+  "decision": "Complete the seven missing roles after checking the individual source claims. Compile local occurrence thresholds and conditional branch schedules. Preserve absent selections as unresolved and distinguish repeat occurrences. Do not grant every underlying clause or activate actions.",
+  "success": "Compare the 240 single ranks and 25080 ordered pairs against the printed headings, old table reconciliation and the 413 catalog links. Start with Fighter and Wizard then transfer the same compiler to the remaining ten. Require the prior progression port and 174 action bodies to match. Reject wrong-owner, premature and conflicting evidence.",
+  "inherit": [],
+  "changes": {
+    "branches": {
+      "to": "local",
+      "why": "Add conditional applicability by local threshold without assuming an actor made a choice."
+    }
+  },
+  "repeat_reason": "Record any stopped comparison and verify independent ordering."
+}
