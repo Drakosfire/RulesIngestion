@@ -91,6 +91,9 @@ def run(out):
         result = ask(q)
         assert result.get("scores") == scores, (q, result, scores)
         assert result["modifiers"] == {k: (v - 10) // 2 for k, v in scores.items()}
+        assert set(result["eligibility"]) == {"complete", "obtained"}, result[
+            "eligibility"
+        ]
         assert result["eligibility"]["complete"]
         return result["changes"]
 
