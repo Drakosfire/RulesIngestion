@@ -18,6 +18,10 @@ spend. Preserve the observed ledger on revision changes.
 matched 160 cells including six unavailable entries. All 272 ordered
 splits with both Channel Divinity accounts kept their own source.
 The six transfers affect capacity only. No new action credit.
+[Worker plan](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_allowance_worker/plan.json)
+registered in [DungeonOverMind #738](https://github.com/Drakosfire/DungeonOverMind/pull/738).
+Require the same trace through the host, include restarts and rejected
+inputs, and compare the earlier progression responses before adoption.
 
 **Class save training** · [Goal](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_training/plan.json)
 registered in [DungeonOverMind #732](https://github.com/Drakosfire/DungeonOverMind/pull/732).

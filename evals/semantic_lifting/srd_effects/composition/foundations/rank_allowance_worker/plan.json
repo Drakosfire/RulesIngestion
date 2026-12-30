@@ -1,0 +1,37 @@
+{
+  "baseline": "h4-rank-allowances",
+  "evidence_sha256": "0b71cd452041243d0c7ee9f49e6fbfdc651aff78fcc9941e5ee893e5faecfd6d",
+  "freeze": {
+    "gold": "7c987df89a76cf1d2165878e74f5ba6dad9658430455396f9fafff6ec9d308d7",
+    "program": "31a43165ff56357ae394f8f5a5c86915759efc6e9850aba3ff6e96ecb773bea3",
+    "prior_program": "fcc1bd36809a1579315d2f8f79c694d5cf92215027607f676ec0ce109725bc14",
+    "entry": "8dea94f04dbc2bbb76f0ea1a946bb087a02fd5a9a39cb493ecc6558341adb76f",
+    "rollback": "efaee9509ebf20fdbf184ae1bc49242fdff9297f12c2b53456f63783245a1766",
+    "engine_base": "4d7ff5a707b68f01b99483c405d09d82255beb13791504ea7d0b025cbf239989",
+    "host": "f6db36175f8dfc7bb2dbad7f7285abe9fec118802bf407e9d8dbb0471ef02029",
+    "changes": "09a667bc28dc0e5716e0e1ffe775b3d13e46bfdfabe1ed1e054e6c9a328cd166",
+    "windows": "c8e04a27b6efc99f15ac0a657626fb3367ff5343b5157fef284d02a90f7b81b7",
+    "branches": "6de76a40e5d988ea7aef13138a6fb482c03b38fdd6243ed8b55257d598808cd4",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "catalog": "35fcd60ef85281cc525932a8ac0f89a1ec0be5105c5f5b4dbd1e375736351e4c",
+    "training": "e6a99904b8da18e1cf6fb9f1a75e4e1d1f359f0bd69f7017029ad50dc715a352",
+    "index": "ed92e9ff8cae7075278041617819d7ccef60d6dd9a6f44550fa39290dd4108f4",
+    "allowances": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "engine_parent": "d45918e3138771ce0add933598db473700e99f8b2bc2972ef5cd0ac26e97b9ba",
+    "resource_index": "9f4c744e25809f5055c5153ec14d243d57f097362110a8fc409bfea7ca71c2e2",
+    "funding": "953de90bcfc8d44a6e88a865b7cd8778dd29645d200844abf44543c7c8ecdf49"
+  },
+  "mode": "comparison",
+  "question": "Can the existing host use RulesEngine to derive all eight source limits from the same local ranks without losing earlier answers?",
+  "prior_work": "The source replay verified the columns against 160 printed cells. Level one funding still uses fixed accounts. The installed worker has no source limit query. Keep the complete training trace and all older progression queries.",
+  "decision": "Admit only the sealed extension. Derive source capacities from the same track rows. Reject contradictory coordinates or unsupported queries. Keep a blank absent and a repeated heading partitioned by origin. No grant, spending, correction or recovery from this lookup.",
+  "success": "Through the historical host, match the 240 single and 25080 ordered paired cases, six blanks and 272 same-heading pairs. Test restart, drift and rejected input. Compare all prior training, branch, growth, selection, pool and prerequisite answers.",
+  "changes": {
+    "allowances": {
+      "to": "worker",
+      "why": "Exercise the actual installed query boundary and preserve predecessor compatibility."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Verify repeatability of answers on different seeds with the same worker sources."
+}
