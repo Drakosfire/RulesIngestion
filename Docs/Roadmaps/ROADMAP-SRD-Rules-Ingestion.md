@@ -15,7 +15,10 @@ from definitions. Existing execution verdicts are unchanged.
 verified 2,720 cells across 240 class ranks, 20 XP thresholds and 20
 combined caster rows. Keep the three rank axes independent. Resolve
 actual grants, choices and replacements before treating a table label
-as a usable feature. Executable behavior and live proof remain separate.
+as a usable feature. [Class and subclass evidence](../../evals/semantic_lifting/srd_effects/composition/foundations/class_features/README.md)
+covers 232 headings, 258 mentions and 413 records. The 49 repeated
+mentions include both upgrades and selections. They need distinct
+meaning before execution. Live proof remains separate.
 
 **Standing goal** · Derive every legal level 1–20 SRD 5.2.1 character,
 spell, ability, item and monster through one common executable representation

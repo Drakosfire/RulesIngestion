@@ -85,6 +85,7 @@ COMPONENT_FIELDS = [
     "graph_record", "component_owner", "printed_components", "component_state",
     "previous_owner", "related_records", "concept_refs", "locator_refs",
 ]
+FEATURE_FIELDS = ["feature_owner", "feature_heading", "feature_anchor", "feature_ranks"]
 FIELDS = [
     "id",
     "name",
@@ -126,6 +127,7 @@ FIELDS = [
     "binding_proof",
     *DEFINITION_FIELDS,
     *COMPONENT_FIELDS,
+    *FEATURE_FIELDS,
 ]
 
 
@@ -1138,7 +1140,8 @@ def render(
     check(all(r["source_refs"] for r in result.values()), "missing source reference")
     definitions(result, os.environ.get("SRD_DEFINITION_GOLD"))
     components(result, os.environ.get("SRD_COMPONENT_GOLD"))
-    return encode(advancement(result))
+    advancement(result)
+    return encode(features(result, os.environ.get("SRD_FEATURE_GOLD")))
 
 
 def definitions(result, path):
@@ -1290,6 +1293,41 @@ def advancement(result):
             basis="{ranks} ranks, {cells} verified cells, {absent} printed dashes".format(**info),
             remaining="grant eligibility, composition and live proof",
         )
+    return result
+
+
+FEATURE_PROOF = "16ba1df2617bada84c428c0ebf914cfa6ff3d66654bf8b1354b91cef08daa258"
+
+
+def features(result, path):
+    """Index every witnessed heading by owner and rank without granting the rule."""
+    from semantic_lifting.gold_space import read_gold
+    from evals.semantic_lifting.srd_effects.composition.foundations.class_features.boundaries import measure
+
+    root = HERE.parent / "foundations/class_features"
+    proof = json.loads(verified(root / "summary.json", FEATURE_PROOF))
+    check(path, "set SRD_FEATURE_GOLD to the verified class feature projection")
+    graph, _ = read_gold(verified(Path(path), proof["revision"]), proof["revision"])
+    check(measure(graph) == proof["report"], "feature boundary drift")
+    heads = {}
+    ranks = defaultdict(list)
+    for node in graph.nodes.values():
+        if "feature_index" not in node:
+            continue
+        ix = node["feature_index"]
+        heads.update(ix["headings"])
+        for occurrence in ix["entries"]:
+            for pos in occurrence["anchors"]:
+                ranks[pos].append(str(occurrence["rank"]))
+    for edge in graph.edges:
+        if edge["predicate"] != "feature_evidence_for":
+            continue
+        pos = edge["anchor"]
+        head = heads[pos]
+        row = result[edge["subject"]]
+        check(row.get("definition_owner", "") in ("", head["owner"]), "feature owner")
+        row.update(feature_owner=head["owner"], feature_heading=head["title"],
+                   feature_anchor=pos, feature_ranks="|".join(ranks[pos]))
     return result
 
 
