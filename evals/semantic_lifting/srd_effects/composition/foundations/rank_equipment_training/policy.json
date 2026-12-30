@@ -1,0 +1,48 @@
+{
+  "weapon": "weapon_prof_use",
+  "armor": "armor_training_sources",
+  "shield": "shield_training_benefit",
+  "categories": {
+    "Simple weapons": {
+      "Simple": []
+    },
+    "Simple and Martial weapons": {
+      "Simple": [],
+      "Martial": []
+    },
+    "Simple weapons and Martial weapons that have the Light property": {
+      "Simple": [],
+      "Martial": [
+        "Light"
+      ]
+    },
+    "Simple weapons and Martial weapons that have the Finesse or Light property": {
+      "Simple": [],
+      "Martial": [
+        "Finesse",
+        "Light"
+      ]
+    }
+  },
+  "protection": {
+    "None": [],
+    "Light armor": [
+      "Light"
+    ],
+    "Light armor and Shields": [
+      "Light",
+      "Shield"
+    ],
+    "Light and Medium armor and Shields": [
+      "Light",
+      "Medium",
+      "Shield"
+    ],
+    "Light, Medium, and Heavy armor and Shields": [
+      "Light",
+      "Medium",
+      "Heavy",
+      "Shield"
+    ]
+  }
+}
