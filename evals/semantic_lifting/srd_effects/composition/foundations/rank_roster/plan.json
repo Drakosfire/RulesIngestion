@@ -1,0 +1,51 @@
+{
+  "baseline": "h4-rank-joining-worker",
+  "evidence_sha256": "885487a1c53f044b5a5352dcde25ef8f2e5a6377b2ae76606caed183a68ce89f",
+  "freeze": {
+    "gold": "dfcaa9714c058e7f53f587e661c9da2574735ac78182785b4afa7f22ed080de2",
+    "index": "7d923612ecdc4ddeb00edbe5bc47e946791f97e46835a69760524f76d54712df",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "option": "97388bcec20ba61685872f71031d5bb1b472a55975da6a1de740412b155cb6ca",
+    "actor": "c7f432bf7efd67710694af641e88946409b3ea821fe8659863428eaf85a15146",
+    "allocation": "4b2f46aa7e9de9463e34b7be0a52e77bf93f0fd06b44823206976fb56e660a90",
+    "skills": "ba0d2379e267f2e46a9df71ff6e82192f075adae0c690da09c94a62908a6e48f",
+    "compiler": "210de5721e34c613492acfd762f07e810309ca391a8ebab81956f7630a2a1048",
+    "grants": "17186cd32ad4308fcaeaf3a58850e07e6ff63a5f2301e345a0d55c751e73fff1",
+    "elections": "e49fcd25b4f98c9573ed1cef3ca575ec9fcd7eee673756396fbd79c07003b472",
+    "compiled": "dd51ebdbcbc5f747e7642230102c9cd3e0106437192c40d0a6189ae3277866d3",
+    "adapter": "625071bfab7c34921a2d0cfe775c9f53d7dd95aad9d1a06329eb8c53fd77856a",
+    "history": "892f2497cb30ac5333315a87560c61103bb4115011397c043a58a87adc607a0b",
+    "catalog": "2e8c01ffea2eb6c2c91b72079fed7554565d5969e99a70422ff0cd5e82959e15",
+    "growth": "ed4330a7d9297e9c16a7d960086e5e88da19fe8b5ad2697082ac3b13f6670ce3",
+    "after": "7fd3b00a1bf12115869a497fada9a0b731f82db0b2b2e2da868312637de9ba52",
+    "entry": "6fc0aa7ae85958a01b777c73ef964a79937c6da2a048a7c1a67d31d671b76e18",
+    "progression": "3e3603372b052bafc2ee95e24b1effe4615abf20fe65e2a79dce727e61bf89d6",
+    "acquisition_index": "c2607b2a8b8a64abb0c1554e60624845d49ac069630a0fb0cbb01da4db1d9bdf",
+    "acquisition": "9a0911fb434390dbf88cc491fca5686c5a74f69044edaefd4223659b61fe2a47",
+    "branches": "b39c710c1cbbd0b2b552199de9f4a9e7910ad281a0d9f2f2f230fe76315883ea",
+    "award_index": "00be10ffe9c5c18568851b1df743f7f59711935eb86007f746f90c7190740717",
+    "history_index": "a48f2274bc3b27f72c5d4f43a3bb8f2894490e1a6444a656e180249a1a0f86bc",
+    "grant_compiler": "97075429d7b113029cee4206196793d8bbf9e346b350ad39b6b1bf34170049a7",
+    "joining": "49a13d8cd9237b6540b085f3d25d7b0678470e52a1deeb6c2223ab26280f72e0",
+    "joining_graph": "557708314b5866711c076ab4e8071f040d112f3acce5677fd908fb1a15ef16fa",
+    "joining_compiler": "30fd73c1afc8d91688908bd56d34ad9146eae51248051fa9b4c6b9f96983bc86",
+    "training_index": "1e425b2b4d23e40d7de456304a0d617a0f1b10c4fc5b922caf2280eee76edd0e",
+    "lists": "1f1c793af372f78589a1b2ff4a9d077ff8a852a067d002f52aeda27604572f68",
+    "comparison": "2ae63cb278e281aa39f2203cac069b318eb7de5e96442b716019bb47c615682b",
+    "policy": "b6ea11d3780fcb17ed532bad8cae6133e76370b19a6eb4ec60fd323386e1c2cd"
+  },
+  "mode": "comparison",
+  "question": "Can a revision carry complete ordinary choices at the source rank without assuming a rest, a previous list or a cast grant?",
+  "prior_work": "The first-level option space separates book acquisition and preparation. Gold selection already reconciles 339 headers, 875 rows and 160 local limits. The worker compares leveled choices for three change events. Existing sheets show menus and keep spellcasting text and source evidence separately. A free-standing observed roster and cantrip validation are missing.",
+  "decision": "Use the existing Gold relationships, compiler and worker selection domain. Extend the set check to a current observation without fabricating a transition. Preserve the earlier ordinary change contract and verify an unrelated configuration. The sheet will persist observed choices and positive collection witnesses separately from printed values. No individual cast credit.",
+  "success": "Check the complete ordinary choices for one source at a time.\nKeep cantrips separate from prepared spells. Require explicit\ncollection evidence for book choices. Use Wizard and Sorcerer,\nthen freeze for six more sources. Test all 160 source ranks and\nevery eligible option, including mixed ranks, and reject held or\nover-tier choices. Reuse the printed comparison and preserve prior\nreplacement checks. No new Gold semantics unless evidence is missing.\nKeep printed spells, independent grants and action authorization\nseparate. No implicit rests, book acquisition or retraining. Preserve all 174 action bodies and compare the complete 54,240 eligibility coordinates. Require mismatched collection evidence, duplicate and wrong-size lists, source mismatches and combined tier substitutions to fail.",
+  "changes": {
+    "construction": {
+      "to": "roster",
+      "why": "Existing event comparisons require a previous set above the first source rank and omit cantrips."
+    }
+  },
+  "inherit": [],
+  "repeat_reason": "Check replay and evidence bytes across two hash seeds."
+}
