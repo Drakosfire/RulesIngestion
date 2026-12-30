@@ -15,6 +15,11 @@ modifiers and unproved combinations separately.
 preserve twelve occurrences from ten sources. Check eligibility at
 the time of each award and verify contributions through the worker.
 
+[Gold comparison](https://github.com/Drakosfire/RulesIngestion/pull/493)
+covered ten grants and twelve awards. [Run the worker comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_grant_worker/plan.json)
+to test training at each award, repeated upgrades and all mixed
+skill and tool triples with one worker. Keep elective ownership explicit.
+
 **Starting skill training** · [Compare the existing choices](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_skills/plan.json) after
 [score execution](https://github.com/Drakosfire/RulesIngestion/pull/487).
 Derive training from selected class skills and fixed background
