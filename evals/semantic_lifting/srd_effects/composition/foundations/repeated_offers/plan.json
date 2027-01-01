@@ -1,0 +1,33 @@
+{
+  "baseline": "h4-attack-composition",
+  "evidence_sha256": "d8f5e32160fd7d3d2c7a409d919be404de25d4fa6d817770ad48e147c94e7ebc",
+  "freeze": {
+    "catalog": "cfa97d02450f57eb7c895caf0da9c1fe3c2260f8126d3ecb10610aa7a41115d4",
+    "gold": "b8375cadb6c7673a599c693ed2114b95e0635dfe7f9ff107dd1c11a708357dd2",
+    "roster": "42555458b98308674b63cd5c3afdb3a7ee292b761ccd7810edf32dd0d0acb416",
+    "composition": "8177386437ce2fa1d97e626493933973865dd17ec936846948aca5366286cbed",
+    "earlier": "9d6f41fb5b14f1179017b173d3132f1bb1e974f204e2a5346a79c74f492c4379",
+    "permissions": "5e32ceb7d356fd3f3179475aa2a55b87f5b11d7f51e1f805eac74897d06e0cc5",
+    "physical": "27636af1593df55d3b335cd8b3fdedb315fa895a5467d91f2828ccf6d5516ad7",
+    "decisions": "3febff9446ba325e03efd504dfce0fe63bc4885b30b0b34f35e264afa29de219",
+    "segments": "bf5bf1093ae9b5210541dedb8a48aae3e69dcf8488a1937227167fea829cef79",
+    "reader": "bcee266874e53fdcfc2031dc30c9adf9dc4642f8d4a9135f83aa8245a32826d3",
+    "compiler": "f4441480ec5b3542611e187d450f382e8d1d94477af6b21d24159554512e0122",
+    "space": "e66013830e422a3ddb74be7e6d7650b4aee482421fec7654e2c423ae667f8510",
+    "engine": "44d82c0518cd88b3cfae25cdfa89e8f37a395fb5add76ab52c0b15d6dea32942",
+    "buddy": "9aa5f8c8b8869044b8774eaac289beb402d063fadd92054541e3322c51a648ee"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "projection": {
+      "to": "bounded",
+      "why": "Add a reviewed parent that spends once and grants a fixed quantity of existing child uses."
+    }
+  },
+  "question": "Can a paid parent grant repeated use of an existing same-owner attack without duplicating damage, defense or target logic?",
+  "prior_work": "The comparison verified 48 uniform sequences including 26 matching count records. The 265 prior service actions have individual costs. The character replacement ledger validates an indexed attack inside an active action. The roster has no such parent program.",
+  "decision": "Prove one repeated child through source relationships. Use Animated Armor and Deva. Freeze before the remaining 46. Keep replacements, mixed choices, active execution and new host admission separate.",
+  "success": "Preserve all existing program bodies and pins. Require a proven quantity, source revision, child digest, common owner and single price. Reject missing or altered prerequisites. Reopen Gold and reproduce under reverse traversal. Publish no runtime credit.",
+  "repeat_reason": "Check traversal stability and expose source or shape disagreements before a frozen transfer."
+}
