@@ -79,7 +79,19 @@ verified 72 orders, 360 settlements and 648 refusals. [Installation](../../evals
 reconstructed all three prior releases. The [service test](https://github.com/Drakosfire/DungeonMindBuddy/pull/10608)
 exercised all orders with debit and Undo. The catalog records 327 actions
 on 234 owners. Of 181 sequences, 48 use one child, 14 allow free choice
-and 119 remain held. Keep live evidence separate.
+and 119 remain held.
+[Release](https://github.com/Drakosfire/DungeonMindBuddy/pull/10610)
+and [activation](https://github.com/Drakosfire/DungeonMindBuddy/actions/runs/53167377674)
+passed on the preserved serving branch. In isolated Elderwyld practice,
+Bandit Captain used Pistol then Scimitar against one target for 14 total.
+Drider dropped Skeleton, switched to Poison Burst on Assassin, then missed
+with Foreleg. The first two hits stayed provisional until the third roll.
+Each sequence spent one action. Reload kept HP, defeat and payment.
+Undo restored both targets and the allowance. The previous Deva retained
+its two Holy Mace uses. Test encounter [TEST] SRD · Attack choices ends
+at revision 11 with all HP restored. No live party edits or full monster
+coverage claim.
+
 Hold required mixes and replacement clauses.
 
 
