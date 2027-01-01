@@ -2,11 +2,15 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**[Dated replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_bond_replay/README.md)** ·
+Check reload, correction and handoff on both readers before saving
+an attunement. Reuse the existing earned witnesses and lifecycle.
+
 **[Earned evidence](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_earned_recipients/README.md)** ·
 Both readers agreed on 469 pairs. Seven item selectors matched all
 47 fixed grants. An eighth matched an observed independent bond.
-The compiler and engine stayed frozen. Next bind these positive
-witnesses on both sheets. A match grants no item benefit.
+The compiler and engine stayed frozen. [Buddy #10556](https://github.com/Drakosfire/DungeonMindBuddy/pull/10556)
+binds these positive witnesses on both sheets. A match grants no item benefit.
 
 **[Observed intervals](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_observed_intervals/README.md)** ·
 Both readers agreed on 2,100 observed decisions. Printed rank supported

@@ -1,0 +1,52 @@
+{
+  "baseline": "h5-rank-earned-recipients",
+  "evidence_sha256": "a56ef8e30e14fe621632822edcc2d8fc70a4049c6da426fe4730592afcefcaee",
+  "freeze": {
+    "catalog": "3c10b97e4f720ec1b347f9779853440908e943026746e6f6f4f3a1b6ed8ce6ad",
+    "gold": "7843da3b7c4c4dea5b66461e6146c847544e6ed321ec74b93f71d2fbbed0a836",
+    "cases": "9d1a43f4bef102e85fed885c43d7b7e1f03456419860210158b7e45e93479601",
+    "probe": "6e0d04c5a931aef61f6a5477cb45be7827b261982734d5c681bdc14f55e78007",
+    "fixture": "59f5610966ce575de9432ed7debfd8b68ee55525c28965483386728e0cd90979",
+    "compiler": "81cb5e1b8f49fdc87195f97a176dd043013e962e69634d2c9020275000ee9093",
+    "fixed_proof": "1da86ecda75f65fa95f520666fd744872b706388f76c93561ed3e9561a02e0a3",
+    "qualification": "e756882f340b84c237442fff12680e2e9de1883de01c528e248d5cfc866e9809",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "attacks": "104f74cf75b6f2fb4113e0875270fa02ec3fbc00db4546e8af70730a2c628c6e",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "interactions": "89222b54bdeb6df31ae50d58a32964b8974d787ca54a48179d99ed7d22b91328",
+    "selectors": "23f939ef490b2f2d6f68aa06b3d547fb2ee353f7a1cc7f27fc61f23491a04cd1",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "progression": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "fixed_choices": "a7d701c81e5c3e069b3bd62e0b5c0bbe39f6f06e885ca2b9503fdb93b718a95a",
+    "recipient_requirements": "1129488cd8e76c446f98a2e05bb9c2f2012c83fb2947bca952074b60ef34a701",
+    "instance_limits": "8b154e1eb0b75fbd43270595b15eb5745d8db1df18bc1798b3a70f45df04c42a",
+    "instance_lifecycle": "f86d098494182e5cf1b6c6c55ee95f695810d5137ed19286036fc0b856482e74",
+    "combat_inventory.py": "ef864c35fc76aa81903687f5ebe8d6ffd45b1e1d2641ec71235bc79502223bd5",
+    "player_inventory/active_items.py": "26b7966a2373431c30f602f344b0ecd3eb4196cee05a43c7cd2b158640868482",
+    "player_inventory/intervals.py": "33aaafe82c03834d61c2a0f4b3be14a2875385a36f12e2d4069342f1950fb40f",
+    "player_inventory/projection.py": "a187de2332dce17c57430c2498a226b8e42da83d81be7523b93bc1cb14f10057",
+    "player_inventory/service.py": "9d1472ab821146be85320226c349359bfdc9ef3acd3ecfe71b79d23a4a8dbfd8",
+    "player_inventory/references.py": "2e03958a1d3093bc3842b4737330a0ae7142dc451687d9d1cb6ede82781dff26",
+    "player_inventory/recipient.py": "9a85ee70165f9f0cff871c0da155dacb78cab9b19190371eafae493a92b0f216",
+    "player_inventory/earned.py": "436b06ac0c6a8ad2b7459251d775340218e65bf5e6ad07a02fc90c1c3e354cec",
+    "player_inventory/item_references.json": "5cb6e10bb8faeea37885a32bde86387deb74e075d0cb238cab90bbe4b63805db",
+    "progression.py": "aedede9fa5a8282e6e22e7415c4dbac717e1418e408b8f3f0eb75c4e7c07778d",
+    "action_economy.py": "6526b664f57a8505c0737657af3e5bab13ac889412abf20d026d807cee7038f7",
+    "attack_worker.py": "625071bfab7c34921a2d0cfe775c9f53d7dd95aad9d1a06329eb8c53fd77856a",
+    "storage": "deb2f3efa1821adccacf87b478503f08fd42cf94a22d475feedf9776a1b2c398",
+    "engine_tree": "a70ff624bdbecea954fa2d053246b947d10b64c04907acf2cf88ca6223badd20"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "observation": {
+      "to": "replay",
+      "why": "Re-submit recorded decisions through the installed earned recipient readers after reload, corrections and handoff."
+    }
+  },
+  "question": "Can the same dated attunement decisions be reproduced after reload and withheld after correction or custody change?",
+  "prior_work": "RulesIngestion #563 and Buddy #10556 established positive fixed grant or active instance evidence for the last eight selectors. The previous 469 comparisons do not show how to preserve an observed decision. Instance events and reviewed copies already established exit boundaries and handoffs.",
+  "decision": "Identify what must be pinned and revalidated to persist a dated observation without treating a historical selection as a current benefit.",
+  "success": "Exercise all 140 starts and releases, both projections, incomplete observations, retry, changed position and custody, a corrected interval and 118 omissions. Require parity on reload and retain 174 program bodies.",
+  "repeat_reason": "Reverse the transfer order and vary the process hash seed to detect dependence on order or cached answers."
+}
