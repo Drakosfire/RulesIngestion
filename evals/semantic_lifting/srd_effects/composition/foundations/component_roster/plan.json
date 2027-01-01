@@ -1,0 +1,33 @@
+{
+  "mode": "comparison",
+  "inherit": [],
+  "baseline": "h4-component-worker",
+  "freeze": {
+    "catalog": "f019868424aa0ddbf74953593ca9a37cf4407854b2e80ef9f3bfc0b1b909d0f4",
+    "source": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "gold": "81822f0b3313122fc54d12b6eb666a9e3374a865cab9abe8f3badcd522e2c269",
+    "profiles": "47cc76ac31a56b474b82fc425244bd9a14984b7b26a3cbad2fed925e522f9afa",
+    "roster": "79d14a9f9d9b4f4bc24dafa9131b0b7635a687ca1372816fef661dceaf563595",
+    "controls": "b917fdbabd31650da217ded2fdad258942483bfe0ad975eea98f4831e4d3a835",
+    "projector": "046eb5ab13e00d6468f9224322953b7fdc43ef3fbbc3dea1616f3c10b77eb17f",
+    "physical": "2dff4c4107527edc00088937b217d0438e66c7a7a46dad47b7ec87be7adbdb00",
+    "earlier": "8b2523ea9fda6ca04767beb76f22a1debf40cfcd6f4aa2f71d4b42ac8e1558e7",
+    "compiler": "f4441480ec5b3542611e187d450f382e8d1d94477af6b21d24159554512e0122",
+    "reader": "bcee266874e53fdcfc2031dc30c9adf9dc4642f8d4a9135f83aa8245a32826d3",
+    "space": "e66013830e422a3ddb74be7e6d7650b4aee482421fec7654e2c423ae667f8510",
+    "engine": "44d82c0518cd88b3cfae25cdfa89e8f37a395fb5add76ab52c0b15d6dea32942",
+    "buddy": "e4ba4a4ac2e8b2a279aa6558e10deddb52c47def9e6fa3bb12856f6ec5b6f7ed"
+  },
+  "evidence_sha256": "d18d41ceec51076c9757ce65aa434d88c861817f45b577810b5a5c8a37de265f",
+  "changes": {
+    "binding": {
+      "to": "extended",
+      "why": "Bind component profiles to the existing selectable roster and prove the earlier release as an exact subset."
+    }
+  },
+  "question": "Which of 96 resolved actions can join the existing roster without changing any previously granted action or earlier starting facts?",
+  "prior_work": "The 152 verified owners cover 169 attack lines. The 96 newly resolved attacks belong to 92 owners. The host only recognizes a single exact release. Source verification and physical anchoring already exist.",
+  "decision": "Reuse previous owner identities and starting values, verify new ones against the source, reproduce the entire earlier release by selecting its original action set. No admission based on names.",
+  "success": "Start with Priest Acolyte and Assassin, freeze projection and attempt 94 other actions. Require full attack accounting, owner conflict refusal, release parity and stable graph reopening. Keep service proof separate.",
+  "repeat_reason": "Check ordering and seed stability. Preserve any source disagreements and compare corrections."
+}

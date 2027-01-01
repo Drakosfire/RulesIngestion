@@ -24,8 +24,10 @@ compiled across 92 owners. The runs preserved 347 earlier bodies and
 rejected 576 mutations. Of 429 attack lines, 265 now compile and 169
 have service proof. [Typed replay](../../evals/semantic_lifting/srd_effects/composition/foundations/component_worker/README.md)
 settled and replayed 768 outcomes, refused 768 invalid requests and
-preserved the two earlier trace digests. Verify starting values and
-existing saved identities before live admission.
+preserved the two earlier trace digests. [Roster transfer](../../evals/semantic_lifting/srd_effects/composition/foundations/component_roster/README.md)
+verified 82 new owners, 10 shared owners and exact recovery of the old
+release. The installed worker reproduced all 277 delivery modes for 234
+owners. Host admission remains separate.
 
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
 Seven numeric adjustments compiled for four of 258 headings. The ring,
