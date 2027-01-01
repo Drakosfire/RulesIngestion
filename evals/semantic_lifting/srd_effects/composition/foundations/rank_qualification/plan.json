@@ -1,0 +1,29 @@
+{
+  "baseline": "h4-rank-attunement",
+  "evidence_sha256": "9d8821813af70101c022025cd953879f694fc25e9d10cd65b5af6f338903dbb8",
+  "freeze": {
+    "gold": "00e802e532006b76799e1d6ab4a9f59906d7d8c5e7f698322b3a2e5c08034625",
+    "edges": "8a7ff4f71ff993f3c00ebc4afef2b5c7bf8b3fec9744100f8f201892fa18d61c",
+    "index": "5b211a6eae318530d5a78af7c018d204aa31dad09b8aa88be3e6296745a8ec58",
+    "reader": "18708187d22c8d37b410003b215c72da86e1de8884ce050c62ea0acb97a9dbbc",
+    "identity": "97519513e542623c9e5794a4df623d489a43405ddeb5caec1d641b52370ba826",
+    "prior": "6bc86b4ba15be148a65b990da69212b61f78e88b82c9ca241a9535b5d2138438",
+    "payment": "ed975c0b583794e55305ad3d894254fb3134d550ab9aea92333555b61e681e3c",
+    "selector": "e64d33561aefaab70512b05213b824b0850f482139be846090c8f2b5949da8a0",
+    "worker": "3084ae9aea70c1466cdd25c8691ff4ea98c340b94dcea01657725aca19927295",
+    "operators": "22bc60b98029ca999a6b532ef2c448ed26d16c092eaecb0bf920e6ed181ffaee"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "projection": {
+      "to": "selectors",
+      "why": "The heading result identifies restrictions but cannot distinguish actor facts."
+    }
+  },
+  "question": "Can the same selector representation cover all documented recipient restrictions, including qualified alternatives?",
+  "prior_work": "The joined item projection authenticated 258 headings and 21 qualifications. The applicability selectors compare observed facts. Existing eligibility windows test grants by rank. Neither supplies the recipient relationships for these headings.",
+  "decision": "Proceed to the shared worker only with typed dependencies and proof of transfer. Keep missing qualifications unresolved. Defer instance state and benefit activation.",
+  "success": "Reconcile 258 definitions including all 21 restrictions, 174 prior programs and payment terms. Hold unsupported cases. Reject missing joins, altered alternative targets and source drift. Repeat the release for ordering stability.",
+  "repeat_reason": "Compare a second independent hash seed for byte stability."
+}

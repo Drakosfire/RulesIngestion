@@ -2,6 +2,14 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**[Recipient qualification](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_qualification/README.md)** ·
+[Registration](https://github.com/Drakosfire/DungeonOverMind/pull/889)
+covers class membership, scoped monster tags, spell sources, species
+and dependency on another active bond. All 253 remaining headings
+transferred after five controls. Twenty-one have a qualified recipient.
+Verify the resulting selectors in RulesEngine before considering
+bond capacity, rest, ending or benefit activation.
+
 **[Item requirements](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_attunement/README.md)** ·
 [Registered comparison](https://github.com/Drakosfire/DungeonOverMind/pull/885)
 verified 258 printed headings, including ten already represented as
