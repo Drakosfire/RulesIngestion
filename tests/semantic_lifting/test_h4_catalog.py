@@ -144,6 +144,12 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.reader_routes,self.directed)
         self.assertEqual(c.rank_payment_worker(self.pre_routes),c.read(c.CATALOG,"id"))
 
+    def test_active_inventory_observations_preserve_held_status(self):
+        self.assertEqual(self.observed_copies,self.conflicts)
+        self.assertEqual(c.rank_active_items(self.pre_active),c.read(c.CATALOG,"id"))
+        with self.assertRaisesRegex(ValueError,"active item baseline"):
+            c.rank_active_items(self.pre_active)
+
     def test_conflicts_preserve_unknown_and_all_statuses(self):
         final=c.read(c.CATALOG,"id")
         self.assertEqual(self.conflicts,self.unbound)
@@ -200,6 +206,12 @@ class Catalog(unittest.TestCase):
 
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        marker=" | observed capacity compared across readers"
+        self.observed_copies={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
+        for k in self.observed_copies:
+            row=self.items[k]
+            row["related_capability"]=row["related_capability"].removesuffix(marker)
+        self.pre_active={k:dict(v) for k,v in self.items.items()}
         marker=" | conflicting active copies held offline"
         self.conflicts={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
         for k in self.conflicts:

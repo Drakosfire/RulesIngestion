@@ -1,0 +1,43 @@
+{
+  "baseline": "h4-rank-existing-copies",
+  "evidence_sha256": "955ed67dce27224699e7298f33573c122b363205a8f95ae991dcef20df1b27b1",
+  "freeze": {
+    "catalog": "5d117607b8664e6a61ce770663580d11bf57dd560af1ef1662ddea1b5e0eca3f",
+    "gold": "7843da3b7c4c4dea5b66461e6146c847544e6ed321ec74b93f71d2fbbed0a836",
+    "cases": "e0a1d788dfc967e11a565c7512e6c1e622521990fa09c0e8980967c83f1c0bae",
+    "probe": "0a39003080e45fb371886a4841f43ed24d5a58420f6c109b7e9452440f00c0e1",
+    "compiler": "0d14c060415350fa460646675c5a480866f2509e7cef798f8842a529e7e495b5",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "attacks": "104f74cf75b6f2fb4113e0875270fa02ec3fbc00db4546e8af70730a2c628c6e",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "interactions": "89222b54bdeb6df31ae50d58a32964b8974d787ca54a48179d99ed7d22b91328",
+    "selectors": "23f939ef490b2f2d6f68aa06b3d547fb2ee353f7a1cc7f27fc61f23491a04cd1",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "progression": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "recipient_requirements": "1129488cd8e76c446f98a2e05bb9c2f2012c83fb2947bca952074b60ef34a701",
+    "instance_limits": "8b154e1eb0b75fbd43270595b15eb5745d8db1df18bc1798b3a70f45df04c42a",
+    "instance_lifecycle": "f86d098494182e5cf1b6c6c55ee95f695810d5137ed19286036fc0b856482e74",
+    "combat_inventory.py": "177929739715f30b68dd7d46a7446709466a0539ea13a658cea0efadf9c6ede9",
+    "player_inventory/projection.py": "a187de2332dce17c57430c2498a226b8e42da83d81be7523b93bc1cb14f10057",
+    "player_inventory/service.py": "426a53506e3b481b0a1e6ca1629b665e9dfa0caf8784667fa02eca30cb69a84c",
+    "player_inventory/references.py": "2e03958a1d3093bc3842b4737330a0ae7142dc451687d9d1cb6ede82781dff26",
+    "player_inventory/recipient.py": "6cbb5cdf79ec0941612cff86546ba3bc493f94c8f5429d265c98242b9a8d9f43",
+    "player_inventory/item_references.json": "5cb6e10bb8faeea37885a32bde86387deb74e075d0cb238cab90bbe4b63805db",
+    "progression.py": "aedede9fa5a8282e6e22e7415c4dbac717e1418e408b8f3f0eb75c4e7c07778d",
+    "action_economy.py": "6526b664f57a8505c0737657af3e5bab13ac889412abf20d026d807cee7038f7",
+    "engine_tree": "a70ff624bdbecea954fa2d053246b947d10b64c04907acf2cf88ca6223badd20"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "snapshot": {
+      "to": "reviewed",
+      "why": "Resolve a GM selection against an exact reviewed inventory at a saved instant before asking the same worker."
+    }
+  },
+  "question": "Can a separate active set be compared against a reviewed inventory without inferring free slots?",
+  "prior_work": "Prior inventory transfer checked two copies per source, while the corrected capacity worker used synthetic identities unrelated to the actors or positions.",
+  "decision": "Permit read-only capacity comparison only with matching views and conservative incomplete results. Never activate a benefit.",
+  "success": "Compare both readers, explicit and missing observations, stale evidence and distinct copies across all 140 requirements while excluding all 118 other headings.",
+  "repeat_reason": "Check a second independent process with the transfer order reversed."
+}
