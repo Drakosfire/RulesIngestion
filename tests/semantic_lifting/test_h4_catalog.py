@@ -121,8 +121,28 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.accounts["warlock_pact_slots"],"capacity and recovery")
         self.assertEqual(c.rank_account_worker(self.pre_accounts),c.read(c.CATALOG,"id"))
 
+    def test_mixed_source_evidence_only(self):
+        self.assertEqual(len(self.mixed_casting),45)
+        self.assertIn("outside menu allowed 40",self.mixed_casting["spell_true_seeing"])
+        self.assertIn("same tier 1788",self.mixed_casting["spell_bane"])
+        self.assertIn("two payers 0",self.mixed_casting["spell_fire_bolt"])
+        self.assertIn("schedule held 144",self.mixed_casting["spell_lesser_restoration"])
+        before = {k:dict(v) for k,v in self.pre_mixed_casting.items()}
+        actual = c.rank_mixed_casting(self.pre_mixed_casting)
+        self.assertEqual(actual,c.read(c.CATALOG,"id"))
+        for key,row in actual.items():
+            before[key]["related_capability"]=row["related_capability"]
+        self.assertEqual(before,actual)
+
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.mixed_casting={}
+        for key,row in self.items.items():
+            old,marker,values=row["related_capability"].partition(" | mixed source probes / ")
+            if marker:
+                self.mixed_casting[key]=values
+                row["related_capability"]=old
+        self.pre_mixed_casting={k:dict(v) for k,v in self.items.items()}
         self.accounts={}
         for key,row in self.items.items():
             old,marker,values=row["related_capability"].partition(" | independent account verified / ")
