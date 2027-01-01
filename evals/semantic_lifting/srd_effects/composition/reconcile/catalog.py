@@ -1896,6 +1896,29 @@ def rank_existing_copies(result):
           "existing copy comparison")
     for key in required:
         result[key]["related_capability"] += " | conflicting active copies held offline"
+    return rank_active_items(result)
+
+
+def rank_active_items(result):
+    """Compare observed copies without assuming that the inventory is complete."""
+    root = HERE.parent / "foundations/rank_active_items"
+    proof = json.loads(verified(root / "summary.json",
+        "1eaeaddf0788accadfeca42819f8dc9d077b610b5cdcc7b939c29bd303efdf42"))
+    for name in ("study.py", "host.py"):
+        verified(root / name, proof["inputs"][name])
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "active item baseline")
+    rows = {k for k,v in result.items() if v["source_family"] == "magic item"}
+    required = {k for k in rows if "magic_item_attunement" in result[k]["concept_refs"].split("|")}
+    stats = proof["stats"]
+    cases = ("absent explicit_empty active repeated full conflict extra pending unknowns "
+             "distinct extra_full extra_copy").split()
+    check(len(rows) == stats["headers"] == stats["controls"] + stats["transfer"] == 258
+          and len(required) == stats["requirements"] == 140
+          and all(stats[k] == len(required) for k in cases)
+          and stats["stale"] == 16 * len(required)
+          and stats["parity"] == len(cases) * len(required), "active item evidence")
+    for key in required:
+        result[key]["related_capability"] += " | observed capacity compared across readers"
     return result
 
 

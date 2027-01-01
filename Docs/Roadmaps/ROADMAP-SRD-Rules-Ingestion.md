@@ -3,9 +3,9 @@
 ### H4 and H5 · Complete deterministic combat from Gold
 
 **[Active items](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_active_items/README.md)** ·
-Compare dated observations across Players and Combat. Never infer
-completeness from possession. Keep earned overrides separate from
-the limit on copies of one definition.
+Both readers agreed on 1,680 capacity comparisons. All 2,240 stale
+or duplicate submissions failed. The 140 affected rows retain their
+holds. Next prove the signed-in comparison separately from any grant.
 
 **[Existing copies](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_existing_copies/README.md)** ·
 The frozen correction withheld 19,460 conflicting starts and kept
