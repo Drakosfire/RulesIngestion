@@ -1772,6 +1772,31 @@ def rank_recipients(result, restricted, compiled):
           "worker comparison")
     for key in restricted:
         result[key]["related_capability"] += " | recipient evidence verified offline"
+    return rank_capacity(result)
+
+
+def rank_capacity(result):
+    """Attach capacity evidence without treating empty space as an active bond."""
+    root = HERE.parent / "foundations"
+    compiled = json.loads(verified(root / "rank_instance_limits/summary.json",
+        "69269650accd2403bb7f4a8444b044ccc5b6b985e724bc4c7037885ef5cd733b"))
+    verified(root / "rank_instance_limits/overlay.py", compiled["freeze"]["overlay"])
+    verified(HERE.parents[4] / "semantic_lifting/rank_instance_limits.py", compiled["freeze"]["compiler"])
+    replay = json.loads(verified(root / "rank_instance_worker/summary.json",
+        "beff38b07c103a0983abd2e41f4fd41d55aa7e3c63ac3a3a1c9db60ec9c11ab9"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "74f44f06bb76213cf8eefbc977c2d23d8a99109384d9e7655197c33e09add3f5", "capacity baseline")
+    required = {k for k, row in result.items() if row["source_family"] == "magic item"
+                and "magic_item_attunement" in row["concept_refs"].split("|")}
+    stats = replay["stats"]
+    check(replay["program"] == compiled["program"]
+          and len(required) == stats["bindings"] == 140
+          and all(stats[k] == compiled["stats"][k] for k in ("headers","bindings","prior","transfer","omitted"))
+          and replay["single_tracks"] == 240 and replay["duplicate_probes"] == replay["raised"]
+          and stats["mixed"] == 25080 and replay["raised"] == 616 and stats["pending"] == 8
+          and stats["copies"] == stats["occupied"] == 2 * len(required), "capacity evidence")
+    for key in required:
+        result[key]["related_capability"] += " | instance capacity verified offline"
     return result
 
 
