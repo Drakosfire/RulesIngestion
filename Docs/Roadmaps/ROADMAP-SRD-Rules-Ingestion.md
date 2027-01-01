@@ -2,6 +2,11 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**[Observed intervals](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_observed_intervals/README.md)** ·
+Test whether the same inventory snapshot can drive a focused interval,
+mandatory ends and voluntary release. Compare saved membership with the
+earlier synthetic qualifications before awarding execution credit.
+
 **[Active items](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_active_items/README.md)** ·
 Both readers agreed on 1,680 capacity comparisons. All 2,240 stale
 or duplicate submissions failed. The 140 affected rows retain their

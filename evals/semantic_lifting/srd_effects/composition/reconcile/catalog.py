@@ -1919,6 +1919,33 @@ def rank_active_items(result):
           and stats["parity"] == len(cases) * len(required), "active item evidence")
     for key in required:
         result[key]["related_capability"] += " | observed capacity compared across readers"
+    return rank_observed_intervals(result)
+
+
+def rank_observed_intervals(result):
+    """Distinguish printed qualification from the unsupported sources of a bond."""
+    root = HERE.parent / "foundations/rank_observed_intervals"
+    proof = json.loads(verified(root / "summary.json",
+        "cb2c3cee759410c9d4c9c0f785555aceb490f70a3d41ab7eb50c616200f5017e"))
+    for name in ("study.py", "host.py"):
+        verified(root / name, proof["inputs"][name])
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "interval baseline")
+    rows = {k for k,v in result.items() if v["source_family"] == "magic item"}
+    required = {k for k in rows if "magic_item_attunement" in result[k]["concept_refs"].split("|")}
+    missing = set(proof["unsupported"])
+    stats = proof["stats"]
+    check(len(rows) == stats["headers"] == stats["controls"] + stats["transfer"] == 258
+          and len(required) == stats["requirements"] == 140
+          and missing < required and len(missing) == 8
+          and len(required - missing) == stats["begin"] == stats["retained"] == stats["released"]
+          and stats["stale"] == 8 * len(required)
+          and stats["exits"] == stats["released"] + 3 * len(required)
+          and stats["parity"] == 15 * len(required) == sum(
+              stats[k] for k in ("begin","retained","blocked","unknown","exits")), "observed interval evidence")
+    for key in required:
+        result[key]["related_capability"] += (
+            " | focused interval needs more than class evidence" if key in missing
+            else " | focused interval verified offline with reviewed copy")
     return result
 
 

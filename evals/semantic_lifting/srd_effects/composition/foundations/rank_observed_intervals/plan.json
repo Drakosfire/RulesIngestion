@@ -1,0 +1,47 @@
+{
+  "baseline": "h5-rank-active-items",
+  "evidence_sha256": "1eaeaddf0788accadfeca42819f8dc9d077b610b5cdcc7b939c29bd303efdf42",
+  "freeze": {
+    "catalog": "811bfb70cea51c3798fcbe98a844e72d29ff64093889b5a8d3c9cda622aa2836",
+    "gold": "7843da3b7c4c4dea5b66461e6146c847544e6ed321ec74b93f71d2fbbed0a836",
+    "cases": "0587940cda282aa94e67f20cd3fd00e45b026b40c6ae78588340e0fb4506ba46",
+    "probe": "59f5610966ce575de9432ed7debfd8b68ee55525c28965483386728e0cd90979",
+    "compiler": "c53a7b669d4cc6c161f66554126948fbc5ea78ebe68024439a0a4fe5fb67dd50",
+    "lifecycle": "97480dd0ce3d454cbfff14b53810cdac6fdbe3a9860b4eb08a960eadcd3fa8ba",
+    "examples": "28d9cc8fa3ff54033ec146dfeeb9f42bf6030c32c7f003abd0bb263a32b05bf2",
+    "fleet": "e0a1d788dfc967e11a565c7512e6c1e622521990fa09c0e8980967c83f1c0bae",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "attacks": "104f74cf75b6f2fb4113e0875270fa02ec3fbc00db4546e8af70730a2c628c6e",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "interactions": "89222b54bdeb6df31ae50d58a32964b8974d787ca54a48179d99ed7d22b91328",
+    "selectors": "23f939ef490b2f2d6f68aa06b3d547fb2ee353f7a1cc7f27fc61f23491a04cd1",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "progression": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "recipient_requirements": "1129488cd8e76c446f98a2e05bb9c2f2012c83fb2947bca952074b60ef34a701",
+    "instance_limits": "8b154e1eb0b75fbd43270595b15eb5745d8db1df18bc1798b3a70f45df04c42a",
+    "instance_lifecycle": "f86d098494182e5cf1b6c6c55ee95f695810d5137ed19286036fc0b856482e74",
+    "combat_inventory.py": "ef864c35fc76aa81903687f5ebe8d6ffd45b1e1d2641ec71235bc79502223bd5",
+    "player_inventory/active_items.py": "2a19e559e0310d71a24a5a64af7ae98cb961450ac2ca44ea2d3aebfda36ec4b6",
+    "player_inventory/projection.py": "a187de2332dce17c57430c2498a226b8e42da83d81be7523b93bc1cb14f10057",
+    "player_inventory/service.py": "9d1472ab821146be85320226c349359bfdc9ef3acd3ecfe71b79d23a4a8dbfd8",
+    "player_inventory/references.py": "2e03958a1d3093bc3842b4737330a0ae7142dc451687d9d1cb6ede82781dff26",
+    "player_inventory/recipient.py": "6cbb5cdf79ec0941612cff86546ba3bc493f94c8f5429d265c98242b9a8d9f43",
+    "player_inventory/item_references.json": "5cb6e10bb8faeea37885a32bde86387deb74e075d0cb238cab90bbe4b63805db",
+    "progression.py": "aedede9fa5a8282e6e22e7415c4dbac717e1418e408b8f3f0eb75c4e7c07778d",
+    "action_economy.py": "6526b664f57a8505c0737657af3e5bab13ac889412abf20d026d807cee7038f7",
+    "engine_tree": "a70ff624bdbecea954fa2d053246b947d10b64c04907acf2cf88ca6223badd20"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "observation": {
+      "to": "interval",
+      "why": "Use the same observed active set with a separate focused interval on the existing lifecycle port."
+    }
+  },
+  "question": "Which transitions are decidable for a reviewed physical copy and a printed class at a pinned fictional position?",
+  "prior_work": "The item worker ran 3842 synthetic lifecycle cases with invented positive recipient facts. The inventory replay compared 1680 capacity decisions with real projections but supplied no focused interval.",
+  "decision": "Determine whether the existing worker accepts the exact request constructed by Buddy. No automatic writes or effect activation.",
+  "success": "Attempt all 140 requirements and 118 omissions. Require agreement on both readers, reject stale selections, preserve unresolved qualifications and exercise independent mandatory exits.",
+  "repeat_reason": "Compare reversed transfer order in a separate Python process."
+}
