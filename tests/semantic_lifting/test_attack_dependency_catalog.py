@@ -1,0 +1,24 @@
+import pytest
+from collections import Counter
+from evals.semantic_lifting.srd_effects.composition.reconcile import catalog
+from tests.semantic_lifting.attack_history import before_sequences
+
+
+def test_dependency_notes_replay_without_promoting_actions_or_owners():
+    saved = catalog.read(catalog.CATALOG, "id")
+    before = before_sequences({k: dict(row) for k, row in saved.items()})
+    changed = [k for k in saved if saved[k] != before[k]]
+    notes = [saved[k]["related_capability"] for k in changed]
+    assert len(changed) == 344
+    assert sum("sequence screen " in line for line in notes) == 181
+    assert sum(" | impact clues / " in line for line in notes) == 164
+    assert sum(" / referenced / " in line for line in notes) == 64
+    assert Counter(
+        "match" if "quantity match" in line else "missing"
+        for line in notes
+        if " / quantity " in line
+    ) == {"match": 26, "missing": 22}
+    assert all(saved[k]["status"] == "unassessed" for k in changed)
+    assert catalog.attack_dependencies(before) == saved
+    with pytest.raises(ValueError, match="attack dependency baseline"):
+        catalog.attack_dependencies(before)

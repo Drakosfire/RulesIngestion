@@ -2264,6 +2264,53 @@ def component_service(result):
           stats["profiles"] == stats["refused"] == 265 and stats["modes"] == 277, "typed host coverage")
     for row in rows:
         row["related_capability"] += " | verified starting values | Combat service hit, debit and Undo"
+    return attack_dependencies(result)
+
+
+def attack_dependencies(result):
+    """Annotate physical dependencies only. Never promote a child or its parent."""
+    root = HERE.parent / "foundations/attack_composition"
+    proof = json.loads(verified(root / "summary.json",
+        "d8f5e32160fd7d3d2c7a409d919be404de25d4fa6d817770ad48e147c94e7ebc"))
+    for name, fingerprint in proof["inputs"].items():
+        verified(root / name, fingerprint)
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "attack dependency baseline")
+    data = json.loads(verified(root / "comparison.json", proof["decisions"]))
+    places = {}
+    for row in result.values():
+        for mark in filter(None, row["printed_components"].split("|")):
+            loc = mark.split()[0]
+            check(loc not in places, "ambiguous dependency")
+            places[loc] = row
+    service = {k for k, r in result.items()
+               if r["related_capability"].endswith(" | Combat service hit, debit and Undo")}
+    stats = proof["stats"]
+    check(len(places) == stats["occurrences"] == 1336 and
+          len(data["held"]) == stats["held"] == 164 and
+          len(data["sequences"]) == stats["sequences"] == 181 and
+          len(service) == stats["profiles"] == 265, "dependency scope")
+    for loc, clues in data["held"].items():
+        row = places[loc]
+        check(row["id"] not in service and row["status"] == "unassessed" and
+              row["related_capability"].startswith(f"printed attack {loc} / "), "impact mismatch")
+        row["related_capability"] += " | impact clues / " + ", ".join(clues)
+    for loc, evidence in data["sequences"].items():
+        row = places[loc]
+        check(row["id"] == evidence["key"] and row["component_owner"] == evidence["owner"]
+              and row["status"] == "unassessed" and not row["joint_program_sha256"], "sequence mismatch")
+        children = evidence["children"]
+        check(all(result[k]["component_owner"] == evidence["owner"] for k in children),
+              "foreign dependency")
+        if evidence["state"] == "referenced":
+            check(children and set(children) <= service, "unverified child")
+        fields = [f"sequence screen {loc}", evidence["shape"], evidence["state"]]
+        if evidence["replace"]:
+            fields.append("replacement")
+        if "evidence" in evidence:
+            fields.append("quantity " + evidence["evidence"])
+        fields.extend(children)
+        fields.append("held")
+        row["related_capability"] += (" | " if row["related_capability"] else "") + " / ".join(fields)
     return result
 
 
