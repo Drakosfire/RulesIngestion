@@ -1,0 +1,34 @@
+{
+  "mode": "comparison",
+  "inherit": [],
+  "baseline": "h4-strike-components",
+  "freeze": {
+    "catalog": "2fe82cf1cedaf9fdffec41fc1afe23af634a5f59eed54839f60e6e6cc1cbd808",
+    "profiles": "47cc76ac31a56b474b82fc425244bd9a14984b7b26a3cbad2fed925e522f9afa",
+    "gold": "81822f0b3313122fc54d12b6eb666a9e3374a865cab9abe8f3badcd522e2c269",
+    "roster": "79d14a9f9d9b4f4bc24dafa9131b0b7635a687ca1372816fef661dceaf563595",
+    "controls": "b917fdbabd31650da217ded2fdad258942483bfe0ad975eea98f4831e4d3a835",
+    "compiler": "f4441480ec5b3542611e187d450f382e8d1d94477af6b21d24159554512e0122",
+    "reader": "bcee266874e53fdcfc2031dc30c9adf9dc4642f8d4a9135f83aa8245a32826d3",
+    "prior": "14ed632b32f670f8648e128a562dda4648c5439e9539b5a6ca31869ecf6a3af5",
+    "scalar_replay": "0067e48b97e866cc376de06e082b86a2dd775a5f27b8accfda2d04384a8de689",
+    "batch": "40fd712ef3224a4b60be7d545e99b4a975fe319f14ca70e8a1517a08322f7a85",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "engine_parent": "649b9f806e66a6d30018454144c787849aafc6ed137be2223942d5a1a0373f84",
+    "buddy": "e4ba4a4ac2e8b2a279aa6558e10deddb52c47def9e6fa3bb12856f6ec5b6f7ed"
+  },
+  "evidence_sha256": "c9068867ea8e7a9f44365765f4bde4bdd2138a4ab21740f92909ac82f6fcb8c4",
+  "changes": {
+    "hit": {
+      "to": "settled",
+      "why": "Bind typed amounts in one hit and reuse mixed allocation before a single life transition."
+    }
+  },
+  "question": "Do independent dice, critical multipliers, modifiers and defenses compose in one paid attack on the frozen set?",
+  "prior_work": "Two controls and 94 transfers compiled with 347 prior bodies preserved. The earlier worker settled 2011 ordinary outcomes. The allocation policy already groups by type for mixed saves and bonus damage.",
+  "decision": "Extend the intrinsic offer only. Demand identical prior traces plus exact typed settlement, one payment, replay and rejection. Hold runtime admission until host support.",
+  "success": "Prove Priest Acolyte and Assassin, freeze the worker, run all 94 further profiles. Cover misses, rolled and average choices, critical, mixed defenses, zero HP, stale and invalid inputs. Verify identical earlier traces.",
+  "repeat_reason": "Compare reversed input order and hash seed. Replay the prior population for regressions and preserve failed attempts."
+}

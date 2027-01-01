@@ -2224,6 +2224,24 @@ def strike_components(result):
     for loc, row in rows.items():
         role = "control" if loc in controls else "transfer"
         row["related_capability"] += " | typed hit / compiled " + role
+    return component_worker(result)
+
+
+def component_worker(result):
+    """Worker replay alone never changes the eligibility of the owning monster."""
+    root = HERE.parent / "foundations/component_worker"
+    proof = json.loads(verified(root / "summary.json",
+        "d18d41ceec51076c9757ce65aa434d88c861817f45b577810b5a5c8a37de265f"))
+    for name, fingerprint in proof["inputs"].items():
+        verified(root / name, fingerprint)
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "typed worker baseline")
+    rows = [r for r in result.values() if " | typed hit / compiled " in r["related_capability"]]
+    stats = proof["stats"]
+    check(len(rows) == stats["compiled"] == stats["controls"] + stats["transfer"] == 96 and
+          stats["paid"] == stats["replayed"] == stats["refused"] == 768 and
+          stats["prior"] == 169 and stats["held"] == 164, "typed worker coverage")
+    for row in rows:
+        row["related_capability"] += " | isolated typed replay"
     return result
 
 

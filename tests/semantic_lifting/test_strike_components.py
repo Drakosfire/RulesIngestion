@@ -95,3 +95,21 @@ def test_only_two_part_catalog_notes_change():
     assert catalog.strike_components(before) == saved
     with pytest.raises(ValueError, match="component hit baseline"):
         catalog.strike_components(before)
+
+
+def test_worker_replay_is_scoped_to_the_original_typed_profiles():
+    from evals.semantic_lifting.srd_effects.composition.reconcile import catalog
+
+    saved = catalog.read(catalog.CATALOG, "id")
+    before = deepcopy(saved)
+    owners = []
+    for row in before.values():
+        basis, mark, _ = row["related_capability"].partition(" | isolated typed replay")
+        if mark:
+            assert " | typed hit / compiled " in basis
+            owners.append(row["component_owner"])
+            row["related_capability"] = basis
+    assert len(owners) == 96 and len(set(owners)) == 92
+    assert catalog.component_worker(before) == saved
+    with pytest.raises(ValueError, match="typed worker baseline"):
+        catalog.component_worker(before)
