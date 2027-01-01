@@ -85,3 +85,22 @@ def test_starting_facts_add_no_live_credit():
     assert catalog.strike_roster(prior) == saved
     with pytest.raises(ValueError, match="strike roster baseline"):
         catalog.strike_roster(prior)
+
+
+def test_combat_service_proof_preserves_every_status_and_hold():
+    saved = catalog.read(catalog.CATALOG, "id")
+    before = deepcopy(saved)
+    count = 0
+    for row in before.values():
+        basis, mark, _ = row["related_capability"].partition(
+            " | Combat service hit, debit and Undo"
+        )
+        if mark:
+            assert basis.endswith(" | verified starting values")
+            assert row["status"] == "unassessed"
+            row["related_capability"] = basis
+            count += 1
+    assert count == 169
+    assert catalog.strike_host(before) == saved
+    with pytest.raises(ValueError, match="strike host baseline"):
+        catalog.strike_host(before)
