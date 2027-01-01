@@ -1,9 +1,48 @@
-"""Bind paid repetitions to an independently lowered same-owner offer."""
+"""Bind a paid sequence to independently lowered same-owner offers."""
 
 from collections import defaultdict
 
 from .owned_strikes import positive
 from .reviewed import Review, canonical, digest, require
+
+
+def independent_choices(terms, owner):
+    """Require all orders. A quota, restricted combination or shortened list is not free choice."""
+    if set(terms) == {"choices", "count"}:
+        keys = terms["choices"]
+        count = positive(terms["count"])
+        require(
+            isinstance(keys, list) and len(keys) == len(set(keys)), "duplicate choice"
+        )
+        children = set(keys)
+    else:
+        require(
+            set(terms) == {"owner", "options"} and terms["owner"] == owner,
+            "choice owner",
+        )
+        options = terms["options"]
+        require(
+            isinstance(options, list)
+            and options
+            and all(isinstance(order, list) for order in options),
+            "order list",
+        )
+        count = positive(len(options[0]))
+        orders = set(map(tuple, options))
+        children = {child for order in orders for child in order}
+        # Cardinality suffices once every order is distinct and the width is fixed.
+        require(
+            all(len(order) == count for order in orders)
+            and len(options) == len(orders) == len(children) ** count,
+            "incomplete orders",
+        )
+    require(
+        count > 1
+        and len(children) > 1
+        and all(isinstance(k, str) and k.strip() for k in children),
+        "choice domain",
+    )
+    return sorted(children), count
 
 
 class Reader:
@@ -15,6 +54,41 @@ class Reader:
         for edge in graph.edges:
             self.edges[edge["subject"]].append(edge)
 
+    def source_owner(self, key, owner):
+        """Only reconcile a documented continuation inside an already owned action."""
+        source = self.nodes[key]["mechanics"].get("owner", owner)
+        if owner == source:
+            return owner, []
+        require("definition_witness" not in self.nodes[source], "different definition")
+        refs = [e for e in self.edges[source] if e["predicate"] == "evidence_for"]
+        require(
+            len(refs) == 1
+            and refs[0]["basis"] == "context"
+            and refs[0]["object"] == owner,
+            "ambiguous continuation",
+        )
+        children, _ = independent_choices(self.nodes[key]["mechanics"], source)
+        links = []
+        for origin, subjects in [
+            (owner, [source, key, *children]),
+            (source, [key, *children]),
+        ]:
+            for target in subjects:
+                (edge,) = [
+                    e
+                    for e in self.edges[origin]
+                    if e["predicate"] == "uses_concept" and e["object"] == target
+                ]
+                links.append(edge)
+        for k in [key, *children]:
+            (edge,) = [e for e in self.edges[k] if e["predicate"] == "component_of"]
+            require(
+                edge["object"] == owner and edge.get("basis") == "printed_statblock",
+                "foreign section",
+            )
+            links.append(edge)
+        return source, sorted([*refs, *links], key=canonical)
+
     def proof(self, key):
         node = self.nodes[key]
         source = node["sequence_source"]
@@ -23,7 +97,16 @@ class Reader:
             e for e in links if "sequence_role" in e or e["predicate"] == "component_of"
         ]
         proof, nodes, evidence = {}, {}, {}
-        for name in {key} | {e["object"] for e in roles}:
+        names = {key} | {e["object"] for e in roles}
+        support = []
+        if any(e.get("sequence_role") == "choice" for e in roles):
+            owners = [e["object"] for e in roles if e["predicate"] == "component_of"]
+            require(len(owners) == 1, "ambiguous choice owner")
+            owner = owners[0]
+            origin, support = self.source_owner(key, owner)
+            names.add(origin)
+            links.extend(support)
+        for name in names:
             root = self.nodes[name]
             refs = sorted(
                 e["object"]
@@ -47,7 +130,12 @@ class Reader:
                         digest(self.units[ref].encode()),
                     ]
         stamp = digest(canonical([key, nodes, links, proof, evidence]))
-        return stamp, dict(proof=proof, edges=roles, review=stamp)
+        return stamp, dict(
+            proof=proof,
+            edges=roles,
+            review=stamp,
+            **({"continuation": support} if support else {}),
+        )
 
     def compile(self, key, schema, rows):
         node = self.nodes[key]
@@ -65,17 +153,32 @@ class Reader:
             "sequence owner",
         )
         roles = {}
+        choices = {}
         for edge in proof["edges"]:
             if edge["predicate"] == "component_of":
                 continue
             role = edge["sequence_role"]
+            if role == "choice":
+                key_id = edge["object"]
+                require(
+                    edge["predicate"] == "uses_concept"
+                    and key_id not in choices
+                    and edge["terms"] == {},
+                    "duplicate or qualified choice",
+                )
+                choices[key_id] = edge
+                continue
             require(
                 edge["predicate"] == "uses_concept" and role not in roles,
                 "sequence relationship",
             )
             roles[role] = edge
         require(
-            set(roles) == {"payment", "permission", "activation", "child"},
+            set(roles)
+            == (
+                {"payment", "permission", "activation"}
+                | (set() if choices else {"child"})
+            ),
             "incomplete sequence",
         )
         require(
@@ -97,31 +200,46 @@ class Reader:
             "sequence cost",
         )
         positive(cost["amount"])
-        child = roles["child"]["object"]
-        terms = roles["child"]["terms"]
-        require(set(terms) == {"count"} and positive(terms["count"]) > 1, "repetition")
-        row = rows[child]
-        body = row["program"]
-        offer = body["ports"]["offer"]
-        require(
-            body["schema"] == schema
-            and body["held"] == []
-            and set(body["ports"]) == {"offer"}
-            and self.nodes[child]["strike_source"] == node["sequence_source"]
-            and offer["profile"]["owner"] == owner
-            and offer["cost"] == cost
-            and digest(canonical(body)) == row["sha256"],
-            "unbound child",
-        )
-        sequence = dict(
-            owner=owner, child=child, sha256=row["sha256"], count=terms["count"]
-        )
+        if choices:
+            origin, _ = self.source_owner(key, owner)
+            keys, count = independent_choices(node["mechanics"], origin)
+            require(set(keys) == choices.keys(), "different choice domain")
+        else:
+            keys = [roles["child"]["object"]]
+            terms = roles["child"]["terms"]
+            require(
+                set(terms) == {"count"} and positive(terms["count"]) > 1, "repetition"
+            )
+            count = terms["count"]
+        pins = {}
+        evidence = [proof]
+        for child in keys:
+            row = rows[child]
+            body = row["program"]
+            offer = body["ports"]["offer"]
+            require(
+                body["schema"] == schema
+                and body["held"] == []
+                and set(body["ports"]) == {"offer"}
+                and self.nodes[child]["strike_source"] == node["sequence_source"]
+                and offer["profile"]["owner"] == owner
+                and offer["cost"] == cost
+                and digest(canonical(body)) == row["sha256"],
+                "unbound child",
+            )
+            evidence.extend(row["proof"])
+            pins[child] = row["sha256"]
+        sequence = dict(owner=owner, count=count)
+        if choices:
+            sequence["choices"] = pins
+        else:
+            sequence.update(child=keys[0], sha256=pins[keys[0]])
         program = dict(
             schema=schema, ports=dict(offer=dict(sequence=sequence, cost=cost)), held=[]
         )
         return dict(
             program=program,
-            proof=[proof, *row["proof"]],
+            proof=evidence,
             sha256=digest(canonical(program)),
         )
 
