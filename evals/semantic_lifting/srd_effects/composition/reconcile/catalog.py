@@ -1843,6 +1843,34 @@ def rank_inventory_identity(result):
           "inventory evidence")
     for key in required:
         result[key]["related_capability"] += " | live copy binding absent"
+    return rank_reviewed_copies(result)
+
+
+def rank_reviewed_copies(result):
+    """Identify the individual without claiming active use or a complete character."""
+    root = HERE.parent / "foundations/rank_reviewed_copies"
+    proof = json.loads(verified(root / "summary.json",
+        "38cffac7f60966b37aec93d02cccd645a4aa714e42c68872646aaab2ddf5231f"))
+    verified(root / "host.py", proof["probe"])
+    verified(root / "study.py", proof["runner"])
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "review baseline")
+    rows = {k for k,v in result.items() if v["source_family"] == "magic item"}
+    witnesses = proof["witnesses"]
+    stats = proof["stats"]
+    check(len(rows) == stats["headers"] == stats["twins"] == stats["handoffs"] == 258
+          and stats["refusals"] == 13 * len(rows)
+          and witnesses.keys() == {k for k in rows if "restricted attunement" in result[k]["related_capability"]}
+          and sum(witnesses.values()) == stats["matches"] == 40
+          and stats["matches"] + stats["unknown"] == len(witnesses) * stats["profiles"] == 252
+          and proof["release"] == "5cb6e10bb8faeea37885a32bde86387deb74e075d0cb238cab90bbe4b63805db",
+          "review evidence")
+    for key in rows:
+        row = result[key]
+        label = row["related_capability"].removesuffix(" | live copy binding absent")
+        label += " | reviewed copy verified"
+        if key in witnesses:
+            label += f" | printed class matches {witnesses[key]}/12 offline"
+        row["related_capability"] = label + " | benefits held"
     return result
 
 
