@@ -8,7 +8,7 @@ stone and bracers transferred through reviewed Gold changes after the
 cloak. Both runs preserved 174 bodies and rejected 54 mutations. [The worker](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_worker/README.md)
 replayed 294 decisions, all ten eligible combinations and four removals.
 A previously included bonus requires an explicit source identity.
-Live application remains open.
+[Shared observation checks](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_projection/README.md) come before live application.
 
 **[Dated replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_bond_replay/README.md)** ·
 Both readers reproduced 700 decisions after rebuilding the input.

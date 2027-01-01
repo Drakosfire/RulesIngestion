@@ -1,0 +1,45 @@
+{
+  "mode": "comparison",
+  "inherit": [],
+  "baseline": "h4-rank-item-worker",
+  "freeze": {
+    "catalog": "49dcda845e0b3fc7b5c6b979a21d0e3155234e08bb4a5cb7cbebd0505d06249c",
+    "gold": "399e028399e5edf379bfb69a547a5fab23e0d5a6010b1a932d8173708c9fe377",
+    "release": "5d689a4764454741082875c33f628e43dbeb392860401470bd6c45b5e5f97579",
+    "prior": "7b93887b2e9cab23f2300166e3bec3602f968491c248f7482e3cca3648c6a6c4",
+    "control": "f4111c83b68ae2b8d4a44071fab47368570dae5fc0c9ce351709c0b34731eb2f",
+    "handoff": "59f5610966ce575de9432ed7debfd8b68ee55525c28965483386728e0cd90979",
+    "compiler": "b188dcfb17ff6568685076758f05cd64c7c479997c9c4eca86a445f2bde97a05",
+    "attack_worker.py": "625071bfab7c34921a2d0cfe775c9f53d7dd95aad9d1a06329eb8c53fd77856a",
+    "player_inventory/references.py": "2e03958a1d3093bc3842b4737330a0ae7142dc451687d9d1cb6ede82781dff26",
+    "player_inventory/item_references.json": "5cb6e10bb8faeea37885a32bde86387deb74e075d0cb238cab90bbe4b63805db",
+    "player_inventory/projection.py": "da6c878a7f010412c875a3eb690cad16990d4e712f8f09913f1cf177844af39d",
+    "player_inventory/recipient.py": "9a85ee70165f9f0cff871c0da155dacb78cab9b19190371eafae493a92b0f216",
+    "player_inventory/earned.py": "436b06ac0c6a8ad2b7459251d775340218e65bf5e6ad07a02fc90c1c3e354cec",
+    "player_inventory/intervals.py": "72b147b218b364abadfb67207a839b0345902a0bb7ca008a6e3d9441d9f4ca9a",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "attacks": "104f74cf75b6f2fb4113e0875270fa02ec3fbc00db4546e8af70730a2c628c6e",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "interactions": "89222b54bdeb6df31ae50d58a32964b8974d787ca54a48179d99ed7d22b91328",
+    "selectors": "23f939ef490b2f2d6f68aa06b3d547fb2ee353f7a1cc7f27fc61f23491a04cd1",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "progression": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "fixed_choices": "a7d701c81e5c3e069b3bd62e0b5c0bbe39f6f06e885ca2b9503fdb93b718a95a",
+    "recipient_requirements": "1129488cd8e76c446f98a2e05bb9c2f2012c83fb2947bca952074b60ef34a701",
+    "instance_limits": "8b154e1eb0b75fbd43270595b15eb5745d8db1df18bc1798b3a70f45df04c42a",
+    "instance_lifecycle": "f86d098494182e5cf1b6c6c55ee95f695810d5137ed19286036fc0b856482e74",
+    "engine_tree": "f985960dded2bfb252ddc2f6ac7f61380cf794380c8d7ba91ddc262320635e3c"
+  },
+  "evidence_sha256": "8a7d5331a411af2698999e593b444173e374b59b0703713445367c177978e0eb",
+  "changes": {
+    "projection": {
+      "to": "shared",
+      "why": "Use authorized, dated references with worker terms from the pinned installation."
+    }
+  },
+  "question": "Can both inventory readers project conditional benefits from the same installed worker without double counting or accepting stale observations?",
+  "prior_work": "RulesEngine #150 validated the four direct grants. Dated replay showed observation tokens differ across placements. The sheet alone does not say what is included.",
+  "decision": "Require complete active membership, current use and an explicit basis. Withhold incomplete terms. Do not mutate the accepted sheet or claim downstream action coverage.",
+  "success": "After the cloak, freeze Buddy and test the other 257 headings through both readers. Test source overlap, missing evidence, stale views, prior programs and already included bonuses.",
+  "repeat_reason": "Reverse heading traversal and hash seed to detect identity or ordering dependencies."
+}
