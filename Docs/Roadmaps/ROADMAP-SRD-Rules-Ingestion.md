@@ -40,6 +40,16 @@ Start with the 48 uniform repeats. Gold supplies 26 matching counts and
 needs 22 more. Charge a parent once and validate each independent child
 opportunity. No sequence received execution credit.
 
+**H4 to H5 · Repeated actions** · [The comparison](https://github.com/Drakosfire/RulesIngestion/pull/582)
+and [catalog](https://github.com/Drakosfire/RulesIngestion/pull/583)
+identify 48 repeats among 64 sequences with every required strike
+available. [Compilation](../../evals/semantic_lifting/srd_effects/composition/foundations/repeated_offers/README.md)
+verified Animated Armor and Deva, then all 46 transfers. The graph
+supplied 26 counts and received 22 reviewed quantities. Reopening
+preserved all 443 earlier programs. Verify a single payment, independent
+targets and consequences, cancellation, reload and Undo before live credit.
+Keep the 133 other sequences outside this contract.
+
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
 Seven numeric adjustments compiled for four of 258 headings. The ring,
 stone and bracers transferred through reviewed Gold changes after the

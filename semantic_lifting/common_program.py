@@ -288,4 +288,7 @@ def compile_all(graph, units):
     from semantic_lifting import owned_strikes
 
     owned_strikes.extend(graph, units, SCHEMA, rows, holds)
+    from semantic_lifting import repeated_offers
+
+    repeated_offers.extend(graph, units, SCHEMA, rows, holds)
     return rows, holds
