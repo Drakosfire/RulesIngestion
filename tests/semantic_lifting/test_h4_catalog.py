@@ -145,6 +145,7 @@ class Catalog(unittest.TestCase):
         self.assertEqual(c.rank_payment_worker(self.pre_routes),c.read(c.CATALOG,"id"))
 
     def test_printed_item_requirements(self):
+        self.assertEqual(self.recipient_items,{k for k,v in self.headings.items() if v=="restricted attunement"})
         self.assertEqual(len(self.headings), 258)
         self.assertEqual(Counter(self.headings.values()), {
             "attunement required":119, "restricted attunement":21,
@@ -159,6 +160,11 @@ class Catalog(unittest.TestCase):
 
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        marker=" | recipient alternatives compiled"
+        self.recipient_items={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
+        for k in self.recipient_items:
+            row=self.items[k]
+            row["related_capability"]=row["related_capability"].removesuffix(marker)
         self.headings={}
         for key,row in self.items.items():
             old,marker,value=row["related_capability"].partition(" | printed item / ")

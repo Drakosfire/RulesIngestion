@@ -1737,6 +1737,24 @@ def rank_attunement(result):
                      "no attunement in heading": stats["unrestricted"]}
           and len(restricted) == stats["restricted"] and not stats["held"]
           and sum(counts.values()) == stats["headings"] == 258, "item evidence")
+    return rank_qualification(result, restricted)
+
+
+def rank_qualification(result, restricted):
+    """Tag compiled evidence only. Qualification alone cannot grant benefits."""
+    root = HERE.parent / "foundations/rank_qualification"
+    run = json.loads(verified(root / "summary.json", "426d9c6253f28806844aaf53fa64969e8953420ff45ecb53f2a11a1376f626d4"))
+    verified(root / "overlay.py", run["freeze"]["overlay"])
+    verified(HERE.parents[4] / "semantic_lifting/rank_qualification.py", run["freeze"]["compiler"])
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "5b211a6eae318530d5a78af7c018d204aa31dad09b8aa88be3e6296745a8ec58", "recipient baseline")
+    stats = run["stats"]
+    check(len(restricted) == stats["restricted"] == 21
+          and stats["transfer"] + len(run["controls"]) == stats["headers"] == 258
+          and stats["class_groups"] + stats["spell_sources"] + stats["alternatives"] == len(restricted),
+          "recipient coverage")
+    for key in restricted:
+        result[key]["related_capability"] += " | recipient alternatives compiled"
     return result
 
 
