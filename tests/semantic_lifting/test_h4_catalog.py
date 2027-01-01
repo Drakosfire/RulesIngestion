@@ -71,8 +71,22 @@ class Catalog(unittest.TestCase):
                          for row in self.earned.values() if " | mixed history / " in row["related_capability"]),
                          {"earned entry comparison":38,"prior increase":2,"gain attribution":8})
 
+    def test_option_worker_evidence_only(self):
+        self.assertEqual(sha256(c.encode(self.pre_option_worker).encode()).hexdigest(),
+                         "a7b1c4d529b01123c69729b42538d8f4535d133f2cb3890c34b38c6300514055")
+        self.assertEqual(self.option_sources, {"cleric", "cleric_divine_order", "cleric_thaumaturge",
+                         "druid", "druid_primal_order", "druid_magician", "skill_arcana",
+                         "skill_religion", "skill_nature"})
+
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.option_sources=set()
+        for key,row in self.items.items():
+            old,marker,_=row["related_capability"].partition("qualified local allowance and check contributions verified")
+            if marker:
+                self.option_sources.add(key)
+                row["related_capability"]=old.removesuffix(" | ")
+        self.pre_option_worker={k:dict(v) for k,v in self.items.items()}
         self.mastery_domains=set()
         for key,row in self.items.items():
             old,marker,_=row["related_capability"].partition("ranked item choices and exchange limits verified")
@@ -235,7 +249,7 @@ class Catalog(unittest.TestCase):
         self.assertEqual(linked,{"fighter_second_wind","rage_entry","orc_adrenaline_rush","ranger_favored_enemy","gnome_forest"})
         self.assertEqual(sha256(c.encode(actual).encode()).hexdigest(),
                          "d794d64ae4025598839b61a623e0f45fcedccd7179849581a7bb4e34f01fed39")
-        self.assertEqual(c.encode(c.rank_mastery_domains(c.rank_equipment_training(c.rank_windows(c.rank_alternatives(c.rank_observations(c.rank_collections(c.rank_fixed(c.rank_free_changes(c.rank_roster(c.rank_joining(c.rank_mixed_history(c.rank_mixed_awards(c.rank_acquisition(c.rank_gain_history(c.rank_advances(c.rank_feat_choices(c.rank_grant_choices(c.rank_skills(c.rank_scores(c.rank_funding({k:dict(v) for k,v in actual.items()}))))))))))))))))))))),c.CATALOG.read_text())
+        self.assertEqual(c.encode(c.rank_option_worker(c.rank_mastery_domains(c.rank_equipment_training(c.rank_windows(c.rank_alternatives(c.rank_observations(c.rank_collections(c.rank_fixed(c.rank_free_changes(c.rank_roster(c.rank_joining(c.rank_mixed_history(c.rank_mixed_awards(c.rank_acquisition(c.rank_gain_history(c.rank_advances(c.rank_feat_choices(c.rank_grant_choices(c.rank_skills(c.rank_scores(c.rank_funding({k:dict(v) for k,v in actual.items()})))))))))))))))))))))),c.CATALOG.read_text())
         limits={}
         for key,row in actual.items():
             old,sep,column=row["related_capability"].partition("limit replay / ")

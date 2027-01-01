@@ -1155,7 +1155,7 @@ def render(
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
     prior = rank_alternatives(rank_observations(rank_collections(rank_fixed(rank_free_changes(rank_roster(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))))))))))))))
-    return encode(rank_mastery_domains(rank_equipment_training(rank_windows(prior))))
+    return encode(rank_option_worker(rank_mastery_domains(rank_equipment_training(rank_windows(prior)))))
 
 
 def definitions(result, path):
@@ -1497,6 +1497,26 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_option_worker(result):
+    """Prove local roster and check contributions without promoting execution status."""
+    root = HERE.parent / "foundations"
+    definition = json.loads(verified(root / "rank_option_contributions/summary.json",
+        "e5f5c7ab97baa74faeb39031ef0d04700f9578a88f32951d45f46ad452bc88e3"))
+    run = json.loads(verified(root / "rank_option_worker/summary.json",
+        "df77cfb46a80ee0c228f775807910d2ebfd8efe33b0ebf518386ee2a85894742"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "a7b1c4d529b01123c69729b42538d8f4535d133f2cb3890c34b38c6300514055", "option baseline")
+    keys = set(definition["sources"])
+    check(len(keys) == 9 and keys <= result.keys() and
+          run["stats"] == dict(prior=174, ranks=40, members=360, checks=1240, pairs=190,
+                               refused=244), "qualified grants")
+    for key in keys:
+        row = result[key]
+        row["related_capability"] = " | ".join(filter(None, (
+            row["related_capability"], "qualified local allowance and check contributions verified")))
+    return result
 
 
 def rank_mastery_domains(result):
