@@ -11,8 +11,9 @@ Five need a form and one needs recharge. Preserve the 96 two-part hits
 and 158 other contexts. [Worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/strike_worker/README.md)
 verified 181 delivery modes on 152 owners. Both controls and 167
 transfers settled and replayed 2,011 outcomes with 2,896 refusals.
-Next verify trusted statblock binding, action payment and persisted
-results in Combat. No live or whole-monster credit yet.
+[Roster binding](../../evals/semantic_lifting/srd_effects/composition/foundations/strike_roster/README.md)
+will verify title, attack label, AC and HP before Combat selection.
+Require payment and persisted results separately. No live credit yet.
 
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
 Seven numeric adjustments compiled for four of 258 headings. The ring,

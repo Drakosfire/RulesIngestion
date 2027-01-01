@@ -1,0 +1,30 @@
+{
+  "mode": "comparison",
+  "inherit": [],
+  "baseline": "h4-strike-worker",
+  "freeze": {
+    "catalog": "4fd856ac3362c9f1993cfdcc30c4f199ba61b4caebf6db8e2245f96d15a5d608",
+    "source": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "gold": "fcccc1eafaeb28f0e5e31e732072406f6cedc067918d0f92595f19f1b8fe4411",
+    "profiles": "46771328555ffa18e7ebe9e0bcd6a5af3366712d24cc529a6359eef60ea84303",
+    "controls": "320d8ea4c14f971069171aa91f8f2c203c87e9b69ae60021ea7ce45481dffdae",
+    "physical": "2dff4c4107527edc00088937b217d0438e66c7a7a46dad47b7ec87be7adbdb00",
+    "compiler": "f4441480ec5b3542611e187d450f382e8d1d94477af6b21d24159554512e0122",
+    "reader": "2c1b4eb2cee53c7a096aa794b0dd10327ea289100647eb097e814f57b87263c0",
+    "space": "e66013830e422a3ddb74be7e6d7650b4aee482421fec7654e2c423ae667f8510",
+    "engine": "931a7ca197bfaffbad32c182e1c2655880d6f10846b6d3a4dfc7ec5ff95fc177",
+    "buddy": "c4cf6b4647fd3565823dfdfefe43b8fb2dd50d03191f67835d28fff64fbd6504"
+  },
+  "evidence_sha256": "14ed632b32f670f8648e128a562dda4648c5439e9539b5a6ca31869ecf6a3af5",
+  "changes": {
+    "binding": {
+      "to": "roster",
+      "why": "Anchor the verified programs to selectable statblocks and source-backed starting values."
+    }
+  },
+  "question": "Which resolved intrinsic attacks can be bound to an explicit source owner, AC and maximum HP without inferring identity or reading prose at runtime?",
+  "prior_work": "Worker replay verified 181 modes but supplied synthetic bodies. The physical audit preserved exact owners. Six owners have an explicit base_ac property and four have hp. An accepted custom revision or a label alone does not identify an SRD creature.",
+  "decision": "Project reviewed actor facts, owner and occurrence witnesses into a pinned roster for installation. Refuse ambiguous values, duplicate sources, drift and owner substitution. Never promote the rest of a creature.",
+  "success": "Verify both Skeleton attacks first. Freeze projection and account for 169 programs and 152 owners. Reopen Gold, preserve earlier program proofs, verify labels, modes and source facts, and measure holds and invalid bindings.",
+  "repeat_reason": "Vary dictionary and visit order and compare the canonical projections to check stability."
+}
