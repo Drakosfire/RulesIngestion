@@ -2145,6 +2145,27 @@ def owned_strikes(result):
         state = ("needs " + limits[loc] if loc in limits else
                  "compiled only " + proof["programs"][key])
         result[key]["related_capability"] += " | owned strike / " + state
+    return strike_worker(result)
+
+
+def strike_worker(result):
+    """Append offline proof to the frozen compiler snapshot. No live promotion."""
+    root = HERE.parent / "foundations/strike_worker"
+    proof = json.loads(verified(root / "summary.json",
+        "14ed632b32f670f8648e128a562dda4648c5439e9539b5a6ca31869ecf6a3af5"))
+    for name, fingerprint in proof["inputs"].items():
+        verified(root / name, fingerprint)
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "strike worker baseline")
+    compiled = {k for k, row in result.items()
+                if " | owned strike / compiled only " in row["related_capability"]}
+    stats = proof["stats"]
+    check(len(compiled) == stats["compiled"] == stats["controls"] + stats["transfer"] == 169 and
+          len({result[k]["component_owner"] for k in compiled}) == stats["owners"] == 152 and
+          stats["modes"] == stats["zero_cases"] == stats["resisted_cases"] == 181 and
+          stats["paid"] == stats["replayed"] == 2011 and stats["refused"] == 2896,
+          "strike replay coverage")
+    for k in compiled:
+        result[k]["related_capability"] += " | isolated strike replay"
     return result
 
 
