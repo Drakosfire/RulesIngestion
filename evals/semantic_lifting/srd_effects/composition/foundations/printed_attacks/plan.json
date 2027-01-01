@@ -1,0 +1,28 @@
+{
+  "mode": "comparison",
+  "inherit": [],
+  "baseline": "h4-component-coverage",
+  "freeze": {
+    "catalog": "2332cd5158f0095c7c97186a24e5d45e66cc32a83c1be41b4f8489ce6a96be72",
+    "source": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "gold": "399e028399e5edf379bfb69a547a5fab23e0d5a6010b1a932d8173708c9fe377",
+    "alignment": "92ca913850f45c0bd23e55e5844a6bc9488cb495c562ebca931a867273dff1c9",
+    "physical": "2dff4c4107527edc00088937b217d0438e66c7a7a46dad47b7ec87be7adbdb00",
+    "reader": "e66013830e422a3ddb74be7e6d7650b4aee482421fec7654e2c423ae667f8510",
+    "program": "542eee2db7d5a54f2c7d4635a7c122ad463962015cc43f2c5fb17d0835b3f47f",
+    "engine": "39fba927aaaaab47738a7b1c5c4d74edda540d5a3202753b8bf126250ffc46c9",
+    "buddy": "09df2194b92449669778f413c3108677b063a3061af61f833112c28cb164aea7"
+  },
+  "evidence_sha256": "4d4149136132bb41faded6b9ae37e5e5bed42eac60df660de8cb88af6dc327d0",
+  "changes": {
+    "components": {
+      "to": "attack_fields",
+      "why": "Compare independent attack notation with typed fields at the same printed occurrence."
+    }
+  },
+  "question": "Which printed attacks have owned roll and damage evidence, and which shared fields should be supplied first?",
+  "prior_work": "The source and component audits verified 336 blocks and 1336 physical labels. Equipment attacks use trained owners. Neither a weapon link nor a printed name supplies a creature action.",
+  "decision": "Prioritize complete typed field groups with broad source support. Report conflicts, linked-only and source-only records. Retain all holds and shared records. No admission by this screen.",
+  "success": "Reconcile every occurrence and owner, preserve six shared labels, compare printed attack and damage notation against direct structured facts, count distinct owners and separate missing evidence from unresolved riders. Verify catalog reversibility and reproduce under reversed traversal.",
+  "repeat_reason": "Vary traversal and hash seed to test order independence. Preserve findings from corrections."
+}

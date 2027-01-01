@@ -2,6 +2,11 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**[Printed attacks](../../evals/semantic_lifting/srd_effects/composition/foundations/printed_attacks/README.md)** ·
+Reopen the 336 statblocks and reconcile all 1,336 occurrences before
+choosing common attack inputs. Separate fixed values, dice, conditional
+consequences and source gaps. Keep runtime admission closed.
+
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
 Seven numeric adjustments compiled for four of 258 headings. The ring,
 stone and bracers transferred through reviewed Gold changes after the
