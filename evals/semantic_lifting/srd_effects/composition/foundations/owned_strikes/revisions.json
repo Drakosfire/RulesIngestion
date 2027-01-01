@@ -1,0 +1,7 @@
+{
+  "329@313,57": {
+    "source": "2684bbf856f22158548ec658f04534c2d134c24417c2036173e05a8e17453dff",
+    "before": {"Piercing": 6},
+    "after": {"type": "Piercing", "amount": 6, "dice": "1d4+4"}
+  }
+}
