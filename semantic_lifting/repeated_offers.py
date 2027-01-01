@@ -1,6 +1,6 @@
 """Bind a paid sequence to independently lowered same-owner offers."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 from .owned_strikes import positive
 from .reviewed import Review, canonical, digest, require
@@ -45,6 +45,22 @@ def independent_choices(terms, owner):
     return sorted(children), count
 
 
+def selection(terms, owner):
+    """A single listed combination only becomes reorderable by explicit review."""
+    if set(terms) != {"owner", "options", "order"}:
+        keys, count = independent_choices(terms, owner)
+        return keys, count, None
+    require(terms["order"] == "any" and terms["owner"] == owner, "fixed mix owner or order")
+    options = terms["options"]
+    require(isinstance(options, list) and len(options) == 1, "fixed mix alternatives")
+    uses = options[0]
+    require(isinstance(uses, list) and all(isinstance(k, str) and k.strip() for k in uses),
+            "fixed mix references")
+    quotas = Counter(uses)
+    require(len(quotas) > 1, "fixed mix domain")
+    return sorted(quotas), positive(len(uses)), dict(quotas)
+
+
 class Reader:
     def __init__(self, graph, units):
         self.nodes = graph.nodes
@@ -67,7 +83,7 @@ class Reader:
             and refs[0]["object"] == owner,
             "ambiguous continuation",
         )
-        children, _ = independent_choices(self.nodes[key]["mechanics"], source)
+        children, _, _ = selection(self.nodes[key]["mechanics"], source)
         links = []
         for origin, subjects in [
             (owner, [source, key, *children]),
@@ -163,7 +179,7 @@ class Reader:
                 require(
                     edge["predicate"] == "uses_concept"
                     and key_id not in choices
-                    and edge["terms"] == {},
+                    and isinstance(edge["terms"], dict),
                     "duplicate or qualified choice",
                 )
                 choices[key_id] = edge
@@ -202,7 +218,7 @@ class Reader:
         positive(cost["amount"])
         if choices:
             origin, _ = self.source_owner(key, owner)
-            keys, count = independent_choices(node["mechanics"], origin)
+            keys, count, quotas = selection(node["mechanics"], origin)
             require(set(keys) == choices.keys(), "different choice domain")
         else:
             keys = [roles["child"]["object"]]
@@ -231,7 +247,16 @@ class Reader:
             pins[child] = row["sha256"]
         sequence = dict(owner=owner, count=count)
         if choices:
+            for child, edge in choices.items():
+                terms = edge["terms"]
+                if quotas is None:
+                    require(terms == {}, "qualified free choice")
+                else:
+                    require(set(terms) == {"count"} and positive(terms["count"]) == quotas[child],
+                            "inconsistent child quantity")
             sequence["choices"] = pins
+            if quotas is not None:
+                sequence["quotas"] = quotas
         else:
             sequence.update(child=keys[0], sha256=pins[keys[0]])
         program = dict(
