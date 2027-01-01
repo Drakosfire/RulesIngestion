@@ -2,6 +2,13 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
+Seven numeric adjustments compiled for four of 258 headings. The ring,
+stone and bracers transferred through reviewed Gold changes after the
+cloak. Both runs preserved 174 bodies and rejected 54 mutations. Next,
+prove overlap, observed use and imported baselines in RulesEngine.
+Live application remains open.
+
 **[Dated replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_bond_replay/README.md)** ·
 Both readers reproduced 700 decisions after rebuilding the input.
 All 140 handoffs withheld the old reference. A request token is

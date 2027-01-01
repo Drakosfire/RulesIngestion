@@ -144,6 +144,20 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.reader_routes,self.directed)
         self.assertEqual(c.rank_payment_worker(self.pre_routes),c.read(c.CATALOG,"id"))
 
+    def test_compiled_modifiers_do_not_imply_execution(self):
+        self.assertEqual(len(self.bonuses),4)
+        self.assertIn("no using_shield",self.bonuses["magic_bracers_defense"])
+        self.assertIn("on_person",self.bonuses["magic_stone_good_luck"])
+        self.assertEqual(self.bonuses["magic_cloak_protection"],
+                         self.bonuses["magic_ring_protection"])
+        self.assertNotIn("magic_robe_stars",self.bonuses)
+        before={k:v["status"] for k,v in self.pre_bonus.items()}
+        result=c.rank_item_modifiers(self.pre_bonus)
+        self.assertEqual(result,c.read(c.CATALOG,"id"))
+        self.assertEqual(before,{k:v["status"] for k,v in result.items()})
+        with self.assertRaisesRegex(ValueError,"equipment basis"):
+            c.rank_item_modifiers(result)
+
     def test_dated_replay_preserves_all_other_fields(self):
         self.assertEqual(self.replayed, set(self.observed_intervals))
         self.assertEqual(len(self.replayed), 140)
@@ -241,6 +255,13 @@ class Catalog(unittest.TestCase):
 
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.bonuses={}
+        for k,row in self.items.items():
+            base,marker,terms=row["related_capability"].partition(" | compiled item terms only · ")
+            if marker:
+                self.bonuses[k]=terms
+                row["related_capability"]=base
+        self.pre_bonus={k:dict(v) for k,v in self.items.items()}
         marker=" | dated start and release replayed offline"
         self.replayed={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
         for k in self.replayed:
