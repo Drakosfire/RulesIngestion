@@ -1,0 +1,43 @@
+{
+  "baseline": "h4-repeated-worker",
+  "evidence_sha256": "3322d41a1e3a440576e25ead26d67217d49834259012251abbde2aa09bb3c8d5",
+  "freeze": {
+    "catalog": "cfa97d02450f57eb7c895caf0da9c1fe3c2260f8126d3ecb10610aa7a41115d4",
+    "gold": "5fa0bcad23911d8868aac27e4184070b29db58096c4d9b98c8e0fcd95d615336",
+    "parents": "9a2236ca5214a25b3d797e81bb69f0f4f6360ca9de2c91cfb9b28952562bd072",
+    "roster": "42555458b98308674b63cd5c3afdb3a7ee292b761ccd7810edf32dd0d0acb416",
+    "policy": "b1e64da4599479a06cce80eced35c59f544a65b0a0069f9f6058b15d1d4d073d",
+    "trial": "e9dacc8a61af34474c8a2ea6f05b5e07dc7a1f88c338e86d72cad2e043e486ea",
+    "controls": "813951d5f4c87e499b9a6ea919beaaa274b806a1f61f562b3542831e1c092883",
+    "reference": "d18d41ceec51076c9757ce65aa434d88c861817f45b577810b5a5c8a37de265f",
+    "projector": "046eb5ab13e00d6468f9224322953b7fdc43ef3fbbc3dea1616f3c10b77eb17f",
+    "repeated": "639a78b51298d4e5c767b26bfd895e6a7c8ce7ebe490c42701fa41adaa70a02d",
+    "composition": "8177386437ce2fa1d97e626493933973865dd17ec936846948aca5366286cbed",
+    "earlier": "9d6f41fb5b14f1179017b173d3132f1bb1e974f204e2a5346a79c74f492c4379",
+    "permissions": "5e32ceb7d356fd3f3179475aa2a55b87f5b11d7f51e1f805eac74897d06e0cc5",
+    "physical": "27636af1593df55d3b335cd8b3fdedb315fa895a5467d91f2828ccf6d5516ad7",
+    "decisions": "3febff9446ba325e03efd504dfce0fe63bc4885b30b0b34f35e264afa29de219",
+    "segments": "bf5bf1093ae9b5210541dedb8a48aae3e69dcf8488a1937227167fea829cef79",
+    "reader": "bcee266874e53fdcfc2031dc30c9adf9dc4642f8d4a9135f83aa8245a32826d3",
+    "compiler": "b67b027adf8271650ae5d8ebbfefc57f1b7f338efca072b23fe29f56fecc98a3",
+    "space": "e66013830e422a3ddb74be7e6d7650b4aee482421fec7654e2c423ae667f8510",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "engine": "41abb5395f945f5ab3640bd9f7e1d1372dbe727178828e0de616cf864ca764e9",
+    "buddy": "9aa5f8c8b8869044b8774eaac289beb402d063fadd92054541e3322c51a648ee"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "installation": {
+      "to": "bounded",
+      "why": "Install the parent alongside its child and reconstruct two predecessor rosters."
+    }
+  },
+  "question": "Can the roster grant repeated actions under stable release identity without changing earlier permissions?",
+  "prior_work": "The compiled child digests are independently verified and 336 parent settlements matched replay. The previous release reproduced one earlier roster. Installed roster validation currently accepts only individual profiles.",
+  "decision": "Require the same owner and exact child digest at installation. Verify every profile plus the original 169 and 265 action releases before permitting Buddy integration.",
+  "success": "48 parent offers and 265 unchanged children on 234 existing owners. Reject mismatched owners and children. Reconstruct both exact prior bundles and compare worker traces. Keep live verification separate.",
+  "repeat_reason": "Reverse control and transfer traversal to compare byte stability and preserve diagnostics."
+}
