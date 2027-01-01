@@ -1554,6 +1554,38 @@ def rank_casting_worker(result):
     for key in definition["sources"]:
         row = result[key]
         row["related_capability"] += " | base casting values verified in the installed rank worker"
+    return rank_casting_sources(result)
+
+
+def rank_casting_sources(result):
+    """Show eligible class ranks with and without grants. Never admit a cast."""
+    root = HERE.parent / "foundations"
+    run = json.loads(verified(root / "rank_casting_sources/summary.json",
+        "a3b2af034bf7ecaf3f21bababb953b94d0fa15c8a99435fd8c970b9168bcccbf"))
+    previous = json.loads(verified(root / "rank_casting_worker/summary.json",
+        "17e5c125b954b8254a3fbfa58e7c04b85f12fde1639b138cd61804a940c4d8b2"))
+    definition = json.loads(verified(root / "rank_casting/summary.json",
+        "51c54d661a693f669efb3486e2d5a2bba6e02c3f49b9ee8a20ce7d4d640aa563"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "724b43815f2fca36016e6b194f780ea1e875ba38a3e34f6080a48bf737800507", "class source baseline")
+    check(run["legacy"] == previous["trace"] and run["menu"] == definition["items"]
+          and run["stats"] == dict(actions=45, beyond=276, book=342, existing=1454,
+          held=140, higher=428, missing=478, outside=4840, owners=8, pairs=7200,
+          qualified=1932, ranks=160, refused=2370, separate=9, transfer=6,
+          prior=174, members=875), "class source mismatch")
+    check(len(run["by_action"]) == 45, "installed actions")
+    for key, profiles in run["by_action"].items():
+        row = result[key]
+        check(row["kind"] == "spell", "source record")
+        facts = []
+        for field, label in (("existing", "eligible with grant"), ("missing", "eligible without grant"),
+                             ("beyond", "grant outside eligibility")):
+            detail = [f"{k} {v[field]}" for k, v in sorted(profiles.items()) if field in v]
+            if detail:
+                facts.append(label + " (" + ", ".join(detail) + ")")
+        if key in run["separate"]:
+            facts.append(f"independent grants {run['separate'][key]}")
+        row["related_capability"] += " | ordinary class rank counts / " + " / ".join(facts)
     return result
 
 

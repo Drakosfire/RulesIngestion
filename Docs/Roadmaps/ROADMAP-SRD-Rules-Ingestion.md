@@ -2,6 +2,14 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Ordinary spell grants** · [Frozen comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_casting_sources/README.md)
+checked all 45 installed actions at 160 class levels. Of 1,932 eligible
+combinations, 478 lack the grant across 20 spells. Another 276 grants
+match outside ordinary eligibility. Next use the verified menu and
+score source together. Test Druid Poison Spray, Hold Person and low-level
+Fireball. Preserve exceptional routes and require separate preparation,
+book and payment evidence. No additional spell earned execution credit.
+
 **Casting by source** · [Registered comparison](https://github.com/Drakosfire/DungeonOverMind/pull/873)
 reused existing Gold. [The replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_casting/README.md)
 matched all eight class sources across 4,800 score cases and 25,080

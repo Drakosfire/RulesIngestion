@@ -98,8 +98,23 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.worker_keys, self.casting)
         self.assertEqual(c.rank_casting_worker(self.pre_worker_casting), c.read(c.CATALOG,"id"))
 
+    def test_class_source_counts_are_evidence_only(self):
+        self.assertEqual(len(self.class_sources),45)
+        self.assertEqual(sum("eligible without grant" in v for v in self.class_sources.values()),20)
+        self.assertEqual(sum("grant outside eligibility" in v for v in self.class_sources.values()),23)
+        self.assertIn("eligible without grant (druid 19)",self.class_sources["spell_poison_spray"])
+        self.assertIn("grant outside eligibility (sorcerer 4, wizard 4)",self.class_sources["spell_fireball"])
+        self.assertEqual(c.rank_casting_sources(self.pre_class_sources), c.read(c.CATALOG,"id"))
+
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.class_sources={}
+        for key,row in self.items.items():
+            old,marker,values=row["related_capability"].partition(" | ordinary class rank counts / ")
+            if marker:
+                self.class_sources[key]=values
+                row["related_capability"]=old
+        self.pre_class_sources={k:dict(v) for k,v in self.items.items()}
         self.worker_keys=set()
         for key,row in self.items.items():
             old,marker,_=row["related_capability"].partition(" | base casting values verified in the installed rank worker")
