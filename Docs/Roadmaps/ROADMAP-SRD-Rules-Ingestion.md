@@ -2,6 +2,12 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
+Use the existing item requirements and dated readings. Compare the
+Gold relationships needed for additive personal statistics across all
+258 headings. Keep observed use, overlap and baseline evidence distinct.
+Require engine and live proof before awarding execution credit.
+
 **[Dated replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_bond_replay/README.md)** ·
 Both readers reproduced 700 decisions after rebuilding the input.
 All 140 handoffs withheld the old reference. A request token is
