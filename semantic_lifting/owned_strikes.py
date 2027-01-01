@@ -11,7 +11,16 @@ def positive(n):
     return n
 
 
+def hit_damage(value):
+    """A list gives ordered, simultaneous parts of one hit. Keep scalar bodies stable."""
+    if isinstance(value, list):
+        require(len(value) >= 2, "incomplete components")
+        return {"components": [pool(part) for part in value]}
+    return pool(value)
+
+
 def pool(damage):
+    require(isinstance(damage, dict), "damage record")
     require(set(damage) == {"type", "amount", "dice"}, "damage scope")
     kind = damage["type"]
     require(isinstance(kind, str) and kind.strip() == kind and kind, "damage type")
@@ -185,7 +194,7 @@ class Reader:
             owner=owner,
             bonus=m["bonus"],
             distances=limits,
-            damage=pool(m["damage"]),
+            damage=hit_damage(m["damage"]),
             comparison=comparison,
             target=target,
         )

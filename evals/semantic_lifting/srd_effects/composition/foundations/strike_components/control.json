@@ -1,0 +1,12 @@
+{
+  "316@63,263": {
+    "mode": "melee",
+    "attack_bonus": 4,
+    "distances": {"melee": [5]},
+    "damage": [
+      {"amount": 5, "dice": "1d6+2", "type": "Bludgeoning"},
+      {"amount": 2, "dice": "1d4", "type": "Radiant"}
+    ]
+  },
+  "260@63,440": {"mode": "ranged"}
+}
