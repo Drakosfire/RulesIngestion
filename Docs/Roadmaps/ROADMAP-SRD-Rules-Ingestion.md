@@ -3,8 +3,10 @@
 ### H4 and H5 · Complete deterministic combat from Gold
 
 **[Dated replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_bond_replay/README.md)** ·
-Check reload, correction and handoff on both readers before saving
-an attunement. Reuse the existing earned witnesses and lifecycle.
+Both readers reproduced 700 decisions after rebuilding the input.
+All 140 handoffs withheld the old reference. A request token is
+specific to its view. Preserve the dated evidence separately when
+recording the result in Buddy. No additional completion credit.
 
 **[Earned evidence](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_earned_recipients/README.md)** ·
 Both readers agreed on 469 pairs. Seven item selectors matched all
