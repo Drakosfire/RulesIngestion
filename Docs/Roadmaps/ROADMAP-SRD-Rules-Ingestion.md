@@ -3,8 +3,10 @@
 ### H4 and H5 · Complete deterministic combat from Gold
 
 **[Earned evidence](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_earned_recipients/README.md)** ·
-Test the eight missing qualifications against earned fixed grants and
-an observed independent active item. The compiler and engine stay frozen.
+Both readers agreed on 469 pairs. Seven item selectors matched all
+47 fixed grants. An eighth matched an observed independent bond.
+The compiler and engine stayed frozen. Next bind these positive
+witnesses on both sheets. A match grants no item benefit.
 
 **[Observed intervals](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_observed_intervals/README.md)** ·
 Both readers agreed on 2,100 observed decisions. Printed rank supported

@@ -144,6 +144,18 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.reader_routes,self.directed)
         self.assertEqual(c.rank_payment_worker(self.pre_routes),c.read(c.CATALOG,"id"))
 
+    def test_earned_evidence_does_not_promote_an_item(self):
+        self.assertEqual(len(self.earned_witnesses),8)
+        self.assertIn("active item",self.earned_witnesses["magic_dwarven_thrower"])
+        self.assertIn("feature spell",self.earned_witnesses["magic_pearl_power"])
+        self.assertNotIn("magic_staff_healing",self.earned_witnesses)
+        previous={k:v["status"] for k,v in self.pre_earned.items()}
+        result=c.rank_earned_recipients(self.pre_earned)
+        self.assertEqual(result,c.read(c.CATALOG,"id"))
+        self.assertEqual(previous,{k:v["status"] for k,v in result.items()})
+        with self.assertRaisesRegex(ValueError,"earned recipient baseline"):
+            c.rank_earned_recipients(result)
+
     def test_observed_interval_gaps_are_evidence_only(self):
         self.assertEqual(set(self.observed_intervals),self.observed_copies)
         self.assertIn("verified offline",self.observed_intervals["magic_staff_healing"])
@@ -216,6 +228,14 @@ class Catalog(unittest.TestCase):
 
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.earned_witnesses={}
+        for marker in (" | earned feature spell qualifies offline",
+                       " | independent active item qualifies offline"):
+            for k,row in self.items.items():
+                if row["related_capability"].endswith(marker):
+                    self.earned_witnesses[k]=marker
+                    row["related_capability"]=row["related_capability"].removesuffix(marker)
+        self.pre_earned={k:dict(v) for k,v in self.items.items()}
         self.observed_intervals={}
         for marker in (" | focused interval needs more than class evidence",
                        " | focused interval verified offline with reviewed copy"):
