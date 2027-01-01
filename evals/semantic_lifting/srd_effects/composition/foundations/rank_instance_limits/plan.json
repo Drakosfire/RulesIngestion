@@ -1,0 +1,31 @@
+{
+  "baseline": "h4-rank-qualification-worker",
+  "evidence_sha256": "64cd518b5c3797ed6dd720489ff9953dcc9254d839168bf57215fea22a627c54",
+  "freeze": {
+    "gold": "5df47c254362fcb3bea2d13790c79023795a8ac1446e0f14e4a9b5d2a6bbebdd",
+    "program": "1129488cd8e76c446f98a2e05bb9c2f2012c83fb2947bca952074b60ef34a701",
+    "compiler": "03e2bb4a10c87143987fd37ea49881f95e11f91702a706d833dab42f4557a164",
+    "branches": "56669874f007bfddf22789c7fff01c939a29c4c1ebea188c7bdf4a8a7dda9e86",
+    "progression": "3e3603372b052bafc2ee95e24b1effe4615abf20fe65e2a79dce727e61bf89d6",
+    "recipient": "426d9c6253f28806844aaf53fa64969e8953420ff45ecb53f2a11a1376f626d4",
+    "reader": "e317615a34d4d44bff704d8c424f44946c18aac61257beb5ec348a693cd0ca10",
+    "branch_reader": "edd5a267bdb98d7767b1bcada5e3ffb1131b0a92474861185ed11437d0eb09e0",
+    "ranks": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "catalog": "74f44f06bb76213cf8eefbc977c2d23d8a99109384d9e7655197c33e09add3f5",
+    "prior": "6bc86b4ba15be148a65b990da69212b61f78e88b82c9ca241a9535b5d2138438",
+    "payment": "ed975c0b583794e55305ad3d894254fb3134d550ab9aea92333555b61e681e3c"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "limits": {
+      "to": "compiled",
+      "why": "A positive recipient decision alone cannot set total or per-definition limits, including overrides earned at a branch rank."
+    }
+  },
+  "question": "Can a common limit relationship cover every required heading and derive a branch override without changing earlier programs?",
+  "prior_work": "Header and recipient evidence covers 258 headings. Rank branches expose the earned feature anchor. Existing ranked allowances read tables, but the per-definition and total capacity terms are separate rule facts.",
+  "decision": "Compare actual occupied instances in the worker only after authority for the limit and exception is joined. Hold rest, closure, replacement and activation.",
+  "success": "Prove total, per-definition and branch limit terms. Apply to every qualified heading, omit absent requirements and reject dropped roles, wrong owners and mutated limits. Preserve 174 programs, rank, recipient and payment artifacts.",
+  "repeat_reason": "Reopen the graph with an independent hash seed for byte stability."
+}
