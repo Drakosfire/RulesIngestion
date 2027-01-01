@@ -2,6 +2,11 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**[Inventory identity](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_inventory_identity/README.md)** ·
+Compare Players and Combat observations against the frozen lifecycle
+worker across all magic item headings. Keep synthetic evidence separate
+from installed bindings.
+
 **[Instance lifecycle](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_instance_lifecycle/README.md)** ·
 [Registered comparison](https://github.com/Drakosfire/DungeonOverMind/pull/903).
 Both printed fragments agreed. The [worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_instance_events/README.md)

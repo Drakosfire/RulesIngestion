@@ -1,0 +1,44 @@
+{
+  "baseline": "h4-rank-instance-events",
+  "evidence_sha256": "97480dd0ce3d454cbfff14b53810cdac6fdbe3a9860b4eb08a960eadcd3fa8ba",
+  "freeze": {
+    "catalog": "12013b4e7fc718eef6932867ef8c1b70cf9c985682b24b970d70ee635e506190",
+    "installed": "52f99c9b684a6582f3d8fa8a8c8590ea71869bdea6cac0c5cb3320cc4bf4e3ff",
+    "placement": "78f77d1fbe0cc170f84d2b5dfb45a3bc107123f691bd6125b076d7ef09861512",
+    "fixture": "2830831d69198d597400f71cf3dbe80b774a9d368b815a7e34fe5adfda843982",
+    "cases": "28d9cc8fa3ff54033ec146dfeeb9f42bf6030c32c7f003abd0bb263a32b05bf2",
+    "compiler": "c53a7b669d4cc6c161f66554126948fbc5ea78ebe68024439a0a4fe5fb67dd50",
+    "reader": "dd7fa8e08d612750324e2c265455689fb02c7b056f6da0870b6413b68649b17c",
+    "gold": "7843da3b7c4c4dea5b66461e6146c847544e6ed321ec74b93f71d2fbbed0a836",
+    "projection": "a187de2332dce17c57430c2498a226b8e42da83d81be7523b93bc1cb14f10057",
+    "stock": "c529de01303cceae4abafc827b35aecbfa775ba0c8766b337a769e9977a39a00",
+    "capabilities": "c5ebce01ecaea4c7c2d5411a4abfdef067de618927b0c940d6ee6ab4c41d6f10",
+    "recognition": "ab31c9bff5f2d23c440f7eb4cc9a5c0beeb74f0bf58d1cf67955249ed96f0832",
+    "service": "9f0c933ce880ef90a12829782c4e3c7352fae7f2b0dee6a0b0a0f79771b83109",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "attacks": "104f74cf75b6f2fb4113e0875270fa02ec3fbc00db4546e8af70730a2c628c6e",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "interactions": "89222b54bdeb6df31ae50d58a32964b8974d787ca54a48179d99ed7d22b91328",
+    "selectors": "23f939ef490b2f2d6f68aa06b3d547fb2ee353f7a1cc7f27fc61f23491a04cd1",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "progression": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "recipient_requirements": "1129488cd8e76c446f98a2e05bb9c2f2012c83fb2947bca952074b60ef34a701",
+    "instance_limits": "8b154e1eb0b75fbd43270595b15eb5745d8db1df18bc1798b3a70f45df04c42a",
+    "instance_lifecycle": "f86d098494182e5cf1b6c6c55ee95f695810d5137ed19286036fc0b856482e74",
+    "host": "835549c99cb11fd4725baf6340ccf7d5e61fe023ad2f3d8590a6150385180b3e",
+    "engine": "3cca400641e793e1400a7229e83bffee4d4db918c86a2e9b5ff6a9f06dfe8ff8"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "identity": {
+      "to": "worker",
+      "why": "An inventory row and a remaining count cannot prove durable identity or a reviewed Gold reference."
+    }
+  },
+  "question": "Which saved facts can the existing Players and Combat readers preserve through revision, split and handoff, and what additional copy evidence would the frozen worker require?",
+  "prior_work": "258 definitions, 140 instance terms, 43 installed item bindings, revision-scoped sheet and stack observations and one read-only lifecycle port.",
+  "decision": "Count actual and synthetic inputs separately. No write, benefit, new binding or live release.",
+  "success": "Freeze host and worker after three controls. Compare every remaining heading. Preserve distinct identities across names, reject divergent holder, stale or missing basis, conflicting timestamps and stacks. Exercise earlier and later cutoffs and reordered sheets.",
+  "repeat_reason": "Compare hashes from independently ordered input and fresh processes."
+}
