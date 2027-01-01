@@ -1,0 +1,35 @@
+{
+  "baseline": "h5-posture-sequence-roster",
+  "evidence_sha256": "3160c7e5641a2e62ea49f6ad9904fc744c7bb0a18f89c7c1fe8b14e4f0e25e51",
+  "freeze": {
+    "catalog": "52794e0ed57870c33f9ac70181f05999b2aa708a1ba5bffdf8685f323cd679e6",
+    "gold": "f4c0c495311665212c071800d0c3394f0b4a8b9ba8ce789b5295ce014699773f",
+    "roster": "dac007c2061db82d7fdf819d15a2a0bfe0f59443ac0facb3b16354bf1f884154",
+    "evidence": "e3668652c1303b53b31a4f8c72c30a8bac5321c8d5e72be88b3936fa0d5bd873",
+    "composition": "8177386437ce2fa1d97e626493933973865dd17ec936846948aca5366286cbed",
+    "decisions": "0bb3408f45619283a3529596cb2e2a6fa56522846a41ae6b03c0c1d17cd43633",
+    "segments": "175e42ddddf564477d1283e7023466cba7386af75adc0e7708fbc3f4c48c6027",
+    "repeat": "abdf0bc57478d6276698e4378c987e71cdf3e3243b6a2a0dbeac2df6554308b6",
+    "choices": "2ba5819c9a262ae62f49414094cdda4afd3a0167c9fa3a2bc1331d95c5069936",
+    "repeat_policy": "b1e64da4599479a06cce80eced35c59f544a65b0a0069f9f6058b15d1d4d073d",
+    "choice_policy": "b1e64da4599479a06cce80eced35c59f544a65b0a0069f9f6058b15d1d4d073d",
+    "positions": "92ca913850f45c0bd23e55e5844a6bc9488cb495c562ebca931a867273dff1c9",
+    "compiler": "eecaa4bcb136843b1b4aaad2b6058435f6257231c884efd2db425bd1340b4130",
+    "engine": "2b2d4d4d155b28fb9ef740d6686b5f9fbab9ac36e0e4d0d635e17880df34a303",
+    "buddy": "996ca56784342308faa9dd2df0d172b29fae214665a1bd08c309d9c25c597b38",
+    "reader": "117fcbb782b8ee3a1dbd0833aef1f8ee6ea255c0ff1eeee46303bb173a6f5598"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "composition": {
+      "to": "linked",
+      "why": "Attach mandatory use counts to each linked child and preserve their joint price."
+    }
+  },
+  "question": "Can one action require a fixed multiset in any order while preserving all free choices?",
+  "prior_work": "The 350 grants cover 67 sequences. The earlier reader requires complete Cartesian choices. Seventeen fixed mixes include three with all children available.",
+  "decision": "Use Unicorn for equal counts, freeze for Xorn and Brown Bear. Check ownership, independent cost and identity, all orders and invalid prefixes. Keep runtime and live credit separate.",
+  "success": "Preserve all 528 programs, join 181 parents to 283 available strikes, prove eight complete orders and reject malformed counts or missing children.",
+  "repeat_reason": "Verify independent construction with reversed transfer order and a different hash seed."
+}
