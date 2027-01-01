@@ -144,6 +144,18 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.reader_routes,self.directed)
         self.assertEqual(c.rank_payment_worker(self.pre_routes),c.read(c.CATALOG,"id"))
 
+    def test_reviewed_copies_are_not_benefits(self):
+        final=c.read(c.CATALOG,"id")
+        reviewed={k for k,v in final.items() if " | reviewed copy verified" in v["related_capability"]}
+        self.assertEqual(reviewed,{k for k,v in final.items() if v["source_family"]=="magic item"})
+        self.assertEqual(len(reviewed),258)
+        self.assertTrue(all(final[k]["status"]=="unassessed" for k in reviewed))
+        self.assertIn("matches 3/12 offline",final["magic_staff_healing"]["related_capability"])
+        self.assertIn("matches 0/12 offline",final["magic_dwarven_thrower"]["related_capability"])
+        self.assertEqual(c.rank_reviewed_copies(self.pre_review),final)
+        with self.assertRaisesRegex(ValueError,"review baseline"):
+            c.rank_reviewed_copies(self.pre_review)
+
     def test_inventory_identity_is_not_live_coverage(self):
         self.assertEqual(self.unbound,self.intervals)
         self.assertEqual(len(self.unbound),140)
@@ -180,6 +192,14 @@ class Catalog(unittest.TestCase):
 
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        marker=" | reviewed copy verified"
+        for row in self.items.values():
+            if marker in row["related_capability"]:
+                label=row["related_capability"].split(marker)[0]
+                if "magic_item_attunement" in row["concept_refs"].split("|"):
+                    label+=" | live copy binding absent"
+                row["related_capability"]=label
+        self.pre_review={k:dict(v) for k,v in self.items.items()}
         marker=" | live copy binding absent"
         self.unbound={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
         for k in self.unbound:

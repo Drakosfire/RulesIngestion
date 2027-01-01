@@ -3,13 +3,15 @@
 ### H4 and H5 · Complete deterministic combat from Gold
 
 **[Reviewed copies](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_reviewed_copies/README.md)** ·
-Compare the deployed readers at different times and test recipient
-evidence from the ranks printed on twelve synthetic sheets.
+All 258 handoffs agreed across readers. Twelve synthetic class profiles
+established 40 restricted matches across 13 items. The other 212 pairs
+remained unknown. Project prerequisites in Buddy separately from active
+benefits. No execution promotion.
 
 **[Reviewed references](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_references/README.md)** ·
 All 258 titles and physical locators matched. The frozen export
-rejected 258 changed titles and preserved 174 prior programs. Next
-verify the source choice in Buddy without activating an item.
+rejected 258 changed titles and preserved 174 prior programs.
+Buddy installed the choices without activating benefits.
 
 **[Inventory identity](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_inventory_identity/README.md)** ·
 The two readers preserved separate copies in synthetic scenarios.
