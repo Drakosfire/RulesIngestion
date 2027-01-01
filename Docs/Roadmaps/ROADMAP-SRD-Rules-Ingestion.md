@@ -94,6 +94,14 @@ coverage claim.
 
 Hold required mixes and replacement clauses.
 
+**H4 to H5 · Conditional hits** · [Frozen audit](../../evals/semantic_lifting/srd_effects/composition/foundations/conditional_hit_evidence/README.md)
+reconciled 429 attacks and 181 parent actions with all 327 grants.
+18 size-qualified hits have one posture consequence. Ten encode sizes
+and 17 link the condition. Hold the other 19 Prone occurrences for
+additional riders. Use Wolf and Stone Giant first. Require complete
+effects and independent termination before service credit.
+
+
 
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
 Seven numeric adjustments compiled for four of 258 headings. The ring,
