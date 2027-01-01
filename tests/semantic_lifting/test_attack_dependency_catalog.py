@@ -19,6 +19,10 @@ def test_dependency_notes_replay_without_promoting_actions_or_owners():
         if " / quantity " in line
     ) == {"match": 26, "missing": 22}
     assert all(saved[k]["status"] == "unassessed" for k in changed)
+    paid = [line for line in notes if " / repeated action / " in line]
+    assert len(paid) == 48
+    assert all(" / repeat / referenced / " in line and line.endswith("service debit and Undo") for line in paid)
+    assert sum("sequence screen " in line and line.endswith(" / held") for line in notes) == 133
     assert catalog.attack_dependencies(before) == saved
     with pytest.raises(ValueError, match="attack dependency baseline"):
         catalog.attack_dependencies(before)

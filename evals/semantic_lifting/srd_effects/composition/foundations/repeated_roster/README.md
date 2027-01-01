@@ -33,3 +33,48 @@ repeated settlements and their negative controls. The stored release
 determines which actions are available. Historical subsets need their
 own history prefix in the digest. The later release must never extend
 an earlier grant silently. Host persistence and live play remain separate.
+
+### Combat service verification
+
+[Host and tests](https://github.com/Drakosfire/DungeonMindBuddy/pull/10603).
+With the installed attacks binary in BUDDY_ATTACK_WORKER, run
+tests/test_creature_actions.py in Buddy. Every parent pays for a full
+sequence of misses. The split and repeat controls assert early finish,
+resistance, stale inputs and terminal target exclusion. A hit reduced to
+zero by resistance must preserve the preceding impact. Undo restores
+the pre-action snapshot once, including temporary HP.
+
+To reproduce the additional all-hit pass, run this from the same Buddy
+checkout with the test dependencies and worker. The large target isolates
+ordinary settlement from early death. Across 50 delivery modes the
+worker applied 117 strikes. Each mode paid once and restored on Undo.
+
+```python
+from tests.test_creature_actions import attempt,answer,encounter,c,following
+total=hits=0
+for card in c.menu()['actors']:
+    for action in card['actions']:
+        if 'repeat' not in action: continue
+        for mode in action['distances']:
+            saved=encounter(card)
+            saved.draft.entities[1].hp=saved.draft.entities[1].max_hp=1000
+            x=attempt(action,mode)
+            for i in range(action['repeat']['count']):
+                if i:x=following(x)
+                x=answer(x,c.resolve(saved,x,None),[18])
+                result=c.resolve(saved,x,None)
+                while isinstance(result,dict) and result['decision']['kind']=='damage':
+                    x=answer(x,result,'average')
+                    result=c.resolve(saved,x,None)
+                hits+=1
+            assert result.last_cast.hits==i+1 and result.last_cast.damage==1000-result.entities[1].hp and len(result.expenditures)==1
+            assert c.cast_commit.undo(saved.model_copy(update=dict(revision=2,draft=result)),x.cast).entities==saved.draft.entities
+            total+=1
+print(total,'delivery modes',hits,'hits')
+```
+
+This evidence concerns bounded actions. It does not verify unrelated
+traits on the 234 creatures or grant a sequence to an existing saved
+creature. The catalog preserves the original quantity assessment. The
+installed projection includes the reviewed additions, verified by the
+graph, worker and roster digests together.

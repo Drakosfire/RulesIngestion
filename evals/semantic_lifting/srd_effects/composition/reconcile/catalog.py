@@ -2311,6 +2311,41 @@ def attack_dependencies(result):
         fields.extend(children)
         fields.append("held")
         row["related_capability"] += (" | " if row["related_capability"] else "") + " / ".join(fields)
+    return repeated_service(result, data["sequences"])
+
+
+def repeated_service(result, sequences):
+    """Record component-level evidence, never promote its enclosing monster."""
+    base = HERE.parent / "foundations"
+    def evidence(folder, pin):
+        root = base / folder
+        proof = json.loads(verified(root / "summary.json", pin))
+        for name, fingerprint in proof["inputs"].items():
+            verified(root / name, fingerprint)
+        return proof
+    graph = evidence("repeated_offers", "ec81558259538e8343a9412024c5bb02a50128b50ae2f588ab8c296e5ed767b5")
+    worker = evidence("repeated_worker", "3322d41a1e3a440576e25ead26d67217d49834259012251abbde2aa09bb3c8d5")
+    roster = evidence("repeated_roster", "424881a0ca3585eb38b6736d2ef3bfac40409dc70d08c48000cdc151a1516bf8")
+    check(sha256(encode(result).encode()).hexdigest() == graph["catalog"] ==
+          worker["catalog"] == roster["catalog"] and graph["parents"] == worker["parents"]
+          and graph["graph"] == roster["graph"], "repeated action baseline")
+    groups = [json.loads((base / "repeated_offers" / f"{name}.json").read_bytes())
+              for name in ("control","transfer")]
+    keys = set(groups[0]) | set(groups[1])
+    stats = roster["stats"]
+    check(len(keys) == stats["refused"] == 48 and len(sequences) - len(keys) == graph["stats"]["held"] == 133
+          and len(groups[0]) == stats["controls"] == 2 and len(groups[1]) == stats["transfer"] == 46
+          and stats["actions"] == stats["preserved"] + len(keys) == 313 and stats["history"] == 2
+          and worker["stats"]["paid"] == worker["stats"]["replayed"] == 336, "repeated action scope")
+    for loc in sorted(keys):
+        link = sequences[loc]
+        row = result[link["key"]]
+        suffix = " / held"
+        check(link["shape"] == "repeat" and link["state"] == "referenced" and not link["replace"]
+              and len(link["children"]) == 1 and row["related_capability"].endswith(suffix)
+              and f"sequence screen {loc} / " in row["related_capability"], "unverified sequence")
+        row["related_capability"] = (row["related_capability"].removesuffix(suffix) +
+                                     " / repeated action / installed replay / Combat service debit and Undo")
     return result
 
 
