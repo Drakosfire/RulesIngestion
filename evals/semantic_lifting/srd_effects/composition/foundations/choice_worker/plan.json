@@ -1,0 +1,43 @@
+{
+  "baseline": "h4-choice-offers",
+  "evidence_sha256": "672e603851cb2b8cc4ed49190f7e9c35e1974830e51492853f6b00288dfb71f6",
+  "freeze": {
+    "catalog": "948eb8e746d2a38f416e7f1f2efba1f40a72455cc02bd1c4996d5d5e68b41d43",
+    "gold": "18be53080df05199afec46a8c390ef329daeb3c472dc7ef2e0ddd04a4c74483b",
+    "parents": "f7aa94dc90de86455ea5d915651cdfa1cd0a80d98851999d641b709df72ebbde",
+    "roster": "00fc5a3a0a1ec7b0633273a29e0dc98bf53596c9198714774944a978a5fa18fb",
+    "policy": "b1e64da4599479a06cce80eced35c59f544a65b0a0069f9f6058b15d1d4d073d",
+    "trial": "e9dacc8a61af34474c8a2ea6f05b5e07dc7a1f88c338e86d72cad2e043e486ea",
+    "controls": "19e7f5b81fb26d6e2548675d65dd2a8328b155128d095580feb9bdf75c08f603",
+    "reference": "3322d41a1e3a440576e25ead26d67217d49834259012251abbde2aa09bb3c8d5",
+    "projector": "046eb5ab13e00d6468f9224322953b7fdc43ef3fbbc3dea1616f3c10b77eb17f",
+    "repeated": "117fcbb782b8ee3a1dbd0833aef1f8ee6ea255c0ff1eeee46303bb173a6f5598",
+    "composition": "8177386437ce2fa1d97e626493933973865dd17ec936846948aca5366286cbed",
+    "earlier": "424881a0ca3585eb38b6736d2ef3bfac40409dc70d08c48000cdc151a1516bf8",
+    "permissions": "5e32ceb7d356fd3f3179475aa2a55b87f5b11d7f51e1f805eac74897d06e0cc5",
+    "physical": "27636af1593df55d3b335cd8b3fdedb315fa895a5467d91f2828ccf6d5516ad7",
+    "decisions": "3febff9446ba325e03efd504dfce0fe63bc4885b30b0b34f35e264afa29de219",
+    "segments": "bf5bf1093ae9b5210541dedb8a48aae3e69dcf8488a1937227167fea829cef79",
+    "reader": "bcee266874e53fdcfc2031dc30c9adf9dc4642f8d4a9135f83aa8245a32826d3",
+    "compiler": "b67b027adf8271650ae5d8ebbfefc57f1b7f338efca072b23fe29f56fecc98a3",
+    "space": "e66013830e422a3ddb74be7e6d7650b4aee482421fec7654e2c423ae667f8510",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "engine": "563e8fa45eb5e9fc931ed44b48c9213dbfbe65ee136b0172e388e8823b2dad24",
+    "buddy": "c0695c174a1a77f765ddc64fc083a04243ea4477c9a94df52eeadfd105b70880"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "resolution": {
+      "to": "choices",
+      "why": "Verify the exact chosen child and link each opportunity to previous choices while preserving the existing settlement."
+    }
+  },
+  "question": "Can all 72 free orders settle deterministically with one payment and independent attacks under the existing sequence contract?",
+  "prior_work": "The previous worker validates one installed child. The new compiler proved 14 complete choice sets, with distinct program pins for both eligible children. Current runtime cannot validate a choice at each use.",
+  "decision": "Keep uniform receipts stable. Verify the candidate on Bandit Captain and Drider before all remaining orders. Refuse stale, missing, changed and foreign choices even when the selected children have identical numerical profiles.",
+  "success": "Preserve all 313 prior grants and replay their earlier cases. Exercise all 72 orders, early finish, split targeting, critical hits and misses. Require one debit and deterministic replay. Reject invalid orders. Keep host admission separate.",
+  "repeat_reason": "Compare byte-stable replay with the controls and remaining orders traversed in reverse."
+}
