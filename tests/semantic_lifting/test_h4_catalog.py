@@ -144,6 +144,19 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.reader_routes,self.directed)
         self.assertEqual(c.rank_payment_worker(self.pre_routes),c.read(c.CATALOG,"id"))
 
+    def test_dated_replay_preserves_all_other_fields(self):
+        self.assertEqual(self.replayed, set(self.observed_intervals))
+        self.assertEqual(len(self.replayed), 140)
+        self.assertNotIn("magic_bag_holding", self.replayed)
+        saved=c.read(c.CATALOG,"id")
+        for k, row in saved.items():
+            before=self.pre_replay[k]
+            self.assertEqual({f for f in row if row[f]!=before[f]},
+                             {"related_capability"} if k in self.replayed else set())
+        self.assertEqual(c.rank_bond_replay(self.pre_replay),saved)
+        with self.assertRaisesRegex(ValueError,"dated replay baseline"):
+            c.rank_bond_replay(saved)
+
     def test_earned_evidence_does_not_promote_an_item(self):
         self.assertEqual(len(self.earned_witnesses),8)
         self.assertIn("active item",self.earned_witnesses["magic_dwarven_thrower"])
@@ -228,6 +241,12 @@ class Catalog(unittest.TestCase):
 
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        marker=" | dated start and release replayed offline"
+        self.replayed={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
+        for k in self.replayed:
+            row=self.items[k]
+            row["related_capability"]=row["related_capability"].removesuffix(marker)
+        self.pre_replay={k:dict(v) for k,v in self.items.items()}
         self.earned_witnesses={}
         for marker in (" | earned feature spell qualifies offline",
                        " | independent active item qualifies offline"):

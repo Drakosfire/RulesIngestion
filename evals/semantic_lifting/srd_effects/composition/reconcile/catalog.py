@@ -1972,6 +1972,26 @@ def rank_earned_recipients(result):
         result[key]["related_capability"] += (
             " | earned feature spell qualifies offline" if role == "spell_source"
             else " | independent active item qualifies offline")
+    return rank_bond_replay(result)
+
+
+def rank_bond_replay(result):
+    """Reproduced decisions are evidence only, never a persisted benefit."""
+    root = HERE.parent / "foundations/rank_bond_replay"
+    proof = json.loads(verified(root / "summary.json",
+        "ecdbaea2955004bd90c9c5c35f78471ffef8953b473945db5990794083a47d32"))
+    for name in ("study.py", "host.py"):
+        verified(root / name, proof["inputs"][name])
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "dated replay baseline")
+    items = {k for k,v in result.items() if v["source_family"] == "magic item"}
+    required = {k for k in items if "magic_item_attunement" in result[k]["concept_refs"].split("|")}
+    n = len(required)
+    check(n == 140 and len(items) == 258 and proof["stats"] == dict(
+        headers=len(items), requirements=n, controls=5, transfer=253, prior=174,
+        starts=n, releases=n, reloaded=5*n, omissions=len(items-required),
+        holds=3*n, handoffs=n, stale=5*n, corrections=n), "dated replay population")
+    for key in required:
+        result[key]["related_capability"] += " | dated start and release replayed offline"
     return result
 
 
