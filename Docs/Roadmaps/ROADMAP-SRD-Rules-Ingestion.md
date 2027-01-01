@@ -72,6 +72,15 @@ separately for order and quota evidence. No additional execution credit.
 
 Keep the 133 other sequences outside this contract.
 
+**H4 to H5 · Choice within an action** · Register `h4-choice-offers`.
+Use Bandit Captain and Drider to prove an independent choice of child
+on each use. Verify complete orders before normalizing an existing list.
+Freeze before the other twelve. Require all 72 legal orders, unchanged
+prior programs and rejection of stale, incomplete and foreign grants.
+Require worker replay, single payment and independent host verification
+before release. Hold required mixes and replacement clauses.
+
+
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
 Seven numeric adjustments compiled for four of 258 headings. The ring,
 stone and bracers transferred through reviewed Gold changes after the
