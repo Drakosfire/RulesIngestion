@@ -18,6 +18,12 @@ verified a hit, action debit, refusal of a second use and Undo across all
 181 delivery modes. The catalog records this separately from signed-in
 verification and complete monster execution. Keep 260 attack lines held.
 
+**[One hit with multiple damage types](https://github.com/Drakosfire/DungeonOverMind/pull/958)** ·
+Use the Priest Acolyte and Assassin, freeze the compiler, then test the
+other 94 two-part lines through Gold alone. Preserve 169 installed attacks
+and all earlier program bodies. Require separate worker, service and live
+evidence before changing execution coverage.
+
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
 Seven numeric adjustments compiled for four of 258 headings. The ring,
 stone and bracers transferred through reviewed Gold changes after the

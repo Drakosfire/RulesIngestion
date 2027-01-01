@@ -1,0 +1,33 @@
+{
+  "mode": "comparison",
+  "inherit": [],
+  "baseline": "h5-strike-roster",
+  "freeze": {
+    "catalog": "bdd28cc609ab0c01ab1b616d55d4f70e2f5c810e36fdd6feafaf545c926a50c3",
+    "source": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "gold": "8896400e47428da2fab705d9e23220e24a83c202c9c2f850208bdd61c2369168",
+    "roster": "79d14a9f9d9b4f4bc24dafa9131b0b7635a687ca1372816fef661dceaf563595",
+    "decisions": "3febff9446ba325e03efd504dfce0fe63bc4885b30b0b34f35e264afa29de219",
+    "segments": "bf5bf1093ae9b5210541dedb8a48aae3e69dcf8488a1937227167fea829cef79",
+    "audit": "90bae7760adf41233f8cfaeca04844c4963b4ebe6a513bc228ba303c6d74412e",
+    "overlay": "d3611ffa8f777101ac3051f6740717d309b823fbf47e401cf92c47b7905042e8",
+    "roles": "5e32ceb7d356fd3f3179475aa2a55b87f5b11d7f51e1f805eac74897d06e0cc5",
+    "compiler": "f4441480ec5b3542611e187d450f382e8d1d94477af6b21d24159554512e0122",
+    "reader": "e66013830e422a3ddb74be7e6d7650b4aee482421fec7654e2c423ae667f8510",
+    "offers": "443cb0b6a07f1d81e236d79d9b2d8ffa96b253ec5a2b4a1251c6a26c5f946f75",
+    "engine": "649b9f806e66a6d30018454144c787849aafc6ed137be2223942d5a1a0373f84",
+    "buddy": "e4ba4a4ac2e8b2a279aa6558e10deddb52c47def9e6fa3bb12856f6ec5b6f7ed"
+  },
+  "evidence_sha256": "8b2523ea9fda6ca04767beb76f22a1debf40cfcd6f4aa2f71d4b42ac8e1558e7",
+  "changes": {
+    "damage": {
+      "to": "components",
+      "why": "Lower ordered, independently typed amounts on a single verified hit through the existing offer."
+    }
+  },
+  "question": "Which of 96 two-part hits transfer using only reviewed Gold changes after the Priest Acolyte and Assassin controls?",
+  "prior_work": "169 attacks have one resolved damage term. Mixed saves and extra damage support typed allocation downstream. Neither proves ownership, order, separate critical dice and printed alternatives on this attack offer.",
+  "decision": "Preserve the 169 installed profiles and all other program bodies. Require exact ownership, heading eligibility, ordered source agreement and mutation refusals. Hold qualified actions and any unconsumed terms. Separate compilation from worker and live evidence.",
+  "success": "Reconcile all 429 attack lines. Establish melee and ranged controls, freeze implementation, attempt the other 94, preserve every unrelated hold and verify a reopened projection against source and the prior roster.",
+  "repeat_reason": "Rerun to compare reversed traversal and changed hash seed, retaining failures and prior observations."
+}

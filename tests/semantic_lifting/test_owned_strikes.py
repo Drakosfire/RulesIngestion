@@ -108,3 +108,48 @@ def test_fixed_and_dice_are_distinct():
             {"attack_bonus": 1},
             {"attack_bonus": True, "mode": "melee", "distances": {"melee": [1]}},
         )
+
+
+def test_ordered_components_keep_one_hit_and_one_cost():
+    g, u = graph()
+    n = g.nodes["test"]
+    first = n["strike_fields"]["damage"]
+    parts = [
+        first,
+        dict(type="Ice", amount=4, dice=None),
+        dict(type="Wind", amount=2, dice="1d4"),
+    ]
+    n["strike_fields"]["damage"] = parts
+
+    def compile_action(refresh=True):
+        reader = owned_strikes.Reader(g, u)
+        if refresh:
+            n["strike_review"] = reader.proof("test")[0]
+        return reader.compile("test", common_program.SCHEMA)["program"]["ports"][
+            "offer"
+        ]
+
+    offer = compile_action()
+    assert offer["profile"]["damage"] == {
+        "components": [
+            dict(kind="Wind", average=3, dice=1, sides=8, modifier=-1),
+            dict(kind="Ice", fixed=4),
+            dict(kind="Wind", average=2, dice=1, sides=4, modifier=0),
+        ]
+    }
+    assert offer["cost"] == dict(pool="effort", amount=2)
+    assert offer["multiplier"] == 3
+    parts.reverse()
+    with pytest.raises(Review, match="changed strike"):
+        compile_action(False)
+    for value in (
+        [],
+        [first],
+        [first, {}],
+        [first, [first]],
+        [first, dict(first, when="later")],
+        [first, dict(first, amount=True)],
+    ):
+        n["strike_fields"]["damage"] = value
+        with pytest.raises(Review):
+            compile_action()
