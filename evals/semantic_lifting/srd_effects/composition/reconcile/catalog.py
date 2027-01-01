@@ -2078,6 +2078,40 @@ def rank_item_combat(result):
         "equipment combat coverage")
     for key in grants:
         result[key]["related_capability"] += " | placed bonuses replayed in isolated Combat"
+    return printed_attacks(result)
+
+
+def printed_attacks(result):
+    """Attach source diagnostics by occurrence without granting an action."""
+    root = HERE.parent / "foundations/printed_attacks"
+    proof = json.loads(verified(root / "summary.json",
+        "27636af1593df55d3b335cd8b3fdedb315fa895a5467d91f2828ccf6d5516ad7"))
+    for name in ("study.py", "audit.py", "plan.json"):
+        verified(root / name, proof["inputs"][name])
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "printed attacks baseline")
+    places = {}
+    for row in result.values():
+        for mark in filter(None, row["printed_components"].split("|")):
+            loc, section, _ = mark.split(" ", 2)
+            check(loc not in places, "duplicate printed location")
+            places[loc] = row, section
+    stats = proof["stats"]
+    check(len(places) == stats["labels"] == 1336, "printed attack population")
+    selected = set()
+    for signature, group in proof["groups"].items():
+        mode, form, context, bonus, damage, distance, linked = signature.split()
+        for loc in group:
+            row, section = places[loc]
+            check(section == "Actions" and row["component_owner"] in result
+                  and row["status"] == "unassessed" and not row["related_capability"]
+                  and not row["joint_program_sha256"], "printed attack collision")
+            selected.add(row["component_owner"])
+            row["related_capability"] = (
+                f"printed attack {loc} / {mode} {form} {context} / notation {linked} / "
+                f"bonus {bonus}, first damage {damage}, distance {distance} / evidence only")
+    check(len(selected) == stats["attack_owners"] == 333 and
+          sum(map(len, proof["groups"].values())) == stats["attack_lines"] == 429,
+          "printed attack count")
     return result
 
 
