@@ -7,7 +7,7 @@
 covers class membership, scoped monster tags, spell sources, species
 and dependency on another active bond. All 253 remaining headings
 transferred after five controls. Twenty-one have a qualified recipient.
-Verify the resulting selectors in RulesEngine before considering
+[Verify the resulting selectors in RulesEngine](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_qualification_worker/README.md) before considering
 bond capacity, rest, ending or benefit activation.
 
 **[Item requirements](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_attunement/README.md)** ·
