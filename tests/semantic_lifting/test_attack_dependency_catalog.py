@@ -25,6 +25,12 @@ def test_dependency_notes_replay_without_promoting_actions_or_owners():
     choices = [line for line in notes if " / free choice / " in line]
     assert len(choices) == 14
     assert all(" / choice / referenced / " in line and line.endswith("service debit and Undo") for line in choices)
+    qualified = [line for line in notes if " | conditional hit / " in line]
+    assert len(qualified)==18
+    assert all(line.endswith("service debit and Undo") for line in qualified)
+    assert Counter(line.split("Prone through ")[1].split(" / ")[0] for line in qualified)=={
+        "Medium":4, "Large":10, "Huge":4}
+    assert sum(" | impact clues / " in line and line not in qualified for line in notes)==146
     holds = [line for line in notes if "sequence screen " in line and line.endswith(" / held")]
     assert len(holds) == 119
     assert sum(" / referenced / " in line for line in holds) == 2

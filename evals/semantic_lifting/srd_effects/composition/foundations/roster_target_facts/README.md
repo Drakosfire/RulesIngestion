@@ -48,3 +48,31 @@ python3 -B -m evals.semantic_lifting.srd_effects.composition.foundations.roster_
 ```
 
 Receipts 95f6a6fd1d7b5e02b72c2232 and a0110a3814adb2c1b814d284.
+
+## Host and movement evidence
+
+[RulesEngine #159](https://github.com/Drakosfire/RulesEngine/pull/159)
+checks every member of an observed alternative set. Accept it only when
+every outcome agrees. All 29 two-size cases agree for the current 18
+attack profiles. A split across a future threshold requires a specific
+observation. Verify the posture source on the installed release before
+combining crawl surcharge or standing with the existing movement budget.
+186 Rust tests passed. All five replay groups matched under this worker.
+
+[Buddy #10613](https://github.com/Drakosfire/DungeonMindBuddy/pull/10613)
+verified 4,428 attack-target pairings through the installed worker with
+target AC and HP fixed to isolate eligibility. Separate fixtures checked
+immunity, the incoming and outgoing attack modes, zero HP for a character
+and a monster, movement, retry, reload and Undo. A 5-foot crawl spent
+10 feet. Standing with 30 feet of speed consumed 15. Undo restored
+the managed condition exactly once. Life transitions retain their
+own cause when a character goes unconscious.
+
+The single catalog records this evidence on 18 attack rows only. Four
+limits are Medium, ten Large and four Huge. The owner, other traits
+and 119 held sequences do not inherit execution credit. 146 individual
+attacks remain held. Of the six previously identified parents with no
+missing sibling, two uniform and three free-choice combinations merit
+the next transfer check. The other requires one of each child. A
+follow-up targeting the same creature needs the earlier *provisional*
+posture, even before the action commits. Preserve each use's proximity.

@@ -2371,6 +2371,33 @@ def repeated_service(result, sequences):
               and f"sequence screen {loc} / " in notes, "unverified choice")
         row["related_capability"] = (notes.removesuffix(" / held") +
                                      " / free choice / installed replay / Combat service debit and Undo")
+    return conditional_service(result,base,evidence)
+
+
+def conditional_service(result,base,evidence):
+    """Revisit the isolated subset. Parent permissions and monster status remain separate."""
+    scope = evidence("conditional_hit_evidence","5fa34f963b711e0df5a712ec55b75a7483bdc5fbc84bce9a68fe74ad5b3344d0")
+    graph = evidence("conditional_hits","6a01ade6301c94dc32923f21001d6681b20bc94df1f53265e7a720c3091746ab")
+    replay = evidence("conditional_hit_worker","57d3a72efd126feced0b4398ee937db86cece24c90eeeb7d04ffe6879ed4b495")
+    roster = evidence("conditional_hit_roster","f2919c17062d2e783d379cdc318046d84c7649e3d56b078610a74aab7410edc5")
+    targets = evidence("roster_target_facts","cd932cbf11ed6ace9203d4b88874b378d629587e7a46f4f5a0ed2a17fbd94178")
+    pin=sha256(encode(result).encode()).hexdigest()
+    check(all(r["catalog"]==pin for r in (scope,graph,replay,roster,targets))
+          and graph["offers"]==replay["offers"],"conditional service baseline")
+    rows=json.loads(verified(base/"conditional_hit_evidence/comparison.json",scope["decisions"]))["candidates"]
+    check(len(rows)==scope["stats"]["reviewed"]==18 and graph["stats"]["held"]==146
+          and replay["stats"]["replayed"]==405 and replay["stats"]["refused"]==108
+          and roster["stats"]["actions"]==targets["stats"]["preserved"]==345
+          and targets["stats"]["reopened"]==246 and targets["stats"]["history"]==4,
+          "conditional service proof")
+    for loc,observation in sorted(rows.items()):
+        row=result[observation["key"]]
+        note=row["related_capability"]
+        check(row["component_owner"]==observation["owner"] and row["status"]=="unassessed"
+              and note.startswith(f"printed attack {loc} / ")
+              and note.endswith(" | impact clues / condition, qualified"),"conditional eligibility")
+        row["related_capability"]=(note+f" | conditional hit / Prone through {observation['ceiling']}"
+            " / installed replay / Combat service debit and Undo")
     return result
 
 
