@@ -1822,6 +1822,27 @@ def rank_instance_events(result, required):
           "instance evidence")
     for key in required:
         result[key]["related_capability"] += " | focused interval and exits verified offline"
+    return rank_inventory_identity(result)
+
+
+def rank_inventory_identity(result):
+    """A synthetic start cannot close a live binding gap."""
+    root = HERE.parent / "foundations/rank_inventory_identity"
+    proof = json.loads(verified(root / "summary.json",
+        "b6de732da594b2cd7bfc13415478abc8263fd2da95a0df2183834eedde3064cd"))
+    verified(root / "host.py", proof["probe"])
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "inventory baseline")
+    rows = {k for k,v in result.items() if v["source_family"] == "magic item"}
+    required = {k for k in rows if "magic_item_attunement" in result[k]["concept_refs"].split("|")}
+    stats = proof["stats"]
+    check(len(rows) == stats["unsupported"] == stats["headers"] == 258
+          and stats["installed"] == 43 and proof["installed_overlap"] == []
+          and len(required) == stats["bindings"] == stats["assisted"] == 140
+          and required == {k for k,v in result.items() if v["related_capability"].endswith(" | focused interval and exits verified offline")}
+          and stats["refusals"] == sum(proof["counts"].values()) == 6450,
+          "inventory evidence")
+    for key in required:
+        result[key]["related_capability"] += " | live copy binding absent"
     return result
 
 

@@ -144,6 +144,13 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.reader_routes,self.directed)
         self.assertEqual(c.rank_payment_worker(self.pre_routes),c.read(c.CATALOG,"id"))
 
+    def test_inventory_identity_is_not_live_coverage(self):
+        self.assertEqual(self.unbound,self.intervals)
+        self.assertEqual(len(self.unbound),140)
+        self.assertEqual(c.rank_inventory_identity(self.pre_inventory), c.read(c.CATALOG,"id"))
+        with self.assertRaisesRegex(ValueError,"inventory baseline"):
+            c.rank_inventory_identity(self.pre_inventory)
+
     def test_instance_events_evidence_only(self):
         self.assertEqual(self.capacity,self.intervals)
         with self.assertRaisesRegex(ValueError,"instance evidence"):
@@ -173,6 +180,12 @@ class Catalog(unittest.TestCase):
 
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        marker=" | live copy binding absent"
+        self.unbound={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
+        for k in self.unbound:
+            row=self.items[k]
+            row["related_capability"]=row["related_capability"].removesuffix(marker)
+        self.pre_inventory={k:dict(v) for k,v in self.items.items()}
         marker=" | focused interval and exits verified offline"
         self.intervals={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
         for k in self.intervals:
