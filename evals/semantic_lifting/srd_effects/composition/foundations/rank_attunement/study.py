@@ -4,6 +4,17 @@ import os
 from pathlib import Path
 import gate
 
+import csv
+import sys
+from collections import Counter, defaultdict
+from semantic_lifting.gold_space import read_gold, project_gold
+from semantic_lifting.reviewed import canonical, digest, require, Review
+from semantic_lifting.rank_payments import compile_payments
+from ..definitions.study import surface
+from ..definitions.projection import measure
+from ..graph_composition.study import check_programs
+from .reader import columns, subtitle, align
+
 here = Path(__file__).resolve().parent
 
 
@@ -34,18 +45,6 @@ def admitted(pins, **kwargs):
         pins,
         **kwargs,
     )
-
-
-import csv
-import sys
-from collections import Counter, defaultdict
-from semantic_lifting.gold_space import read_gold, project_gold
-from semantic_lifting.reviewed import canonical, digest, require, Review
-from semantic_lifting.rank_payments import compile_payments
-from ..definitions.study import surface
-from ..definitions.projection import measure
-from ..graph_composition.study import check_programs
-from .reader import columns, subtitle, align
 
 
 def run(out):
@@ -151,7 +150,7 @@ def run(out):
         require(
             sorted(result, key=canonical) == sorted(overlay, key=canonical), "lost edge"
         )
-        controls, _ = check_programs(
+        preserved, _ = check_programs(
             g,
             units,
             gate.load(here.parent / "graph_composition/summary.json")["programs"],
@@ -162,7 +161,7 @@ def run(out):
         )
         stats = dict(
             headings=len(titles),
-            prior=len(controls),
+            prior=len(preserved),
             evidence=len(owners),
             source_items=len(items),
             overlap=sum(r["kind"] != "magic item" for r in items.values()),
@@ -171,6 +170,7 @@ def run(out):
             restricted=observed["restricted"],
             negative=refusals,
             transferred=len(result) - len(hits),
+            reciprocal_header=sum(x["basis"] == "reciprocal_header" for x in result),
             header_only=sum(x["basis"] == "header_only" for x in result),
             held=len(gaps),
         )
@@ -178,6 +178,14 @@ def run(out):
             (stats["prior"], stats["evidence"], stats["overlap"]) == (174, 1292, 10),
             "prior drift",
         )
+        require(not gaps and len(result) == len(items), "unreconciled item")
+        for edge in result:
+            present = rule in g.links(edge["subject"], "uses_concept")
+            require(
+                present == (edge["state"] != "no_header_requirement"),
+                "topic discrepancy",
+            )
+        restricted = sorted(e["subject"] for e in result if e["state"] == "restricted")
         require(freeze() == pins, "input drift")
         (out / "projection.gold").write_bytes(raw)
         (out / "summary.json").write_bytes(
@@ -185,6 +193,7 @@ def run(out):
                 dict(
                     stats=stats,
                     comparison=dict(comparisons),
+                    restricted=restricted,
                     reader=gate.digest(here / "reader.py"),
                     roles=digest(canonical(overlay)),
                     graph=digest(raw),

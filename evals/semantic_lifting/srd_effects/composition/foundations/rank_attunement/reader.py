@@ -7,7 +7,6 @@ from collections import defaultdict
 import re
 import unicodedata
 
-import pymupdf
 from semantic_lifting.reviewed import canonical, digest, require
 
 
@@ -18,6 +17,8 @@ def norm(text):
 
 
 def columns(path, pages):
+    import pymupdf
+
     spans = defaultdict(list)
     with pymupdf.open(path) as pdf:
         for p in sorted(pages):
@@ -65,6 +66,17 @@ def requirement(text):
     return ("restricted", match[1]) if match[1] else ("required", "")
 
 
+def same_header(unit, title, subtitle):
+    # A prefix would silently lose a wrapped restriction. The reviewed
+    # evidence separates the title, subtitle and optional body with dashes.
+    fields = unit.split(" — ", 2)
+    return (
+        len(fields) >= 2
+        and norm(fields[0]) == norm(title)
+        and norm(fields[1]) == norm(subtitle)
+    )
+
+
 def align(graph, units, key, heading, source, lines, local=()):
     witness = graph.nodes[key]["definition_witness"]
     require(
@@ -87,7 +99,7 @@ def align(graph, units, key, heading, source, lines, local=()):
     for ref in sorted(graph.links(key, "supported_by")):
         if ref not in units or graph.evidence[ref].get("pdf_page") != heading.page:
             continue
-        if norm(units[ref]).startswith(norm(heading.label + text)):
+        if same_header(units[ref], heading.label, text):
             evidence.append(ref)
     # A direct PDF anchor does not make a passage independent support
     # for the whole definition. Compare a separate same-page header only.
@@ -102,7 +114,21 @@ def align(graph, units, key, heading, source, lines, local=()):
             for ref in local
             if ref in units
             and graph.evidence[ref].get("pdf_page") == heading.page
-            and norm(units[ref]).startswith(norm(heading.label + text))
+            and same_header(units[ref], heading.label, text)
+        ]
+    # Multipart definitions can place their heading and table on
+    # different nodes. Only the exact same-page header is evidence.
+    if not evidence:
+        basis = "reciprocal_header"
+        evidence = [
+            ref
+            for other in graph.links(key, "uses_concept")
+            if key in graph.links(other, "uses_concept")
+            for ref in graph.links(other, "supported_by")
+            if ref in units
+            and graph.evidence[ref].get("pdf_page") == heading.page
+            and same_header(units[ref], heading.label, text)
+            and units[ref].count(" — ") == 1
         ]
     if len(evidence) != 1:
         return None, "source"

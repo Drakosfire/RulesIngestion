@@ -1708,6 +1708,35 @@ def rank_payment_worker(result):
           and stats["held_payments"] == stats["held_schedule"], "payment reader parity")
     for key in run["by_action"]:
         result[key]["related_capability"] += " | distinct payer options verified offline"
+    return rank_attunement(result)
+
+
+def rank_attunement(result):
+    """Header evidence is independent of character eligibility and active use."""
+    root = HERE.parent / "foundations/rank_attunement"
+    audit = json.loads(verified(root / "summary.json", "9d8821813af70101c022025cd953879f694fc25e9d10cd65b5af6f338903dbb8"))
+    verified(root / "reader.py", audit["reader"])
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "bb822d351b9021ea2bb387f5831b4b53db79e1deb719291185dc4a3becbc71d5", "item baseline")
+    restricted = set(audit["restricted"])
+    counts = Counter()
+    for key, row in result.items():
+        if row["source_family"] != "magic item":
+            continue
+        if key in restricted:
+            label = "restricted attunement"
+        elif "magic_item_attunement" in row["concept_refs"].split("|"):
+            label = "attunement required"
+        else:
+            label = "no attunement in heading"
+        counts[label] += 1
+        row["related_capability"] += " | printed item / " + label
+    stats = audit["stats"]
+    check(counts == {"restricted attunement": stats["restricted"],
+                     "attunement required": stats["required"],
+                     "no attunement in heading": stats["unrestricted"]}
+          and len(restricted) == stats["restricted"] and not stats["held"]
+          and sum(counts.values()) == stats["headings"] == 258, "item evidence")
     return result
 
 
