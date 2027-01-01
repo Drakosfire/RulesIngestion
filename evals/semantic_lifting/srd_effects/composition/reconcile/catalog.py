@@ -2371,10 +2371,10 @@ def repeated_service(result, sequences):
               and f"sequence screen {loc} / " in notes, "unverified choice")
         row["related_capability"] = (notes.removesuffix(" / held") +
                                      " / free choice / installed replay / Combat service debit and Undo")
-    return conditional_service(result,base,evidence)
+    return conditional_service(result,base,evidence,sequences)
 
 
-def conditional_service(result,base,evidence):
+def conditional_service(result,base,evidence,sequences):
     """Revisit the isolated subset. Parent permissions and monster status remain separate."""
     scope = evidence("conditional_hit_evidence","5fa34f963b711e0df5a712ec55b75a7483bdc5fbc84bce9a68fe74ad5b3344d0")
     graph = evidence("conditional_hits","6a01ade6301c94dc32923f21001d6681b20bc94df1f53265e7a720c3091746ab")
@@ -2398,6 +2398,33 @@ def conditional_service(result,base,evidence):
               and note.endswith(" | impact clues / condition, qualified"),"conditional eligibility")
         row["related_capability"]=(note+f" | conditional hit / Prone through {observation['ceiling']}"
             " / installed replay / Combat service debit and Undo")
+    return posture_service(result, base, evidence, sequences)
+
+
+def posture_service(result, base, evidence, sequences):
+    """Keep the original dependency screen visible under the replay result."""
+    graph = evidence("posture_sequences", "69d11116e72a4eb7b58b8da31ba190aaa17257c1414e4c9670fa5744da57d5da")
+    worker = evidence("posture_sequence_worker", "7d78e9c745e99679a9010c50124f1bb266cd20c09207d800c45c07f5e15f1a28")
+    roster = evidence("posture_sequence_roster", "3160c7e5641a2e62ea49f6ad9904fc744c7bb0a18f89c7c1fe8b14e4f0e25e51")
+    check(sha256(encode(result).encode()).hexdigest() == roster["catalog"]
+          and graph["graph"] == worker["graph"] == roster["graph"]
+          and len(graph["programs"]) == 5 and worker["stats"]["orders"] == 18
+          and worker["stats"]["replayed"] == 144 and worker["stats"]["refused"] == 108
+          and roster["stats"]["installed"] == 350, "conditional sequence replay")
+    root = base / "posture_sequences"
+    for stage, count in (("control", 2), ("transfer", 3)):
+        rows = json.loads((root / (stage + ".json")).read_bytes())
+        check(len(rows) == count, "conditional sequence population")
+        for loc in rows:
+            link = sequences[loc]
+            row = result[link["key"]]
+            notes = row["related_capability"]
+            check(row["status"] == "unassessed" and link["shape"] in {"choice", "repeat"}
+                  and notes.startswith(f"sequence screen {loc} / ")
+                  and " / held_child / " in notes and notes.endswith(" / held"),
+                  "conditional sequence eligibility")
+            row["related_capability"] = (notes.removesuffix(" / held")
+                + f" / conditional sequence / {stage} / installed replay / Combat service debit and Undo")
     return result
 
 

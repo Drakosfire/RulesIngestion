@@ -39,3 +39,27 @@ done
 Receipts 3890b1d79fdbd7d4d7cd8c90 and 6e684676c7da3837351928a0
 matched byte for byte on those three files. Only the first run's
 candidate is needed for the Buddy port.
+
+## Service checkpoint
+
+Reproduce the frozen research on RulesIngestion 8d7d564 with the original
+catalog and Buddy pins above. The subsequent catalog replay verifies all
+three summaries and their inputs against that pre-update catalog digest.
+Run `python3 -m pytest tests/semantic_lifting/test_attack_dependency_catalog.py`
+from RulesIngestion for the updated [single catalog](../../../catalog.csv).
+
+[Service](https://github.com/Drakosfire/DungeonMindBuddy/pull/10625)
+and [wizard](https://github.com/Drakosfire/DungeonMindBuddy/pull/10628)
+carry target facts across child choices. A later attack can depend on a
+previous hit before anything is saved. Keep the posture provisional per
+target, ask for proximity per relevant attack and settle the entire sequence
+once. Reusing the last target alone fails when the third attack returns to
+the first target.
+
+Five parent notes changed across 5,605 entries. Two uniform and three
+free-choice actions bring coverage to 50 uniform and 17 free-choice out of
+181. Three transfers required only Gold changes after the controls. The
+original held_child screen describes the earlier dependency check.
+114 sequences and 146 strikes remain held. A one-of-each requirement
+cannot use unrestricted choice. This checkpoint credits service replay
+only. It grants no monster completion or production verification.
