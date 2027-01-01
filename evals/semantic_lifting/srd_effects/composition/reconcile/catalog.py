@@ -2112,6 +2112,39 @@ def printed_attacks(result):
     check(len(selected) == stats["attack_owners"] == 333 and
           sum(map(len, proof["groups"].values())) == stats["attack_lines"] == 429,
           "printed attack count")
+    return owned_strikes(result)
+
+
+def owned_strikes(result):
+    """Keep construction evidence separate from execution and live credit."""
+    root = HERE.parent / "foundations/owned_strikes"
+    proof = json.loads(verified(root / "summary.json",
+        "0c94a8788826120ba474f587f21f1bd0b6fef1ac478bd406660ea3f719b5a6a9"))
+    for name, fingerprint in proof["inputs"].items():
+        verified(root / name, fingerprint)
+    for name, fingerprint in json.loads((root / "freeze.json").read_bytes()).items():
+        if name not in ("owned_strikes.py", "common_program.py"):
+            verified(root / name, fingerprint)
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "strike baseline")
+    stats = proof["stats"]
+    controls = json.loads((root / "control.json").read_bytes())
+    transfer = json.loads((root / "transfer.json").read_bytes())
+    limits = json.loads((root / "limits.json").read_bytes())
+    places = {v["related_capability"].split()[2]: k for k,v in result.items()
+              if v["related_capability"].startswith("printed attack ") and
+              " simple / " in v["related_capability"]}
+    compiled = {places[loc] for loc in controls.keys() | transfer.keys()}
+    check(len(places) == stats["simple"] == 175 and limits == proof["holds"] and
+          set(places) == controls.keys() | transfer.keys() | limits.keys() and
+          len(controls) == stats["controls"] == 2 and
+          len(transfer)+len(limits) == stats["attempted"] == 173 and
+          compiled == proof["programs"].keys() and len(compiled) == stats["compiled"] == 169 and
+          len({result[k]["component_owner"] for k in compiled}) == stats["owners"] == 152,
+          "strike scope")
+    for loc,key in places.items():
+        state = ("needs " + limits[loc] if loc in limits else
+                 "compiled only " + proof["programs"][key])
+        result[key]["related_capability"] += " | owned strike / " + state
     return result
 
 
