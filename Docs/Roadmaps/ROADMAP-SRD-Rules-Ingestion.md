@@ -51,7 +51,25 @@ settled 336 cases twice, refused 624 invalid attempts and reproduced
 the 265 earlier standalone traces. [Installation](../../evals/semantic_lifting/srd_effects/composition/foundations/repeated_roster/README.md)
 reconstructed both previous releases. The Combat service verified
 48 sequences and 117 hits across 50 modes with a single payment and
-Undo. The catalog records service coverage separately from live evidence.
+Undo.
+[Release](https://github.com/Drakosfire/DungeonMindBuddy/pull/10605)
+and [activation](https://github.com/Drakosfire/DungeonMindBuddy/actions/runs/53162744570)
+passed signed-in checks in the disposable Repeated actions encounter.
+Animated Armor could cancel after one Slam without spending. Two Slams
+on different targets changed 97 and 13 HP to 92 and 8. Reload preserved
+both and one spent action. Undo restored all three. The Deva hit the
+same Assassin twice, dealing 7 bludgeoning and 18 radiant each time.
+HP fell from 97 to 72 to 47. A separate hit at 13 HP removed the
+Skeleton from the picker. Finishing there spent one action. Undo
+restored all four actors and readiness at revision 13. The earlier
+Guard retained both spear modes and the Assassin retained its crossbow.
+Only the two controls have live sequence evidence.
+
+The next 16 linked sequences have two distinct children. Fourteen
+permit any combination. Eight already enumerate every permitted order,
+while six lack those structured terms. Check the two required mixes
+separately for order and quota evidence. No additional execution credit.
+
 Keep the 133 other sequences outside this contract.
 
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
