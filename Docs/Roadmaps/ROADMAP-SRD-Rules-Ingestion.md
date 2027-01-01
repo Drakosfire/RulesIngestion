@@ -72,13 +72,15 @@ separately for order and quota evidence. No additional execution credit.
 
 Keep the 133 other sequences outside this contract.
 
-**H4 to H5 · Choice within an action** · Register `h4-choice-offers`.
-Use Bandit Captain and Drider to prove an independent choice of child
-on each use. Verify complete orders before normalizing an existing list.
-Freeze before the other twelve. Require all 72 legal orders, unchanged
-prior programs and rejection of stale, incomplete and foreign grants.
-Require worker replay, single payment and independent host verification
-before release. Hold required mixes and replacement clauses.
+**H4 to H5 · Choice within an action** · [Derivation](../../evals/semantic_lifting/srd_effects/composition/foundations/choice_offers/README.md)
+proved two controls and twelve transfers using eight complete order
+lists and six reviewed sets. The [worker](../../evals/semantic_lifting/srd_effects/composition/foundations/choice_worker/README.md)
+verified 72 orders, 360 settlements and 648 refusals. [Installation](../../evals/semantic_lifting/srd_effects/composition/foundations/choice_roster/README.md)
+reconstructed all three prior releases. The [service test](https://github.com/Drakosfire/DungeonMindBuddy/pull/10608)
+exercised all orders with debit and Undo. The catalog records 327 actions
+on 234 owners. Of 181 sequences, 48 use one child, 14 allow free choice
+and 119 remain held. Keep live evidence separate.
+Hold required mixes and replacement clauses.
 
 
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·

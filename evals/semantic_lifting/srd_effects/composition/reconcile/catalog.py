@@ -2346,6 +2346,31 @@ def repeated_service(result, sequences):
               and f"sequence screen {loc} / " in row["related_capability"], "unverified sequence")
         row["related_capability"] = (row["related_capability"].removesuffix(suffix) +
                                      " / repeated action / installed replay / Combat service debit and Undo")
+    graph = evidence("choice_offers", "672e603851cb2b8cc4ed49190f7e9c35e1974830e51492853f6b00288dfb71f6")
+    worker = evidence("choice_worker", "b440b9202ec57e7ad54d9c19e060fb27e8bbe0f628a1b5bbeae6fe13843b94ca")
+    roster = evidence("choice_roster", "8df8ef7d93896f8eb2415b501eebbdab2f3c1b8fc4fa71acd05ecbc49c342af0")
+    check(sha256(encode(result).encode()).hexdigest() == graph["catalog"] ==
+          worker["catalog"] == roster["catalog"] and graph["parents"] == worker["parents"]
+          and graph["graph"] == roster["graph"], "choice action baseline")
+    controls, transfer = [set(json.loads((base / "choice_offers" / f"{group}.json").read_bytes()))
+                          for group in ("control", "transfer")]
+    choices = controls | transfer
+    check(len(controls) == 2 and len(transfer) == 12 and len(choices) == 14
+          and len(sequences) - len(keys | choices) == graph["stats"]["held"] == 119
+          and graph["stats"]["orders"] == worker["stats"]["orders"] == 72
+          and worker["stats"]["paid"] == worker["stats"]["replayed"] == 360
+          and worker["stats"]["refused"] == 648 and roster["stats"]["preserved"] == 313
+          and roster["stats"]["actions"] == 327 and roster["stats"]["history"] == 3,
+          "choice action scope")
+    for loc in sorted(choices):
+        link = sequences[loc]
+        row = result[link["key"]]
+        notes = row["related_capability"]
+        check(link["shape"] == "choice" and link["state"] == "referenced" and not link["replace"]
+              and len(set(link["children"])) == 2 and notes.endswith(" / held")
+              and f"sequence screen {loc} / " in notes, "unverified choice")
+        row["related_capability"] = (notes.removesuffix(" / held") +
+                                     " / free choice / installed replay / Combat service debit and Undo")
     return result
 
 
