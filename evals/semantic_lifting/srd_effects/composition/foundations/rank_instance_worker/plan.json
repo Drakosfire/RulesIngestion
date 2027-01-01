@@ -1,0 +1,37 @@
+{
+  "baseline": "h4-rank-instance-limits",
+  "evidence_sha256": "69269650accd2403bb7f4a8444b044ccc5b6b985e724bc4c7037885ef5cd733b",
+  "freeze": {
+    "gold": "6fa4e854ee1eb3a9869023f8c3e5093e1b73ace29bf6a4a0327eb664f3b74f99",
+    "program": "8b154e1eb0b75fbd43270595b15eb5745d8db1df18bc1798b3a70f45df04c42a",
+    "recipients": "1129488cd8e76c446f98a2e05bb9c2f2012c83fb2947bca952074b60ef34a701",
+    "compiler": "0d14c060415350fa460646675c5a480866f2509e7cef798f8842a529e7e495b5",
+    "overlay": "d7f416d5e7001c9659ec9ef0478b05123969f27f4a25d21caea5d1a36406b2d3",
+    "prior": "6bc86b4ba15be148a65b990da69212b61f78e88b82c9ca241a9535b5d2138438",
+    "catalog": "74f44f06bb76213cf8eefbc977c2d23d8a99109384d9e7655197c33e09add3f5",
+    "payment": "ed975c0b583794e55305ad3d894254fb3134d550ab9aea92333555b61e681e3c",
+    "reader": "e317615a34d4d44bff704d8c424f44946c18aac61257beb5ec348a693cd0ca10",
+    "branches": "edd5a267bdb98d7767b1bcada5e3ffb1131b0a92474861185ed11437d0eb09e0",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "attacks": "104f74cf75b6f2fb4113e0875270fa02ec3fbc00db4546e8af70730a2c628c6e",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "interactions": "89222b54bdeb6df31ae50d58a32964b8974d787ca54a48179d99ed7d22b91328",
+    "selectors": "23f939ef490b2f2d6f68aa06b3d547fb2ee353f7a1cc7f27fc61f23491a04cd1",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "progression": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "baseline_tree": "6ab7b1691c364d113e26e3c171480e1dd8da5d9cc8f5020e7777e96eb8dc9f7d"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "capacity": {
+      "to": "worker",
+      "why": "The compiler cannot measure occupied instances or distinguish missing branch facts from an earned exception."
+    }
+  },
+  "question": "Can the shared worker combine observed instance occupancy, independent recipient evidence and an earned total limit for every heading?",
+  "prior_work": "Two witnessed terms, one local override and the verified recipient and progression readers are available. No instance occupancy is observed there.",
+  "decision": "Report held, available or unresolved capacity independently from permission to grant. Hold rest, ownership transfer, termination and benefits.",
+  "success": "Compare three controls before 255 other headings. Verify occupancy, repeated copies, absent terms, incomplete observations and ordered two-track splits to total 20. Preserve 174 programs and prior worker responses.",
+  "repeat_reason": "Confirm a second independent interpreter seed returns identical decisions."
+}

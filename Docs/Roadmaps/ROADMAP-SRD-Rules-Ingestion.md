@@ -3,11 +3,12 @@
 ### H4 and H5 · Complete deterministic combat from Gold
 
 **[Instance limits](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_instance_limits/README.md)** ·
-[Registered comparison](https://github.com/Drakosfire/DungeonOverMind/pull/897).
-Derive both limits for all 140 bond requirements. Keep 118 headings
-without a printed requirement separate. Verify the earned exception
-against the selected branch and its own rank. Then test occupied
-instances in the worker before attempting live state.
+[Compiled](https://github.com/Drakosfire/RulesIngestion/pull/552)
+140 bindings, 118 omissions and one earned override. The
+[worker comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_instance_worker/README.md)
+tests actual occupancy, duplicate copies, partial observations
+and local rank across all ordered two-track splits. Activation
+still needs duration, custody, rest and termination rules.
 
 **[Recipient qualification](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_qualification/README.md)** ·
 [Registration](https://github.com/Drakosfire/DungeonOverMind/pull/889)
