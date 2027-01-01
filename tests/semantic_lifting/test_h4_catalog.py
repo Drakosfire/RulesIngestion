@@ -140,8 +140,18 @@ class Catalog(unittest.TestCase):
         self.assertNotIn("spell_fire_bolt",self.directed)
         self.assertEqual(c.rank_payments(self.pre_directed),c.read(c.CATALOG,"id"))
 
+    def test_payment_worker_evidence_only(self):
+        self.assertEqual(self.reader_routes,self.directed)
+        self.assertEqual(c.rank_payment_worker(self.pre_routes),c.read(c.CATALOG,"id"))
+
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        marker=" | distinct payer options verified offline"
+        self.reader_routes={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
+        for key in self.reader_routes:
+            row=self.items[key]
+            row["related_capability"]=row["related_capability"].removesuffix(marker)
+        self.pre_routes={k:dict(v) for k,v in self.items.items()}
         marker=" | directed payment terms compiled"
         self.directed={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
         for key in self.directed:

@@ -5,8 +5,10 @@
 **Payment sources** · [Registration](https://github.com/Drakosfire/DungeonOverMind/pull/882)
 follows [shared eligibility](https://github.com/Drakosfire/DungeonMindBuddy/pull/10495).
 [The compiled terms](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_payments/README.md) cover 22,888 compatible alternatives and 12,708 equal tiers.
-Install both directions with explicit preparation and level checks. Test the
-30 affected actions against all 45 before offering payment in Buddy.
+[Two worker replays](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_payment_worker/README.md)
+reproduced both directions across the 45 installed actions. Keep 838
+unresolved schedules held. Prove explicit account selection and exact
+debit, recovery and Undo in Buddy before crediting live payment.
 
 **Mixed casting** · [Registration](https://github.com/Drakosfire/DungeonOverMind/pull/880)
 follows [single-class payment](https://github.com/Drakosfire/DungeonMindBuddy/pull/10491)
