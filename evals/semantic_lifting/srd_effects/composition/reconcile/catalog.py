@@ -2019,6 +2019,24 @@ def rank_item_modifiers(result):
         terms = [f"{k} {v:+d}" for k,v in grant["add"].items()]
         result[key]["related_capability"] += (" | compiled item terms only · attuned, "
             + ", ".join(facts) + " → " + ", ".join(terms))
+    return rank_item_worker(result)
+
+
+def rank_item_worker(result):
+    """A local worker decision is only evidence, not live projection."""
+    root = HERE.parent / "foundations/rank_item_worker"
+    proof = json.loads(verified(root / "summary.json",
+        "8a7d5331a411af2698999e593b444173e374b59b0703713445367c177978e0eb"))
+    verified(root / "study.py", proof["study"])
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "modifier replay basis")
+    headings = {k for k,v in result.items() if v["source_family"] == "magic item"}
+    grants = {k for k in headings if " | compiled item terms only · " in result[k]["related_capability"]}
+    check(len(grants) == 4 and len(headings) == 258 and proof["stats"] == dict(
+        headers=len(headings), controls=1, transfer=len(headings)-1, compiled=len(grants),
+        terms=7, overlap=10, incomplete=6, omissions=len(headings-grants),
+        restored=len(grants), prior=174, replayed=294), "equipment worker coverage")
+    for key in grants:
+        result[key]["related_capability"] += " | observed equipment totals verified offline"
     return result
 
 

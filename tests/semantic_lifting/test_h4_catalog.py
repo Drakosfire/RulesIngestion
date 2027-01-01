@@ -144,6 +144,15 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.reader_routes,self.directed)
         self.assertEqual(c.rank_payment_worker(self.pre_routes),c.read(c.CATALOG,"id"))
 
+    def test_worker_totals_preserve_status(self):
+        self.assertEqual(self.observed_totals,self.bonuses.keys())
+        previous={k:v["status"] for k,v in self.pre_totals.items()}
+        result=c.rank_item_worker(self.pre_totals)
+        self.assertEqual(c.read(c.CATALOG,"id"),result)
+        self.assertEqual(previous,{k:v["status"] for k,v in result.items()})
+        with self.assertRaisesRegex(ValueError,"modifier replay basis"):
+            c.rank_item_worker(result)
+
     def test_compiled_modifiers_do_not_imply_execution(self):
         self.assertEqual(len(self.bonuses),4)
         self.assertIn("no using_shield",self.bonuses["magic_bracers_defense"])
@@ -255,6 +264,12 @@ class Catalog(unittest.TestCase):
 
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        marker=" | observed equipment totals verified offline"
+        self.observed_totals={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
+        for k in self.observed_totals:
+            row=self.items[k]
+            row["related_capability"]=row["related_capability"].removesuffix(marker)
+        self.pre_totals={k:dict(v) for k,v in self.items.items()}
         self.bonuses={}
         for k,row in self.items.items():
             base,marker,terms=row["related_capability"].partition(" | compiled item terms only · ")
