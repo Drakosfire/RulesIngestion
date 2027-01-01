@@ -1,0 +1,34 @@
+{
+  "baseline": "h5-roster-target-facts",
+  "evidence_sha256": "cd932cbf11ed6ace9203d4b88874b378d629587e7a46f4f5a0ed2a17fbd94178",
+  "freeze": {
+    "catalog": "229bed40738a870231d468167004102778d4b7bd717b170e1132ffdfbfb24019",
+    "gold": "9d4f9428fba19c79f6c44e275b1521d38d1826d73049a6dd2a50af9995eecaa4",
+    "roster": "38df9536af82fc1892d42681a3f85a0323179cda71453ed2eb12fd23d74cfae5",
+    "evidence": "e3668652c1303b53b31a4f8c72c30a8bac5321c8d5e72be88b3936fa0d5bd873",
+    "composition": "8177386437ce2fa1d97e626493933973865dd17ec936846948aca5366286cbed",
+    "decisions": "0bb3408f45619283a3529596cb2e2a6fa56522846a41ae6b03c0c1d17cd43633",
+    "segments": "175e42ddddf564477d1283e7023466cba7386af75adc0e7708fbc3f4c48c6027",
+    "repeat": "abdf0bc57478d6276698e4378c987e71cdf3e3243b6a2a0dbeac2df6554308b6",
+    "choices": "2ba5819c9a262ae62f49414094cdda4afd3a0167c9fa3a2bc1331d95c5069936",
+    "repeat_policy": "b1e64da4599479a06cce80eced35c59f544a65b0a0069f9f6058b15d1d4d073d",
+    "choice_policy": "b1e64da4599479a06cce80eced35c59f544a65b0a0069f9f6058b15d1d4d073d",
+    "positions": "92ca913850f45c0bd23e55e5844a6bc9488cb495c562ebca931a867273dff1c9",
+    "compiler": "eecaa4bcb136843b1b4aaad2b6058435f6257231c884efd2db425bd1340b4130",
+    "engine": "2b2d4d4d155b28fb9ef740d6686b5f9fbab9ac36e0e4d0d635e17880df34a303",
+    "buddy": "2347f544bbab33a06da7ebde7c1ce3030d10ff4f7a7de85221bb0cecd056ad05"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "composition": {
+      "to": "linked",
+      "why": "Attach existing repeat and free choice roles to source-backed parents whose independent children are now installed."
+    }
+  },
+  "question": "Which conditional strikes compose into complete Multiattack programs with the existing readers?",
+  "prior_work": "The prior 345 grants include 48 repeats and 14 choices. The conditional evidence comparison identified ten dependent parents before the target fact release. The host rejects a consequence inside a sequence.",
+  "decision": "Retain only exact owner, cost and child digest bindings and every printed order. Defer missing siblings and constrained pairs. Require separate worker and live qualification.",
+  "success": "Preserve all 523 programs and 345 grants, reconcile 429 strikes and 181 sequences, reject incomplete evidence and prove repeat and choice transfer with no software edits.",
+  "repeat_reason": "Reopen with reversed transfer insertion order and a different hash seed."
+}
