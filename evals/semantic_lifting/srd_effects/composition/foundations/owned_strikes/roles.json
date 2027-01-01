@@ -1,0 +1,32 @@
+{
+  "roles": {
+    "permission": "monster_traits_actions",
+    "payment": "action",
+    "pattern": "monster_attack_notation",
+    "target": "attack_choose_target",
+    "compare": "attack_hit",
+    "damage": "monster_damage_notation",
+    "critical": "attack_natural_20",
+    "miss": "attack_natural_1",
+    "critical_damage": "critical_damage"
+  },
+  "modes": {
+    "melee": "melee_attack",
+    "ranged": "ranged_attack"
+  },
+  "long": "ranged_two_ranges",
+  "terms": {
+    "payment": {
+      "pool": "action",
+      "amount": 1
+    },
+    "target": {
+      "count": 1,
+      "selection": "observed"
+    },
+    "pattern": {
+      "when": "hit",
+      "applications": 1
+    }
+  }
+}

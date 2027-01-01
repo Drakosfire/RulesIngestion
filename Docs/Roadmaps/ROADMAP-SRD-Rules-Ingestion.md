@@ -5,8 +5,11 @@
 **[Printed attacks](../../evals/semantic_lifting/srd_effects/composition/foundations/printed_attacks/README.md)** ·
 429 explicit attacks across 333 of 336 blocks. The 175 simple lines
 cover 154 owners. Six have matching direct bonus, damage and distance.
-Start with the Skeleton, test the remaining simple cases and preserve
-the 96 two-part hits and 158 other contexts. No execution credit.
+[Owned profiles](../../evals/semantic_lifting/srd_effects/composition/foundations/owned_strikes/README.md)
+compiled for both Skeleton controls and 167 more lines on frozen code.
+Five need a form and one needs recharge. Preserve the 96 two-part hits
+and 158 other contexts. Next verify payment, rolled and fixed damage,
+mitigation and independent owner binding in RulesEngine. No live credit.
 
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
 Seven numeric adjustments compiled for four of 258 headings. The ring,
