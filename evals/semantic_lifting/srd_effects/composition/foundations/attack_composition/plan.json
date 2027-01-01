@@ -1,0 +1,30 @@
+{
+  "baseline": "h5-component-roster",
+  "evidence_sha256": "9d6f41fb5b14f1179017b173d3132f1bb1e974f204e2a5346a79c74f492c4379",
+  "freeze": {
+    "catalog": "b139e1dc67b8aae756bd7c40f748943fd61a8915db6c8c192ab41a39120155db",
+    "gold": "b8375cadb6c7673a599c693ed2114b95e0635dfe7f9ff107dd1c11a708357dd2",
+    "roster": "42555458b98308674b63cd5c3afdb3a7ee292b761ccd7810edf32dd0d0acb416",
+    "physical": "27636af1593df55d3b335cd8b3fdedb315fa895a5467d91f2828ccf6d5516ad7",
+    "decisions": "3febff9446ba325e03efd504dfce0fe63bc4885b30b0b34f35e264afa29de219",
+    "segments": "bf5bf1093ae9b5210541dedb8a48aae3e69dcf8488a1937227167fea829cef79",
+    "reader": "bcee266874e53fdcfc2031dc30c9adf9dc4642f8d4a9135f83aa8245a32826d3",
+    "compiler": "f4441480ec5b3542611e187d450f382e8d1d94477af6b21d24159554512e0122",
+    "space": "e66013830e422a3ddb74be7e6d7650b4aee482421fec7654e2c423ae667f8510",
+    "engine": "44d82c0518cd88b3cfae25cdfa89e8f37a395fb5add76ab52c0b15d6dea32942",
+    "buddy": "9aa5f8c8b8869044b8774eaac289beb402d063fadd92054541e3322c51a648ee"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "coverage": {
+      "to": "dependencies",
+      "why": "Compare required owner-local strikes with installed permissions and report unresolved impacts alongside them."
+    }
+  },
+  "question": "Which printed sequences could reuse all required attacks on the same owner, and which additional consequences constrain the remaining printed hits?",
+  "prior_work": "The physical audit found 1336 occurrences including six bundled headings. Typed settlement and the installed roster cover 265 attack lines and 277 modes. Commander replacement advances a bounded parent opportunity, but the creature host charges each attack. No sequence permission follows from a name.",
+  "decision": "Rank conservative groups by existing complete children. Separate uniform repeats, combinations, ordered requirements, optional replacement and other unresolved clauses. Compare with the 164 held attack lines. Leave every sequence and held hit outside execution.",
+  "success": "Join every physical occurrence to catalog and reopened Gold. Check installed action and owner identities, preserve bundled and unparsed entries, distinguish references from possible matches and reject cross-owner and changed membership. Reproduce under reverse traversal. No execution or admission.",
+  "repeat_reason": "Reverse iteration and change hash seed to verify deterministic accounting. Retain failed comparisons."
+}

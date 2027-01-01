@@ -32,6 +32,14 @@ verified all 277 modes with a hit, one debit, second-use refusal and Undo.
 An older pin keeps its original grants. The service refuses a new row
 with that same pin. These are attack counts, with no whole-monster credit.
 
+**[Attack composition](https://github.com/Drakosfire/DungeonOverMind/pull/963)** ·
+[The comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/attack_composition/README.md)
+reconciled 181 sequences. Of these, 64 reference the full set of required
+service attacks, 42 require a held attack and 75 need further review.
+Start with the 48 uniform repeats. Gold supplies 26 matching counts and
+needs 22 more. Charge a parent once and validate each independent child
+opportunity. No sequence received execution credit.
+
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
 Seven numeric adjustments compiled for four of 258 headings. The ring,
 stone and bracers transferred through reviewed Gold changes after the
