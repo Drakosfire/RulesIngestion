@@ -144,6 +144,16 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.reader_routes,self.directed)
         self.assertEqual(c.rank_payment_worker(self.pre_routes),c.read(c.CATALOG,"id"))
 
+    def test_observed_interval_gaps_are_evidence_only(self):
+        self.assertEqual(set(self.observed_intervals),self.observed_copies)
+        self.assertIn("verified offline",self.observed_intervals["magic_staff_healing"])
+        self.assertIn("needs more",self.observed_intervals["magic_pearl_power"])
+        self.assertIn("needs more",self.observed_intervals["magic_dwarven_thrower"])
+        self.assertNotIn("magic_bag_holding",self.observed_intervals)
+        self.assertEqual(c.rank_observed_intervals(self.pre_interval),c.read(c.CATALOG,"id"))
+        with self.assertRaisesRegex(ValueError,"interval baseline"):
+            c.rank_observed_intervals(self.pre_interval)
+
     def test_active_inventory_observations_preserve_held_status(self):
         self.assertEqual(self.observed_copies,self.conflicts)
         self.assertEqual(c.rank_active_items(self.pre_active),c.read(c.CATALOG,"id"))
@@ -206,6 +216,14 @@ class Catalog(unittest.TestCase):
 
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.observed_intervals={}
+        for marker in (" | focused interval needs more than class evidence",
+                       " | focused interval verified offline with reviewed copy"):
+            for k,row in self.items.items():
+                if row["related_capability"].endswith(marker):
+                    self.observed_intervals[k]=marker
+                    row["related_capability"]=row["related_capability"].removesuffix(marker)
+        self.pre_interval={k:dict(v) for k,v in self.items.items()}
         marker=" | observed capacity compared across readers"
         self.observed_copies={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
         for k in self.observed_copies:
