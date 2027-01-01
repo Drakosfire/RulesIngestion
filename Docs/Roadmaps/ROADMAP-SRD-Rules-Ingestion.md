@@ -48,8 +48,10 @@ verified Animated Armor and Deva, then all 46 transfers. The graph
 supplied 26 counts and received 22 reviewed quantities. Reopening
 preserved all 443 earlier programs. The [isolated worker](../../evals/semantic_lifting/srd_effects/composition/foundations/repeated_worker/README.md)
 settled 336 cases twice, refused 624 invalid attempts and reproduced
-the 265 earlier standalone traces. Verify installation, cancellation,
-reload and Undo separately before live credit.
+the 265 earlier standalone traces. [Installation](../../evals/semantic_lifting/srd_effects/composition/foundations/repeated_roster/README.md)
+reconstructed both previous releases. The Combat service verified
+48 sequences and 117 hits across 50 modes with a single payment and
+Undo. The catalog records service coverage separately from live evidence.
 Keep the 133 other sequences outside this contract.
 
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
