@@ -9,7 +9,9 @@ cloak. Both runs preserved 174 bodies and rejected 54 mutations. [The worker](..
 replayed 294 decisions, all ten eligible combinations and four removals.
 A previously included bonus requires an explicit source identity.
 [Shared observation checks](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_projection/README.md) matched all 258 headings across both readers, including 10 overlap cases. [Placed equipment](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_combat/README.md)
-passed 14 sets through armor, checks, saves, reload and Undo in isolation. 254 headings lacked supported terms. Live application remains open.
+passed 14 sets through armor, checks, saves, reload and Undo in isolation. 254 headings lacked supported terms. The serving release
+reproduced the replay. Applying an eligible copy in a signed-in World
+remains unverified. No additional catalog credit.
 
 **[Dated replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_bond_replay/README.md)** ·
 Both readers reproduced 700 decisions after rebuilding the input.

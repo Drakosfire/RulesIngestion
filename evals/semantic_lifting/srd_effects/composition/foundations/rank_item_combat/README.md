@@ -64,3 +64,19 @@ done
 
 Receipts c5c8b5788cc16dd477c5256a and e8ca2e74571c798dfa57edae.
 The reversed order and alternate seed produced identical summaries.
+
+### Serving replay
+
+Run the same commands against Buddy e9e6d45b, using new destinations
+and retaining the e74909a3 baseline. The two receipts were
+8d267f5fe8b8c7e9ebb73ba3 and e11c4b66ecf82850fd2a70a9.
+The summary SHA256 was
+`ad13f74a41f8177af67c06fdc9d299519dc5d0ca6e0eafd11f17883b98b93c40`.
+All decisions and ten combinations agreed after the display changes.
+The control replaces the immutable actor record when changing custody.
+Mutating the original would fail before testing a stale reference.
+
+A sheet label cannot witness possession at the encounter position.
+The isolated fixture supplied a dated World copy and exercised the real
+worker. It does not establish production possession or general item
+completion. See [Buddy's release evidence](https://github.com/Drakosfire/DungeonMindBuddy/blob/main/Docs/Reports/REPORT-rank-projection.md#placed-equipment-in-combat).
