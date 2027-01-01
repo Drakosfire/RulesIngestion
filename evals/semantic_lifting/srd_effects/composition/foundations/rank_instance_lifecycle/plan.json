@@ -1,0 +1,30 @@
+{
+  "baseline": "h4-rank-instance-worker",
+  "evidence_sha256": "beff38b07c103a0983abd2e41f4fd41d55aa7e3c63ac3a3a1c9db60ec9c11ab9",
+  "freeze": {
+    "gold": "6fa4e854ee1eb3a9869023f8c3e5093e1b73ace29bf6a4a0327eb664f3b74f99",
+    "capacity": "8b154e1eb0b75fbd43270595b15eb5745d8db1df18bc1798b3a70f45df04c42a",
+    "compiler": "0d14c060415350fa460646675c5a480866f2509e7cef798f8842a529e7e495b5",
+    "recipient": "1129488cd8e76c446f98a2e05bb9c2f2012c83fb2947bca952074b60ef34a701",
+    "reader": "e6b2577c101a96ab7801d162716c1287b539bfe50122d733089ff65c9d3406d0",
+    "prior": "6bc86b4ba15be148a65b990da69212b61f78e88b82c9ca241a9535b5d2138438",
+    "catalog": "7e95559a66f262d90c7e61b6168dc3da23e13cb42df57a0951a1327c011fd075",
+    "payment": "ed975c0b583794e55305ad3d894254fb3134d550ab9aea92333555b61e681e3c",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "columns": "18708187d22c8d37b410003b215c72da86e1de8884ce050c62ea0acb97a9dbbc",
+    "progression": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "bond": {
+      "to": "compiled",
+      "why": "Capacity cannot prove a focused interval or end an existing relationship."
+    }
+  },
+  "question": "Can the two source pages and existing rest and ending facts generate one lifecycle contract for all capacity bindings?",
+  "prior_work": "Two page locators split one sentence. The earlier recipient proof preserved both original page locators when joining a monster class tag. Recovery observations alone do not establish single focus, contact, identification or curse state.",
+  "decision": "Require a complete compiled relationship and separate observed state. No bond creation, actor entitlement or automatic benefit.",
+  "success": "Verify both original page anchors, one initiation, five endings and the rest constraints, three controls then every remaining heading. Refuse drift. Preserve 174 programs, rank, payment, qualification and capacity artifacts.",
+  "repeat_reason": "Compare reopened Gold and program bytes in another process with a distinct seed."
+}
