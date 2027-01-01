@@ -1637,6 +1637,34 @@ def rank_account_worker(result):
     for key, count in run["by_action"].items():
         check(result[key]["kind"] == "spell", "account action")
         result[key]["related_capability"] += f" | independent account verified / eligible ranks {count}"
+    return rank_mixed_casting(result)
+
+
+def rank_mixed_casting(result):
+    """Keep source qualification and potential funding separate from execution."""
+    root = HERE.parent / "foundations"
+    prior = json.loads(verified(root / "rank_account_worker/summary.json",
+        "000da0a87f9af78fe7f1e521649dcf0c6a8ced080ed1840662af2ca974b182e7"))
+    run = json.loads(verified(root / "rank_mixed_casting/summary.json",
+        "0e202e4c440f97c96ecc5f5a595a7905481e84e00e39fa951647163e59ba6017"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "e34110e7bfec594b32c504c4f23099f90166bd833356a17e85070310381ad15a", "mixed baseline")
+    stats = run["stats"]
+    check(run["legacy"] == prior["trace"] and prior["stats"].items() <= stats.items()
+          and stats["ordered"] == 12 * 11 * 190 and len(run["by_action"]) == 45
+          and stats["control"] == 2 and stats["owner_checks"] == stats["qualified"]
+          and stats["coordinates"] == 45 * 8 * 11 * 190 * 2, "mixed source drift")
+    for key, row in run["by_action"].items():
+        check(result[key]["kind"] == "spell" and row["qualified"] + row["blocked"]
+              == row.get("legacy_allow", 0) + row["legacy_hold"] + row["no_schedule"]
+              == 8 * 11 * 190 * 2 and row.get("same_tier", 0) <= row.get("both", 0)
+              <= row["qualified"], "mixed source totals")
+        result[key]["related_capability"] += (
+            f" | mixed source probes / eligible {row['qualified']}, "
+            f"permission held {row['permission_gap']}, "
+            f"outside menu allowed {row.get('early', 0)}, "
+            f"two payers {row.get('both', 0)}, same tier {row.get('same_tier', 0)}, "
+            f"schedule held {row.get('unresolved', 0)}")
     return result
 
 

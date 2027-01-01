@@ -2,6 +2,16 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Mixed casting** · [Registration](https://github.com/Drakosfire/DungeonOverMind/pull/880)
+follows [single-class payment](https://github.com/Drakosfire/DungeonMindBuddy/pull/10491)
+and [recovery](https://github.com/Drakosfire/DungeonMindBuddy/pull/10493).
+[Two replays](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mixed_casting/README.md)
+agreed on 1,504,800 observations across all 45 installed spells. The
+older permission path held 352,168 eligible observations and allowed
+104 outside the local menu. Use class membership before offering shared
+payment. Distinguish account and tier for 12,708 ambiguous observations.
+Keep the 838 unresolved schedules held. No execution credit.
+
 **Independent account ownership** · [Registration](https://github.com/Drakosfire/DungeonOverMind/pull/878)
 covers the 64 cases held for independent payment at the
 [accepted sheet](https://github.com/Drakosfire/DungeonMindBuddy/pull/10486).
