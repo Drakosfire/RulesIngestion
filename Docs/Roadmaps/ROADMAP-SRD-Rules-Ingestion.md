@@ -3,8 +3,9 @@
 ### H4 and H5 · Complete deterministic combat from Gold
 
 **[Existing copies](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_existing_copies/README.md)** ·
-Test whether a conflict among other active items can admit a new source.
-Include distinct instances, unknown observations and mandatory endings.
+The frozen correction withheld 19,460 conflicting starts and kept
+140 distinct starts and 140 mandatory exits. Next establish actor
+and time evidence for the active set. No item benefit credit.
 
 **[Reviewed copies](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_reviewed_copies/README.md)** ·
 All 258 handoffs agreed across readers. Twelve synthetic class profiles

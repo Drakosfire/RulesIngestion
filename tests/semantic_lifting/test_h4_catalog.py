@@ -144,6 +144,14 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.reader_routes,self.directed)
         self.assertEqual(c.rank_payment_worker(self.pre_routes),c.read(c.CATALOG,"id"))
 
+    def test_conflicts_preserve_unknown_and_all_statuses(self):
+        final=c.read(c.CATALOG,"id")
+        self.assertEqual(self.conflicts,self.unbound)
+        self.assertEqual(len(self.conflicts),140)
+        self.assertEqual(c.rank_existing_copies(self.pre_conflicts),final)
+        with self.assertRaisesRegex(ValueError,"existing copy baseline"):
+            c.rank_existing_copies(self.pre_conflicts)
+
     def test_reviewed_copies_are_not_benefits(self):
         final=c.read(c.CATALOG,"id")
         reviewed={k for k,v in final.items() if " | reviewed copy verified" in v["related_capability"]}
@@ -192,6 +200,12 @@ class Catalog(unittest.TestCase):
 
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        marker=" | conflicting active copies held offline"
+        self.conflicts={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
+        for k in self.conflicts:
+            row=self.items[k]
+            row["related_capability"]=row["related_capability"].removesuffix(marker)
+        self.pre_conflicts={k:dict(v) for k,v in self.items.items()}
         marker=" | reviewed copy verified"
         for row in self.items.values():
             if marker in row["related_capability"]:
