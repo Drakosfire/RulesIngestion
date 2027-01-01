@@ -7,8 +7,10 @@
 covers class membership, scoped monster tags, spell sources, species
 and dependency on another active bond. All 253 remaining headings
 transferred after five controls. Twenty-one have a qualified recipient.
-Verify the resulting selectors in RulesEngine before considering
-bond capacity, rest, ending or benefit activation.
+[The worker comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_qualification_worker/README.md)
+verified 789 cases, including 56 unresolved observations. No new
+benefit activated. Next verify instance ownership, bond capacity,
+rest and ending conditions.
 
 **[Item requirements](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_attunement/README.md)** ·
 [Registered comparison](https://github.com/Drakosfire/DungeonOverMind/pull/885)

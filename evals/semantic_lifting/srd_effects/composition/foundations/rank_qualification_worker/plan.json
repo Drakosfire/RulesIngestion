@@ -1,0 +1,36 @@
+{
+  "baseline": "h4-rank-qualification",
+  "evidence_sha256": "426d9c6253f28806844aaf53fa64969e8953420ff45ecb53f2a11a1376f626d4",
+  "freeze": {
+    "gold": "5df47c254362fcb3bea2d13790c79023795a8ac1446e0f14e4a9b5d2a6bbebdd",
+    "program": "1129488cd8e76c446f98a2e05bb9c2f2012c83fb2947bca952074b60ef34a701",
+    "overlay": "e756882f340b84c237442fff12680e2e9de1883de01c528e248d5cfc866e9809",
+    "compiler": "03e2bb4a10c87143987fd37ea49881f95e11f91702a706d833dab42f4557a164",
+    "expectations": "942b59c8999e7e3455e2a6f5cf8aecc67a0efa3242d3f1b6570e7dc798c1c40d",
+    "catalog": "db68e661e8d504bd1be18dc2ecc108f12c9d657632832b5d0d97336a9715fc64",
+    "prior": "6bc86b4ba15be148a65b990da69212b61f78e88b82c9ca241a9535b5d2138438",
+    "payment": "ed975c0b583794e55305ad3d894254fb3134d550ab9aea92333555b61e681e3c",
+    "operators": "22bc60b98029ca999a6b532ef2c448ed26d16c092eaecb0bf920e6ed181ffaee",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "attacks": "104f74cf75b6f2fb4113e0875270fa02ec3fbc00db4546e8af70730a2c628c6e",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "interactions": "89222b54bdeb6df31ae50d58a32964b8974d787ca54a48179d99ed7d22b91328",
+    "selectors": "23f939ef490b2f2d6f68aa06b3d547fb2ee353f7a1cc7f27fc61f23491a04cd1",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "progression": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "baseline_tree": "0e9cb76b50283da0c0773c25d4c5b7fe2a094205f12403e6890519900f249fba"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "reader": {
+      "to": "worker",
+      "why": "Compilation alone cannot distinguish unreported actor facts from complete sets."
+    }
+  },
+  "question": "Does the existing selector engine resolve all 258 heading policies from actor evidence while retaining independent witnesses?",
+  "prior_work": "The reviewed selector overlay matched the five controls and 253 other headings. Applicability already compares source predicates. It has no alternative fact sets, scoped missing observations or recipient port.",
+  "decision": "Hold item grants. Require matching observations, unknown and excluded decisions before planning instance state.",
+  "success": "Compare five controls before 253 transfers. Preserve 174 earlier programs and directed payments. Check all role matches, absence, missing sets, competing evidence, malformed requests, altered artifacts and earlier rank results.",
+  "repeat_reason": "Check a second hash seed for stable decision and program digests."
+}

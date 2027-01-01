@@ -160,7 +160,7 @@ class Catalog(unittest.TestCase):
 
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
-        marker=" | recipient alternatives compiled"
+        marker=" | recipient alternatives compiled | recipient evidence verified offline"
         self.recipient_items={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
         for k in self.recipient_items:
             row=self.items[k]

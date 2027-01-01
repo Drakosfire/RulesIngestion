@@ -1755,6 +1755,23 @@ def rank_qualification(result, restricted):
           "recipient coverage")
     for key in restricted:
         result[key]["related_capability"] += " | recipient alternatives compiled"
+    return rank_recipients(result, restricted, run)
+
+
+def rank_recipients(result, restricted, compiled):
+    root = HERE.parent / "foundations/rank_qualification_worker"
+    proof = json.loads(verified(root / "summary.json", "64cd518b5c3797ed6dd720489ff9953dcc9254d839168bf57215fea22a627c54"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "db68e661e8d504bd1be18dc2ecc108f12c9d657632832b5d0d97336a9715fc64", "recipient worker baseline")
+    stats = proof["stats"]
+    check(proof["program"] == compiled["program"]
+          and stats["headers"] == compiled["stats"]["headers"]
+          and stats["prior"] == 174 and stats["parity"] == 20
+          and stats["transfer"] == 253 and stats["invalid"] == 10
+          and stats["unknown"] and stats["excluded"] and stats["competing"] and stats["positive"],
+          "worker comparison")
+    for key in restricted:
+        result[key]["related_capability"] += " | recipient evidence verified offline"
     return result
 
 
