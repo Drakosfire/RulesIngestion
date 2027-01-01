@@ -2242,6 +2242,28 @@ def component_worker(result):
           stats["prior"] == 169 and stats["held"] == 164, "typed worker coverage")
     for row in rows:
         row["related_capability"] += " | isolated typed replay"
+    return component_service(result)
+
+
+def component_service(result):
+    """Retain the service boundary on each original printed attack."""
+    root = HERE.parent / "foundations/component_roster"
+    proof = json.loads(verified(root / "summary.json",
+        "9d6f41fb5b14f1179017b173d3132f1bb1e974f204e2a5346a79c74f492c4379"))
+    for name, fingerprint in proof["inputs"].items():
+        verified(root / name, fingerprint)
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "typed host baseline")
+    rows = [r for r in result.values() if r["related_capability"].endswith(" | isolated typed replay")]
+    prior = [r for r in result.values() if r["related_capability"].endswith(" | Combat service hit, debit and Undo")]
+    owners = {r["component_owner"] for r in prior}
+    added = {r["component_owner"] for r in rows}
+    stats = proof["stats"]
+    check(len(rows) == stats["controls"] + stats["transferred"] == 96 and
+          len(prior) == stats["preserved"] == 169 and len(owners | added) == stats["owners"] == 234 and
+          len(added - owners) == stats["verified"] == 82 and len(added & owners) == stats["shared"] == 10 and
+          stats["profiles"] == stats["refused"] == 265 and stats["modes"] == 277, "typed host coverage")
+    for row in rows:
+        row["related_capability"] += " | verified starting values | Combat service hit, debit and Undo"
     return result
 
 
