@@ -92,8 +92,21 @@ class Catalog(unittest.TestCase):
                          "wizard_ability","cleric_spell_ability","multi_spell_ability"} <= self.casting)
         self.assertEqual(c.rank_casting(self.pre_casting), c.read(c.CATALOG,"id"))
 
+    def test_casting_worker_evidence_only(self):
+        self.assertEqual(sha256(c.encode(self.pre_worker_casting).encode()).hexdigest(),
+                         "92a04c5accc963e5308fe9babab6675d67323e4ed5c392ebab63dd0295029c18")
+        self.assertEqual(self.worker_keys, self.casting)
+        self.assertEqual(c.rank_casting_worker(self.pre_worker_casting), c.read(c.CATALOG,"id"))
+
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.worker_keys=set()
+        for key,row in self.items.items():
+            old,marker,_=row["related_capability"].partition(" | base casting values verified in the installed rank worker")
+            if marker:
+                self.worker_keys.add(key)
+                row["related_capability"]=old
+        self.pre_worker_casting={k:dict(v) for k,v in self.items.items()}
         self.casting=set()
         for key,row in self.items.items():
             old,marker,_=row["related_capability"].partition("ordinary class casting values / base attack and save DC compiled")
