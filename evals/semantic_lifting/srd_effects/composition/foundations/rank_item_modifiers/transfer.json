@@ -1,0 +1,67 @@
+{
+  "magic_ring_protection": {
+    "evidence": "0e17aabd94e07d13112bef7757cea48899ed8c0fdc5eab07574484b8e977f878",
+    "relationships": [
+      {
+        "role": "when:worn",
+        "target": "magic_item_wearing",
+        "value": true
+      },
+      {
+        "role": "add:armor_class",
+        "target": "armor_class",
+        "value": 1
+      },
+      {
+        "role": "add:saving_throw",
+        "target": "saving_throw",
+        "value": 1
+      }
+    ]
+  },
+  "magic_stone_good_luck": {
+    "evidence": "0c6e9f2d685372fa843e24fb700b580a43fcab16ee8cf42532826ee8f1e962a0",
+    "relationships": [
+      {
+        "role": "when:on_person",
+        "target": "creature",
+        "value": true
+      },
+      {
+        "role": "add:ability_check",
+        "target": "ability_check",
+        "value": 1
+      },
+      {
+        "role": "add:saving_throw",
+        "target": "saving_throw",
+        "value": 1
+      }
+    ]
+  },
+  "magic_bracers_defense": {
+    "evidence": "b38c9a7f63cc3e4c83298726ae8995b5da0e54625d39e348ea0f754f55398c67",
+    "relationships": [
+      {
+        "role": "when:worn",
+        "target": "magic_item_wearing",
+        "value": true
+      },
+      {
+        "role": "when:wearing_armor",
+        "target": "armor_table_scope",
+        "value": false
+      },
+      {
+        "role": "when:using_shield",
+        "target": "equipment_armor_shield",
+        "value": false
+      },
+      {
+        "role": "add:armor_class",
+        "target": "armor_class",
+        "value": 2
+      }
+    ]
+  }
+}

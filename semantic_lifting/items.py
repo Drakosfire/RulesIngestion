@@ -119,6 +119,10 @@ def extend(g, units, schema, rows, holds):
                 return g.nodes[roles[role]]
 
             terms = {}
+            if "contribution_review" in root:
+                from .item_modifiers import contribution
+
+                terms["modifiers"] = contribution(g, k, edges, units, node)
             if "restore" in roles:
                 terms["recovery"] = recovery(g, k, roles, node)
             if "emission" in roles:
@@ -162,7 +166,11 @@ def release(g, rows):
     require(len(data) == len(table), "missing weapon")
     for k, r in rows.items():
         if "item" in r["program"].get("ports", {}):
-            data[k] = dict(name=g.nodes[k]["name"], program=k)
+            root = g.nodes[k]
+            title = (
+                root["name"] if "name" in root else root["definition_witness"]["title"]
+            )
+            data[k] = dict(name=title, program=k)
             programs[k] = r["program"]
     return dict(
         bindings=data,

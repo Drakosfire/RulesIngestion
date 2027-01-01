@@ -1992,6 +1992,33 @@ def rank_bond_replay(result):
         holds=3*n, handoffs=n, stale=5*n, corrections=n), "dated replay population")
     for key in required:
         result[key]["related_capability"] += " | dated start and release replayed offline"
+    return rank_item_modifiers(result)
+
+
+def rank_item_modifiers(result):
+    """These are compiled terms, not evidence of applied benefits."""
+    root = HERE.parent / "foundations/rank_item_modifiers"
+    proof = json.loads(verified(root / "summary.json",
+        "aa2b4db72389e375ebba930a4a642bc710430ee81b10b3638f6c9bd389aecc05"))
+    for name in ("study.py", "overlay.py", "control.json", "transfer.json"):
+        verified(root / name, proof["inputs"][name])
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "equipment basis")
+    items = {k for k,v in result.items() if v["source_family"] == "magic item"}
+    required = {k for k in items if "magic_item_attunement" in result[k]["concept_refs"].split("|")}
+    reviewed = {k for name in ("control.json", "transfer.json")
+                for k in json.loads((root / name).read_bytes())}
+    grants = proof["modifiers"]
+    check(grants.keys() == reviewed and reviewed <= required
+          and len(items) == 258 and len(required) == 140 and len(grants) == 4
+          and proof["stats"] == dict(headers=len(items), requirements=len(required), prior=174,
+              controls=1, transfer=len(items)-1, compiled=len(grants), reconstructed=len(grants),
+              terms=sum(len(g["add"]) for g in grants.values()),
+              missing_evidence=54, withheld=len(items-reviewed)), "modifier population")
+    for key, grant in grants.items():
+        facts = [k if v else "no " + k for k,v in grant["requirements"].items()]
+        terms = [f"{k} {v:+d}" for k,v in grant["add"].items()]
+        result[key]["related_capability"] += (" | compiled item terms only · attuned, "
+            + ", ".join(facts) + " → " + ", ".join(terms))
     return result
 
 

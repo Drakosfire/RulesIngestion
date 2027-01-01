@@ -1,0 +1,22 @@
+{
+  "magic_cloak_protection": {
+    "evidence": "b0dbdf7c2dc83570b05e16e6c85f2a29447927872652e8e52e432bec6f87ad98",
+    "relationships": [
+      {
+        "role": "when:worn",
+        "target": "magic_item_wearing",
+        "value": true
+      },
+      {
+        "role": "add:armor_class",
+        "target": "armor_class",
+        "value": 1
+      },
+      {
+        "role": "add:saving_throw",
+        "target": "saving_throw",
+        "value": 1
+      }
+    ]
+  }
+}
