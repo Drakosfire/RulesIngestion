@@ -1,0 +1,16 @@
+[
+  {
+    "subject": "multi_pact_slots",
+    "predicate": "payment_endpoint",
+    "object": "warlock_pact_magic",
+    "feature": "Pact Magic",
+    "basis": "warlock_pact_slots"
+  },
+  {
+    "subject": "multi_pact_slots",
+    "predicate": "payment_endpoint",
+    "object": "spell_slots_overview",
+    "feature": "Spellcasting",
+    "basis": "spell_slot_expenditure"
+  }
+]
