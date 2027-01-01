@@ -1,0 +1,39 @@
+{
+  "baseline": "h4-rank-instance-lifecycle",
+  "evidence_sha256": "7a98500645d633af71b275ad8636ace6620efb8efa4c828255149a256ec247e8",
+  "freeze": {
+    "gold": "7843da3b7c4c4dea5b66461e6146c847544e6ed321ec74b93f71d2fbbed0a836",
+    "program": "f86d098494182e5cf1b6c6c55ee95f695810d5137ed19286036fc0b856482e74",
+    "capacity": "8b154e1eb0b75fbd43270595b15eb5745d8db1df18bc1798b3a70f45df04c42a",
+    "limits": "e6b2577c101a96ab7801d162716c1287b539bfe50122d733089ff65c9d3406d0",
+    "recipients": "1129488cd8e76c446f98a2e05bb9c2f2012c83fb2947bca952074b60ef34a701",
+    "compiler": "c53a7b669d4cc6c161f66554126948fbc5ea78ebe68024439a0a4fe5fb67dd50",
+    "overlay": "ad95a2f09547a4600f073bbfb842902e3aeb1093da7759d76432a2fa1cec837f",
+    "prior": "6bc86b4ba15be148a65b990da69212b61f78e88b82c9ca241a9535b5d2138438",
+    "catalog": "7e95559a66f262d90c7e61b6168dc3da23e13cb42df57a0951a1327c011fd075",
+    "payment": "ed975c0b583794e55305ad3d894254fb3134d550ab9aea92333555b61e681e3c",
+    "reader": "e317615a34d4d44bff704d8c424f44946c18aac61257beb5ec348a693cd0ca10",
+    "branches": "edd5a267bdb98d7767b1bcada5e3ffb1131b0a92474861185ed11437d0eb09e0",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "attacks": "104f74cf75b6f2fb4113e0875270fa02ec3fbc00db4546e8af70730a2c628c6e",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "interactions": "89222b54bdeb6df31ae50d58a32964b8974d787ca54a48179d99ed7d22b91328",
+    "selectors": "23f939ef490b2f2d6f68aa06b3d547fb2ee353f7a1cc7f27fc61f23491a04cd1",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "progression": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "baseline_tree": "1e3257cbd1387d4370df6c0c5b3bce23e0b614bdc35718b2214440a7dfd8898e"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "events": {
+      "to": "worker",
+      "why": "The compiler cannot decide which observations start or end a bond."
+    }
+  },
+  "question": "Can one worker evaluate observed focused intervals, exact instance scope and five ending paths across all applicable headings?",
+  "prior_work": "The installed account recovery occurrence cannot prove physical contact or identity of a separate identification interval. The existing capacity input already joins ranks, recipient and active list.",
+  "decision": "Produce read-only per-instance decisions. Defer benefit activation, persistent ownership and simultaneous conflict resolution.",
+  "success": "Verify three controls before 255 transfers, all five exits, separate identification, precise separation and interruption and unknown observations. Preserve capacity replies, thresholds and the original 174 programs.",
+  "repeat_reason": "Confirm a second independent interpreter seed returns identical decisions."
+}

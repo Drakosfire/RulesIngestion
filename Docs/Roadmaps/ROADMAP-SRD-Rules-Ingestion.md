@@ -4,9 +4,10 @@
 
 **[Instance lifecycle](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_instance_lifecycle/README.md)** ·
 [Registered comparison](https://github.com/Drakosfire/DungeonOverMind/pull/903).
-Verify both printed fragments before compiling a focused interval
-and independent endings. Preserve recipient, capacity, rank and
-payment terms. Keep grants held until observed state is verified.
+Both printed fragments agreed. The [worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_instance_events/README.md)
+verified 140 starts, 581 exits and 882 unknowns. All 174 prior
+programs persisted. Next establish trustworthy identity, custody
+and intervals before live benefits.
 
 **[Instance limits](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_instance_limits/README.md)** ·
 [Compiled](https://github.com/Drakosfire/RulesIngestion/pull/552)

@@ -1797,6 +1797,31 @@ def rank_capacity(result):
           and stats["copies"] == stats["occupied"] == 2 * len(required), "capacity evidence")
     for key in required:
         result[key]["related_capability"] += " | instance capacity verified offline"
+    return rank_instance_events(result, required)
+
+
+def rank_instance_events(result, required):
+    """Only the already verified population can carry this offline proof."""
+    root = HERE.parent / "foundations"
+    compiled = json.loads(verified(root / "rank_instance_lifecycle/summary.json",
+        "7a98500645d633af71b275ad8636ace6620efb8efa4c828255149a256ec247e8"))
+    verified(root / "rank_instance_lifecycle/overlay.py", compiled["freeze"]["overlay"])
+    verified(HERE.parents[4] / "semantic_lifting/rank_instance_lifecycle.py", compiled["freeze"]["compiler"])
+    replay = json.loads(verified(root / "rank_instance_events/summary.json",
+        "97480dd0ce3d454cbfff14b53810cdac6fdbe3a9860b4eb08a960eadcd3fa8ba"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "7e95559a66f262d90c7e61b6168dc3da23e13cb42df57a0951a1327c011fd075", "instance baseline")
+    stats, counts = replay["stats"], replay["counts"]
+    check(replay["program"] == compiled["program"] and compiled["stats"]["endings"] == 5
+          and required == {k for k,v in result.items() if v["source_family"] == "magic item"
+                           and "magic_item_attunement" in v["concept_refs"].split("|")}
+          and len(required) == stats["bindings"] == stats["begins"] == stats["releases"] == 140
+          and all(stats[k] == compiled["stats"][k] for k in ("headers","bindings","prior","transfer","omitted"))
+          and all(counts["exit_"+k] == 140 for k in ("death","replace","release","separation"))
+          and counts["exit_prerequisite"] == 21 and stats["exits"] == 581 and stats["unknown"] == 882,
+          "instance evidence")
+    for key in required:
+        result[key]["related_capability"] += " | focused interval and exits verified offline"
     return result
 
 

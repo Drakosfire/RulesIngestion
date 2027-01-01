@@ -144,6 +144,12 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.reader_routes,self.directed)
         self.assertEqual(c.rank_payment_worker(self.pre_routes),c.read(c.CATALOG,"id"))
 
+    def test_instance_events_evidence_only(self):
+        self.assertEqual(self.capacity,self.intervals)
+        with self.assertRaisesRegex(ValueError,"instance evidence"):
+            c.rank_instance_events(self.pre_intervals,set())
+        self.assertEqual(c.rank_instance_events(self.pre_intervals,self.capacity),c.read(c.CATALOG,"id"))
+
     def test_capacity_evidence_only(self):
         self.assertEqual(self.capacity,{k for k,v in self.headings.items() if v!="no attunement in heading"})
         self.assertEqual(len(self.capacity),140)
@@ -167,6 +173,12 @@ class Catalog(unittest.TestCase):
 
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        marker=" | focused interval and exits verified offline"
+        self.intervals={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
+        for k in self.intervals:
+            row=self.items[k]
+            row["related_capability"]=row["related_capability"].removesuffix(marker)
+        self.pre_intervals={k:dict(v) for k,v in self.items.items()}
         marker=" | instance capacity verified offline"
         self.capacity={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
         for k in self.capacity:
