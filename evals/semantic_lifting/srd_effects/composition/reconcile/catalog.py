@@ -1614,6 +1614,29 @@ def rank_membership(result):
             row["related_capability"] += (
                 f" / eligible with evidence {counts['existing']+counts['missing']}"
                 f" / prior gaps covered {counts['missing']} / excluded matches refused {counts['beyond']}")
+    return rank_account_worker(result)
+
+
+def rank_account_worker(result):
+    """Witness account terms without crediting a live transaction."""
+    root = HERE.parent / "foundations"
+    definition = json.loads(verified(root / "rank_accounts/summary.json",
+        "0378d37fe5b9311b93758d01a2779d9a02b8ec17e64a44320090107bc4802bb8"))
+    run = json.loads(verified(root / "rank_account_worker/summary.json",
+        "000da0a87f9af78fe7f1e521649dcf0c6a8ced080ed1840662af2ca974b182e7"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "8f9c6ad4b74edba89ffd35c7a7313457fc54d6892b66c30d227e1a75d2d07a46", "account baseline")
+    stats = run["stats"]
+    check(all(run[k] == definition[k] for k in ("program", "trace", "by_action"))
+          and run["capacity"] == definition["legacy"]
+          and stats["unrelated"] == stats["independent"] == 19525
+          and stats["restores"] == 39050 and stats["prior"] == 174
+          and sum(run["by_action"].values()) == stats["eligible"] == 64, "account drift")
+    for key in definition["sources"]:
+        result[key]["related_capability"] += " | independent account verified / capacity and recovery"
+    for key, count in run["by_action"].items():
+        check(result[key]["kind"] == "spell", "account action")
+        result[key]["related_capability"] += f" | independent account verified / eligible ranks {count}"
     return result
 
 

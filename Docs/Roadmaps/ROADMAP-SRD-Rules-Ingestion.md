@@ -7,7 +7,11 @@ covers the 64 cases held for independent payment at the
 [accepted sheet](https://github.com/Drakosfire/DungeonMindBuddy/pull/10486).
 Keep source identity and restoration events alongside verified capacity.
 Reuse the existing funding terms and compare every affected installed
-grant. [Both replays](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_accounts/README.md) matched all 53,769 capacity checks. Verify the worker and separate older physical balances before allowing live use.
+grant. [Both replays](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_accounts/README.md) matched all 53,769 capacity checks. The
+[installed worker](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_account_worker/README.md)
+verified 39,050 recovery events and 64 eligible ranks across four paid
+spells. Prove independent balances, retry, recovery and Undo in Buddy
+before crediting live execution.
 
 **Ordinary spell grants** · [Frozen comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_casting_sources/README.md)
 checked all 45 installed actions at 160 class levels. Of 1,932 eligible

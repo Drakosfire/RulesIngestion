@@ -1,0 +1,46 @@
+{
+  "baseline": "h4-rank-accounts",
+  "evidence_sha256": "0378d37fe5b9311b93758d01a2779d9a02b8ec17e64a44320090107bc4802bb8",
+  "freeze": {
+    "ranked_graph": "0a525f7d1bee0e2da71286669a7e31f9c70a09c36b28976a0a043e0f893c62c2",
+    "index": "8f9c6ad4b74edba89ffd35c7a7313457fc54d6892b66c30d227e1a75d2d07a46",
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "program": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "membership_trace": "75f57ecb322b933d9bafbbd0d65e6fb3efc1318375c2b5495eb2385672201158",
+    "membership_host": "5f4151c5a7ebd639b243d8a04bd304898275586ceab774f59556cb1c393b32be",
+    "membership_study": "0b6ae0f8cad7d6b90b7e73dfd4e3f6e2e9125372d413592cd5a85688b83bd425",
+    "per_action": "a3b2af034bf7ecaf3f21bababb953b94d0fa15c8a99435fd8c970b9168bcccbf",
+    "prior_controls": "6bc86b4ba15be148a65b990da69212b61f78e88b82c9ca241a9535b5d2138438",
+    "cases": "b6db905f2c4d9723946997a9a5cb532724b37cd0717df6d1a92bceddb4dba7d3",
+    "oracle": "a15779e8e07898e9f6ccb1f1148a4a01e916823953342da260a9f7ad3add2888",
+    "funding": "2cfcdd1458f65eff2a49853daeef669743383a543fb1041a89d2701a8189ed30",
+    "tier_ledger": "33d4c6738d6e0b948fcc301827f6d0afee398c60d771ffe95111aa38afaceed4",
+    "legacy_alias": "b08930141d4eb0275d605c5082a74a4d81880e65ce233ff6402d9583c5c919dd",
+    "qualifier": "6200862b6fc5ba325cd251e772b3c198bc27b83e6c8d98d36f809631258e2cbe",
+    "binder": "540653ba00f27221f182cafedb4fc88a73026c2a6595d8a8dee87515dcd80702",
+    "comparison": "238d53cc7c8e2842a54411a613fe4e9a31a5a8d329abd90788dbc59ea9012c63",
+    "pools": "905054789bceed633ab2999876bec03fe5abf86dd18ffdf1c4ac545488935c4a",
+    "initial": "6af6e26e68f79079fce13e0e450451edbb650d0ab004f186203059af14733290",
+    "rank_compiler": "3e3603372b052bafc2ee95e24b1effe4615abf20fe65e2a79dce727e61bf89d6",
+    "worker": "625071bfab7c34921a2d0cfe775c9f53d7dd95aad9d1a06329eb8c53fd77856a",
+    "account_compiler": "8a3d8c8435cb6fc6523272d3a611d0f3d1261e28e24a975d10ad07050f916b99",
+    "account_program": "88c327a5fb16dea87e4699f1bf57e874385bf8ddeedc6c0c3b7cacdb6a76cb83",
+    "account_reference": "daee706821ddcb80643992f6338124dba8c2bf37aaeaa3377893111859f35720",
+    "account_source": "02605f534225507f14c4c6bc616fe0a6a653db4676c90e20a8c3389ca5714ad8",
+    "reader_baseline": "c8da48cdd1b4bebb364e27425a4422c6ccf2c27420b7d0eeb1b7b38d425ff48b",
+    "old_release": "c07a18964a2c5f3f225c2e2c5c9471aedc846c609a343b3ff786a040d149b94f"
+  },
+  "mode": "comparison",
+  "question": "Can the installed worker bind an independent account and its full recovery events while preserving the existing rank and membership decisions?",
+  "prior_work": "The account compiler found 64 eligible local ranks across four installed actions. Buddy still has a legacy tier-only alias. Capacity alone cannot validate restoration.",
+  "decision": "Admit the exact compiled port alongside progression. Compare observed owner, tier, capacity, resource and recovery with prior evidence, then verify actual debits, recovery and Undo separately in Buddy.",
+  "success": "Match 53769 capacity and account cases, both full restores and unrelated events, 54240 menu decisions and prior programs. Reject tampering, omitted bundles and forged inputs. No new grant, mixed authority or spell execution credit.",
+  "inherit": [],
+  "changes": {
+    "construction": {
+      "to": "account_worker",
+      "why": "The compiler output alone cannot prove a worker can safely serve the account."
+    }
+  },
+  "repeat_reason": "Replay two seeds to compare all observed decisions."
+}

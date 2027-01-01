@@ -114,8 +114,22 @@ class Catalog(unittest.TestCase):
         self.assertIn("excluded matches refused 8",self.members["spell_fireball"])
         self.assertEqual(c.rank_membership(self.pre_members),c.read(c.CATALOG,"id"))
 
+    def test_independent_account_evidence_only(self):
+        self.assertEqual(len(self.accounts),7)
+        self.assertEqual(self.accounts["spell_bane"],"eligible ranks 20")
+        self.assertEqual(self.accounts["spell_hold_monster"],"eligible ranks 12")
+        self.assertEqual(self.accounts["warlock_pact_slots"],"capacity and recovery")
+        self.assertEqual(c.rank_account_worker(self.pre_accounts),c.read(c.CATALOG,"id"))
+
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.accounts={}
+        for key,row in self.items.items():
+            old,marker,values=row["related_capability"].partition(" | independent account verified / ")
+            if marker:
+                self.accounts[key]=values
+                row["related_capability"]=old
+        self.pre_accounts={k:dict(v) for k,v in self.items.items()}
         self.members={}
         for key,row in self.items.items():
             old,marker,values=row["related_capability"].partition(" | observed membership checked across 160 class levels")
