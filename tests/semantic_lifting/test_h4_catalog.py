@@ -144,8 +144,28 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.reader_routes,self.directed)
         self.assertEqual(c.rank_payment_worker(self.pre_routes),c.read(c.CATALOG,"id"))
 
+    def test_printed_item_requirements(self):
+        self.assertEqual(len(self.headings), 258)
+        self.assertEqual(Counter(self.headings.values()), {
+            "attunement required":119, "restricted attunement":21,
+            "no attunement in heading":118})
+        self.assertEqual(self.headings["magic_amulet_health"], "attunement required")
+        self.assertEqual(self.headings["magic_staff_healing"], "restricted attunement")
+        self.assertEqual(self.headings["magic_bag_holding"], "no attunement in heading")
+        self.assertEqual(sum(self.items[k]["kind"]!="magic item" for k in self.headings),10)
+        self.assertEqual(c.rank_attunement(self.pre_header),c.read(c.CATALOG,"id"))
+        with self.assertRaisesRegex(ValueError,"item baseline"):
+            c.rank_attunement(self.pre_header)
+
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.headings={}
+        for key,row in self.items.items():
+            old,marker,value=row["related_capability"].partition(" | printed item / ")
+            if marker:
+                self.headings[key]=value
+                row["related_capability"]=old
+        self.pre_header={k:dict(v) for k,v in self.items.items()}
         marker=" | distinct payer options verified offline"
         self.reader_routes={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
         for key in self.reader_routes:

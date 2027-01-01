@@ -2,13 +2,22 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**[Item requirements](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_attunement/README.md)** ·
+[Registered comparison](https://github.com/Drakosfire/DungeonOverMind/pull/885)
+verified 258 printed headings, including ten already represented as
+actions. The existing 140 links agree with the print. 21 require an
+additional qualifier. All 174 programs and the payment terms survived.
+Next resolve actor eligibility and observed instance bonds separately.
+No equipment execution credit.
+
 **Payment sources** · [Registration](https://github.com/Drakosfire/DungeonOverMind/pull/882)
 follows [shared eligibility](https://github.com/Drakosfire/DungeonMindBuddy/pull/10495).
 [The compiled terms](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_payments/README.md) cover 22,888 compatible alternatives and 12,708 equal tiers.
 [Two worker replays](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_payment_worker/README.md)
 reproduced both directions across the 45 installed actions. Keep 838
-unresolved schedules held. Prove explicit account selection and exact
-debit, recovery and Undo in Buddy before crediting live payment.
+unresolved schedules held. [Buddy](https://github.com/Drakosfire/DungeonMindBuddy/pull/10508)
+proved dual-account binding for 30 actions and isolated spending,
+recovery and Undo. Verify production separately.
 
 **Mixed casting** · [Registration](https://github.com/Drakosfire/DungeonOverMind/pull/880)
 follows [single-class payment](https://github.com/Drakosfire/DungeonMindBuddy/pull/10491)

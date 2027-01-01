@@ -1,0 +1,30 @@
+{
+  "baseline": "h4-definition-coverage",
+  "evidence_sha256": "f65eb12039b45bd023875880b674cb454ed0a90903dfedf3453b5ab4291ae6d7",
+  "freeze": {
+    "book": "8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87",
+    "gold": "060b431c260a461176ca1a21002b8e85a7bac450cb9726fdcbb2287c8005e403",
+    "index": "bb822d351b9021ea2bb387f5831b4b53db79e1deb719291185dc4a3becbc71d5",
+    "definitions": "cfad6e0345fc95b887b4a51234d921e44275348fc01a560f4fd2650179686684",
+    "owners": "97519513e542623c9e5794a4df623d489a43405ddeb5caec1d641b52370ba826",
+    "anchor_check": "e3a29ac836e4f815fd0ec782a3102877b3a78d3a8bc60b2b828465a1783b8e2a",
+    "witnesses": "42498d22b1f6b6e1016c0240d24cfcee9469b766208769b0eb89b9542d805f72",
+    "controls": "6bc86b4ba15be148a65b990da69212b61f78e88b82c9ca241a9535b5d2138438",
+    "earlier": "1470d7f97787d11bb5ae6ae45238091f0fa0c9c7f92d91e1f13b779c9d1731bd",
+    "capacity": "556a75f1e15407fabcafb221dd2ebaf108f37b065257f811a0a13697e4f1cbfa",
+    "directed": "ed975c0b583794e55305ad3d894254fb3134d550ab9aea92333555b61e681e3c"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "population": {
+      "to": "requirements",
+      "why": "An item title and a topic link cannot establish who may bind this instance."
+    }
+  },
+  "question": "Can we independently establish the attunement requirements for all 258 item headings and distinguish restrictions from a mere reference?",
+  "prior_work": "Definition coverage verified headings and supporting owners. The common compiler preserved 174 programs. The payment replay froze the current joined revision. The catalog directly mentions attunement on 140 headings across two row types.",
+  "decision": "Compare every printed item heading to the existing Gold witnesses and the direct topic baseline. Keep mixed variants, exceptions, and unverified eligibility explicit. No execution or live credit.",
+  "success": "Preserve the prior 174 programs and every heading. Reconcile positive and negative requirements, classify exceptions or hold explicitly. Reject altered identity, location, title and supporting evidence. Freeze the reader before expanding past controls. Report every difference against the direct links.",
+  "repeat_reason": "First measurement c9326395685e1dfa46a354c7 left 22 unresolved. Separate paragraph baselines, accept repeated balanced rarity annotations and compare independently cited page headers. Repeat with a second hash seed to test ordering. The layout correction dd30fa77afdd25590645442a left one multipart definition. Require a reciprocal link and a unique full printed header on the same physical page before citing its sibling. Repeat the complete cohort twice. Export the restricted subset for the single catalog, require all classifications to reconcile to prior direct references and compare with the frozen reader result from 8fffad31b90f8373e0963f79. Tighten the source check to compare both complete heading fields, rejecting clipped qualifiers. Verify both seeds preserve the graph and edges from 8aa7f7552ea6ae1b9bcf4822."
+}
