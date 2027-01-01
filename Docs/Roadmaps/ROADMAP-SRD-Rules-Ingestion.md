@@ -13,7 +13,10 @@ verified 181 delivery modes on 152 owners. Both controls and 167
 transfers settled and replayed 2,011 outcomes with 2,896 refusals.
 [Roster binding](../../evals/semantic_lifting/srd_effects/composition/foundations/strike_roster/README.md)
 verified AC and HP for all 152 owners. All 169 owner substitutions failed.
-Require payment and persisted results separately. No live credit yet.
+[Combat service](https://github.com/Drakosfire/DungeonMindBuddy/pull/10592)
+verified a hit, action debit, refusal of a second use and Undo across all
+181 delivery modes. The catalog records this separately from signed-in
+verification and complete monster execution. Keep 260 attack lines held.
 
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
 Seven numeric adjustments compiled for four of 258 headings. The ring,

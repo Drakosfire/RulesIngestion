@@ -2186,6 +2186,19 @@ def strike_roster(result):
           stats["modes"] == 181 and stats["preserved"] == 178, "strike roster coverage")
     for row in rows:
         row["related_capability"] += " | verified starting values"
+    return strike_host(result)
+
+
+def strike_host(result):
+    """Record the delivery boundary without promoting component or owner status."""
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "2e6a316b729e8de3f0eec0df3d507fd067d561676f1977df4f5aea64ad22bc24",
+          "strike host baseline")
+    rows = [r for r in result.values() if r["related_capability"].endswith(" | verified starting values")]
+    check(len(rows) == 169 and len({r["component_owner"] for r in rows}) == 152,
+          "strike host scope")
+    for row in rows:
+        row["related_capability"] += " | Combat service hit, debit and Undo"
     return result
 
 

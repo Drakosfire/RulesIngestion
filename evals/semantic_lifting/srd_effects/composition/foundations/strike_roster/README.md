@@ -92,3 +92,32 @@ The two controls settled 23 and refused 32. Remaining profiles settled
 digests matched the offline baseline. A foreign release, inline
 programs, surplus envelope field and unknown action all failed. This
 comparison changes only the transport. No Buddy save or live credit.
+
+### Combat service and selection
+
+[Buddy #10592](https://github.com/Drakosfire/DungeonMindBuddy/pull/10592)
+used the reviewed bundle with the installed worker. The harness exercised
+both Skeleton attacks and every additional delivery against the same host.
+Each of the 181 modes hit, allocated damage, spent an action, refused a
+second use and restored the target and allowance through Undo in memory.
+The Skeleton boundary cases also cover a miss, resistance, critical dice,
+temporary HP, stale input, invalid direction, actor conditions and retry.
+The separate authenticated database test uses a worker double. It covers
+explicit selection, counterfeit definitions and releases, immutable source,
+prompt cancellation, save, lost-response retry, reopen and Undo.
+
+[Buddy #10593](https://github.com/Drakosfire/DungeonMindBuddy/pull/10593)
+adds selection and action controls. Loading a menu does not prove that any
+one action executed. The catalog records the service result for the 169
+action lines. The 260 remaining attack lines and all owner completion
+statuses stay unchanged. The 167 transfers measure changes to Gold after
+the compiler freeze. The installed worker and Combat integrations required
+their own software changes.
+
+To reproduce, use the Buddy merge of #10593 and the installed worker
+above. Compare the bundle to this directory’s summary digest before
+running the focused worker suite. Use the disposable application database
+for the saved roster test. In RulesIngestion run the printed attack,
+owned strike, strike roster and catalog tests under tests/semantic_lifting.
+The catalog replay compares the frozen input and regenerates the service
+annotation. No generated roster or separate catalog is maintained here.
