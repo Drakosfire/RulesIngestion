@@ -3,9 +3,10 @@
 ### H4 and H5 · Complete deterministic combat from Gold
 
 **[Printed attacks](../../evals/semantic_lifting/srd_effects/composition/foundations/printed_attacks/README.md)** ·
-Reopen the 336 statblocks and reconcile all 1,336 occurrences before
-choosing common attack inputs. Separate fixed values, dice, conditional
-consequences and source gaps. Keep runtime admission closed.
+429 explicit attacks across 333 of 336 blocks. The 175 simple lines
+cover 154 owners. Six have matching direct bonus, damage and distance.
+Start with the Skeleton, test the remaining simple cases and preserve
+the 96 two-part hits and 158 other contexts. No execution credit.
 
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
 Seven numeric adjustments compiled for four of 258 headings. The ring,
