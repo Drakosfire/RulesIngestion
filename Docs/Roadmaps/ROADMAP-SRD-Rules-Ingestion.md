@@ -2,6 +2,13 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**[Item requirements](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_attunement/README.md)** ·
+Compare the existing 258 magic item witnesses with printed prerequisites.
+Use source family to retain ten previously classified actions. Check
+the requirement, eligible recipient and actual bond separately.
+[Registration](https://github.com/Drakosfire/DungeonOverMind/pull/885)
+preserves the payment graph and 174 programs.
+
 **Payment sources** · [Registration](https://github.com/Drakosfire/DungeonOverMind/pull/882)
 follows [shared eligibility](https://github.com/Drakosfire/DungeonMindBuddy/pull/10495).
 [The compiled terms](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_payments/README.md) cover 22,888 compatible alternatives and 12,708 equal tiers.
