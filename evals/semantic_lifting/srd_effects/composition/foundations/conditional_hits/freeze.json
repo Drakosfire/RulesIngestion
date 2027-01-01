@@ -1,0 +1,9 @@
+{
+  "plan.json": "4fb0a6e9bd9b84e3260e3d8b72a95123b6a5eef645b1c6141044875f5db78602",
+  "control.json": "5eb624bcae78c878bb825d168e1f306310870572842e4a56062e105a726fb9b4",
+  "policy.json": "21d596643fc719d2dc4e7a1a1f976c2999366970c89bfa4403d20a18f65da325",
+  "overlay.py": "558b812ffd0c60207161fc58f1c86c2492960b18f1535789ba3d90af4ba76d0b",
+  "study.py": "5b05cfc9a8573b45f99820bcda6ec8e39edfc6ef6414e3f6c3130b371c0a80f9",
+  "../../../../../../semantic_lifting/owned_strikes.py": "3f42a12e6ae54a8dbef7ac5e3d666d8756a65bb745e5e39ce1ea45980f085d5b",
+  "../../../../../../semantic_lifting/common_program.py": "b67b027adf8271650ae5d8ebbfefc57f1b7f338efca072b23fe29f56fecc98a3"
+}
