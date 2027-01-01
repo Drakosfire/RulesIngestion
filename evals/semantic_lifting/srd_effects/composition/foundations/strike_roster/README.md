@@ -69,3 +69,26 @@ The full graph stays in private research storage. See the
 [summary](summary.json) for independent graph, bundle and body pins.
 
 This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+### Installed worker parity
+
+Build [RulesEngine #153](https://github.com/Drakosfire/RulesEngine/pull/153)
+with the same dependencies. Use a new disposable installation. Both the
+release and its checksum are reviewed local inputs. The checksum detects
+drift and does not authenticate an untrusted directory.
+
+```sh
+(cd "$E" && CARGO_TARGET_DIR="$NWTARGET" cargo build --locked --offline --features controls --bin attacks) || exit 1
+install="$ZZ/strike-test-install"
+mkdir "$install" || exit 1
+cp -a "$FCR/apps/live_control_server/services/attack_bundle/." "$install"
+cp "$ZZ/strikeRosterB17/owned_attacks.json" "$install/"
+sha256sum "$install/owned_attacks.json" | cut -d' ' -f1 > "$install/owned_attacks.sha256"
+python3 -B -m evals.semantic_lifting.srd_effects.composition.foundations.strike_roster.verify_install "$NWTARGET/debug/attacks" "$install"
+```
+
+The two controls settled 23 and refused 32. Remaining profiles settled
+1,988 and refused 2,864. Every outcome replayed exactly and both trace
+digests matched the offline baseline. A foreign release, inline
+programs, surplus envelope field and unknown action all failed. This
+comparison changes only the transport. No Buddy save or live credit.
