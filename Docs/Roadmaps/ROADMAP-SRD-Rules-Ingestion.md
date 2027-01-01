@@ -7,8 +7,8 @@
 cover 154 owners. Six have matching direct bonus, damage and distance.
 [Owned profiles](../../evals/semantic_lifting/srd_effects/composition/foundations/owned_strikes/README.md)
 compiled for both Skeleton controls and 167 more lines on frozen code.
-Five need a form and one needs recharge. Preserve the 96 two-part hits
-and 158 other contexts. [Worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/strike_worker/README.md)
+Five need a form and one needs recharge. The 96 two-part hits follow
+below. Another 158 contexts remain unresolved. [Worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/strike_worker/README.md)
 verified 181 delivery modes on 152 owners. Both controls and 167
 transfers settled and replayed 2,011 outcomes with 2,896 refusals.
 [Roster binding](../../evals/semantic_lifting/srd_effects/composition/foundations/strike_roster/README.md)
@@ -16,18 +16,21 @@ verified AC and HP for all 152 owners. All 169 owner substitutions failed.
 [Combat service](https://github.com/Drakosfire/DungeonMindBuddy/pull/10592)
 verified a hit, action debit, refusal of a second use and Undo across all
 181 delivery modes. The catalog records this separately from signed-in
-verification and complete monster execution. Keep 260 attack lines held.
+verification and complete monster execution.
 
 **[One hit with multiple damage types](https://github.com/Drakosfire/DungeonOverMind/pull/958)** ·
 [Both controls and 94 transfers](../../evals/semantic_lifting/srd_effects/composition/foundations/strike_components/README.md)
 compiled across 92 owners. The runs preserved 347 earlier bodies and
-rejected 576 mutations. Of 429 attack lines, 265 now compile and 169
-have service proof. [Typed replay](../../evals/semantic_lifting/srd_effects/composition/foundations/component_worker/README.md)
+rejected 576 mutations. Of 429 attack lines, 265 now compile and 164
+remain held. [Typed replay](../../evals/semantic_lifting/srd_effects/composition/foundations/component_worker/README.md)
 settled and replayed 768 outcomes, refused 768 invalid requests and
 preserved the two earlier trace digests. [Roster transfer](../../evals/semantic_lifting/srd_effects/composition/foundations/component_roster/README.md)
 verified 82 new owners, 10 shared owners and exact recovery of the old
 release. The installed worker reproduced all 277 delivery modes for 234
-owners. Host admission remains separate.
+owners. [Combat service](https://github.com/Drakosfire/DungeonMindBuddy/pull/10597)
+verified all 277 modes with a hit, one debit, second-use refusal and Undo.
+An older pin keeps its original grants. The service refuses a new row
+with that same pin. These are attack counts, with no whole-monster credit.
 
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
 Seven numeric adjustments compiled for four of 258 headings. The ring,

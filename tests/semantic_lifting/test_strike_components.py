@@ -113,3 +113,22 @@ def test_worker_replay_is_scoped_to_the_original_typed_profiles():
     assert catalog.component_worker(before) == saved
     with pytest.raises(ValueError, match="typed worker baseline"):
         catalog.component_worker(before)
+
+
+def test_only_verified_typed_profiles_receive_service_evidence():
+    from evals.semantic_lifting.srd_effects.composition.reconcile import catalog
+
+    saved = catalog.read(catalog.CATALOG, "id")
+    before = deepcopy(saved)
+    owners = []
+    for row in before.values():
+        info = row["related_capability"]
+        if " | Combat service hit, debit and Undo" in info:
+            owners.append(row["component_owner"])
+            assert row["status"] == "unassessed" and not row["joint_program_sha256"]
+            if " | isolated typed replay" in info:
+                row["related_capability"] = info.partition(" | verified starting values")[0]
+    assert len(owners) == 265 and len(set(owners)) == 234
+    assert catalog.component_service(before) == saved
+    with pytest.raises(ValueError, match="typed host baseline"):
+        catalog.component_service(before)
