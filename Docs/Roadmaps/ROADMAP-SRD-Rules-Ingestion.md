@@ -6,8 +6,8 @@
 [Compiled](https://github.com/Drakosfire/RulesIngestion/pull/552)
 140 bindings, 118 omissions and one earned override. The
 [worker comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_instance_worker/README.md)
-tests actual occupancy, duplicate copies, partial observations
-and local rank across all ordered two-track splits. Activation
+verified occupancy and duplicate copies across 140 requirements,
+240 single ranks and 25,080 ordered two-track splits. Activation
 still needs duration, custody, rest and termination rules.
 
 **[Recipient qualification](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_qualification/README.md)** ·
