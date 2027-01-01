@@ -1,0 +1,36 @@
+{
+  "baseline": "h5-rank-reviewed-copies",
+  "evidence_sha256": "38cffac7f60966b37aec93d02cccd645a4aa714e42c68872646aaab2ddf5231f",
+  "freeze": {
+    "catalog": "8802d1f4f00903f7d5b9402a2bd4f8d473a361396dfe266d3c134a0d56dae369",
+    "gold": "7843da3b7c4c4dea5b66461e6146c847544e6ed321ec74b93f71d2fbbed0a836",
+    "previous_cases": "28d9cc8fa3ff54033ec146dfeeb9f42bf6030c32c7f003abd0bb263a32b05bf2",
+    "capacity_cases": "27f6d512e59ca3168b4a513412208a17b389d8cec8c1d91f364b8040afbbdfcf",
+    "probe": "0a39003080e45fb371886a4841f43ed24d5a58420f6c109b7e9452440f00c0e1",
+    "compiler": "0d14c060415350fa460646675c5a480866f2509e7cef798f8842a529e7e495b5",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "attacks": "104f74cf75b6f2fb4113e0875270fa02ec3fbc00db4546e8af70730a2c628c6e",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "interactions": "89222b54bdeb6df31ae50d58a32964b8974d787ca54a48179d99ed7d22b91328",
+    "selectors": "23f939ef490b2f2d6f68aa06b3d547fb2ee353f7a1cc7f27fc61f23491a04cd1",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "progression": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "recipient_requirements": "1129488cd8e76c446f98a2e05bb9c2f2012c83fb2947bca952074b60ef34a701",
+    "instance_limits": "8b154e1eb0b75fbd43270595b15eb5745d8db1df18bc1798b3a70f45df04c42a",
+    "instance_lifecycle": "f86d098494182e5cf1b6c6c55ee95f695810d5137ed19286036fc0b856482e74",
+    "baseline_tree": "3cca400641e793e1400a7229e83bffee4d4db918c86a2e9b5ff6a9f06dfe8ff8"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "capacity": {
+      "to": "observed",
+      "why": "Check every observed definition against the configured limit before returning available."
+    }
+  },
+  "question": "Does the worker admit a new source when existing instances exceed a separate source limit?",
+  "prior_work": "The capacity suite covered repeated identities and duplicates of the request but used distinct filler definitions.",
+  "decision": "Withhold a new positive result on unresolved conflicts. Preserve definitive denials and mandatory endings.",
+  "success": "Check all ordered pairs among the 140 requirements, legal controls, incomplete sets, mandatory exits and prior programs.",
+  "repeat_reason": "Confirm deterministic output in reverse traversal order in a second process."
+}
