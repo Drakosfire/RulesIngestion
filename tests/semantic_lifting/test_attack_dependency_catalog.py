@@ -32,7 +32,12 @@ def test_dependency_notes_replay_without_promoting_actions_or_owners():
         "Medium":4, "Large":10, "Huge":4}
     assert sum(" | impact clues / " in line and line not in qualified for line in notes)==146
     holds = [line for line in notes if "sequence screen " in line and line.endswith(" / held")]
-    assert len(holds) == 119
+    promoted = [n for n in notes if " / conditional sequence / " in n]
+    assert len(promoted) == 5
+    assert sum(" / transfer / " in n for n in promoted) == 3
+    assert sum(" / choice / " in n for n in promoted) == 3
+    assert all(n.endswith("service debit and Undo") for n in promoted)
+    assert len(holds) == 114
     assert sum(" / referenced / " in line for line in holds) == 2
     assert catalog.attack_dependencies(before) == saved
     with pytest.raises(ValueError, match="attack dependency baseline"):
