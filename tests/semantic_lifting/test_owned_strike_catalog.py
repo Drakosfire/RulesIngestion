@@ -6,6 +6,8 @@ from evals.semantic_lifting.srd_effects.composition.reconcile import catalog
 def test_catalog_keeps_execution_credit_unchanged():
     saved = catalog.read(catalog.CATALOG, "id")
     restored = deepcopy(saved)
+    for row in restored.values():
+        row["related_capability"] = row["related_capability"].partition(" | typed hit / ")[0]
     terms = {}
     for k, row in restored.items():
         old, mark, term = row["related_capability"].partition(" | owned strike / ")

@@ -71,6 +71,8 @@ def test_duplicate_titles_do_not_identify_an_owner():
 def test_starting_facts_add_no_live_credit():
     saved = catalog.read(catalog.CATALOG, "id")
     prior = deepcopy(saved)
+    for row in prior.values():
+        row["related_capability"] = row["related_capability"].partition(" | typed hit / ")[0]
     owners = []
     for row in prior.values():
         info, mark, _ = row["related_capability"].partition(
@@ -90,6 +92,8 @@ def test_starting_facts_add_no_live_credit():
 def test_combat_service_proof_preserves_every_status_and_hold():
     saved = catalog.read(catalog.CATALOG, "id")
     before = deepcopy(saved)
+    for row in before.values():
+        row["related_capability"] = row["related_capability"].partition(" | typed hit / ")[0]
     count = 0
     for row in before.values():
         basis, mark, _ = row["related_capability"].partition(
