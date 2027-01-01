@@ -22,8 +22,10 @@ verification and complete monster execution. Keep 260 attack lines held.
 [Both controls and 94 transfers](../../evals/semantic_lifting/srd_effects/composition/foundations/strike_components/README.md)
 compiled across 92 owners. The runs preserved 347 earlier bodies and
 rejected 576 mutations. Of 429 attack lines, 265 now compile and 169
-have service proof. Check critical rolls, fixed amounts, per-type
-defenses, one action and one HP transition before live admission.
+have service proof. [Typed replay](../../evals/semantic_lifting/srd_effects/composition/foundations/component_worker/README.md)
+settled and replayed 768 outcomes, refused 768 invalid requests and
+preserved the two earlier trace digests. Verify starting values and
+existing saved identities before live admission.
 
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
 Seven numeric adjustments compiled for four of 258 headings. The ring,
