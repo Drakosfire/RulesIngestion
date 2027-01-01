@@ -2,6 +2,12 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**[Inventory identity](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_inventory_identity/README.md)** ·
+The two readers preserved separate copies in synthetic scenarios.
+Zero installed bindings cover the 140 required references. Synthetic
+declarations allowed 140 starts and blocked 140 wrong-copy attempts.
+Separate a reviewed source from executable permission before any write.
+
 **[Instance lifecycle](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_instance_lifecycle/README.md)** ·
 [Registered comparison](https://github.com/Drakosfire/DungeonOverMind/pull/903).
 Both printed fragments agreed. The [worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_instance_events/README.md)
