@@ -1946,6 +1946,32 @@ def rank_observed_intervals(result):
         result[key]["related_capability"] += (
             " | focused interval needs more than class evidence" if key in missing
             else " | focused interval verified offline with reviewed copy")
+    return rank_earned_recipients(result)
+
+
+def rank_earned_recipients(result):
+    """Only annotate the remaining selectors. This proves no benefit or saved state."""
+    root = HERE.parent / "foundations/rank_earned_recipients"
+    proof = json.loads(verified(root / "summary.json",
+        "a56ef8e30e14fe621632822edcc2d8fc70a4049c6da426fe4730592afcefcaee"))
+    for name in ("study.py", "host.py"):
+        verified(root / name, proof["inputs"][name])
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "earned recipient baseline")
+    unresolved = {k for k,v in result.items() if v["source_family"] == "magic item"
+                  and v["related_capability"].endswith("focused interval needs more than class evidence")}
+    witnesses = proof["witnesses"]
+    stats = proof["stats"]
+    check(unresolved == witnesses.keys() and len(unresolved) == stats["gained"] == 8
+          and stats["links"] == 47 and len(set(proof["sources"])) == stats["sources"] == 10
+          and stats["requirements"] + stats["omissions"] == stats["headers"] == 258
+          and stats["requirements"] == 140 and stats["prior"] == 174
+          and stats["parity"] == 140 + stats["links"] * 7
+          and list(witnesses.values()).count("spell_source") == 7
+          and list(witnesses.values()).count("active_bond") == 1, "recipient population")
+    for key, role in witnesses.items():
+        result[key]["related_capability"] += (
+            " | earned feature spell qualifies offline" if role == "spell_source"
+            else " | independent active item qualifies offline")
     return result
 
 

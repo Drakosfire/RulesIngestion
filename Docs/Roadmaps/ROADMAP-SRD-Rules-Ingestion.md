@@ -2,10 +2,17 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**[Earned evidence](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_earned_recipients/README.md)** ·
+Both readers agreed on 469 pairs. Seven item selectors matched all
+47 fixed grants. An eighth matched an observed independent bond.
+The compiler and engine stayed frozen. Next bind these positive
+witnesses on both sheets. A match grants no item benefit.
+
 **[Observed intervals](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_observed_intervals/README.md)** ·
-Test whether the same inventory snapshot can drive a focused interval,
-mandatory ends and voluntary release. Compare saved membership with the
-earlier synthetic qualifications before awarding execution credit.
+Both readers agreed on 2,100 observed decisions. Printed rank supported
+132 of 140 starts. The [Buddy release](https://github.com/Drakosfire/DungeonMindBuddy/pull/10553)
+projects 13 of the 15 cases per item. A replacement actor and a
+different focus are outside that input. No persisted changes.
 
 **[Active items](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_active_items/README.md)** ·
 Both readers agreed on 1,680 capacity comparisons. All 2,240 stale
