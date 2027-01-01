@@ -1,0 +1,11 @@
+{
+  "condition": "prone",
+  "definition": "glossary_prone_effect",
+  "cost": "glossary_crawling_cost",
+  "opposed": "glossary_advantage_cancellation",
+  "immunity": "condition_immunity",
+  "domain": "glossary_size",
+  "ordering": ["Tiny","Small","Medium","Large","Huge","Gargantuan"],
+  "property": "size",
+  "grant": {"condition":"Prone","impairment_ends":"stand"}
+}

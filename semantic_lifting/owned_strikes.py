@@ -36,6 +36,7 @@ def pool(damage):
 
 class Reader:
     def __init__(self, g, units):
+        self.graph = g
         self.nodes = g.nodes
         self.refs = defaultdict(set)
         self.links = defaultdict(list)
@@ -189,6 +190,7 @@ class Reader:
                     == {"beyond_long": "out_of_range", "beyond_normal": "Disadvantage"},
                     "range policy",
                 )
+        consequence = on_hit(self.graph, roles) if "hit_grant" in roles else None
         require(not roles, "additional strike semantics")
         profile = dict(
             owner=owner,
@@ -198,6 +200,8 @@ class Reader:
             comparison=comparison,
             target=target,
         )
+        if consequence:
+            profile["on_hit"] = consequence
         offer = dict(profile=profile, cost=cost, natural=natural, multiplier=multiplier)
         program = dict(schema=schema, ports=dict(offer=offer), held=[])
         return dict(
@@ -232,3 +236,65 @@ def extend(graph, units, schema, rows, holds):
             holds[k] = {__name__: str(exc) or "incomplete strike"}
         else:
             holds[k] = {}
+
+
+def on_hit(graph, roles):
+    """Resolve the condition through the same route used by area grants."""
+    from .areas import grant
+    from .damage import Damage
+
+    def edge(role):
+        e = roles.pop(role)
+        expected = {"predicate", "subject", "object", "strike_role"}
+        if role in ("hit_grant", "hit_filter"):
+            expected.add("strike_term")
+        require(set(e) == expected, "unknown contribution")
+        return e
+
+    bound = edge("hit_filter")
+    grant_edge = edge("hit_grant")
+    gate = bound["strike_term"]
+    domain = graph.nodes[bound["object"]]["ordered_property"]
+    require(
+        set(gate) == {"maximum"}
+        and set(domain) == {"property", "values"}
+        and isinstance(domain["property"], str)
+        and domain["property"].strip(),
+        "target predicate",
+    )
+    values = domain["values"]
+    require(
+        isinstance(values, list)
+        and len(values) > 1
+        and all(isinstance(v, str) and v and v.strip() == v for v in values)
+        and len(set(values)) == len(values)
+        and gate["maximum"] in values,
+        "ordered domain",
+    )
+    accepted = values[: values.index(gate["maximum"]) + 1]
+    condition = grant_edge["object"]
+    rule = edge("hit_definition")["object"]
+    cost = edge("hit_movement")["object"]
+    opposed = edge("hit_opposed")["object"]
+    immunity = edge("hit_immunity")["object"]
+    require(
+        graph.links(condition, "has_rule") == {rule}
+        and opposed in graph.links(rule, "uses_concept")
+        and graph.nodes[opposed]["mechanics"]["opposed_mode"] == "normal"
+        and graph.nodes[immunity]["prevents_condition"] is True,
+        "condition dependencies",
+    )
+    route = Damage(graph, {})
+    terms = dict(grant_edge["strike_term"])
+    require(set(terms) == {"condition", "impairment_ends"}, "condition terms")
+    effect = grant(route, terms, {condition})
+    require(
+        not terms
+        and set(route.proof) == {rule, cost}
+        and set(effect) == {"label", "until", "near", "stand", "crawl"},
+        "incomplete posture",
+    )
+    return dict(
+        when=dict(property=domain["property"], domain=values, accept=accepted),
+        grant=effect,
+    )

@@ -1,0 +1,4 @@
+{
+  "364@313,300":{"mode":"melee","attack_bonus":4,"distances":{"melee":[5]}},
+  "330@63,515":{"mode":"ranged","attack_bonus":9,"distances":{"ranged":[60,240]}}
+}

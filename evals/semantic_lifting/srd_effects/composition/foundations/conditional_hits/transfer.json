@@ -1,0 +1,18 @@
+{
+ "273@313,265":{"mode":"melee","attack_bonus":7,"distances":{"melee":[5]},"maximum":"Medium","damage":{"amount":10,"dice":"1d12+4","type":"Bludgeoning"}},
+ "280@63,509":{"mode":"ranged","attack_bonus":9,"distances":{"ranged":[120]},"maximum":"Large","damage":{"amount":13,"dice":"3d8","type":"Thunder"}},
+ "281@63,368":{"mode":"melee","attack_bonus":13,"distances":{"melee":[15]},"maximum":"Huge","damage":{"amount":18,"dice":"2d10+7","type":"Bludgeoning"}},
+ "283@63,40":{"mode":"ranged","attack_bonus":8,"distances":{"ranged":[60]},"damage":{"amount":8,"dice":"1d6+5","type":"Bludgeoning"}},
+ "284@313,220":{"mode":"melee","attack_bonus":7,"distances":{"melee":[5]},"maximum":"Large","damage":{"amount":14,"dice":"2d8+5","type":"Slashing"}},
+ "298@313,85":{"mode":"melee","attack_bonus":8,"distances":{"melee":[10]},"damage":{"amount":18,"dice":"3d8+5","type":"Bludgeoning"}},
+ "332@63,97":{"mode":"melee","attack_bonus":19,"distances":{"melee":[30]},"maximum":"Huge","damage":{"amount":23,"dice":"3d8+10","type":"Bludgeoning"}},
+ "337@313,161":{"mode":"melee","attack_bonus":7,"distances":{"melee":[5]},"maximum":"Medium","damage":{"amount":13,"dice":"2d8+4","type":"Bludgeoning"}},
+ "342@313,128":{"mode":"melee","attack_bonus":6,"distances":{"melee":[5]},"maximum":"Large","damage":{"amount":11,"dice":"2d6+4","type":"Piercing"}},
+ "344@313,264":{"mode":"melee","attack_bonus":6,"distances":{"melee":[10]},"damage":{"amount":9,"dice":"1d10+4","type":"Bludgeoning"}},
+ "346@313,40":{"mode":"melee","attack_bonus":5,"distances":{"melee":[5]},"damage":{"amount":5,"dice":"1d4+3","type":"Slashing"}},
+ "347@313,566":{"mode":"melee","attack_bonus":5,"distances":{"melee":[5]},"damage":{"amount":8,"dice":"1d10+3","type":"Piercing"}},
+ "350@313,441":{"mode":"melee","attack_bonus":8,"distances":{"melee":[10]},"maximum":"Large","damage":{"amount":18,"dice":"3d8+5","type":"Bludgeoning"}},
+ "357@313,354":{"mode":"melee","attack_bonus":3,"distances":{"melee":[5]}},
+ "363@313,322":{"mode":"melee","attack_bonus":10,"distances":{"melee":[15]}},
+ "363@63,360":{"mode":"melee","attack_bonus":5,"distances":{"melee":[5]}}
+}

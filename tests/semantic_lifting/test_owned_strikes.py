@@ -153,3 +153,72 @@ def test_ordered_components_keep_one_hit_and_one_cost():
         n["strike_fields"]["damage"] = value
         with pytest.raises(Review):
             compile_action()
+
+
+def test_conditional_hit_reuses_a_shared_grant_and_requires_its_defining_edge():
+    g, u = graph()
+    facts = {
+        "scale": dict(
+            ordered_property={
+                "property": "stability",
+                "values": ["fragile", "ordinary", "anchored"],
+            }
+        ),
+        "prone": {},
+        "effect": dict(
+            mechanics=dict(
+                close_distance_ft=2,
+                righting_divisor=3,
+                requires_speed=True,
+                outgoing_disadvantage=True,
+            )
+        ),
+        "glossary_crawling_cost": dict(mechanics=dict(extra_feet=2)),
+        "prevention": dict(prevents_condition=True),
+        "opposition": dict(mechanics=dict(opposed_mode="normal")),
+    }
+    for name, terms in facts.items():
+        g.nodes[name] = dict(id=name, **terms)
+        g.edges.append(dict(subject=name, predicate="supported_by", object="u"))
+    link = dict(subject="prone", predicate="has_rule", object="effect")
+    g.edges.extend(
+        [link, dict(subject="effect", predicate="uses_concept", object="opposition")]
+    )
+    for role, target, value in (
+        ("hit_filter", "scale", dict(maximum="ordinary")),
+        ("hit_grant", "prone", dict(condition="Prone", impairment_ends="stand")),
+        ("hit_definition", "effect", None),
+        ("hit_movement", "glossary_crawling_cost", None),
+        ("hit_immunity", "prevention", None),
+        ("hit_opposed", "opposition", None),
+    ):
+        e = dict(
+            subject="test", object=target, predicate="uses_concept", strike_role=role
+        )
+        if value is not None:
+            e["strike_term"] = value
+        g.edges.append(e)
+    g.nodes["test"]["strike_review"] = owned_strikes.Reader(g, u).proof("test")[0]
+    rows, holds = {}, {}
+    owned_strikes.extend(g, u, common_program.SCHEMA, rows, holds)
+    offer = rows["test"]["program"]["ports"]["offer"]
+    assert offer["profile"]["on_hit"] == dict(
+        when=dict(
+            property="stability",
+            domain=["fragile", "ordinary", "anchored"],
+            accept=["fragile", "ordinary"],
+        ),
+        grant=dict(label="Prone", until="stand", near=2, stand=3, crawl=2),
+    )
+    assert offer["cost"] == dict(pool="effort", amount=2)
+    for change in ("missing", "permuted", "stale"):
+        bad = deepcopy(g)
+        if change == "missing":
+            bad.edges.remove(link)
+        elif change == "permuted":
+            bad.nodes["scale"]["ordered_property"]["values"].reverse()
+        else:
+            bad.nodes["effect"]["mechanics"]["righting_divisor"] = 4
+        rows, holds = {}, {}
+        owned_strikes.extend(bad, u, common_program.SCHEMA, rows, holds)
+        assert not rows and holds["test"]
