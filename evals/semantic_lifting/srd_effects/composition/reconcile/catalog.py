@@ -2199,6 +2199,31 @@ def strike_host(result):
           "strike host scope")
     for row in rows:
         row["related_capability"] += " | Combat service hit, debit and Undo"
+    return strike_components(result)
+
+
+def strike_components(result):
+    """Record the verified construction boundary on the original printed rows."""
+    root = HERE.parent / "foundations/strike_components"
+    proof = json.loads(verified(root / "summary.json",
+        "c9068867ea8e7a9f44365765f4bde4bdd2138a4ab21740f92909ac82f6fcb8c4"))
+    for name, fingerprint in proof["inputs"].items():
+        verified(root / name, fingerprint)
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "component hit baseline")
+    controls = json.loads((root / "control.json").read_text())
+    transfers = json.loads((root / "transfer.json").read_text())
+    rows = {r["printed_components"].split()[0]: r for r in result.values()
+            if r["related_capability"].startswith("printed attack ") and
+            " two_parts / " in r["related_capability"]}
+    stats = proof["stats"]
+    check(rows.keys() == controls.keys() | transfers.keys()
+          and len(rows) == stats["checked"] == 96 and len(controls) == stats["controls"] == 2
+          and len(transfers) == stats["attempted"] == stats["transferred"] == 94
+          and len({r["component_owner"] for r in rows.values()}) == stats["owners"] == 92
+          and stats["refused"] == 6 * len(rows) and stats["prior"] == 347, "component hit scope")
+    for loc, row in rows.items():
+        role = "control" if loc in controls else "transfer"
+        row["related_capability"] += " | typed hit / compiled " + role
     return result
 
 

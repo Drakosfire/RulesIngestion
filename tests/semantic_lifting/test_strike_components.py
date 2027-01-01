@@ -76,3 +76,22 @@ def test_both_clauses_require_independent_source_agreement():
     changed["damage"]["components"].reverse()
     assert not agrees(text, "melee", changed)
     assert not agrees(text + " At dusk only.", "melee", profile)
+
+
+def test_only_two_part_catalog_notes_change():
+    from evals.semantic_lifting.srd_effects.composition.reconcile import catalog
+
+    saved = catalog.read(catalog.CATALOG, "id")
+    before = deepcopy(saved)
+    count = 0
+    for row in before.values():
+        basis, mark, _ = row["related_capability"].partition(" | typed hit / ")
+        if mark:
+            assert " two_parts / " in basis
+            assert row["status"] == "unassessed" and not row["joint_program_sha256"]
+            row["related_capability"] = basis
+            count += 1
+    assert count == 96
+    assert catalog.strike_components(before) == saved
+    with pytest.raises(ValueError, match="component hit baseline"):
+        catalog.strike_components(before)
