@@ -1534,6 +1534,26 @@ def rank_casting(result):
         row = result[key]
         row["related_capability"] = " | ".join(filter(None, (
             row["related_capability"], "ordinary class casting values / base attack and save DC compiled")))
+    return rank_casting_worker(result)
+
+
+def rank_casting_worker(result):
+    """Record observed worker parity separately from cast permissions."""
+    root = HERE.parent / "foundations"
+    run = json.loads(verified(root / "rank_casting_worker/summary.json",
+        "17e5c125b954b8254a3fbfa58e7c04b85f12fde1639b138cd61804a940c4d8b2"))
+    definition = json.loads(verified(root / "rank_casting/summary.json",
+        "51c54d661a693f669efb3486e2d5a2bba6e02c3f49b9ee8a20ce7d4d640aa563"))
+    previous = json.loads((root / "rank_option_revisions/summary.json").read_bytes())
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "92a04c5accc963e5308fe9babab6675d67323e4ed5c392ebab63dd0295029c18", "casting worker baseline")
+    check(run["legacy"] == previous["trace"] and run["program"] == definition["program"]
+          and run["trace"] == definition["trace"] and run["stats"] == dict(
+          owners=8, transfer=6, ranks=240, pairs=25080, members=875,
+          scores=4800, partial=65, refused=18, prior=174, upgrades=1), "casting worker mismatch")
+    for key in definition["sources"]:
+        row = result[key]
+        row["related_capability"] += " | base casting values verified in the installed rank worker"
     return result
 
 

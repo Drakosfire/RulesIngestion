@@ -5,8 +5,9 @@
 **Casting by source** · [Registered comparison](https://github.com/Drakosfire/DungeonOverMind/pull/873)
 reused existing Gold. [The replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_casting/README.md)
 matched all eight class sources across 4,800 score cases and 25,080
-ordered rank pairs. Verify the installed reader against the same cases
-and missing scores before showing base values on both character sheets.
+ordered rank pairs. The [installed reader](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_casting_worker/README.md)
+reproduced those values and passed 65 missing or shared score cases. Next
+verify the per-source values in both shared sheet views.
 Keep printed overrides, preparation and casting authority separate.
 
 **Selected benefits** · [Compiler comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_option_contributions/README.md)
