@@ -38,7 +38,7 @@ def admitted(pins, **kwargs):
 
 import csv
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from semantic_lifting.gold_space import read_gold, project_gold
 from semantic_lifting.reviewed import canonical, digest, require, Review
 from semantic_lifting.rank_payments import compile_payments
@@ -79,6 +79,10 @@ def run(out):
             "Staff of Healing": "restricted",
             "Bag of Holding": "no_header_requirement",
         }
+        pages = defaultdict(list)
+        for ref in units:
+            if ref in g.evidence:
+                pages[g.evidence[ref].get("pdf_page")].append(ref)
         hits = {}
         overlay = []
         gaps = {}
@@ -99,7 +103,7 @@ def run(out):
             lines = subtitle(h, spans)
 
             def read(title, data):
-                return align(g, data, k, title, pins["book"], lines)
+                return align(g, data, k, title, pins["book"], lines, pages[h.page])
 
             result, why = read(h, units)
             linked = rule in g.links(k, "uses_concept")
@@ -167,6 +171,7 @@ def run(out):
             restricted=observed["restricted"],
             negative=refusals,
             transferred=len(result) - len(hits),
+            header_only=sum(x["basis"] == "header_only" for x in result),
             held=len(gaps),
         )
         require(

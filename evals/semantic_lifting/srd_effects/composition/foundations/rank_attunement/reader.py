@@ -39,7 +39,7 @@ def subtitle(heading, spans):
     for y, x, font, text in spans[heading.page, heading.x // 300]:
         if y <= heading.y + 5:
             continue
-        if y - y0 > 18:
+        if y - y0 > (14 if rows else 18):
             break
         if not rows and font.startswith("GillSans"):
             y0 = y
@@ -57,14 +57,15 @@ def requirement(text):
     if "attun" not in text.lower():
         return ("no_header_requirement", "")
     match = re.fullmatch(
-        r"[^()]*?(?:\([^()]*\)[^()]*)?\(Requires Attunement(?: by ([^()]+))?\)", text
+        r"(?:[^()]|\((?!Requires Attunement)[^()]*\))*\(Requires Attunement(?: by ([^()]+))?\)",
+        text,
     )
     if not match:
         return None
     return ("restricted", match[1]) if match[1] else ("required", "")
 
 
-def align(graph, units, key, heading, source, lines):
+def align(graph, units, key, heading, source, lines, local=()):
     witness = graph.nodes[key]["definition_witness"]
     require(
         witness
@@ -88,11 +89,27 @@ def align(graph, units, key, heading, source, lines):
             continue
         if norm(units[ref]).startswith(norm(heading.label + text)):
             evidence.append(ref)
+    # A direct PDF anchor does not make a passage independent support
+    # for the whole definition. Compare a separate same-page header only.
+    basis = "direct"
+    if not evidence and any(
+        ref.startswith(f"pdf:{source}:{heading.page}:")
+        for ref in graph.links(key, "supported_by")
+    ):
+        basis = "header_only"
+        evidence = [
+            ref
+            for ref in local
+            if ref in units
+            and graph.evidence[ref].get("pdf_page") == heading.page
+            and norm(units[ref]).startswith(norm(heading.label + text))
+        ]
     if len(evidence) != 1:
         return None, "source"
     return dict(
         state=role[0],
         qualifier=role[1],
         evidence=evidence[0],
+        basis=basis,
         locator=digest(canonical([witness, lines])),
     ), ""

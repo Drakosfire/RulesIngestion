@@ -25,5 +25,6 @@
   "question": "Can we independently establish the attunement requirements for all 258 item headings and distinguish restrictions from a mere reference?",
   "prior_work": "Definition coverage verified headings and supporting owners. The common compiler preserved 174 programs. The payment replay froze the current joined revision. The catalog directly mentions attunement on 140 headings across two row types.",
   "decision": "Compare every printed item heading to the existing Gold witnesses and the direct topic baseline. Keep mixed variants, exceptions, and unverified eligibility explicit. No execution or live credit.",
-  "success": "Preserve the prior 174 programs and every heading. Reconcile positive and negative requirements, classify exceptions or hold explicitly. Reject altered identity, location, title and supporting evidence. Freeze the reader before expanding past controls. Report every difference against the direct links."
+  "success": "Preserve the prior 174 programs and every heading. Reconcile positive and negative requirements, classify exceptions or hold explicitly. Reject altered identity, location, title and supporting evidence. Freeze the reader before expanding past controls. Report every difference against the direct links.",
+  "repeat_reason": "First measurement c9326395685e1dfa46a354c7 left 22 unresolved. Separate paragraph baselines, accept repeated balanced rarity annotations and compare independently cited page headers. Repeat with a second hash seed to test ordering."
 }
