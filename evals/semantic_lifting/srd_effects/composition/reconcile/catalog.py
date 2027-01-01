@@ -2166,6 +2166,26 @@ def strike_worker(result):
           "strike replay coverage")
     for k in compiled:
         result[k]["related_capability"] += " | isolated strike replay"
+    return strike_roster(result)
+
+
+def strike_roster(result):
+    """Associate verified starting values with owned attacks, without live credit."""
+    root = HERE.parent / "foundations/strike_roster"
+    proof = json.loads(verified(root / "summary.json",
+        "8b2523ea9fda6ca04767beb76f22a1debf40cfcd6f4aa2f71d4b42ac8e1558e7"))
+    for name, fingerprint in proof["inputs"].items():
+        verified(root / name, fingerprint)
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "strike roster baseline")
+    rows = [r for r in result.values() if r["related_capability"].endswith(" | isolated strike replay")]
+    stats = proof["stats"]
+    owners = {r["component_owner"] for r in rows}
+    check(len(rows) == stats["compiled"] == stats["refused"] == 169 and
+          len(owners) == stats["owners"] == stats["verified"] == 152 and
+          all(result[o]["kind"] == "monster" for o in owners) and
+          stats["modes"] == 181 and stats["preserved"] == 178, "strike roster coverage")
+    for row in rows:
+        row["related_capability"] += " | verified starting values"
     return result
 
 
