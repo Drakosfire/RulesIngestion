@@ -1,0 +1,33 @@
+{
+  "mode": "comparison",
+  "inherit": [],
+  "baseline": "h4-owned-strikes",
+  "freeze": {
+    "catalog": "cbb4985544dbfa4f907c089435f0a21bc681bb508533b4b6376fb6604401e9df",
+    "profiles": "46771328555ffa18e7ebe9e0bcd6a5af3366712d24cc529a6359eef60ea84303",
+    "gold": "fcccc1eafaeb28f0e5e31e732072406f6cedc067918d0f92595f19f1b8fe4411",
+    "compiler": "f4441480ec5b3542611e187d450f382e8d1d94477af6b21d24159554512e0122",
+    "reader": "2c1b4eb2cee53c7a096aa794b0dd10327ea289100647eb097e814f57b87263c0",
+    "controls": "320d8ea4c14f971069171aa91f8f2c203c87e9b69ae60021ea7ce45481dffdae",
+    "roles": "5e32ceb7d356fd3f3179475aa2a55b87f5b11d7f51e1f805eac74897d06e0cc5",
+    "review": "5296a062d613d2114c003ed22c3f3957ebe88d9517165300ac7e8f437c3f4cee",
+    "scope": "0da6ea7ed48eacd11c87f9466a8abc36acfad4b77a99d4c6df01a1f99cc2a5f2",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "engine_parent": "39fba927aaaaab47738a7b1c5c4d74edda540d5a3202753b8bf126250ffc46c9",
+    "buddy": "c4cf6b4647fd3565823dfdfefe43b8fb2dd50d03191f67835d28fff64fbd6504"
+  },
+  "evidence_sha256": "0c94a8788826120ba474f587f21f1bd0b6fef1ac478bd406660ea3f719b5a6a9",
+  "changes": {
+    "profiles": {
+      "to": "resolved",
+      "why": "Use real worker proposals and settlement with the same reviewed profiles."
+    }
+  },
+  "question": "Can every compiled delivery settle with bounded cost, correct range, critical and mitigation behavior?",
+  "prior_work": "169 compiled profiles on 152 owners. Equipment computes numbers from a training choice. This profile supplies its own offset and bonus. Existing offer outcomes already apply critical damage and actor allocation.",
+  "decision": "Use the existing offer and roll operations. Accept observations and tabletop results only. Account for costs and fail closed on incomplete owners and conflicting delivery. Hold unmodeled interactions and H5.",
+  "success": "Resolve Skeleton first. Freeze worker and replay 181 deliveries with source-bound attack and damage, choice of average or rolled expression, fixed values, misses, critical, range, mitigation, refusal and deterministic replay. Preserve all 260 excluded attacks.",
+  "repeat_reason": "Replay in reverse order against the same worker to expose state leakage."
+}

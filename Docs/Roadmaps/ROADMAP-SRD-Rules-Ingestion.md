@@ -8,8 +8,11 @@ cover 154 owners. Six have matching direct bonus, damage and distance.
 [Owned profiles](../../evals/semantic_lifting/srd_effects/composition/foundations/owned_strikes/README.md)
 compiled for both Skeleton controls and 167 more lines on frozen code.
 Five need a form and one needs recharge. Preserve the 96 two-part hits
-and 158 other contexts. Next verify payment, rolled and fixed damage,
-mitigation and independent owner binding in RulesEngine. No live credit.
+and 158 other contexts. [Worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/strike_worker/README.md)
+verified 181 delivery modes on 152 owners. Both controls and 167
+transfers settled and replayed 2,011 outcomes with 2,896 refusals.
+Next verify trusted statblock binding, action payment and persisted
+results in Combat. No live or whole-monster credit yet.
 
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
 Seven numeric adjustments compiled for four of 258 headings. The ring,
