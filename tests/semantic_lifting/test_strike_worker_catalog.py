@@ -7,7 +7,8 @@ from evals.semantic_lifting.srd_effects.composition.reconcile import catalog
 
 def test_replay_requires_the_frozen_catalog_and_keeps_unassessed_status():
     saved = catalog.read(catalog.CATALOG, "id")
-    restored = deepcopy(saved)
+    from tests.semantic_lifting.attack_history import before_sequences
+    restored = before_sequences(deepcopy(saved))
     for row in restored.values():
         row["related_capability"] = row["related_capability"].partition(" | typed hit / ")[0]
     suffix = " | isolated strike replay"

@@ -283,7 +283,7 @@ class Catalog(unittest.TestCase):
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
         for row in self.items.values():
-            if row["related_capability"].startswith("printed attack "):
+            if row["related_capability"].startswith(("printed attack ", "sequence screen ")):
                 row["related_capability"] = ""
         self.before_printed = {k: dict(v) for k, v in self.items.items()}
         marker=" | placed bonuses replayed in isolated Combat"

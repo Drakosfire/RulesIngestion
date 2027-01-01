@@ -78,7 +78,8 @@ class PrintedAttack(TestCase):
         self.assertEqual(list(reading_order(pieces)), pieces)
 
     def test_reverse_only_the_screen(self):
-        rows = c.read(c.CATALOG, "id")
+        from tests.semantic_lifting.attack_history import before_sequences
+        rows = before_sequences(c.read(c.CATALOG, "id"))
         marked = {
             k
             for k, r in rows.items()

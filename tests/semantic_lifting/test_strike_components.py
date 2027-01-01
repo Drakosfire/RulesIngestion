@@ -82,7 +82,8 @@ def test_only_two_part_catalog_notes_change():
     from evals.semantic_lifting.srd_effects.composition.reconcile import catalog
 
     saved = catalog.read(catalog.CATALOG, "id")
-    before = deepcopy(saved)
+    from tests.semantic_lifting.attack_history import before_sequences
+    before = before_sequences(deepcopy(saved))
     count = 0
     for row in before.values():
         basis, mark, _ = row["related_capability"].partition(" | typed hit / ")
@@ -101,7 +102,8 @@ def test_worker_replay_is_scoped_to_the_original_typed_profiles():
     from evals.semantic_lifting.srd_effects.composition.reconcile import catalog
 
     saved = catalog.read(catalog.CATALOG, "id")
-    before = deepcopy(saved)
+    from tests.semantic_lifting.attack_history import before_sequences
+    before = before_sequences(deepcopy(saved))
     owners = []
     for row in before.values():
         basis, mark, _ = row["related_capability"].partition(" | isolated typed replay")
@@ -119,7 +121,8 @@ def test_only_verified_typed_profiles_receive_service_evidence():
     from evals.semantic_lifting.srd_effects.composition.reconcile import catalog
 
     saved = catalog.read(catalog.CATALOG, "id")
-    before = deepcopy(saved)
+    from tests.semantic_lifting.attack_history import before_sequences
+    before = before_sequences(deepcopy(saved))
     owners = []
     for row in before.values():
         info = row["related_capability"]
