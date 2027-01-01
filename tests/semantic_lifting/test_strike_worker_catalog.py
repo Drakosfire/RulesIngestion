@@ -12,11 +12,11 @@ def test_replay_requires_the_frozen_catalog_and_keeps_unassessed_status():
     owners = []
     for row in restored.values():
         info = row["related_capability"]
-        if info.endswith(suffix):
+        if suffix in info:
             assert row["status"] == "unassessed" and not row["joint_program_sha256"]
             assert " | owned strike / compiled only " in info
             owners.append(row["component_owner"])
-            row["related_capability"] = info.removesuffix(suffix)
+            row["related_capability"] = info.partition(suffix)[0]
         else:
             assert " | owned strike / compiled only " not in info
     assert len(owners) == 169 and len(set(owners)) == 152

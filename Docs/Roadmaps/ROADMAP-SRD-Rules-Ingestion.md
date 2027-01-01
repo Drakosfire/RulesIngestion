@@ -12,7 +12,7 @@ and 158 other contexts. [Worker replay](../../evals/semantic_lifting/srd_effects
 verified 181 delivery modes on 152 owners. Both controls and 167
 transfers settled and replayed 2,011 outcomes with 2,896 refusals.
 [Roster binding](../../evals/semantic_lifting/srd_effects/composition/foundations/strike_roster/README.md)
-will verify title, attack label, AC and HP before Combat selection.
+verified AC and HP for all 152 owners. All 169 owner substitutions failed.
 Require payment and persisted results separately. No live credit yet.
 
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
