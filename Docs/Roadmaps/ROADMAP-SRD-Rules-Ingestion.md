@@ -2,14 +2,21 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Casting by source** · [Registered comparison](https://github.com/Drakosfire/DungeonOverMind/pull/873)
+reused existing Gold. [The replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_casting/README.md)
+matched all eight class sources across 4,800 score cases and 25,080
+ordered rank pairs. Verify the installed reader against the same cases
+and missing scores before showing base values on both character sheets.
+Keep printed overrides, preparation and casting authority separate.
+
 **Selected benefits** · [Compiler comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_option_contributions/README.md)
 reused the existing graph. Thaumaturge transferred to Magician
 across 40 ranks, 360 list memberships and 720 skill comparisons.
 The [worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_option_worker/README.md)
 verified actual selections, 190 class splits and 1,240 check cases.
 [Retained choices](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_option_revisions/README.md)
-passed 38 advances and 40 refreshes. Next verify both revision
-witnesses in Buddy before offering an exchange. Overlapping Arcana bonuses, cross-list
+passed 38 advances and 40 refreshes. [Buddy](https://github.com/Drakosfire/DungeonMindBuddy/pull/10478) now verifies both revision
+witnesses before offering an exchange. Overlapping Arcana bonuses, cross-list
 grants and cast authority require separate evidence.
 
 **Mastery choices** · [Printed comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mastery_domains/README.md)

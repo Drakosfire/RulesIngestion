@@ -1515,6 +1515,25 @@ def rank_option_revisions(result):
         row = result[key]
         row["related_capability"] = " | ".join(filter(None, (
             row["related_capability"], "retained allowance verified across rank and refresh proposals")))
+    return rank_casting(result)
+
+
+def rank_casting(result):
+    """Class totals qualify comparisons, never an individual cast."""
+    root = HERE.parent / "foundations"
+    run = json.loads(verified(root / "rank_casting/summary.json",
+        "51c54d661a693f669efb3486e2d5a2bba6e02c3f49b9ee8a20ce7d4d640aa563"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "60b7b8f932d85b4cad8c5f02b0db6b40597875e8f0c174feacb3f010d42aeed4", "casting baseline")
+    check(run["stats"] == dict(owners=8, transfer=6, ranks=240, pairs=25080,
+          members=875, scores=4800, refused=28, prior=174)
+          and run["selection"]["headers"] == 339, "casting comparison")
+    keys = set(run["sources"])
+    check(len(keys) == len(run["sources"]) == 36 and keys <= result.keys(), "casting sources")
+    for key in keys:
+        row = result[key]
+        row["related_capability"] = " | ".join(filter(None, (
+            row["related_capability"], "ordinary class casting values / base attack and save DC compiled")))
     return result
 
 

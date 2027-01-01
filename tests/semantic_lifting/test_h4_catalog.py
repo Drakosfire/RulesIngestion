@@ -84,8 +84,23 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.retained, {"cleric_thaumaturge","druid_magician",
                          "cleric_cantrip_replace","druid_cantrip_replace"})
 
+    def test_class_casting_evidence_only(self):
+        self.assertEqual(sha256(c.encode(self.pre_casting).encode()).hexdigest(),
+                         "60b7b8f932d85b4cad8c5f02b0db6b40597875e8f0c174feacb3f010d42aeed4")
+        self.assertEqual(len(self.casting),36)
+        self.assertTrue({"spell_save_dc","spell_attack_modifier","level_advancement_table",
+                         "wizard_ability","cleric_spell_ability","multi_spell_ability"} <= self.casting)
+        self.assertEqual(c.rank_casting(self.pre_casting), c.read(c.CATALOG,"id"))
+
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.casting=set()
+        for key,row in self.items.items():
+            old,marker,_=row["related_capability"].partition("ordinary class casting values / base attack and save DC compiled")
+            if marker:
+                self.casting.add(key)
+                row["related_capability"]=old.removesuffix(" | ")
+        self.pre_casting={k:dict(v) for k,v in self.items.items()}
         self.retained=set()
         for key,row in self.items.items():
             old,marker,_=row["related_capability"].partition("retained allowance verified across rank and refresh proposals")
