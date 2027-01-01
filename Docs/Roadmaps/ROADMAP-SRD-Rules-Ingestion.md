@@ -2,6 +2,12 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**[Instance lifecycle](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_instance_lifecycle/README.md)** ·
+[Registered comparison](https://github.com/Drakosfire/DungeonOverMind/pull/903).
+Verify both printed fragments before compiling a focused interval
+and independent endings. Preserve recipient, capacity, rank and
+payment terms. Keep grants held until observed state is verified.
+
 **[Instance limits](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_instance_limits/README.md)** ·
 [Compiled](https://github.com/Drakosfire/RulesIngestion/pull/552)
 140 bindings, 118 omissions and one earned override. The
