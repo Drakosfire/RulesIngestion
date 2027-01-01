@@ -144,6 +144,15 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.reader_routes,self.directed)
         self.assertEqual(c.rank_payment_worker(self.pre_routes),c.read(c.CATALOG,"id"))
 
+    def test_equipment_readers_keep_credit_unchanged(self):
+        self.assertEqual(self.compared,self.observed_totals)
+        previous={k:v["status"] for k,v in self.before_comparison.items()}
+        result=c.rank_item_projection(self.before_comparison)
+        self.assertEqual(c.read(c.CATALOG,"id"),result)
+        self.assertEqual(previous,{k:v["status"] for k,v in result.items()})
+        with self.assertRaisesRegex(ValueError,"equipment projection baseline"):
+            c.rank_item_projection(result)
+
     def test_worker_totals_preserve_status(self):
         self.assertEqual(self.observed_totals,self.bonuses.keys())
         previous={k:v["status"] for k,v in self.pre_totals.items()}
@@ -264,6 +273,12 @@ class Catalog(unittest.TestCase):
 
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        marker=" | both dated equipment readers checked offline"
+        self.compared={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
+        for k in self.compared:
+            row=self.items[k]
+            row["related_capability"]=row["related_capability"].removesuffix(marker)
+        self.before_comparison={k:dict(v) for k,v in self.items.items()}
         marker=" | observed equipment totals verified offline"
         self.observed_totals={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
         for k in self.observed_totals:
