@@ -1,0 +1,29 @@
+{
+  "baseline": "h5-rank-inventory-identity",
+  "evidence_sha256": "b6de732da594b2cd7bfc13415478abc8263fd2da95a0df2183834eedde3064cd",
+  "freeze": {
+    "catalog": "cf3955cac5f6db9b66f560a0a90ff350f9566b38f83aa937eeffc742f4e0f5c2",
+    "gold": "7843da3b7c4c4dea5b66461e6146c847544e6ed321ec74b93f71d2fbbed0a836",
+    "witness": "e0359dc318c4942ed9cba9cbde4ed9f0db16e48a6509062114df621c4bd656db",
+    "installed": "52f99c9b684a6582f3d8fa8a8c8590ea71869bdea6cac0c5cb3320cc4bf4e3ff",
+    "rank_instance_lifecycle": "c53a7b669d4cc6c161f66554126948fbc5ea78ebe68024439a0a4fe5fb67dd50",
+    "rank_instance_limits": "0d14c060415350fa460646675c5a480866f2509e7cef798f8842a529e7e495b5",
+    "rank_qualification": "03e2bb4a10c87143987fd37ea49881f95e11f91702a706d833dab42f4557a164",
+    "gold_space": "e66013830e422a3ddb74be7e6d7650b4aee482421fec7654e2c423ae667f8510",
+    "instance_lifecycle": "f86d098494182e5cf1b6c6c55ee95f695810d5137ed19286036fc0b856482e74",
+    "recipient_requirements": "1129488cd8e76c446f98a2e05bb9c2f2012c83fb2947bca952074b60ef34a701"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "references": {
+      "to": "projection",
+      "why": "A source choice needs a verified title, locator and evidence key independent of action bindings."
+    }
+  },
+  "question": "Can every source be projected from existing compiled relationships without name matching?",
+  "prior_work": "No installed binding matched the 140 required references. A synthetic declaration distinguished copies in both readers.",
+  "decision": "Publish source labels only if every key, physical locator and evidence witness agrees. No runtime benefit.",
+  "success": "Freeze on three controls, verify the complementary 255, reject mixed evidence and retain 174 earlier programs.",
+  "repeat_reason": "Compare hashes across fresh processes with reversed transfer order."
+}
