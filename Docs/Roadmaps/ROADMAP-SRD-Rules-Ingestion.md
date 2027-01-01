@@ -7,7 +7,9 @@ reused the existing graph. Thaumaturge transferred to Magician
 across 40 ranks, 360 list memberships and 720 skill comparisons.
 The [worker replay](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_option_worker/README.md)
 verified actual selections, 190 class splits and 1,240 check cases.
-Next project selected limits and check sources in Buddy. Overlapping Arcana bonuses, cross-list
+[Retained choices](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_option_revisions/README.md)
+passed 38 advances and 40 refreshes. Next verify both revision
+witnesses in Buddy before offering an exchange. Overlapping Arcana bonuses, cross-list
 grants and cast authority require separate evidence.
 
 **Mastery choices** · [Printed comparison](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_mastery_domains/README.md)

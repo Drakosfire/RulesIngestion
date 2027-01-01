@@ -1155,7 +1155,7 @@ def render(
     saves = rank_training(growth, os.environ.get("SRD_TRAINING_GOLD"))
     limits = rank_allowances(saves, os.environ.get("SRD_ALLOWANCE_GOLD"))
     prior = rank_alternatives(rank_observations(rank_collections(rank_fixed(rank_free_changes(rank_roster(rank_joining(rank_mixed_history(rank_mixed_awards(rank_acquisition(rank_gain_history(rank_advances(rank_feat_choices(rank_grant_choices(rank_skills(rank_scores(rank_funding(limits)))))))))))))))))
-    return encode(rank_option_worker(rank_mastery_domains(rank_equipment_training(rank_windows(prior)))))
+    return encode(rank_option_revisions(rank_option_worker(rank_mastery_domains(rank_equipment_training(rank_windows(prior))))))
 
 
 def definitions(result, path):
@@ -1497,6 +1497,25 @@ def rank_growth(result,path):
           and len(program["ports"]["progression"]["growth"]["sources"])==12,"growth scope")
     return rank_options(result,program)
 
+
+
+def rank_option_revisions(result):
+    """A valid proposed exchange never establishes an event or grants a cast."""
+    root = HERE.parent / "foundations"
+    previous = json.loads(verified(root / "rank_option_worker/summary.json",
+        "df77cfb46a80ee0c228f775807910d2ebfd8efe33b0ebf518386ee2a85894742"))
+    run = json.loads(verified(root / "rank_option_revisions/summary.json",
+        "d39ce09eee2f4b241006b240d1da8571369a249d750340cd9edb4b1452494531"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "c95f4d78c7bf3d4aec102dfbcc1536f7cc5a4fc54c58a3b60a2e30774c8e99c5", "retained baseline")
+    check(run["legacy"] == previous["trace"] and run["stats"] == dict(
+        prior=174, ranks=40, members=360, advances=38, refreshes=40, growth=4,
+        mixed=380, allowed=1044, over=1966, refused=1396), "retained comparisons")
+    for key in ("cleric_thaumaturge", "druid_magician", "cleric_cantrip_replace", "druid_cantrip_replace"):
+        row = result[key]
+        row["related_capability"] = " | ".join(filter(None, (
+            row["related_capability"], "retained allowance verified across rank and refresh proposals")))
+    return result
 
 
 def rank_option_worker(result):
