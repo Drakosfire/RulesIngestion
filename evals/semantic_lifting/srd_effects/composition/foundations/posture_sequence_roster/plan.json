@@ -1,0 +1,34 @@
+{
+  "baseline": "h4-posture-sequence-worker",
+  "evidence_sha256": "7d78e9c745e99679a9010c50124f1bb266cd20c09207d800c45c07f5e15f1a28",
+  "freeze": {
+    "gold": "f4c0c495311665212c071800d0c3394f0b4a8b9ba8ce789b5295ce014699773f",
+    "roster": "38df9536af82fc1892d42681a3f85a0323179cda71453ed2eb12fd23d74cfae5",
+    "controls": "93645573080ae7466cfd6117cf3c43002902a7e23a45fdd0350503cacc6d49b4",
+    "programs": "69d11116e72a4eb7b58b8da31ba190aaa17257c1414e4c9670fa5744da57d5da",
+    "replay": "2185de94c2f6b93aa597511f19bc6bf649a7c9c78156cbd3526b35c47c48c716",
+    "worker": "917200c074041014360307c66b67f77068503e418a9361eb9276ace1b1794ca0",
+    "owner": "046eb5ab13e00d6468f9224322953b7fdc43ef3fbbc3dea1616f3c10b77eb17f",
+    "repeated": "d2ee581dcae387622fcc32442513e478bd9b9bf417027cdb4d0d45875b80b86d",
+    "choices": "06995cd3c84327c9d5f89f9b23c763b87114d785e1a0cfa554795bb39715bf2a",
+    "targets": "cd932cbf11ed6ace9203d4b88874b378d629587e7a46f4f5a0ed2a17fbd94178",
+    "catalog": "229bed40738a870231d468167004102778d4b7bd717b170e1132ffdfbfb24019",
+    "compiler": "eecaa4bcb136843b1b4aaad2b6058435f6257231c884efd2db425bd1340b4130",
+    "engine": "2b2d4d4d155b28fb9ef740d6686b5f9fbab9ac36e0e4d0d635e17880df34a303",
+    "buddy": "2347f544bbab33a06da7ebde7c1ce3030d10ff4f7a7de85221bb0cecd056ad05",
+    "bundle": "3b4e7646b7c2e38b3c314b253e2f17797c95f1d1bbce13553b79b7c1b82f4690"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "installation": {
+      "to": "linked",
+      "why": "Install the five proven sequence links and preserve the first prior release containing subject facts."
+    }
+  },
+  "question": "Can every new parent join the existing owner and reproduce all earlier releases including subject evidence?",
+  "prior_work": "Previous choice and repeat installers verified same-owner actions and prior releases without subject facts. Target facts then joined 246 owners. The current history readers reconstruct only older records without those facts.",
+  "decision": "Require pinned graph parents, all historical release digests and exact traces through the installed executable. Keep live credit on hold.",
+  "success": "Preserve 345 grants on 246 owners, reproduce five releases, install two controls and three transfers, reject altered child, parent and subject identities.",
+  "repeat_reason": "Verify byte parity after reversing insertion order."
+}
