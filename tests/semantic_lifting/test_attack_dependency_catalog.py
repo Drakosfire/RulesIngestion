@@ -22,7 +22,12 @@ def test_dependency_notes_replay_without_promoting_actions_or_owners():
     paid = [line for line in notes if " / repeated action / " in line]
     assert len(paid) == 48
     assert all(" / repeat / referenced / " in line and line.endswith("service debit and Undo") for line in paid)
-    assert sum("sequence screen " in line and line.endswith(" / held") for line in notes) == 133
+    choices = [line for line in notes if " / free choice / " in line]
+    assert len(choices) == 14
+    assert all(" / choice / referenced / " in line and line.endswith("service debit and Undo") for line in choices)
+    holds = [line for line in notes if "sequence screen " in line and line.endswith(" / held")]
+    assert len(holds) == 119
+    assert sum(" / referenced / " in line for line in holds) == 2
     assert catalog.attack_dependencies(before) == saved
     with pytest.raises(ValueError, match="attack dependency baseline"):
         catalog.attack_dependencies(before)
