@@ -1665,6 +1665,28 @@ def rank_mixed_casting(result):
             f"outside menu allowed {row.get('early', 0)}, "
             f"two payers {row.get('both', 0)}, same tier {row.get('same_tier', 0)}, "
             f"schedule held {row.get('unresolved', 0)}")
+    return rank_payments(result)
+
+
+def rank_payments(result):
+    """Record the verified exchange terms separately from actual payments."""
+    root = HERE.parent / "foundations"
+    prior = json.loads(verified(root / "rank_mixed_casting/summary.json",
+        "0e202e4c440f97c96ecc5f5a595a7905481e84e00e39fa951647163e59ba6017"))
+    run = json.loads(verified(root / "rank_payments/summary.json",
+        "a37567c351b6aa2d54faba7ab1027be6b0012b905b5a5735dca634bb41db431a"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "0075d0fcf8096b921fd4fc781a6e9ebda1c9cf72ea404094f2a3290725e316ec", "payment baseline")
+    stats = run["stats"]
+    check(run["legacy"] == prior["trace"] and prior["stats"].items() <= stats.items()
+          and stats["two_way"] == stats["directions"] == 2
+          and sum(run["by_action"].values()) == sum(run["sources"].values()) == 22888
+          and len(run["by_action"]) == 30 and sum(run["same"].values()) == 12708, "payment totals")
+    for key, count in run["by_action"].items():
+        earlier = prior["by_action"][key]
+        check(earlier["alternative"] == count and earlier["same_tier"] == run["same"][key],
+              "payment observations")
+        result[key]["related_capability"] += " | directed payment terms compiled"
     return result
 
 

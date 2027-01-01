@@ -134,8 +134,20 @@ class Catalog(unittest.TestCase):
             before[key]["related_capability"]=row["related_capability"]
         self.assertEqual(before,actual)
 
+    def test_rank_payments_evidence_only(self):
+        self.assertEqual(len(self.directed),30)
+        self.assertIn("spell_bane",self.directed)
+        self.assertNotIn("spell_fire_bolt",self.directed)
+        self.assertEqual(c.rank_payments(self.pre_directed),c.read(c.CATALOG,"id"))
+
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        marker=" | directed payment terms compiled"
+        self.directed={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
+        for key in self.directed:
+            row=self.items[key]
+            row["related_capability"]=row["related_capability"].removesuffix(marker)
+        self.pre_directed={k:dict(v) for k,v in self.items.items()}
         self.mixed_casting={}
         for key,row in self.items.items():
             old,marker,values=row["related_capability"].partition(" | mixed source probes / ")

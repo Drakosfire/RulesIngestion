@@ -2,6 +2,12 @@
 
 ### H4 and H5 · Complete deterministic combat from Gold
 
+**Payment sources** · [Registration](https://github.com/Drakosfire/DungeonOverMind/pull/882)
+follows [shared eligibility](https://github.com/Drakosfire/DungeonMindBuddy/pull/10495).
+[The compiled terms](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_payments/README.md) cover 22,888 compatible alternatives and 12,708 equal tiers.
+Install both directions with explicit preparation and level checks. Test the
+30 affected actions against all 45 before offering payment in Buddy.
+
 **Mixed casting** · [Registration](https://github.com/Drakosfire/DungeonOverMind/pull/880)
 follows [single-class payment](https://github.com/Drakosfire/DungeonMindBuddy/pull/10491)
 and [recovery](https://github.com/Drakosfire/DungeonMindBuddy/pull/10493).
