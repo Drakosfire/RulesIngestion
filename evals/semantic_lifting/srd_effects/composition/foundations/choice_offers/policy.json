@@ -1,0 +1,7 @@
+{
+  "activation": "monster_multiattack",
+  "permission": "monster_traits_actions",
+  "payment": "action",
+  "cost": {"pool":"action","amount":1},
+  "terms": {"payment":"once","selection":"per_use"}
+}

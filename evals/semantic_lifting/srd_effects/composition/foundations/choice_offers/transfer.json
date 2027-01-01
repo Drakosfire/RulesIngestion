@@ -1,0 +1,14 @@
+{
+  "272@313,353": {},
+  "282@63,263": {},
+  "283@63,494": {"choices":["efreeti_heated_blade_283","efreeti_hurl_flame_283"],"count":3},
+  "296@313,578": {},
+  "299@63,471": {"choices":["hobgoblin_captain_sword_299","hobgoblin_captain_bow_299"],"count":2},
+  "302@313,168": {"choices":["knight_greatsword_302","knight_crossbow_302"],"count":2},
+  "302@63,410": {"choices":["iron_golem_arm_302","iron_golem_bolt_302"],"count":2},
+  "306@63,311": {"choices":["manticore_rend_306","manticore_spike_306"],"count":3},
+  "316@63,628": {"choices":["priest_mace_316","priest_flame_316"],"count":2},
+  "322@63,423": {},
+  "329@63,311": {},
+  "330@313,339": {}
+}
