@@ -45,3 +45,29 @@ Healing preceded the other 138 requests. Each request supplies a
 qualifying recipient and an uninterrupted interval to isolate capacity.
 The suite repeats the previous lifecycle and capacity answer hashes,
 25,080 ordered rank splits and 174 compiled program checks.
+
+### Frozen result
+
+[RulesEngine #149](https://github.com/Drakosfire/RulesEngine/pull/149)
+changed the worker's source counts. Repeat the command using engine
+12b844c with the same IHE, compiler, graph and bundle. Receipts
+9e1db6531d302a81aab6716a and 7d34bd14800045cfb0e2048d produced
+identical [results](summary.json).
+
+| Observed snapshot | Before | After |
+| --- | ---: | ---: |
+| Contradictory pairs allowed to start | 19,460 | 0 |
+| Two distinct other definitions allowing start | 140 | 140 |
+| Incomplete sets held unknown | 140 | 140 |
+| Mandatory death exits under conflict | 140 | 140 |
+
+A full set and a duplicate of the requested source still return their
+proven denials. A contradictory set with apparent room now returns
+unknown. Rejecting the snapshot at input would have prevented mandatory
+exits. The fleet fixture checks a different limit of two per source.
+
+The previous answer hashes and rank splits matched. All 138 additional
+requests transferred without graph changes after the two controls. Zero
+new items are complete. Inventory identifies a copy, while a declaration
+of which copies are active needs its own subject, instant, completeness
+and evidence. No active set, attunement interval or benefit was saved.

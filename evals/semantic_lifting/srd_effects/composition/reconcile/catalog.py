@@ -1871,6 +1871,31 @@ def rank_reviewed_copies(result):
         if key in witnesses:
             label += f" | printed class matches {witnesses[key]}/12 offline"
         row["related_capability"] = label + " | benefits held"
+    return rank_existing_copies(result)
+
+
+def rank_existing_copies(result):
+    """Require exact active-set evidence without promoting any benefit."""
+    root = HERE.parent / "foundations/rank_existing_copies"
+    before = json.loads(verified(root / "baseline.json",
+        "48ad37ecc59e3c661187b254e4297a92fd3d9e19c3ffc2d78710a4e2ae6ade28"))
+    after = json.loads(verified(root / "summary.json",
+        "955ed67dce27224699e7298f33573c122b363205a8f95ae991dcef20df1b27b1"))
+    verified(root / "study.py", after["runner"])
+    check(sha256(encode(result).encode()).hexdigest() == before["catalog"] == after["catalog"],
+          "existing copy baseline")
+    required = {k for k,v in result.items() if v["source_family"] == "magic item"
+                and "magic_item_attunement" in v["concept_refs"].split("|")}
+    a, b = before["stats"], after["stats"]
+    check(before["runner"] == after["runner"] and before["tree"] != after["tree"]
+          and before["controls"] == after["controls"] and set(after["controls"]) <= required
+          and len(required) == b["requirements"] == b["distinct"] == b["incomplete"] == b["exits"] == 140
+          and b["controls"] + b["transfer"] == len(required)
+          and a["admitted"] == b["prevented"] == b["conflicts"] == len(required) * (len(required)-1)
+          and a | {"prevented": b["prevented"]} == b | {"admitted": a["admitted"]},
+          "existing copy comparison")
+    for key in required:
+        result[key]["related_capability"] += " | conflicting active copies held offline"
     return result
 
 
