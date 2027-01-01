@@ -144,6 +144,15 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.reader_routes,self.directed)
         self.assertEqual(c.rank_payment_worker(self.pre_routes),c.read(c.CATALOG,"id"))
 
+    def test_placed_equipment_keeps_credit_unchanged(self):
+        self.assertEqual(self.placed,self.compared)
+        previous={k:v["status"] for k,v in self.before_placed.items()}
+        result=c.rank_item_combat(self.before_placed)
+        self.assertEqual(c.read(c.CATALOG,"id"),result)
+        self.assertEqual(previous,{k:v["status"] for k,v in result.items()})
+        with self.assertRaisesRegex(ValueError,"equipment combat baseline"):
+            c.rank_item_combat(result)
+
     def test_equipment_readers_keep_credit_unchanged(self):
         self.assertEqual(self.compared,self.observed_totals)
         previous={k:v["status"] for k,v in self.before_comparison.items()}
@@ -273,6 +282,12 @@ class Catalog(unittest.TestCase):
 
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        marker=" | placed bonuses replayed in isolated Combat"
+        self.placed={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
+        for k in self.placed:
+            row=self.items[k]
+            row["related_capability"]=row["related_capability"].removesuffix(marker)
+        self.before_placed={k:dict(v) for k,v in self.items.items()}
         marker=" | both dated equipment readers checked offline"
         self.compared={k for k,v in self.items.items() if v["related_capability"].endswith(marker)}
         for k in self.compared:

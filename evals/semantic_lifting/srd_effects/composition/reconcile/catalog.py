@@ -2057,6 +2057,27 @@ def rank_item_projection(result):
         included=14, prior=174), "equipment reader coverage")
     for key in grants:
         result[key]["related_capability"] += " | both dated equipment readers checked offline"
+    return rank_item_combat(result)
+
+
+def rank_item_combat(result):
+    """Replayed observations in isolated encounters do not establish full item coverage."""
+    root = HERE.parent / "foundations/rank_item_combat"
+    proof = json.loads(verified(root / "summary.json",
+        "9326ddf8df70f73e4478b33563a73215ec0930a7ccfd390dfa9002fde81b828a"))
+    for name in ("study.py", "host.py"):
+        verified(root / name, proof["inputs"][name])
+    check(sha256(encode(result).encode()).hexdigest() == proof["catalog"], "equipment combat baseline")
+    headings = {k for k,v in result.items() if v["source_family"] == "magic item"}
+    grants = {k for k in headings if result[k]["related_capability"].endswith(
+        " | both dated equipment readers checked offline")}
+    check(len(grants) == 4 and len(headings) == 258 and proof["stats"] == dict(
+        headers=len(headings), controls=1, transfer=len(headings)-1, compiled=len(grants),
+        overlap=10, withheld=len(headings-grants), saved=14, retried=14, reopened=14,
+        cleared=14, undone=14, stale=14, included=14, armor=13, saves=13, checks=7),
+        "equipment combat coverage")
+    for key in grants:
+        result[key]["related_capability"] += " | placed bonuses replayed in isolated Combat"
     return result
 
 
