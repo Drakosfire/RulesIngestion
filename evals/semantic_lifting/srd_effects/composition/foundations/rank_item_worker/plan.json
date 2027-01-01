@@ -1,0 +1,41 @@
+{
+  "mode": "comparison",
+  "inherit": [],
+  "baseline": "h4-rank-item-modifiers",
+  "freeze": {
+    "catalog": "817522e13e38525b3840481e90d3b2921e68ab20e8463f720b39cbb93eea0d79",
+    "gold": "399e028399e5edf379bfb69a547a5fab23e0d5a6010b1a932d8173708c9fe377",
+    "program": "ae700a194226bc0220365bbfb917611d35d42384920e067ac41ed550009a0da4",
+    "compiler": "3b49a6897b4e9b865a19fbfc9438ed78addffcde8ef3427aa0bfbbdfd090e6c8",
+    "terms": "b188dcfb17ff6568685076758f05cd64c7c479997c9c4eca86a445f2bde97a05",
+    "prior": "8ab1a5ca4f8ec2bfaaebfea1d92d33ec00fbb67755cea966e4a02f9285d9c405",
+    "limits": "c30dd82a8849277a02c46744788c5c31856dbe2acac927ce10250ed0860983b2",
+    "lifecycle": "dd7fa8e08d612750324e2c265455689fb02c7b056f6da0870b6413b68649b17c",
+    "recipient": "e317615a34d4d44bff704d8c424f44946c18aac61257beb5ec348a693cd0ca10",
+    "life": "e761ba62fed0fe6c4c55a2401961c09f5e2504bc14f504de61e70a3d28e184fe",
+    "attacks": "104f74cf75b6f2fb4113e0875270fa02ec3fbc00db4546e8af70730a2c628c6e",
+    "allocation": "86747d3afdfb08ea03eca6a9c473544d73ef3b9ddcd6573db328e0fb2fd13a13",
+    "interactions": "89222b54bdeb6df31ae50d58a32964b8974d787ca54a48179d99ed7d22b91328",
+    "selectors": "23f939ef490b2f2d6f68aa06b3d547fb2ee353f7a1cc7f27fc61f23491a04cd1",
+    "subscriptions": "3ccb73767b18ce3e4db4f6af70acc15fb08f23d201f36342c6d30dbc7060746d",
+    "progression": "8b38556ef0b39b51baad100d73debb2b3ce9ff90009ee76b731c825bfedb680d",
+    "fixed_choices": "a7d701c81e5c3e069b3bd62e0b5c0bbe39f6f06e885ca2b9503fdb93b718a95a",
+    "recipient_requirements": "1129488cd8e76c446f98a2e05bb9c2f2012c83fb2947bca952074b60ef34a701",
+    "instance_limits": "8b154e1eb0b75fbd43270595b15eb5745d8db1df18bc1798b3a70f45df04c42a",
+    "instance_lifecycle": "f86d098494182e5cf1b6c6c55ee95f695810d5137ed19286036fc0b856482e74",
+    "items": "52f99c9b684a6582f3d8fa8a8c8590ea71869bdea6cac0c5cb3320cc4bf4e3ff",
+    "baseline_tree": "a70ff624bdbecea954fa2d053246b947d10b64c04907acf2cf88ca6223badd20"
+  },
+  "evidence_sha256": "aa2b4db72389e375ebba930a4a642bc710430ee81b10b3638f6c9bd389aecc05",
+  "changes": {
+    "resolution": {
+      "to": "observed",
+      "why": "Apply the existing equipment terms to an observed use and property basis."
+    }
+  },
+  "question": "Do the admitted source and evidence, observed copies and known totals suffice to evaluate independent adjustments without inferring missing use?",
+  "prior_work": "The four reviewed grants in #565 are item terms. The current worker uses the item factory for active offers and the instance rules for capacity. Neither applies the terms. The earlier dated list records an observation, not continuing permission.",
+  "decision": "Verify read-only composition over active, eligible copies. Keep held observations, inapplicability and included amounts distinct. Preserve installed evidence and hold live projection.",
+  "success": "Freeze after the cloak. Compare all 258 headings, including three alternative grants and 254 omissions. Test overlap, missing observations, duplicates, included adjustments, removal, order and replay. Recheck earlier program bodies.",
+  "repeat_reason": "Use a second hash seed and reverse the heading traversal, comparing serialized conclusions and replay."
+}

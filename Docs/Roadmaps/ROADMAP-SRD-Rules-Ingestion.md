@@ -5,7 +5,7 @@
 **[Conditional equipment contributions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_modifiers/README.md)** ·
 Seven numeric adjustments compiled for four of 258 headings. The ring,
 stone and bracers transferred through reviewed Gold changes after the
-cloak. Both runs preserved 174 bodies and rejected 54 mutations. Next,
+cloak. Both runs preserved 174 bodies and rejected 54 mutations. [Next](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_item_worker/README.md),
 prove overlap, observed use and imported baselines in RulesEngine.
 Live application remains open.
 
