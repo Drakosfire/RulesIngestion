@@ -1687,6 +1687,27 @@ def rank_payments(result):
         check(earlier["alternative"] == count and earlier["same_tier"] == run["same"][key],
               "payment observations")
         result[key]["related_capability"] += " | directed payment terms compiled"
+    return rank_payment_worker(result)
+
+
+def rank_payment_worker(result):
+    """Alternatives verified by the worker. No live payment was made."""
+    root = HERE.parent / "foundations"
+    prior = json.loads(verified(root / "rank_payments/summary.json",
+        "a37567c351b6aa2d54faba7ab1027be6b0012b905b5a5735dca634bb41db431a"))
+    run = json.loads(verified(root / "rank_payment_worker/summary.json",
+        "1470d7f97787d11bb5ae6ae45238091f0fa0c9c7f92d91e1f13b779c9d1731bd"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "5f3be22673fe98ef4a1a47c5307d87e0a3b2c6f60126d8566cd298a5ef3d243e", "payment reader baseline")
+    stats = run["stats"]
+    check(all(run[k] == prior[k] for k in ("by_action", "same", "program", "legacy"))
+          and prior["stats"].items() <= stats.items()
+          and stats["sources_checked"] == stats["coordinates"]
+          and stats["qualified_payments"] + stats["held_payments"] + stats["free_options"] == stats["qualified"]
+          and stats["same_tier_pairs"] == stats["ambiguous"]
+          and stats["held_payments"] == stats["held_schedule"], "payment reader parity")
+    for key in run["by_action"]:
+        result[key]["related_capability"] += " | distinct payer options verified offline"
     return result
 
 
