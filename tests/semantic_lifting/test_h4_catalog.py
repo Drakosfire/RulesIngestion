@@ -106,8 +106,23 @@ class Catalog(unittest.TestCase):
         self.assertIn("grant outside eligibility (sorcerer 4, wizard 4)",self.class_sources["spell_fireball"])
         self.assertEqual(c.rank_casting_sources(self.pre_class_sources), c.read(c.CATALOG,"id"))
 
+    def test_rank_membership_evidence_only(self):
+        self.assertEqual(len(self.members),339)
+        self.assertEqual(sum("eligible with evidence" in v for v in self.members.values()),45)
+        self.assertIn("prior gaps covered 19",self.members["spell_poison_spray"])
+        self.assertIn("prior gaps covered 90",self.members["spell_hold_person"])
+        self.assertIn("excluded matches refused 8",self.members["spell_fireball"])
+        self.assertEqual(c.rank_membership(self.pre_members),c.read(c.CATALOG,"id"))
+
     def setUp(self):
         self.items = c.read(c.CATALOG, "id")
+        self.members={}
+        for key,row in self.items.items():
+            old,marker,values=row["related_capability"].partition(" | observed membership checked across 160 class levels")
+            if marker:
+                self.members[key]=values
+                row["related_capability"]=old
+        self.pre_members={k:dict(v) for k,v in self.items.items()}
         self.class_sources={}
         for key,row in self.items.items():
             old,marker,values=row["related_capability"].partition(" | ordinary class rank counts / ")

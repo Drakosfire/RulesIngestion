@@ -1586,6 +1586,34 @@ def rank_casting_sources(result):
         if key in run["separate"]:
             facts.append(f"independent grants {run['separate'][key]}")
         row["related_capability"] += " | ordinary class rank counts / " + " / ".join(facts)
+    return rank_membership(result)
+
+
+def rank_membership(result):
+    """Membership needs an observation. It never proves payment or execution."""
+    root = HERE.parent / "foundations"
+    run = json.loads(verified(root / "rank_membership/summary.json",
+        "dbe6c2aeb7e65395985de4a290b634c5cd6ba137304985491e7cb71c1b49d45c"))
+    previous = json.loads(verified(root / "rank_casting_sources/summary.json",
+        "a3b2af034bf7ecaf3f21bababb953b94d0fa15c8a99435fd8c970b9168bcccbf"))
+    check(sha256(encode(result).encode()).hexdigest() ==
+          "6ba2297197fb967442fe2986ff9264d63151e7ba0a520d4bdca3e581cf876a57", "membership baseline")
+    check(run["legacy"] == previous["trace"] and run["stats"] == previous["stats"] | dict(
+        full_menu=54240, observed=12508, unobserved=12508, missing_score=12508,
+        without_book=2758, mixed=1064, corrected=276, legacy_covered=1454,
+        excluded=5268), "membership mismatch")
+    spells = {k for k,v in result.items() if v["kind"]=="spell"}
+    check(len(spells)==339 and previous["by_action"].keys()<=spells,"membership population")
+    for key in spells:
+        row = result[key]
+        row["related_capability"] += " | observed membership checked across 160 class levels"
+        if key in previous["by_action"]:
+            counts = Counter()
+            for item in previous["by_action"][key].values():
+                counts.update(item)
+            row["related_capability"] += (
+                f" / eligible with evidence {counts['existing']+counts['missing']}"
+                f" / prior gaps covered {counts['missing']} / excluded matches refused {counts['beyond']}")
     return result
 
 
