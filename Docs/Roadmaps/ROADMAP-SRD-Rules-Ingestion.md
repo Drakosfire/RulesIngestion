@@ -4,8 +4,8 @@
 
 **[Instance lifecycle](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_instance_lifecycle/README.md)** ·
 [Registered comparison](https://github.com/Drakosfire/DungeonOverMind/pull/903).
-Verify both printed fragments before compiling a focused interval
-and independent endings. Preserve recipient, capacity, rank and
+Both printed fragments agreed. Test the [worker decisions](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_instance_events/README.md)
+against observed focus, interruption, release and transfer. Preserve recipient, capacity, rank and
 payment terms. Keep grants held until observed state is verified.
 
 **[Instance limits](../../evals/semantic_lifting/srd_effects/composition/foundations/rank_instance_limits/README.md)** ·
