@@ -1,0 +1,43 @@
+{
+  "baseline": "h4-posture-sequences",
+  "evidence_sha256": "69d11116e72a4eb7b58b8da31ba190aaa17257c1414e4c9670fa5744da57d5da",
+  "freeze": {
+    "gold": "f4c0c495311665212c071800d0c3394f0b4a8b9ba8ce789b5295ce014699773f",
+    "roster": "38df9536af82fc1892d42681a3f85a0323179cda71453ed2eb12fd23d74cfae5",
+    "controls": "93645573080ae7466cfd6117cf3c43002902a7e23a45fdd0350503cacc6d49b4",
+    "sequences": "8177386437ce2fa1d97e626493933973865dd17ec936846948aca5366286cbed",
+    "source": "e3668652c1303b53b31a4f8c72c30a8bac5321c8d5e72be88b3936fa0d5bd873",
+    "targets": "cd932cbf11ed6ace9203d4b88874b378d629587e7a46f4f5a0ed2a17fbd94178",
+    "catalog": "229bed40738a870231d468167004102778d4b7bd717b170e1132ffdfbfb24019",
+    "probe": "e38fd08af0df0b065b941d7f6c1419bbacf94ffaafd74d413e9ab16509f365fd",
+    "batch": "40fd712ef3224a4b60be7d545e99b4a975fe319f14ca70e8a1517a08322f7a85",
+    "history": "58a5b50fa9abf0d78e081aab39cbbcfdcbf68c1a04d6cb1d88f8ba5db3e5791d",
+    "strike_summary": "14ed632b32f670f8648e128a562dda4648c5439e9539b5a6ca31869ecf6a3af5",
+    "strike_replay": "0067e48b97e866cc376de06e082b86a2dd775a5f27b8accfda2d04384a8de689",
+    "component_summary": "d18d41ceec51076c9757ce65aa434d88c861817f45b577810b5a5c8a37de265f",
+    "component_replay": "0854ec0b39e0302cb8181acc1e35b8c5b4242daac7915265e340f5804617f1c8",
+    "repeated_summary": "3322d41a1e3a440576e25ead26d67217d49834259012251abbde2aa09bb3c8d5",
+    "repeated_replay": "e9dacc8a61af34474c8a2ea6f05b5e07dc7a1f88c338e86d72cad2e043e486ea",
+    "choice_summary": "b440b9202ec57e7ad54d9c19e060fb27e8bbe0f628a1b5bbeae6fe13843b94ca",
+    "choice_replay": "452f6800dae80d876c68bdd0d6c7e1a79381bcc80bf02db540c6f8d7ae4d878a",
+    "conditional_hit_summary": "57d3a72efd126feced0b4398ee937db86cece24c90eeeb7d04ffe6879ed4b495",
+    "conditional_hit_replay": "1baf2a30172a003980151ce216b65481f7c02eb368ca555fa17c93dfe4e63a1b",
+    "compiler": "eecaa4bcb136843b1b4aaad2b6058435f6257231c884efd2db425bd1340b4130",
+    "engine": "2b2d4d4d155b28fb9ef740d6686b5f9fbab9ac36e0e4d0d635e17880df34a303",
+    "buddy": "2347f544bbab33a06da7ebde7c1ce3030d10ff4f7a7de85221bb0cecd056ad05",
+    "bundle": "3b4e7646b7c2e38b3c314b253e2f17797c95f1d1bbce13553b79b7c1b82f4690"
+  },
+  "mode": "comparison",
+  "inherit": [],
+  "changes": {
+    "replay": {
+      "to": "sequence",
+      "why": "Feed five independently derived sequence programs through the unchanged offer protocol with posture-sensitive later strikes."
+    }
+  },
+  "question": "Can an early hit change subsequent attacks independently per recipient within the same payment?",
+  "prior_work": "Choice orders and repeated attacks previously paid once but none granted posture. Independent size-qualified hits already carried an origin into a separate attack. The host currently refuses a grant inside Multiattack.",
+  "decision": "Qualify only full deterministic orders retaining eligibility, correct conditional rolls, provenance, payment and all earlier trace digests. Keep host admission separate.",
+  "success": "Require two controls and three transfers covering 18 orders, near and far checks, split targets, invalid requests, replay and 345 prior grants.",
+  "repeat_reason": "Reverse traversal and reproduce all traces from a second hash seed."
+}
